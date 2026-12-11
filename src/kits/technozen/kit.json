@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Zen Maru Gothic", "weights": "500;700" },
+    { "family": "M PLUS Rounded 1c", "weights": "400;700" }
+  ],
+  "notes": [
+    "Build in matte white plastic under soft, almost shadowless daylight: page #f7f8f9 with a faint 6px horizontal pinstripe, panels #ffffff with a 2px #d6dbe0 rim, a 2px under-edge and one long faint shadow. No gloss, no chrome, no glass.",
+    "Round everything the way hardware is moulded: 18px panels, 26px hero, 12px fields, pills for buttons, tabs and badges, circles for window buttons.",
+    "Wii cyan #34beed is the selection light: rims of focused fields, the current nav item, the chosen tab, checks and progress. Text in cyan uses the darker #0b5f8a or #0f78ad so it reads at 4.5:1.",
+    "The main action is the Wii 'selected' state, not a solid fill: a white-to-pale-cyan pill (#f2fbff to #d7f0fb) with a 2px #34beed rim, a cyan halo and #0b5f8a text. Other buttons are white plastic pills with a #c7ccd1 rim.",
+    "Use dotted cyan lines the way Nintendo pages draw callouts: between table rows, under the window title, around alerts, quotes and fieldsets.",
+    "Pale green #b9e3a8 and leaf #6fb54a mean 'on' and success; a single bamboo stalk (pale green with node marks) is the one natural material, used for the rule and the hero's foot.",
+    "Type is a rounded Japanese gothic throughout: Zen Maru Gothic 700 for headings and labels, M PLUS Rounded 1c 400 for reading at 15px. Wordmarks are soft grey (#7a838a), never bold black."
+  ]
+}

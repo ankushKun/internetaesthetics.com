@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Jost", "weights": "400;500;600;700" },
+    { "family": "Inter Tight", "weights": "400;500" }
+  ],
+  "notes": [
+    "Work in flat bright colour with black and white only: orange #ff6f00, yellow #ffd600, pink #ff4fa3, green #9be564, black #111 and white. No gradients between colours, no texture, no grunge, no dark moody palettes.",
+    "Lay crisp white sheets over flat colour shapes, like a cut-and-paste record sleeve: page #f7f6f1 with a 14px grey dot grid and a few large flat colour circles; panels white with a 2px black rule and square corners; cards carry a 10px flat colour band across the top.",
+    "Op-art is the ornament: black and white concentric targets (the brand, the radio, alerts, a big one in the hero) and 3px black and white stripes (the progress track, the status bar). Records stand in for round controls: the range thumb and the switch knob.",
+    "Set display type in Futura (Jost 600 to 700) uppercase, tracked .04em on headings and .1em on labels, buttons and table heads; read in Helvetica (Inter Tight 400) at 15px. Links are underlined with a 6px yellow highlighter.",
+    "Buttons, tabs and badges are mod pills: 2px black rim, Futura caps. The main action is flat pink with black text; hover turns any button yellow; the chosen tab is black with white text.",
+    "Colour carries meaning flatly: green for success and 'on', orange for warnings and the window band, a black badge with pink text for errors. Text on every colour is black #111, which clears 6:1 on all four inks."
+  ]
+}

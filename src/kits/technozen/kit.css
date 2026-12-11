@@ -1,0 +1,193 @@
+/* Technozen: the calm, Japanese side of Frutiger Aero, after the Wii and DS menus and a Muji showroom. Matte white
+   plastic on a faint pinstripe, soft shadowless daylight, rounded maru gothic type, Wii cyan for focus and selection,
+   pale green for "on", dotted cyan callouts, round grey hardware buttons and one bamboo stalk. No chrome, no gloss. */
+.ia-technozen {
+  --ia-bg: #f7f8f9;
+  --ia-bg-image: radial-gradient(90% 60% at 50% -10%, rgb(255 255 255 / .9), transparent 70%), repeating-linear-gradient(0deg, #eef1f3 0 2px, #f9fafb 2px 6px);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f3f5f7;
+  --ia-text: #3a3f44;
+  --ia-text-muted: #5f676d;
+  --ia-heading: #2c3135;
+  --ia-border: #d6dbe0;
+  --ia-plastic-edge: #c7ccd1;
+  --ia-accent: #0f78ad;
+  --ia-accent-text: #ffffff;
+  --ia-cyan: #34beed;
+  --ia-cyan-pale: #e4f5fd;
+  --ia-cyan-ink: #0b5f8a;
+  --ia-mint: #b9e3a8;
+  --ia-leaf: #6fb54a;
+  --ia-focus: #34beed;
+  --ia-success: #3d7a28;
+  --ia-warning: #8a6100;
+  --ia-danger: #b3261e;
+  --ia-radius: 18px;
+  --ia-shadow: 0 1px 0 #fff inset, 0 2px 0 rgb(58 63 68 / .04), 0 10px 24px -16px rgb(58 63 68 / .22);
+  --ia-plastic: linear-gradient(180deg, #ffffff 0%, #f6f8f9 100%);
+  --ia-bamboo: repeating-linear-gradient(90deg, transparent 0 84px, #8fb46a 84px 87px, #f1f7e6 87px 89px, transparent 89px 176px), linear-gradient(180deg, #e3efcf, #c6dfa6 55%, #b3d38f);
+  --ia-font-body: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --ia-font-display: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: rounded gothic, calm sizes, cyan for the second level */
+.ia-technozen :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 700; letter-spacing: .01em; }
+.ia-technozen h1 { font-size: 34px; line-height: 1.25; color: var(--ia-heading); }
+.ia-technozen h2 { font-size: 21px; line-height: 1.35; color: var(--ia-cyan-ink); }
+.ia-technozen h3 { font-size: 16px; line-height: 1.4; color: var(--ia-heading); }
+.ia-technozen a { color: var(--ia-accent); text-decoration: none; border-bottom: 1px dotted var(--ia-cyan); }
+.ia-technozen a:hover { color: var(--ia-cyan-ink); border-bottom-style: solid; }
+.ia-technozen small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-technozen strong { font-weight: 700; }
+.ia-technozen code { font: 13px var(--ia-font-mono); padding: 1px 7px; border-radius: 8px; background: var(--ia-cyan-pale); color: var(--ia-cyan-ink); }
+.ia-technozen kbd { font: 700 12px var(--ia-font-body); padding: 0 7px; border: 1.5px solid var(--ia-plastic-edge); border-radius: 7px; background: var(--ia-plastic); box-shadow: 0 2px 0 var(--ia-border); color: var(--ia-text-muted); }
+.ia-technozen blockquote { margin: 0; padding: 12px 16px; border: 2px dotted var(--ia-cyan); border-radius: 14px; background: #fafdff; color: var(--ia-cyan-ink); }
+.ia-technozen hr { width: 100%; height: 8px; border: 0; border-radius: 4px; background: var(--ia-bamboo); box-shadow: inset 0 -1px 0 rgb(80 110 50 / .2); }
+.ia-technozen :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: matte white plastic pills; the main action is the Wii "selected" state, cyan rim and pale cyan face */
+.ia-technozen button { height: 40px; padding: 0 22px; border: 2px solid var(--ia-plastic-edge); border-radius: 999px; background: var(--ia-plastic); color: var(--ia-text); font: 700 14px var(--ia-font-body); letter-spacing: .02em; cursor: pointer; box-shadow: 0 2px 0 var(--ia-border); transition: border-color .15s, box-shadow .15s, background-color .15s, translate .1s; }
+.ia-technozen button:hover { border-color: var(--ia-cyan); box-shadow: 0 2px 0 var(--ia-border), 0 0 0 4px rgb(52 190 237 / .18); }
+.ia-technozen button:active { translate: 0 2px; box-shadow: 0 0 0 var(--ia-border); }
+.ia-technozen button.ia-primary { border-color: var(--ia-cyan); background: linear-gradient(180deg, #f2fbff, #d7f0fb); color: var(--ia-cyan-ink); box-shadow: 0 2px 0 #a9d8f2, 0 0 0 4px rgb(52 190 237 / .14); }
+.ia-technozen button.ia-primary:hover { background: linear-gradient(180deg, #ffffff, #cbeaf8); box-shadow: 0 2px 0 #a9d8f2, 0 0 0 5px rgb(52 190 237 / .26); }
+.ia-technozen button:disabled { cursor: default; translate: none; border-color: #e3e7ea; background: #f4f6f7; color: #9aa2a8; box-shadow: none; }
+
+/* fields: white wells with a soft rounded rim */
+.ia-technozen label { font-size: 14px; color: var(--ia-text); }
+.ia-technozen :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 14px; border: 2px solid var(--ia-border); border-radius: 12px; background-color: #ffffff; color: var(--ia-text); font: 15px var(--ia-font-body); box-shadow: inset 0 2px 3px rgb(58 63 68 / .06); transition: border-color .15s, box-shadow .15s; }
+.ia-technozen :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-plastic-edge); }
+.ia-technozen :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-cyan); box-shadow: inset 0 2px 3px rgb(58 63 68 / .06), 0 0 0 4px rgb(52 190 237 / .2); }
+.ia-technozen ::placeholder { color: #9aa2a8; }
+.ia-technozen select:not([multiple]) { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='10' fill='%23e4f5fd' stroke='%2334beed' stroke-width='1.5'/%3E%3Cpath d='m7 9.5 4 4 4-4' fill='none' stroke='%230b5f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.ia-technozen input[type=search] { padding-left: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2334beed' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; }
+.ia-technozen [aria-invalid=true] { border-color: #e88a84 !important; background-color: #fff8f7 !important; }
+.ia-technozen .ia-error { color: var(--ia-danger); font-size: 13px; }
+.ia-technozen :is(input, select, textarea):disabled { background-color: #f4f6f7; color: #9aa2a8; border-color: #e3e7ea; box-shadow: none; }
+.ia-technozen fieldset { padding: 12px 18px 16px; border: 2px dotted var(--ia-plastic-edge); border-radius: 14px; }
+.ia-technozen legend { padding: 0 8px; font: 700 13px var(--ia-font-display); color: var(--ia-cyan-ink); }
+
+/* checkbox and radio: rounded plastic keys that light cyan */
+.ia-technozen :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: 2px solid var(--ia-plastic-edge); background: var(--ia-plastic); box-shadow: 0 1px 0 var(--ia-border); cursor: pointer; display: grid; place-content: center; transition: border-color .15s, background-color .15s; }
+.ia-technozen input[type=checkbox] { border-radius: 7px; }
+.ia-technozen input[type=radio] { border-radius: 50%; }
+.ia-technozen :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-cyan); }
+.ia-technozen input[type=checkbox]:checked { border-color: var(--ia-cyan); background: var(--ia-cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='10' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 5 3.5 3.5 6.5-7'/%3E%3C/svg%3E") no-repeat center; }
+.ia-technozen input[type=radio]:checked { border-color: var(--ia-cyan); }
+.ia-technozen input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-cyan); }
+
+/* switch: a grey slot that turns leaf green, a white plastic knob */
+.ia-technozen input[type=checkbox][role=switch] { width: 46px; height: 26px; border: 2px solid var(--ia-plastic-edge); border-radius: 13px; background: #e7ebee; box-shadow: inset 0 2px 3px rgb(58 63 68 / .1); place-content: center start; padding: 0 2px; }
+.ia-technozen input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(58 63 68 / .3); transition: translate .2s; }
+.ia-technozen input[type=checkbox][role=switch]:checked { border-color: #5ea13c; background: var(--ia-leaf); }
+.ia-technozen input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a pale groove and a round plastic knob with a cyan dot */
+.ia-technozen input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-technozen input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #e3e7ea; box-shadow: inset 0 1px 2px rgb(58 63 68 / .14); }
+.ia-technozen input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -8px; border: 2px solid var(--ia-plastic-edge); border-radius: 50%; background: radial-gradient(circle, var(--ia-cyan) 0 4px, transparent 4.5px), var(--ia-plastic); box-shadow: 0 2px 0 var(--ia-border); }
+.ia-technozen input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: #e3e7ea; }
+.ia-technozen input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 2px solid var(--ia-plastic-edge); border-radius: 50%; background: radial-gradient(circle, var(--ia-cyan) 0 4px, transparent 4.5px), #fff; }
+
+/* progress: a matte cyan fill in a rounded groove */
+.ia-technozen progress { appearance: none; height: 12px; border: 0; border-radius: 6px; background: #e3e7ea; overflow: hidden; }
+.ia-technozen progress::-webkit-progress-bar { background: #e3e7ea; border-radius: 6px; box-shadow: inset 0 1px 2px rgb(58 63 68 / .14); }
+.ia-technozen progress::-webkit-progress-value { background: linear-gradient(180deg, #6cd3f4, #34beed); border-radius: 6px; }
+.ia-technozen progress::-moz-progress-bar { background: linear-gradient(180deg, #6cd3f4, #34beed); border-radius: 6px; }
+
+/* app bar: a white plastic strip with a grey wordmark and a cyan channel tile */
+.ia-technozen .ia-appbar { min-height: 64px; padding: 0 12px 0 20px; border: 2px solid var(--ia-border); border-radius: 22px; background: var(--ia-plastic); box-shadow: var(--ia-shadow); }
+.ia-technozen .ia-brand { display: flex; align-items: center; gap: 10px; font: 700 20px var(--ia-font-display); color: #7a838a; text-decoration: none; letter-spacing: .04em; border: 0; }
+.ia-technozen .ia-brand::before { content: ""; width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--ia-cyan); background: radial-gradient(circle at 50% 50%, var(--ia-cyan) 0 4px, transparent 4.5px), #fff; }
+.ia-technozen .ia-brand:hover { color: #6b7378; }
+.ia-technozen .ia-appbar nav { gap: 6px; margin-left: 12px; }
+.ia-technozen .ia-appbar nav a { padding: 7px 16px; border: 2px solid transparent; border-radius: 999px; color: var(--ia-text-muted); font-weight: 700; font-size: 14px; }
+.ia-technozen .ia-appbar nav a:hover { border-color: var(--ia-border); color: var(--ia-text); }
+.ia-technozen .ia-appbar nav a[aria-current] { border-color: var(--ia-cyan); background: var(--ia-cyan-pale); color: var(--ia-cyan-ink); }
+
+/* window: a white plastic panel; round grey hardware buttons; a status bar with the Wii's curved line */
+.ia-technozen .ia-window { border: 2px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-technozen .ia-window__bar { min-height: 54px; padding: 0 12px 0 22px; border-bottom: 2px dotted var(--ia-cyan); background: var(--ia-plastic); }
+.ia-technozen .ia-window__title { font: 700 16px var(--ia-font-display); color: var(--ia-cyan-ink); }
+.ia-technozen .ia-window__controls { gap: 6px; }
+.ia-technozen .ia-window__controls button { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border: 2px solid var(--ia-plastic-edge); border-radius: 50%; background: linear-gradient(180deg, #ffffff, #e9edf0); box-shadow: 0 2px 0 var(--ia-border); }
+.ia-technozen .ia-window__controls button::before { content: ""; width: 10px; height: 10px; background: center / contain no-repeat; }
+.ia-technozen .ia-window__controls button:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M1 5h8' stroke='%237a838a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ia-technozen .ia-window__controls button:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect x='1.2' y='1.2' width='7.6' height='7.6' rx='2' fill='none' stroke='%237a838a' stroke-width='1.8'/%3E%3C/svg%3E"); }
+.ia-technozen .ia-window__controls button:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='m2 2 6 6M8 2 2 8' stroke='%237a838a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ia-technozen .ia-window__controls button:hover { border-color: var(--ia-cyan); }
+.ia-technozen .ia-window__body { padding: 22px; gap: 16px; }
+.ia-technozen .ia-window__status { padding: 14px 22px 10px; font-size: 12.5px; color: var(--ia-text-muted); background: radial-gradient(150% 260% at 50% 270%, #eef3f6 97.4%, #8fcff0 97.6% 99.4%, #fbfcfd 99.7%); }
+
+/* card: matte plastic with a soft rim */
+.ia-technozen .ia-card { padding: 22px; gap: 16px; border: 2px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+
+/* tabs: rounded plastic tabs, the chosen one lit cyan */
+.ia-technozen [role=tablist] { gap: 6px; padding: 4px; border-radius: 999px; background: var(--ia-surface-2); width: fit-content; box-shadow: inset 0 1px 2px rgb(58 63 68 / .08); }
+.ia-technozen [role=tab] { height: 34px; padding: 0 18px; border: 2px solid transparent; background: transparent; box-shadow: none; color: var(--ia-text-muted); font-size: 13.5px; }
+.ia-technozen [role=tab]:hover { border-color: var(--ia-border); box-shadow: none; background: #fff; }
+.ia-technozen [role=tab][aria-selected=true] { border-color: var(--ia-cyan); background: #fff; color: var(--ia-cyan-ink); box-shadow: 0 2px 0 #a9d8f2; }
+
+/* table: dotted cyan callout lines between rows */
+.ia-technozen table { font-size: 14px; }
+.ia-technozen th { padding: 8px 12px; font: 700 13px var(--ia-font-display); color: var(--ia-cyan-ink); border-bottom: 2px solid var(--ia-cyan); }
+.ia-technozen td { padding: 11px 12px; border-bottom: 1.5px dotted #a9d8f2; }
+.ia-technozen tbody tr { transition: background-color .15s; }
+.ia-technozen tbody tr:hover { background: #f4fbfe; }
+
+/* badges: soft rounded pastel pills */
+.ia-technozen .ia-badge { height: 24px; padding: 0 11px; border-radius: 999px; font: 700 12px var(--ia-font-body); background: var(--ia-cyan-pale); color: var(--ia-cyan-ink); box-shadow: inset 0 0 0 1.5px #bfe6f8; }
+.ia-technozen .ia-badge[data-tone=success] { background: #e9f6e2; color: var(--ia-success); box-shadow: inset 0 0 0 1.5px var(--ia-mint); }
+.ia-technozen .ia-badge[data-tone=warning] { background: #fff5d9; color: var(--ia-warning); box-shadow: inset 0 0 0 1.5px #f2dc9c; }
+.ia-technozen .ia-badge[data-tone=danger] { background: #fdebea; color: var(--ia-danger); box-shadow: inset 0 0 0 1.5px #f3c2be; }
+
+/* alert: a dotted callout with a round cyan marker */
+.ia-technozen .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px dotted var(--ia-cyan); border-radius: 14px; background: #fafdff; color: var(--ia-cyan-ink); }
+.ia-technozen .ia-alert::before { content: "i"; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ia-cyan); color: #fff; font: 700 13px var(--ia-font-display); }
+.ia-technozen .ia-alert[data-tone=danger] { border-color: #e88a84; background: #fff8f7; color: var(--ia-danger); }
+.ia-technozen .ia-alert[data-tone=danger]::before { content: "!"; background: #e06a63; }
+
+/* menu: a white plastic sheet, rows light cyan */
+.ia-technozen .ia-menu { padding: 8px; border: 2px solid var(--ia-border); border-radius: 16px; background: var(--ia-surface); box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-technozen .ia-menu [role=menuitem] { padding: 9px 14px; border-radius: 10px; }
+.ia-technozen .ia-menu [role=menuitem]:hover { background: var(--ia-cyan-pale); color: var(--ia-cyan-ink); }
+.ia-technozen .ia-menu [aria-disabled=true] { color: #a4abb1; }
+.ia-technozen .ia-menu [aria-disabled=true]:hover { background: none; color: #a4abb1; }
+.ia-technozen .ia-menu [role=separator] { height: 0; margin: 6px 10px; border-top: 2px dotted var(--ia-border); }
+.ia-technozen .ia-menu kbd { border: 0; box-shadow: none; background: none; padding: 0; }
+
+/* tooltip: a cyan-rimmed callout */
+.ia-technozen [role=tooltip] { padding: 6px 12px; border: 2px solid var(--ia-cyan); border-radius: 12px; background: #fff; color: var(--ia-cyan-ink); font-size: 12.5px; font-weight: 700; box-shadow: 0 6px 14px -8px rgb(11 95 138 / .4); }
+
+/* disclosure: rounded rows with a round plus key */
+.ia-technozen details { border: 2px solid var(--ia-border); border-radius: 14px; background: var(--ia-surface); }
+.ia-technozen details + details { margin-top: 8px; }
+.ia-technozen summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; list-style: none; font-weight: 700; }
+.ia-technozen summary::-webkit-details-marker { display: none; }
+.ia-technozen summary::before { content: ""; flex: none; width: 22px; height: 22px; border: 2px solid var(--ia-plastic-edge); border-radius: 50%; background: linear-gradient(var(--ia-cyan), var(--ia-cyan)) center / 10px 2px no-repeat, linear-gradient(var(--ia-cyan), var(--ia-cyan)) center / 2px 10px no-repeat, #fff; transition: rotate .2s; }
+.ia-technozen details[open] summary::before { rotate: 45deg; }
+.ia-technozen summary:hover { color: var(--ia-cyan-ink); }
+.ia-technozen details p { margin: 0; padding: 0 16px 14px 50px; color: var(--ia-text-muted); }
+
+/* hero: a wide white panel, quiet and airy, with a bamboo stalk along its foot */
+.ia-technozen .ia-hero { border: 2px solid var(--ia-border); border-radius: 26px; box-shadow: var(--ia-shadow); padding-bottom: 50px; background-image: repeating-linear-gradient(90deg, transparent 0 84px, #8fb46a 84px 87px, #f1f7e6 87px 89px, transparent 89px 176px), linear-gradient(180deg, #e3efcf, #c6dfa6 55%, #b3d38f), var(--ia-plastic); background-size: calc(100% - 56px) 8px, calc(100% - 56px) 8px, 100% 100%; background-position: left 28px bottom 18px, left 28px bottom 18px, 0 0; background-repeat: no-repeat; }
+.ia-technozen .ia-hero h1 { font-size: clamp(28px, 4.4vw, 40px); }
+.ia-technozen .ia-hero p { color: var(--ia-text-muted); font-size: 16px; }
+
+/* pricing */
+.ia-technozen .ia-price { font: 700 34px/1 var(--ia-font-display); color: var(--ia-heading); }
+.ia-technozen .ia-price small { font: 400 13px var(--ia-font-body); color: var(--ia-text-muted); margin-left: 4px; }
+.ia-technozen .ia-pricing ul { padding-left: 18px; color: var(--ia-text-muted); }
+.ia-technozen .ia-pricing li::marker { color: var(--ia-cyan); }
+
+@media (max-width: 480px) {
+  .ia-technozen .ia-appbar { gap: 8px; padding: 0 8px 0 14px; }
+  .ia-technozen .ia-window__body, .ia-technozen .ia-card { padding: 16px; }
+  .ia-technozen .ia-window__bar, .ia-technozen .ia-window__status { padding-left: 16px; }
+  .ia-technozen [role=tablist] { flex-wrap: wrap; }
+  .ia-technozen [role=tab] { padding: 0 12px; }
+}
