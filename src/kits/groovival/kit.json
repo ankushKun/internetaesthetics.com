@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Shrikhand", "weights": "400" },
+    { "family": "Caprasimo", "weights": "400" },
+    { "family": "Nunito", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Keep it bright and sunny: a warm cream #fff6df page in full saturated light, white panels and the entry's bright pastels, yellow #ffd23f, pink #ff7eb6, sky #8fd3fe, lavender #b388eb and green #7bd389. Never muted neutrals, dark gothic grounds or cold tech greys.",
+    "The signature is a groovy wave: four wavy pastel stripes (pink, yellow, sky, lavender) that flow under the app bar, across card tops, along the hero foot and as the rule, the progress fill and the switch.",
+    "Psychedelic swirls are small marks only: a spiral for the brand, the chosen radio, alerts and the disclosure marker. Mod patterns appear as a faint polka of pastel circles on the page.",
+    "Set display type bubbly and groovy: Shrikhand (a 60s to 70s bubble italic) for the h1, the brand and prices in pink with a lavender offset, Caprasimo (Cooper Black) for h2, h3, legends and the window title, Nunito 15px for reading in deep grape #3d1d5c.",
+    "Corners are fat and soft (20 to 26px on panels, pills on controls) with a flat pastel offset shadow, never blur. The main action is a pink pill with grape text (white on pink fails contrast); checks and the on switch are green; the chosen tab and nav item are yellow.",
+    "Do not draw the entry's motifs (daisies, smileys, peace signs, lava lamps); the wave, the swirl and the colour carry the flower-power feel."
+  ]
+}

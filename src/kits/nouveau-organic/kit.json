@@ -1,0 +1,20 @@
+{
+  "fonts": [
+    {
+      "family": "Smythe",
+      "weights": "400"
+    },
+    {
+      "family": "Alegreya",
+      "weights": "400;600;700"
+    }
+  ],
+  "notes": [
+    "Light it warm and underwater: a cream #f2ebdd ground washed with dappled sea-blue and green pools of light, never neon and never a flat vector colour field.",
+    "Avoid hard straight lines. Panels are sculpted with uneven organic corners (about 34px 12px 34px 12px), controls are pills and pebbles, and rules are whiplash S curves with a curled tip, never a plain line.",
+    "Mosaic is the surface texture: small irregular tesserae in lighter tones over deep green #2e6f5e on the window title band, the table head, the progress fill and the hero's lower band.",
+    "Colour follows the entry: deep sea green #2e6f5e for structure and the main action (cream text), sea blue #4a90a4 for links, focus and fills, warm amber #d98e3e for the chosen tab, the chosen radio and highlights (with umber text), umber #6b4a2b for edges and headings, cream #f2ebdd for paper.",
+    "Set headings in an Art Nouveau display face (Smythe) in umber, at generous sizes, and reading text in Alegreya 16px in #3a2b1d, whose calligraphic curves suit the sinuous look.",
+    "Curves are the only ornament: a whiplash under card titles, as the rule, the menu separator and the window hem. Do not draw the entry's motifs (shells, bones, fish, vines as pictures)."
+  ]
+}
