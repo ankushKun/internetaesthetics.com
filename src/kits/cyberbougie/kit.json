@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Inter Tight", "weights": "400;500;600" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Work in a near-black room, #0a0a0a, lit only by very soft radial glows of violet #7b61ff, cyan #00d4ff and pink #ff6ad5 at 12 to 30%; no textures, imagery or clip art.",
+    "Lay content out as opaque bento tiles: #111113 to #101012, a 1px rgb(255 255 255 / .09) hairline, 14 to 22px corners and a long soft black shadow. Opaque, not frosted glass.",
+    "Use the gradient sparingly and only where it means something: a 1px violet to cyan hairline on tile tops, the featured plan's border, progress, the on switch and the hero headline fill.",
+    "The main action is off-white #fafafa with black text and a faint violet glow; every other button is a quiet #19191d tile. Focus is a 2px #8b78ff ring.",
+    "Type is a neo-grotesque (Inter Tight) at 500 to 600 with tight tracking (-.02 to -.035em) for headlines, and IBM Plex Mono caps tracked .08em at 11px for every small label: window titles, table heads, legends, badges and status.",
+    "Say little: one headline, one sentence, one action per tile. The orb is a 16px brand mark, never a background illustration."
+  ]
+}

@@ -1,0 +1,190 @@
+/* Cyberbougie, hyper-minimal 2020s tech branding: near-black rooms, soft violet, cyan and pink gradient glows,
+   opaque bento tiles with hairline edges, a neo-grotesque with gradient-filled headlines and monospace details.
+   At its purest it is a gradient, a grid and a few words. Opaque tiles, not frosted glass. */
+.ia-cyberbougie {
+  --ia-bg: #0a0a0a;
+  --ia-surface: #111113;
+  --ia-surface-2: #17171a;
+  --ia-text: #ededef;
+  --ia-text-muted: #9b9ba6;
+  --ia-border: rgb(255 255 255 / .09);
+  --ia-accent: #6a4cff;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #8b78ff;
+  --ia-success: #3ddc97;
+  --ia-warning: #f5b94a;
+  --ia-danger: #ff5c7a;
+  --ia-radius: 14px;
+  --ia-shadow: 0 0 0 1px rgb(255 255 255 / .02), 0 24px 48px -24px rgb(0 0 0 / .8);
+  --ia-font-body: "Inter Tight", "Inter", system-ui, sans-serif;
+  --ia-font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --ia-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  --ia-violet: #7b61ff;
+  --ia-cyan: #00d4ff;
+  --ia-pink: #ff6ad5;
+  --ia-mesh: linear-gradient(110deg, var(--ia-violet), var(--ia-cyan) 52%, var(--ia-pink));
+  --ia-hairline: linear-gradient(90deg, transparent, rgb(123 97 255 / .7) 30%, rgb(0 212 255 / .6) 60%, transparent);
+  color: var(--ia-text);
+  font: 400 15px/1.55 var(--ia-font-body);
+  background:
+    radial-gradient(900px 560px at 14% 2%, rgb(123 97 255 / .42), transparent 70%),
+    radial-gradient(760px 520px at 92% 22%, rgb(0 212 255 / .26), transparent 70%),
+    radial-gradient(720px 480px at 62% 78%, rgb(255 106 213 / .18), transparent 70%),
+    #0a0a0a;
+}
+
+/* type: tight neo-grotesque headlines, mono for every small label */
+.ia-cyberbougie :is(h1, h2, h3) { font-family: var(--ia-font-display); color: #fafafa; letter-spacing: -.035em; }
+.ia-cyberbougie h1 { font-size: 44px; font-weight: 600; line-height: 1.02; }
+.ia-cyberbougie h2 { font-size: 21px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.ia-cyberbougie h3 { font: 500 11px/1.2 var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-cyberbougie a { color: #b9adff; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.ia-cyberbougie a:hover { color: #fff; }
+.ia-cyberbougie small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-cyberbougie code { font: 13px var(--ia-font-mono); padding: 2px 6px; border: 1px solid var(--ia-border); border-radius: 6px; background: #19191d; color: #c9c0ff; }
+.ia-cyberbougie kbd { font: 500 11.5px var(--ia-font-mono); padding: 1px 6px; border: 1px solid rgb(255 255 255 / .14); border-bottom-width: 2px; border-radius: 6px; background: #19191d; color: #d4d4d8; }
+.ia-cyberbougie blockquote { margin: 0; padding: 10px 16px; border-left: 2px solid transparent; border-image: linear-gradient(var(--ia-violet), var(--ia-cyan)) 1; background: rgb(255 255 255 / .02); color: #c8c8cf; }
+.ia-cyberbougie hr { border: 0; height: 1px; width: 100%; background: var(--ia-hairline); }
+.ia-cyberbougie :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: the main action is off-white on black; everything else is a quiet tile */
+.ia-cyberbougie button { min-height: 36px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .12); border-radius: 10px; cursor: pointer; color: #ededef; font: 500 14px var(--ia-font-body); letter-spacing: -.005em; background: #19191d; box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); transition: background-color .15s, border-color .15s, box-shadow .15s; }
+.ia-cyberbougie button:hover { background: #222227; border-color: rgb(255 255 255 / .2); }
+.ia-cyberbougie button:active { background: #141417; }
+.ia-cyberbougie button.ia-primary { color: #0a0a0a; border-color: transparent; background: #fafafa; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 8px 24px -8px rgb(123 97 255 / .7); }
+.ia-cyberbougie button.ia-primary:hover { background: #ffffff; box-shadow: 0 0 0 1px rgb(255 255 255 / .2), 0 10px 30px -8px rgb(0 212 255 / .7); }
+.ia-cyberbougie button.ia-primary:active { background: #e6e6ea; }
+.ia-cyberbougie button:disabled { cursor: default; color: #5f5f68; border-color: rgb(255 255 255 / .06); background: #131316; box-shadow: none; }
+
+/* fields: dark wells, a violet ring on focus */
+.ia-cyberbougie label { font-size: 13.5px; font-weight: 500; color: #c8c8cf; }
+.ia-cyberbougie :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 7px 12px; border: 1px solid rgb(255 255 255 / .1); border-radius: 10px; background-color: #0c0c0e; color: var(--ia-text); font: 400 14.5px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-cyberbougie :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: rgb(255 255 255 / .18); }
+.ia-cyberbougie :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-violet); box-shadow: 0 0 0 4px rgb(123 97 255 / .25); }
+.ia-cyberbougie ::placeholder { color: #6c6c76; }
+.ia-cyberbougie select:not([multiple]) { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239b9ba6' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
+.ia-cyberbougie input[type=search] { padding-left: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%239b9ba6' stroke-width='1.6'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.ia-cyberbougie [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: 0 0 0 4px rgb(255 92 122 / .15) !important; }
+.ia-cyberbougie .ia-error { color: var(--ia-danger); font: 400 12.5px var(--ia-font-mono); }
+.ia-cyberbougie :is(input, select, textarea):disabled { color: #5f5f68; background-color: #0f0f11; border-color: rgb(255 255 255 / .05); }
+.ia-cyberbougie fieldset { padding: 10px 14px 14px; border: 1px solid var(--ia-border); border-radius: 12px; }
+.ia-cyberbougie legend { padding: 0 6px; font: 500 11px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-text-muted); }
+
+/* checkbox and radio: hairline boxes that fill violet */
+.ia-cyberbougie :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 17px; height: 17px; border: 1px solid rgb(255 255 255 / .28); background: #0c0c0e; cursor: pointer; display: grid; place-content: center; transition: background-color .15s, border-color .15s; }
+.ia-cyberbougie input[type=checkbox] { border-radius: 5px; }
+.ia-cyberbougie input[type=radio] { border-radius: 50%; }
+.ia-cyberbougie :is(input[type=checkbox], input[type=radio]):hover { border-color: rgb(255 255 255 / .5); }
+.ia-cyberbougie input[type=checkbox]:checked { border-color: var(--ia-accent); background: var(--ia-accent); }
+.ia-cyberbougie input[type=checkbox]:checked::before { content: ""; width: 8px; height: 4px; margin-top: -2px; border: 2px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-cyberbougie input[type=radio]:checked { border-color: var(--ia-violet); }
+.ia-cyberbougie input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgb(123 97 255 / .9); }
+
+/* switch: a dark track that lights with the mesh gradient */
+.ia-cyberbougie input[type=checkbox][role=switch] { width: 38px; height: 22px; border-radius: 11px; border-color: rgb(255 255 255 / .12); background: #26262b; place-content: center start; padding: 0 3px; }
+.ia-cyberbougie input[type=checkbox][role=switch]::before { content: ""; width: 14px; height: 14px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #d4d4d8; transition: translate .2s; }
+.ia-cyberbougie input[type=checkbox][role=switch]:checked { border-color: transparent; background: var(--ia-mesh); }
+.ia-cyberbougie input[type=checkbox][role=switch]:checked::before { translate: 16px 0; background: #fff; }
+
+/* range: a hairline track and a white knob with a violet glow */
+.ia-cyberbougie input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-cyberbougie input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ia-violet), var(--ia-cyan) 70%, #26262b 70%); }
+.ia-cyberbougie input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgb(123 97 255 / .3), 0 0 14px rgb(0 212 255 / .6); }
+.ia-cyberbougie input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #26262b; }
+.ia-cyberbougie input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ia-violet), var(--ia-cyan)); }
+.ia-cyberbougie input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgb(123 97 255 / .3); }
+
+/* progress: the mesh gradient on a dark track */
+.ia-cyberbougie progress { appearance: none; height: 6px; border: 0; border-radius: 3px; background: #1d1d21; overflow: hidden; }
+.ia-cyberbougie progress::-webkit-progress-bar { background: #1d1d21; }
+.ia-cyberbougie progress::-webkit-progress-value { border-radius: 3px; background: var(--ia-mesh); box-shadow: 0 0 12px rgb(123 97 255 / .6); }
+.ia-cyberbougie progress::-moz-progress-bar { border-radius: 3px; background: var(--ia-mesh); }
+
+/* app bar: a black tile, a tiny glowing orb for a mark, the current page as a lifted chip */
+.ia-cyberbougie .ia-appbar { height: 58px; padding: 0 10px 0 18px; border: 1px solid var(--ia-border); border-radius: 16px; background: rgb(14 14 16 / .92); box-shadow: var(--ia-shadow); }
+.ia-cyberbougie .ia-brand { display: flex; align-items: center; gap: 10px; color: #fafafa; font: 600 16px var(--ia-font-display); letter-spacing: -.02em; text-decoration: none; background: none; }
+.ia-cyberbougie .ia-brand::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--ia-cyan) 34%, var(--ia-violet) 70%, var(--ia-pink)); box-shadow: 0 0 14px rgb(123 97 255 / .8); }
+.ia-cyberbougie .ia-brand:hover { color: #fff; }
+.ia-cyberbougie .ia-appbar nav { margin-left: 18px; gap: 4px; }
+.ia-cyberbougie .ia-appbar nav a { padding: 7px 12px; border-radius: 9px; color: var(--ia-text-muted); font-size: 14px; background: none; }
+.ia-cyberbougie .ia-appbar nav a:hover { color: #fafafa; background: rgb(255 255 255 / .05); }
+.ia-cyberbougie .ia-appbar nav a[aria-current] { color: #fafafa; background: #1d1d21; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+
+/* window: an opaque bento tile, a mono caption and three quiet dots */
+.ia-cyberbougie .ia-window { border: 1px solid var(--ia-border); border-radius: 18px; background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-cyberbougie .ia-window__bar { min-height: 44px; padding: 0 14px 0 18px; border-bottom: 1px solid var(--ia-border); background: var(--ia-hairline) 0 0 / 100% 1px no-repeat, #121215; }
+.ia-cyberbougie .ia-window__title { font: 500 11.5px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-cyberbougie .ia-window__controls { gap: 8px; }
+.ia-cyberbougie .ia-window__controls button { width: 12px; min-height: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: #2c2c32; box-shadow: none; }
+.ia-cyberbougie .ia-window__controls button:hover { background: #4a4a52; }
+.ia-cyberbougie .ia-window__controls button:last-child:hover { background: var(--ia-danger); }
+.ia-cyberbougie .ia-window__body { padding: 20px; }
+.ia-cyberbougie .ia-window__status { padding: 8px 18px; border-top: 1px solid var(--ia-border); color: #7b7b86; font: 400 11.5px var(--ia-font-mono); letter-spacing: .04em; }
+
+/* card: a bento tile with a gradient hairline across its top */
+.ia-cyberbougie .ia-card { padding: 22px; border: 1px solid var(--ia-border); border-radius: 18px; background: var(--ia-hairline) 24px 0 / calc(100% - 48px) 1px no-repeat, linear-gradient(180deg, #141417, #101012); box-shadow: var(--ia-shadow); }
+
+/* hero: a dark tile lit by the gradient from inside, a gradient-filled headline */
+.ia-cyberbougie .ia-hero { border: 1px solid transparent; border-radius: 22px; background: radial-gradient(520px 260px at 90% 0, rgb(123 97 255 / .35), transparent 70%) padding-box, radial-gradient(420px 260px at 100% 100%, rgb(0 212 255 / .18), transparent 70%) padding-box, linear-gradient(#0f0f12, #0f0f12) padding-box, linear-gradient(120deg, rgb(123 97 255 / .7), rgb(255 255 255 / .06) 40%, rgb(0 212 255 / .6)) border-box; color: var(--ia-text); box-shadow: var(--ia-shadow); }
+.ia-cyberbougie .ia-card > h2 { width: fit-content; background: linear-gradient(100deg, #ffffff 40%, #c4b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ia-cyberbougie .ia-hero h1 { background: linear-gradient(100deg, #ffffff 30%, #c4b8ff 62%, #7de8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ia-cyberbougie .ia-hero p { color: #a9a9b3; font-size: 16px; }
+
+/* pricing: the featured plan gets the gradient border */
+.ia-cyberbougie .ia-price { color: #fafafa; letter-spacing: -.04em; }
+.ia-cyberbougie .ia-price small { font-family: var(--ia-font-mono); letter-spacing: 0; }
+.ia-cyberbougie .ia-pricing ul { padding-left: 0; list-style: none; display: grid; gap: 6px; color: #c8c8cf; }
+.ia-cyberbougie .ia-pricing li::before { content: "+ "; font-family: var(--ia-font-mono); color: var(--ia-cyan); }
+.ia-cyberbougie .ia-pricing .ia-card:nth-child(2) { border-color: transparent; background: linear-gradient(#121215, #121215) padding-box, var(--ia-mesh) border-box; box-shadow: 0 20px 50px -20px rgb(123 97 255 / .55); }
+
+/* tabs: a segmented control */
+.ia-cyberbougie [role=tablist] { width: fit-content; gap: 2px; padding: 3px; border: 1px solid var(--ia-border); border-radius: 11px; background: #0c0c0e; }
+.ia-cyberbougie [role=tab] { min-height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; box-shadow: none; color: var(--ia-text-muted); font-size: 13.5px; }
+.ia-cyberbougie [role=tab]:hover { color: #fafafa; background: transparent; }
+.ia-cyberbougie [role=tab][aria-selected=true] { color: #fafafa; background: #222227; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+
+/* table: hairline rows, mono heads */
+.ia-cyberbougie table { font-size: 14px; }
+.ia-cyberbougie th { padding: 8px 12px; border-bottom: 1px solid rgb(255 255 255 / .12); color: #7b7b86; font: 500 11px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ia-cyberbougie td { padding: 10px 12px; border-bottom: 1px solid rgb(255 255 255 / .06); }
+.ia-cyberbougie tbody tr:hover td { background: rgb(255 255 255 / .025); }
+
+/* badges: tinted mono pills */
+.ia-cyberbougie .ia-badge { height: 22px; padding: 0 9px; border-radius: 999px; font: 500 11px var(--ia-font-mono); letter-spacing: .02em; color: #c4b8ff; background: rgb(123 97 255 / .14); border: 1px solid rgb(123 97 255 / .35); }
+.ia-cyberbougie .ia-badge[data-tone=success] { color: #7ef0bd; background: rgb(61 220 151 / .1); border-color: rgb(61 220 151 / .3); }
+.ia-cyberbougie .ia-badge[data-tone=warning] { color: #ffd38a; background: rgb(245 185 74 / .1); border-color: rgb(245 185 74 / .3); }
+.ia-cyberbougie .ia-badge[data-tone=danger] { color: #ffa3b5; background: rgb(255 92 122 / .12); border-color: rgb(255 92 122 / .35); }
+
+/* alerts: a tile with a glowing status dot */
+.ia-cyberbougie .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid var(--ia-border); border-radius: 12px; background: #131316; color: #d4d4d8; font-size: 14px; }
+.ia-cyberbougie .ia-alert::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-cyan); box-shadow: 0 0 10px var(--ia-cyan); }
+.ia-cyberbougie .ia-alert[data-tone=danger] { border-color: rgb(255 92 122 / .3); background: rgb(255 92 122 / .06); color: #ffc2cd; }
+.ia-cyberbougie .ia-alert[data-tone=danger]::before { background: var(--ia-danger); box-shadow: 0 0 10px var(--ia-danger); }
+
+/* menu */
+.ia-cyberbougie .ia-menu { padding: 5px; border: 1px solid rgb(255 255 255 / .1); border-radius: 12px; background: #141417; box-shadow: 0 20px 40px -12px rgb(0 0 0 / .8); font-size: 14px; }
+.ia-cyberbougie .ia-menu [role=menuitem] { padding: 7px 10px; border-radius: 8px; }
+.ia-cyberbougie .ia-menu [role=menuitem]:hover { background: #222227; }
+.ia-cyberbougie .ia-menu [aria-disabled=true] { color: #5f5f68; }
+.ia-cyberbougie .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-cyberbougie .ia-menu [role=separator] { height: 1px; margin: 4px 6px; background: rgb(255 255 255 / .08); }
+.ia-cyberbougie .ia-menu kbd { border: 0; background: none; color: #7b7b86; }
+
+/* tooltip */
+.ia-cyberbougie [role=tooltip] { padding: 5px 9px; border-radius: 7px; background: #fafafa; color: #0a0a0a; font: 500 12px var(--ia-font-body); box-shadow: 0 8px 20px -8px rgb(0 0 0 / .7); }
+
+/* disclosure */
+.ia-cyberbougie details { border: 1px solid var(--ia-border); border-radius: 12px; background: #121215; }
+.ia-cyberbougie details + details { margin-top: 6px; }
+.ia-cyberbougie summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; list-style: none; font-weight: 500; color: #fafafa; }
+.ia-cyberbougie summary::-webkit-details-marker { display: none; }
+.ia-cyberbougie summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--ia-text-muted); border-bottom: 1.5px solid var(--ia-text-muted); rotate: 45deg; translate: 0 -2px; transition: rotate .15s; }
+.ia-cyberbougie details[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.ia-cyberbougie summary:hover { background: rgb(255 255 255 / .02); }
+.ia-cyberbougie details p { margin: 0; padding: 0 14px 12px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-cyberbougie .ia-appbar { gap: 8px; padding: 0 8px 0 12px; }
+  .ia-cyberbougie .ia-appbar button { padding: 0 12px; }
+  .ia-cyberbougie h1 { font-size: 34px; }
+}

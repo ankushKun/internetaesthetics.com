@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Jost", "weights": "400;500;600;700" },
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Michroma", "weights": "400" }
+  ],
+  "notes": [
+    "Set the page in deep navy #0b1f4d with a faint wireframe grid (1px #7fb3ff lines at 9%, every 40px) and a soft blue glow; never draw globes, handshakes or binary walls.",
+    "Content sits on white panels with a 1px #2a4f9a edge and a pale blue layer offset behind them (10px 10px 0 #7fb3ff at 22%), the 90s idea of layered transparent screens.",
+    "Title bands and the hero are a clean blue duotone, #0b1f4d to #1f5fbf at 135deg, with white type and a soft #7fb3ff glow.",
+    "The main action is corporate blue #1f5fbf with white text and a light top bevel; red #c8102e is a signal only: the brand mark, the featured plan and errors.",
+    "Type is Futura (Jost) for headings at 600, condensed grotesque caps tracked .1em (Barlow Semi Condensed) for labels, tabs and table heads, and Eurostile (Michroma) caps only for the brand and window titles.",
+    "Keep it ordered and businesslike: 3px corners, navy table header rows, zebra rows, no warm textures, pastels or clutter."
+  ]
+}
