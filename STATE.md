@@ -177,3 +177,4 @@ Next candidates: kits for light-academia, atompunk, cassette-futurism, miami-vic
 - Skill refined: triggers for retro interface and kit requests, "modern product, not a poster" rule, a check-your-work step.
 - 2026-12-12 later: kits dreamcore, witchcore, early-cyber, clean-girl, coquette, old-money (45 total; all 320/390 clean live).
 - 2026-12-12 later: kits cybercore, corporate-memphis, indie-sleaze, cybersigilism, mallgoth, metalheart (50 total; all 320/390 clean live. Earlier counts in this log were one too high from the solarpunk rework round on: 26, 32, 38, 44, not 27, 33, 39, 45). README kit count made count-free.
+- 2026-12-12 later: kits goblincore, diner-kitsch, kawaii, afrofuturism, lofi, ascii-art (56 total, counted from src/kits; all 320/390 clean live). Kit previews also ship as 720px WebP (grids and MCP image blocks).
