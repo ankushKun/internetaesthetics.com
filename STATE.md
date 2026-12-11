@@ -115,3 +115,18 @@ Open (PostHog project settings, needs a login):
 - Heatmaps and toolbar allow only https://ankush.one/; add https://internetaesthetics.com/.
 - Exception autocapture is off in the project; the client enables it, error tracking settings may still need it on.
 - No consent banner: EU visitors get cookies and replay without a prompt. Decide whether to add one.
+
+## Phase 8: support links (2026-12-12)
+- .github/FUNDING.yml: GitHub Sponsors, Ko-fi and Buy Me a Coffee, all ankushKun (Sponsors listing is live and public).
+- Site: one /about/#support section with three buttons (Simple Icons 16.36.0 marks as brand-colour app icons), plus quiet pointers from the footer and /agents/, and a line in llms.txt. Clicks report as support_link_clicked.
+
+## Phase 9: agent setup, Agent Skill, README (2026-12-12)
+- skills/internet-aesthetics/SKILL.md (Agent Skills spec: name and description checked). Served at /skills/internet-aesthetics/SKILL.md with a discovery index at /.well-known/agent-skills/index.json, so both `npx skills add ankushKun/internetaesthetics.com` and `npx skills add internetaesthetics.com` work (checked in a throwaway HOME, along with `npx add-mcp`).
+- src/lib/agents.ts: the universal prompt (inline commands, per research: hosted install.md is deprecated), six one-click installs, and 32 clients. /agents/ renders it; `pnpm readme` writes the README section from it.
+- README: banner, search demo GIF and aesthetics wall in light and dark (.github/readme/), rendered from the site's own styles and fonts with Playwright and ffmpeg (generators kept outside the repo).
+- Research notes: Cursor is now Grok Build (2026-11-30), Windsurf is now Devin Desktop, Gemini CLI gives way to Antigravity CLI for free users, OpenCode v2 nests servers under mcp.servers (the CLI command handles it). Not used because unverified: the claude.ai connector prefill link. Zed and LM Studio transport, and Construct's skill click path, are from docs but untested.
+
+Open:
+- MCP Registry listing as com.internetaesthetics/internet-aesthetics (HTTP auth key served by the Worker, then mcp-publisher publish).
+- Cline MCP Marketplace submission (needs a 400x400 logo).
+- Site bug seen while making README art: poster tiles break wide display faces mid-word (Synthwave in Monoton, 8-Bit at its hyphen).
