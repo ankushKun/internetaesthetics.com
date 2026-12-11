@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Syne", "weights": "700;800" },
+    { "family": "Space Grotesk", "weights": "400;500;700" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set everything on black #000000 with acid lime #b6ff00 as the one loud colour: the main action, the current item, focus, checks and progress. Lime carries black text.",
+    "Headings only are liquid chrome: Syne 800 in capitals, tight (-0.045em), filled with a chrome gradient that breaks hard at the middle, the h1 skewed -8deg. Reading text stays Space Grotesk at 15px in #f2f2f2.",
+    "Frame panels like an interface: a 1px #3a3a3a edge with 14px acid corner brackets, never a rounded card.",
+    "Use Share Tech Mono capitals tracked .1 to .16em for labels, tabs, table heads, badges and status, with data strings like // 0x01_ and codes like [OK] and [!!].",
+    "Default buttons are chrome pills with black mono capitals; hover adds a violet #8a2be2 ring and glow.",
+    "Warped stripes and barcodes are texture only: concentric acid arcs behind the hero and the page, barcode bars in rules, separators and the status line.",
+    "Keep violet #8a2be2 for glows and small markers, red #ff2d2d for danger, yellow #ffe500 for warnings; never pastels or calm whitespace."
+  ]
+}

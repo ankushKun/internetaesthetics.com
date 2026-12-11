@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Tinos", "weights": "400;700" },
+    { "family": "Arimo", "weights": "400;700" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Use the browser's defaults on purpose: Times New Roman for reading and big headings (60px, 700, -0.03em), Courier for anything technical, Arial only for small controls.",
+    "Draw every edge as a hard 1px #000000 rule. No radius, no shadow, no gradient, anywhere.",
+    "Links stay #0000ee and underlined, visited #551a8b; on hover they invert to white on blue.",
+    "Put one pure blue #0000ff block on a page (the hero) with white type; everything else is white boxes on #eeeeee.",
+    "Mark things with flat clashing highlights instead of colour fills: yellow #ffe600 for headings, the current link, hover and the main action, teal #00c2a8 and pink #ff5c8a for status.",
+    "Show structure raw: tables with border=1 and 2px cell spacing, black window bars with Courier titles, text controls like _ + x.",
+    "Focus is a 2px dotted black outline; error text starts with \"Error:\" in Courier."
+  ]
+}
