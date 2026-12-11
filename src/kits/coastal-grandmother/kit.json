@@ -1,0 +1,20 @@
+{
+  "fonts": [
+    {
+      "family": "Newsreader",
+      "weights": "400;500"
+    },
+    {
+      "family": "Work Sans",
+      "weights": "400;500;600"
+    }
+  ],
+  "notes": [
+    "Keep it bright and breezy: a linen ground (#f4efe6 with a fine weave and a white morning glow) under crisp white panels (#fffefb) with 1px sand hairlines (#e2d9c9). Never dark walls.",
+    "Soft navy #1f3a5f is the one strong colour: the main action, headings, checks and the chosen tab. Sea-glass #a9c6de is for focus rings, title bands and hover; sand #d9c3a0 for tracks and quiet fills.",
+    "Set headings in a classic serif (Newsreader 400, 46px h1, 26px h2) and text in a light clean sans (Work Sans 400 at 15px), with small uppercase labels tracked .12em for table heads.",
+    "The only pattern is a quiet pinline band: a 1px navy #2c4a70 line over a 3px sea-glass #a9c6de stripe, under the app bar, across card tops and window bars, and as menu separators.",
+    "Give everything room: 22 to 24px inside panels, 8 to 12px corners, quiet long shadows. Buttons are calm rectangles with 6px corners, not pills.",
+    "No shells, boats, waves, lighthouses or hydrangeas, and no neon or heavy maximalism."
+  ]
+}

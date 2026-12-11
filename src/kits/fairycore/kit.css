@@ -1,0 +1,177 @@
+/* Fairycore as a working product: a backlit forest glade seen through a sparkle filter. Dew green, petal pink,
+   lilac and butter light; pearl glass panels with iridescent wing-sheen edges; a delicate fairy-tale serif for
+   display. The magic is in the light and the sheen, never in drawn wings, flowers or mushrooms. */
+.ia-fairycore {
+  --ia-bg: #eef5ea;
+  --ia-bg-image: radial-gradient(circle at 18% 22%, rgb(255 255 255 / 1) 0 1.2px, transparent 2.4px) 0 0 / 46px 46px, radial-gradient(circle at 62% 70%, rgb(250 220 120 / .95) 0 1.3px, transparent 2.6px) 0 0 / 74px 74px, radial-gradient(circle at 40% 40%, rgb(255 255 255 / .95) 0 2px, rgb(255 255 255 / .35) 3px, transparent 5px) 0 0 / 113px 113px, radial-gradient(circle at 70% 20%, rgb(214 190 245 / .9) 0 1.5px, transparent 3px) 0 0 / 89px 89px, radial-gradient(60% 45% at 78% 0%, rgb(255 245 204 / .95), transparent 70%) 0 0 / 100% 100%, radial-gradient(50% 40% at 6% 30%, rgb(246 214 232 / .85), transparent 70%) 0 0 / 100% 100%, radial-gradient(55% 45% at 96% 70%, rgb(232 223 245 / .95), transparent 70%) 0 0 / 100% 100%, radial-gradient(80% 50% at 40% 110%, rgb(135 169 107 / .35), transparent 70%) 0 0 / 100% 100%, linear-gradient(170deg, #f7fbf3 0%, #e7f2e3 45%, #efe9f6 100%) 0 0 / 100% 100%;
+  --ia-surface: #fffdfb;
+  --ia-surface-2: #f6f1fa;
+  --ia-text: #393249;
+  --ia-text-muted: #645b74;
+  --ia-heading: #456239;
+  --ia-border: #d8cfe6;
+  --ia-accent: #567743;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #a06cc4;
+  --ia-success: #4f7d45;
+  --ia-warning: #9a7316;
+  --ia-danger: #b5455f;
+  --ia-radius: 18px;
+  --ia-shadow: 0 20px 40px -22px rgb(86 70 120 / .45), 0 2px 8px rgb(86 70 120 / .08);
+  --ia-sheen: linear-gradient(115deg, #f0b6d4 0%, #a8d8a9 28%, #c9b4ef 54%, #fbe48a 78%, #f0b6d4 100%);
+  --ia-streak: linear-gradient(115deg, transparent 30%, rgb(240 182 212 / .16) 40%, rgb(201 180 239 / .22) 48%, rgb(168 216 169 / .16) 56%, transparent 66%);
+  --ia-pearl: radial-gradient(circle at 35% 30%, #ffffff 0 22%, #f4eefa 48%, #e2d6ef 78%, #cfc0e2 100%);
+  --ia-moss: linear-gradient(180deg, #6c8f56 0%, #567743 55%, #45633a 100%);
+  --ia-font-body: "Quicksand", "Nunito", system-ui, sans-serif;
+  --ia-font-display: "Cormorant", "Cormorant Garamond", Georgia, serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ia-text);
+  font: 500 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: a delicate serif for display, soft rounded text */
+.ia-fairycore :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); font-weight: 500; letter-spacing: .005em; }
+.ia-fairycore h1 { font-size: 44px; line-height: 1.08; color: #3f5a33; text-shadow: 0 0 18px rgb(255 245 204 / .9), 0 0 2px #fff; }
+.ia-fairycore h2 { font-size: 27px; line-height: 1.2; }
+.ia-fairycore h3 { font-size: 20px; color: #4b4260; }
+.ia-fairycore a { color: #7a4fa0; text-decoration: underline; text-decoration-color: #d9c4ec; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.ia-fairycore a:hover { color: #5e3a82; text-decoration-color: #a06cc4; }
+.ia-fairycore small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-fairycore code { font: 13px var(--ia-font-mono); padding: 1px 7px; border-radius: 8px; background: #f1ebf8; border: 1px solid #e2d6ef; color: #5a3f7a; }
+.ia-fairycore kbd { font: 600 12px var(--ia-font-body); padding: 1px 7px; border-radius: 7px; border: 1px solid #d8cfe6; background: var(--ia-pearl); box-shadow: 0 1px 0 #cdbfe0; }
+.ia-fairycore blockquote { margin: 0; padding: 12px 18px; border-radius: 0 16px 16px 0; border-left: 3px solid transparent; border-image: linear-gradient(180deg, #f6d6e8, #c9e4ca, #e8dff5) 1; background: linear-gradient(90deg, #f8f2fb, transparent); color: #4b4260; font: 500 19px/1.4 var(--ia-font-display); }
+.ia-fairycore hr { border: 0; height: 2px; width: 100%; border-radius: 1px; background: var(--ia-sheen); opacity: .9; }
+.ia-fairycore :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: pearl pills; the main action is moss with an iridescent rim */
+.ia-fairycore button { min-height: 38px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; cursor: pointer; color: #3f3655; font: 600 14px var(--ia-font-body); background: linear-gradient(180deg, #fffefe, #f5effa) padding-box, var(--ia-sheen) border-box; box-shadow: 0 2px 6px rgb(120 96 160 / .14), inset 0 1px 0 #fff; transition: box-shadow .2s, filter .2s, transform .1s; }
+.ia-fairycore button:hover { box-shadow: 0 0 0 3px rgb(246 214 232 / .6), 0 4px 12px rgb(160 108 196 / .2); }
+.ia-fairycore button:active { transform: translateY(1px); filter: brightness(.97); }
+.ia-fairycore button.ia-primary { color: #fffdf6; background: var(--ia-moss) padding-box, var(--ia-sheen) border-box; border-width: 2px; text-shadow: 0 1px 1px rgb(40 60 30 / .4); box-shadow: 0 0 14px rgb(255 245 204 / .9), 0 4px 12px rgb(69 99 58 / .3); }
+.ia-fairycore button.ia-primary:hover { filter: brightness(1.06); box-shadow: 0 0 0 3px rgb(201 228 202 / .7), 0 0 18px rgb(255 245 204 / 1), 0 4px 12px rgb(69 99 58 / .3); }
+.ia-fairycore button:disabled { cursor: default; color: #9c94a8; background: #f4f0f7; border-color: #e6e0ec; box-shadow: none; text-shadow: none; filter: none; transform: none; }
+
+/* fields: pearl wells with a lilac glow on focus */
+.ia-fairycore label { font-size: 14px; font-weight: 600; color: var(--ia-text); }
+.ia-fairycore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 14px; border: 1px solid var(--ia-border); border-radius: 14px; background-color: #fffefd; color: var(--ia-text); font: 500 15px var(--ia-font-body); box-shadow: inset 0 1px 3px rgb(120 96 160 / .08); transition: border-color .2s, box-shadow .2s; }
+.ia-fairycore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #c4b2dc; }
+.ia-fairycore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #b48fd4; box-shadow: 0 0 0 4px rgb(232 223 245 / .9), 0 0 14px rgb(246 214 232 / .7); }
+.ia-fairycore ::placeholder { color: #8f86a0; }
+.ia-fairycore select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23567743' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+.ia-fairycore input[type=search] { padding-left: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%237a4fa0' stroke-width='1.8'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='m10.2 10.2 3.6 3.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; }
+.ia-fairycore [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fff6f8 !important; }
+.ia-fairycore .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 600; }
+.ia-fairycore :is(input, select, textarea):disabled { background-color: #f6f3f8; color: #9c94a8; border-color: #e8e2ee; box-shadow: none; }
+.ia-fairycore fieldset { padding: 10px 18px 16px; border: 1px solid #ded4ea; border-radius: 16px; background: linear-gradient(180deg, rgb(248 243 251 / .8), rgb(255 255 255 / .6)); }
+.ia-fairycore legend { padding: 0 8px; color: var(--ia-heading); font: 600 19px var(--ia-font-display); }
+
+/* checkbox and radio: moss for checks, a pearl dewdrop for the chosen radio */
+.ia-fairycore :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid #b9a9d1; background: #fffefd; cursor: pointer; display: grid; place-content: center; transition: border-color .2s, box-shadow .2s; }
+.ia-fairycore input[type=checkbox] { border-radius: 7px; }
+.ia-fairycore input[type=radio] { border-radius: 50%; }
+.ia-fairycore :is(input[type=checkbox], input[type=radio]):hover { border-color: #a06cc4; box-shadow: 0 0 0 3px rgb(232 223 245 / .8); }
+.ia-fairycore input[type=checkbox]:checked { border-color: #45633a; background: var(--ia-moss); }
+.ia-fairycore input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #fffdf6; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-fairycore input[type=radio]:checked { border-color: #567743; }
+.ia-fairycore input[type=radio]:checked::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 25%, #c9e4ca 55%, #87a96b 100%); box-shadow: 0 0 6px rgb(255 245 204 / .9); }
+
+/* switch: a pale groove that fills with wing sheen, a pearl knob */
+.ia-fairycore input[type=checkbox][role=switch] { width: 44px; height: 24px; border-radius: 12px; padding: 0 2px; place-content: center start; border-color: #cbbfdc; background: #efe9f5; box-shadow: inset 0 1px 3px rgb(120 96 160 / .2); }
+.ia-fairycore input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-pearl); box-shadow: 0 1px 3px rgb(86 70 120 / .35); transition: translate .2s; }
+.ia-fairycore input[type=checkbox][role=switch]:checked { border-color: #87a96b; background: var(--ia-sheen); }
+.ia-fairycore input[type=checkbox][role=switch]:checked::before { translate: 20px 0; box-shadow: 0 0 8px rgb(255 245 204 / 1), 0 1px 3px rgb(86 70 120 / .35); }
+
+/* range: a shimmering thread and a pearl bead */
+.ia-fairycore input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-fairycore input[type=range]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: var(--ia-sheen); box-shadow: inset 0 0 0 1px rgb(185 169 209 / .5); }
+.ia-fairycore input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; border: 1px solid #b9a9d1; background: var(--ia-pearl); box-shadow: 0 0 10px rgb(255 245 204 / 1), 0 2px 4px rgb(86 70 120 / .3); }
+.ia-fairycore input[type=range]::-moz-range-track { height: 5px; border-radius: 3px; background: var(--ia-sheen); }
+.ia-fairycore input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #b9a9d1; background: var(--ia-pearl); }
+
+/* progress: a glade filling with light */
+.ia-fairycore progress { appearance: none; height: 10px; border: 1px solid #ddd3ea; border-radius: 5px; background: #f3eef8; overflow: hidden; }
+.ia-fairycore progress::-webkit-progress-bar { background: #f3eef8; }
+.ia-fairycore progress::-webkit-progress-value { border-radius: 5px; background: linear-gradient(90deg, #87a96b, #c9e4ca 45%, #fff5cc 75%, #f6d6e8); box-shadow: 0 0 8px rgb(255 245 204 / .9); }
+.ia-fairycore progress::-moz-progress-bar { border-radius: 5px; background: linear-gradient(90deg, #87a96b, #c9e4ca 45%, #fff5cc 75%, #f6d6e8); }
+
+/* app bar: a pearl capsule with an iridescent rim */
+.ia-fairycore .ia-appbar { min-height: 60px; padding: 0 10px 0 20px; border: 1.5px solid transparent; border-radius: 999px; background: linear-gradient(180deg, rgb(255 255 255 / .9), rgb(250 246 252 / .85)) padding-box, var(--ia-sheen) border-box; backdrop-filter: blur(12px); box-shadow: var(--ia-shadow); }
+.ia-fairycore .ia-brand { display: flex; align-items: center; gap: 10px; color: #3f5a33; font: 600 26px var(--ia-font-display); text-decoration: none; letter-spacing: .01em; }
+.ia-fairycore .ia-brand::before { content: ""; width: 16px; height: 16px; background: radial-gradient(circle, #fffef4 0 18%, #fff0a8 30%, transparent 62%), conic-gradient(from 45deg, transparent 0 20deg, #e8cf6a 20deg 25deg, transparent 25deg 110deg, #e8cf6a 110deg 115deg, transparent 115deg 200deg, #e8cf6a 200deg 205deg, transparent 205deg 290deg, #e8cf6a 290deg 295deg, transparent 295deg); filter: drop-shadow(0 0 4px rgb(255 236 150 / 1)); }
+.ia-fairycore .ia-brand:hover { text-decoration: none; color: #3f5a33; }
+.ia-fairycore .ia-appbar nav { margin-left: 18px; }
+.ia-fairycore .ia-appbar nav a { padding: 7px 16px; border-radius: 999px; color: #4b4260; font-weight: 600; font-size: 14px; text-decoration: none; }
+.ia-fairycore .ia-appbar nav a:hover { background: rgb(232 223 245 / .7); }
+.ia-fairycore .ia-appbar nav a[aria-current] { color: #3f5a33; background: linear-gradient(180deg, #eaf5e6, #d6ebd5); box-shadow: inset 0 0 0 1px #b9d6b6, 0 0 10px rgb(255 245 204 / .9); }
+.ia-fairycore .ia-appbar input[type=search] { border-radius: 999px; }
+
+/* window: a pearl pane under a wing-sheen title band */
+.ia-fairycore .ia-window { border: 1.5px solid transparent; border-radius: 22px; background: linear-gradient(180deg, rgb(255 254 252 / .94), rgb(252 249 254 / .92)) padding-box, var(--ia-sheen) border-box; backdrop-filter: blur(14px); box-shadow: 0 0 22px rgb(232 214 245 / .8), var(--ia-shadow); overflow: hidden; }
+.ia-fairycore .ia-window__bar { min-height: 48px; padding: 0 14px 0 20px; background: linear-gradient(180deg, rgb(255 255 255 / .55), rgb(255 255 255 / 0) 60%), linear-gradient(115deg, #f7d3e5, #cfe9cf 32%, #ddd0f6 62%, #fdf0b8); border-bottom: 1px solid rgb(201 180 239 / .7); }
+.ia-fairycore .ia-window__title { font: 600 21px var(--ia-font-display); color: #3f5a33; }
+.ia-fairycore .ia-window__controls { gap: 7px; }
+.ia-fairycore .ia-window__controls button { width: 16px; height: 16px; min-height: 0; padding: 0; border: 1px solid #c9bbdc; border-radius: 50%; background: var(--ia-pearl); box-shadow: 0 1px 2px rgb(86 70 120 / .2); display: grid; place-items: center; }
+.ia-fairycore .ia-window__controls button:last-child { background: radial-gradient(circle at 35% 30%, #fff 0 22%, #f6d6e8 55%, #d98fb2 100%); border-color: #d8a3bc; }
+.ia-fairycore .ia-window__controls button:hover { box-shadow: 0 0 8px rgb(255 245 204 / 1); }
+.ia-fairycore .ia-window__body { padding: 20px; }
+.ia-fairycore .ia-window__status { padding: 9px 20px; border-top: 1px solid #ece5f3; background: rgb(246 241 250 / .7); color: var(--ia-text-muted); font-size: 13px; }
+
+/* card: pearl glass with a soft iridescent rim */
+.ia-fairycore .ia-card { padding: 22px; border: 1.5px solid transparent; border-radius: 22px; background: var(--ia-streak) padding-box, linear-gradient(180deg, rgb(255 254 252 / .9), rgb(251 248 253 / .86)) padding-box, var(--ia-sheen) border-box; backdrop-filter: blur(14px); box-shadow: 0 0 22px rgb(232 214 245 / .8), var(--ia-shadow); }
+.ia-fairycore .ia-hero { border: 1px solid transparent; border-radius: 26px; background: radial-gradient(70% 90% at 100% 0%, rgb(255 245 204 / .8), transparent 70%) padding-box, linear-gradient(180deg, rgb(255 254 252 / .94), rgb(250 246 253 / .9)) padding-box, var(--ia-sheen) border-box; box-shadow: var(--ia-shadow); }
+
+/* tabs: pearl segments, the chosen one glows dew green */
+.ia-fairycore [role=tablist] { gap: 4px; padding: 4px; width: fit-content; border: 1px solid #e2d8ee; border-radius: 999px; background: rgb(246 241 250 / .8); }
+.ia-fairycore [role=tab] { min-height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: #5b5270; font-size: 14px; }
+.ia-fairycore [role=tab]:hover { background: #fff; box-shadow: none; }
+.ia-fairycore [role=tab][aria-selected=true] { color: #3f5a33; background: linear-gradient(180deg, #f2faef, #d9eed6); box-shadow: inset 0 0 0 1px #b9d6b6, 0 0 10px rgb(255 245 204 / .9); }
+
+/* table */
+.ia-fairycore table { font-size: 14px; }
+.ia-fairycore th { padding: 10px 12px; font: 600 16px var(--ia-font-display); color: #456239; border-bottom: 2px solid transparent; border-image: var(--ia-sheen) 1; }
+.ia-fairycore td { padding: 9px 12px; border-bottom: 1px solid #efe8f5; }
+.ia-fairycore tbody tr:hover td { background: linear-gradient(90deg, rgb(201 228 202 / .35), rgb(232 223 245 / .35)); }
+
+/* badges: pastel pills with a fine pearl edge */
+.ia-fairycore .ia-badge { min-height: 22px; padding: 0 11px; border-radius: 11px; font: 700 12px var(--ia-font-body); color: #4b3a6b; border: 1px solid #d8c8ec; background: linear-gradient(180deg, #f7f1fc, #e8dff5); }
+.ia-fairycore .ia-badge[data-tone=success] { color: #34512a; border-color: #b6d6b3; background: linear-gradient(180deg, #eef8ec, #c9e4ca); }
+.ia-fairycore .ia-badge[data-tone=warning] { color: #6a4c08; border-color: #ecd98d; background: linear-gradient(180deg, #fffbe8, #fff0b3); }
+.ia-fairycore .ia-badge[data-tone=danger] { color: #8a2742; border-color: #eab4c6; background: linear-gradient(180deg, #fdf0f5, #f6d6e8); }
+
+/* alert: a soft glade note with a glimmer */
+.ia-fairycore .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border: 1px solid #cfe3cd; border-radius: 16px; background: linear-gradient(115deg, #f3faf1, #f8f4fc); color: #3d5434; }
+.ia-fairycore .ia-alert::before { content: ""; flex: none; width: 14px; height: 14px; background: radial-gradient(circle, #fffef4 0 18%, #f3dc7a 34%, transparent 64%); filter: drop-shadow(0 0 4px rgb(255 236 150 / 1)); }
+.ia-fairycore .ia-alert[data-tone=danger] { border-color: #ecc2d1; background: linear-gradient(115deg, #fdf1f5, #faf3fb); color: #8a2742; }
+.ia-fairycore .ia-alert[data-tone=danger]::before { background: radial-gradient(circle, #fff 0 18%, #e58aa8 34%, transparent 64%); filter: drop-shadow(0 0 4px rgb(229 138 168 / .8)); }
+
+/* menu */
+.ia-fairycore .ia-menu { padding: 6px; border: 1px solid transparent; border-radius: 16px; background: #fffefd padding-box, var(--ia-sheen) border-box; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-fairycore .ia-menu [role=menuitem] { padding: 8px 14px; border-radius: 10px; }
+.ia-fairycore .ia-menu [role=menuitem]:hover { background: linear-gradient(90deg, #eef7ec, #f4eefa); color: #3f5a33; }
+.ia-fairycore .ia-menu [aria-disabled=true] { color: #a39bb0; }
+.ia-fairycore .ia-menu [aria-disabled=true]:hover { background: none; color: #a39bb0; }
+.ia-fairycore .ia-menu [role=separator] { height: 1px; margin: 5px 10px; background: var(--ia-sheen); }
+.ia-fairycore .ia-menu kbd { border: 0; background: none; box-shadow: none; color: #8a8199; }
+
+/* tooltip */
+.ia-fairycore [role=tooltip] { padding: 6px 12px; border-radius: 10px; background: linear-gradient(180deg, #4b4260, #393249); color: #fdf8ff; font-size: 12.5px; font-weight: 600; box-shadow: 0 0 12px rgb(232 223 245 / .9), 0 4px 10px rgb(57 50 73 / .3); }
+
+/* disclosure */
+.ia-fairycore details { border: 1px solid #e4dbee; border-radius: 16px; background: rgb(255 254 252 / .85); }
+.ia-fairycore details + details { margin-top: 8px; }
+.ia-fairycore summary { padding: 10px 16px; list-style: none; display: flex; align-items: center; gap: 10px; color: #4b4260; font-weight: 600; }
+.ia-fairycore summary::-webkit-details-marker { display: none; }
+.ia-fairycore summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid #87a96b; border-bottom: 2px solid #87a96b; rotate: -45deg; transition: rotate .2s; }
+.ia-fairycore details[open] summary::before { rotate: 45deg; }
+.ia-fairycore summary:hover { background: #f6f1fa; border-radius: 16px; }
+.ia-fairycore details p { margin: 0; padding: 0 16px 12px 36px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-fairycore .ia-appbar { padding: 0 8px 0 14px; gap: 8px; }
+  .ia-fairycore .ia-brand { font-size: 22px; }
+  .ia-fairycore button { padding: 0 14px; }
+  .ia-fairycore h1 { font-size: 34px; }
+  .ia-fairycore [role=tablist] { flex-wrap: wrap; border-radius: 18px; }
+  .ia-fairycore .ia-card, .ia-fairycore .ia-window__body { padding: 16px 14px; }
+}

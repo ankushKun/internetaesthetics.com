@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Cormorant", "weights": "400;500" },
+    { "family": "Quicksand", "weights": "500;600;700" }
+  ],
+  "notes": [
+    "Light the page like a backlit glade: #f7fbf3 to #e7f2e3 to #efe9f6 with butter (#fff5cc), petal (#f6d6e8) and lilac (#e8dff5) glows and a faint dust of white and gold glimmer dots. Never dark or heavy.",
+    "Panels are pearl glass (#fffdfb at about 90%, 14px blur, 18 to 26px corners) with a 1px iridescent wing-sheen rim: pink, dew green #c9e4ca, lilac and butter in one gradient.",
+    "The main action is moss (#6c8f56 to #45633a) with pale text, an iridescent 2px rim and a butter glow; every other button is a pearl pill. Lilac #a06cc4 is focus and links.",
+    "Set display type in Cormorant at 500 (44px h1 in deep moss #3f5a33 with a soft butter glow), reading text in Quicksand 500 at 15px in plum-grey #393249.",
+    "Magic shows up as light and sheen only: the sheen on rims, the glade gradient in progress bars, pearl knobs and dewdrop radios, a tiny four-point glimmer in the brand and alerts.",
+    "No drawn fairies, wings, butterflies, flowers or mushrooms, and no harsh flash, industrial grey or dark heavy colour."
+  ]
+}
