@@ -1,0 +1,190 @@
+/* Boho chic, the early 2010s Tumblr bohemian look: sand and cream linen in hazy golden-hour light, terracotta, sage
+   and indigo, a woven kilim band as the one pattern, geometric line triangles as small marks, a fringe hanging from
+   the app bar and watercolour washes behind the hero. Condensed hand-drawn capitals for display, a thin sans for
+   labels. No feathers, dreamcatchers, cacti or suns. */
+.ia-boho-chic {
+  --ia-bg: #efe2cb;
+  --ia-bg-image: radial-gradient(760px 520px at 94% -90px, rgb(244 162 97 / .38), transparent 70%), radial-gradient(620px 460px at -8% 360px, rgb(91 142 125 / .2), transparent 70%), radial-gradient(600px 440px at 62% 1180px, rgb(201 124 93 / .16), transparent 70%), radial-gradient(560px 420px at 8% 1900px, rgb(244 162 97 / .2), transparent 70%), repeating-linear-gradient(0deg, rgb(120 90 50 / .025) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(120 90 50 / .02) 0 1px, transparent 1px 4px), linear-gradient(180deg, #f3e7d2 0%, #ead9bd 100%);
+  --ia-surface: #fbf4e8;
+  --ia-surface-2: #f3e6d0;
+  --ia-text: #2e294e;
+  --ia-text-muted: #5c5676;
+  --ia-border: #d6bf9a;
+  --ia-accent: #a5532f;
+  --ia-accent-text: #fff8ef;
+  --ia-focus: #3f6b5c;
+  --ia-success: #3f6b5c;
+  --ia-warning: #8a5a10;
+  --ia-danger: #a8323a;
+  --ia-radius: 12px;
+  --ia-shadow: 0 12px 30px -16px rgb(91 52 30 / .4);
+  --ia-font-body: "Work Sans", "Helvetica Neue", system-ui, sans-serif;
+  --ia-font-display: "Amatic SC", "Josefin Sans", system-ui, sans-serif;
+  --ia-font-mono: "DM Mono", ui-monospace, monospace;
+  --ia-font-label: "Josefin Sans", "Work Sans", system-ui, sans-serif;
+  --ia-terracotta: #c97c5d;
+  --ia-sage: #5b8e7d;
+  --ia-sand: #e8d5b7;
+  --ia-sun: #f4a261;
+  --ia-linen: repeating-linear-gradient(0deg, rgb(120 90 50 / .018) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(120 90 50 / .014) 0 1px, transparent 1px 4px);
+  --ia-weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Crect width='16' height='10' fill='%23e8d5b7'/%3E%3Cpath d='M0 0.5l4 4 4-4 4 4 4-4' fill='none' stroke='%23c97c5d' stroke-width='2'/%3E%3Cpath d='M0 5.5l4 4 4-4 4 4 4-4' fill='none' stroke='%235b8e7d' stroke-width='2'/%3E%3Cpath d='M8 3.2 9.3 4.5 8 5.8 6.7 4.5z' fill='%23d9952f'/%3E%3C/svg%3E");
+  --ia-triangles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12'%3E%3Cpath d='M11 1.5 19 10.5H3z' fill='none' stroke='%23c97c5d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: condensed hand-drawn capitals for display, a thin geometric sans for labels, Work Sans to read */
+.ia-boho-chic :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 700; color: var(--ia-text); letter-spacing: .02em; line-height: 1; }
+.ia-boho-chic h1 { font-size: 56px; }
+.ia-boho-chic h2 { font-size: 36px; }
+.ia-boho-chic h3 { font: 600 15px var(--ia-font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-accent); }
+.ia-boho-chic a { color: var(--ia-accent); text-decoration: underline; text-decoration-color: rgb(165 83 47 / .45); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.ia-boho-chic a:hover { text-decoration-color: currentColor; }
+.ia-boho-chic small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-boho-chic code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 4px; background: #efe0c6; color: #4a3328; }
+.ia-boho-chic kbd { font: 600 11.5px var(--ia-font-label); padding: 2px 7px; border-radius: 5px; border: 1px solid #cdb48f; border-bottom-width: 2px; background: #fbf4e8; }
+.ia-boho-chic blockquote { margin: 0; padding: 10px 16px; border-left: 4px solid var(--ia-terracotta); border-radius: 0 10px 10px 0; background: rgb(244 162 97 / .14); color: #4a4466; }
+.ia-boho-chic hr { border: 0; height: 12px; width: 100%; background: var(--ia-triangles) left center / 22px 12px repeat-x; }
+.ia-boho-chic :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: soft linen tags; the main action is terracotta with a cream running stitch inside */
+.ia-boho-chic button { height: 40px; padding: 0 18px; border: 1.5px solid var(--ia-text); border-radius: 10px; cursor: pointer; color: var(--ia-text); background: var(--ia-surface); font: 600 13px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; transition: background-color .15s, transform .1s; }
+.ia-boho-chic button:hover { background: var(--ia-surface-2); }
+.ia-boho-chic button:active { transform: translateY(1px); }
+.ia-boho-chic button.ia-primary { color: var(--ia-accent-text); border-color: #8a4326; background: var(--ia-accent); outline: 1px dashed rgb(255 248 239 / .6); outline-offset: -5px; }
+.ia-boho-chic button.ia-primary:hover { background: #92482a; }
+.ia-boho-chic button.ia-primary:focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+.ia-boho-chic button:disabled { cursor: default; opacity: .5; transform: none; }
+
+/* fields: cream wells on a sand edge, sage when focused */
+.ia-boho-chic label { font-size: 14px; color: var(--ia-text); }
+.ia-boho-chic :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea) { min-height: 42px; padding: 8px 12px; border: 1.5px solid #cdb48f; border-radius: 8px; background-color: #fffaf2; color: var(--ia-text); font: 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-boho-chic :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea)::placeholder { color: #7d7590; }
+.ia-boho-chic :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):hover { border-color: #b8996f; }
+.ia-boho-chic :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):focus { outline: none; border-color: var(--ia-sage); box-shadow: 0 0 0 3px rgb(91 142 125 / .25); }
+.ia-boho-chic select:not([multiple]) { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M1 1h10L6 9z' fill='none' stroke='%232e294e' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.ia-boho-chic input[type=search] { padding-left: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235c5676' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.ia-boho-chic [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fbece9 !important; }
+.ia-boho-chic .ia-error { color: var(--ia-danger); font-size: 13px; }
+.ia-boho-chic :is(input, select, textarea):disabled { opacity: .55; cursor: not-allowed; }
+.ia-boho-chic fieldset { padding: 12px 16px 14px; border: 1.5px dashed #c4a47a; border-radius: 12px; }
+.ia-boho-chic legend { padding: 0 6px; font: 700 24px/1 var(--ia-font-display); letter-spacing: .04em; color: var(--ia-accent); }
+
+/* checkbox and radio: an indigo-edged square that fills sage, a ring with a terracotta bead */
+.ia-boho-chic :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid #4a4466; background: #fffaf2; cursor: pointer; display: grid; place-content: center; }
+.ia-boho-chic input[type=checkbox] { border-radius: 5px; }
+.ia-boho-chic input[type=radio] { border-radius: 50%; }
+.ia-boho-chic input[type=checkbox]:checked { border-color: var(--ia-success); background: var(--ia-success); }
+.ia-boho-chic input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2px solid #fff8ef; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-boho-chic input[type=radio]:checked { border-color: var(--ia-accent); }
+.ia-boho-chic input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-accent); }
+
+/* switch: a sand track that fills sage, a cream knob */
+.ia-boho-chic input[type=checkbox][role=switch] { width: 46px; height: 26px; border-radius: 13px; border-color: #b8996f; place-content: center start; padding: 0 3px; background: #e6d4b4; }
+.ia-boho-chic input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 1px solid #b8996f; border-radius: 50%; rotate: 0deg; background: #fffaf2; transition: translate .2s; }
+.ia-boho-chic input[type=checkbox][role=switch]:checked { border-color: var(--ia-success); background: var(--ia-sage); }
+.ia-boho-chic input[type=checkbox][role=switch]:checked::before { translate: 20px 0; border-color: #fff8ef; }
+
+/* range: a woven cord and a terracotta bead */
+.ia-boho-chic input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-boho-chic input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: repeating-linear-gradient(-45deg, #c97c5d 0 3px, #e9bf98 3px 6px); }
+.ia-boho-chic input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; border: 1px solid #6e3a22; background: radial-gradient(circle at 35% 35%, #f6cfa6, #c97c5d 60%, #8a4326); }
+.ia-boho-chic input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: repeating-linear-gradient(-45deg, #c97c5d 0 3px, #e9bf98 3px 6px); }
+.ia-boho-chic input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #6e3a22; background: radial-gradient(circle at 35% 35%, #f6cfa6, #c97c5d 60%, #8a4326); }
+
+/* progress: a braided fill of terracotta, sun and sage on sand */
+.ia-boho-chic progress { appearance: none; height: 10px; border: 1px solid #cdb48f; border-radius: 5px; background: #ead9bd; overflow: hidden; }
+.ia-boho-chic progress::-webkit-progress-bar { background: #ead9bd; }
+.ia-boho-chic progress::-webkit-progress-value { background: repeating-linear-gradient(45deg, #c97c5d 0 5px, #f4a261 5px 10px, #5b8e7d 10px 15px); }
+.ia-boho-chic progress::-moz-progress-bar { background: repeating-linear-gradient(45deg, #c97c5d 0 5px, #f4a261 5px 10px, #5b8e7d 10px 15px); }
+
+/* app bar: an indigo tapestry over a kilim band, with a fringe hanging below */
+.ia-boho-chic .ia-appbar { position: relative; min-height: 64px; padding: 0 12px 10px 18px; border-radius: 12px 12px 4px 4px; background: var(--ia-weave) left bottom / 16px 10px repeat-x, repeating-linear-gradient(90deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 4px), #2e294e; box-shadow: var(--ia-shadow); color: #f6ead6; }
+.ia-boho-chic .ia-appbar::after { content: ""; position: absolute; left: 22px; right: 22px; top: 100%; height: 14px; background: repeating-linear-gradient(90deg, #cdb48f 0 2px, transparent 2px 7px); -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); pointer-events: none; }
+.ia-boho-chic .ia-brand { display: flex; align-items: center; gap: 10px; color: #fbf1e1; font: 700 30px/1 var(--ia-font-display); letter-spacing: .06em; text-decoration: none; }
+.ia-boho-chic .ia-brand::before { content: ""; width: 26px; height: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='24'%3E%3Cpath d='M13 2 24 22H2z' fill='none' stroke='%23f4a261' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 10 18 19H8z' fill='none' stroke='%23e8d5b7' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-boho-chic .ia-brand:hover { color: #fff; }
+.ia-boho-chic .ia-appbar nav { margin-left: 14px; }
+.ia-boho-chic .ia-appbar nav a { padding: 7px 12px; border-radius: 8px; color: #ece0cb; font: 600 12.5px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.ia-boho-chic .ia-appbar nav a:hover { background: rgb(255 255 255 / .1); color: #fff; }
+.ia-boho-chic .ia-appbar nav a[aria-current] { background: var(--ia-sun); color: var(--ia-text); }
+.ia-boho-chic .ia-appbar input[type=search] { min-height: 40px; border-color: #cdb48f; }
+.ia-boho-chic .ia-appbar button { border-color: #f6ead6; }
+
+/* window: a linen panel under a sand band hemmed with the kilim; three beads for controls */
+.ia-boho-chic .ia-window { border: 1.5px solid #d4bd98; border-radius: 12px; background: var(--ia-linen), var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-boho-chic .ia-window__bar { min-height: 56px; padding: 0 14px 10px 18px; background: var(--ia-weave) left bottom / 16px 10px repeat-x, #ead8bb; }
+.ia-boho-chic .ia-window__title { font: 700 26px/1 var(--ia-font-display); letter-spacing: .04em; color: var(--ia-text); }
+.ia-boho-chic .ia-window__controls { gap: 7px; }
+.ia-boho-chic .ia-window__controls button { width: 14px; height: 14px; padding: 0; border: 1px solid rgb(46 41 78 / .45); border-radius: 50%; outline: 0; }
+.ia-boho-chic .ia-window__controls button:nth-child(1) { background: var(--ia-sun); }
+.ia-boho-chic .ia-window__controls button:nth-child(2) { background: var(--ia-sage); }
+.ia-boho-chic .ia-window__controls button:nth-child(3) { background: var(--ia-terracotta); }
+.ia-boho-chic .ia-window__controls button:hover { filter: brightness(1.08); }
+.ia-boho-chic .ia-window__body { padding: 20px; }
+.ia-boho-chic .ia-window__status { padding: 9px 18px; border-top: 1.5px dashed #cdb48f; background: var(--ia-surface-2); color: var(--ia-text-muted); font: 600 11.5px var(--ia-font-label); letter-spacing: .1em; text-transform: uppercase; }
+
+/* card: linen with a kilim crown; hero: cream washed with watercolour in the corners */
+.ia-boho-chic .ia-card { padding: 30px 22px 22px; border: 1.5px solid #dcc5a1; border-radius: 12px; background: var(--ia-weave) left top / 16px 10px repeat-x, var(--ia-linen), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-boho-chic .ia-hero { border: 1.5px solid #dcc5a1; border-radius: 16px; background: radial-gradient(260px 190px at 86% 24%, rgb(201 124 93 / .45), transparent 70%), radial-gradient(280px 210px at 99% 84%, rgb(244 162 97 / .48), transparent 70%), radial-gradient(240px 180px at 71% 98%, rgb(91 142 125 / .4), transparent 70%), radial-gradient(200px 150px at 64% 6%, rgb(46 41 78 / .12), transparent 70%), radial-gradient(120px 90px at 93% 50%, rgb(232 213 183 / .9), transparent 70%), var(--ia-linen), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-boho-chic .ia-hero h1 { font-size: clamp(42px, 7vw, 72px); line-height: .95; }
+.ia-boho-chic .ia-hero p { color: var(--ia-text-muted); font-size: 17px; }
+
+/* tabs: tag pills, the chosen one indigo */
+.ia-boho-chic [role=tablist] { gap: 6px; flex-wrap: wrap; }
+.ia-boho-chic [role=tab] { height: 34px; padding: 0 14px; border: 1.5px solid #4a4466; border-radius: 999px; background: transparent; outline: 0; font-size: 12px; }
+.ia-boho-chic [role=tab]:hover { background: var(--ia-surface-2); }
+.ia-boho-chic [role=tab][aria-selected=true] { background: var(--ia-text); color: #fbf1e1; border-color: var(--ia-text); }
+
+/* table: terracotta heads over an indigo rule, stitched rows */
+.ia-boho-chic table { font-size: 14.5px; }
+.ia-boho-chic th { padding: 9px 12px; font: 600 11.5px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-accent); border-bottom: 1.5px solid var(--ia-text); }
+.ia-boho-chic td { padding: 10px 12px; border-bottom: 1px dashed #d6bf9a; }
+.ia-boho-chic tbody tr:hover td { background: rgb(244 162 97 / .14); }
+
+/* badges: swallow-tail pennants, like a string of bunting */
+.ia-boho-chic .ia-badge { height: 22px; padding: 0 14px 0 9px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%); font: 600 10.5px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; color: var(--ia-text); background: #ead8bb; }
+.ia-boho-chic .ia-badge[data-tone=success] { color: #2c5446; background: #d3e4dc; }
+.ia-boho-chic .ia-badge[data-tone=warning] { color: #6d4508; background: #f8d8b4; }
+.ia-boho-chic .ia-badge[data-tone=danger] { color: #86222b; background: #f2cfcb; }
+
+/* alert: linen with an outlined triangle */
+.ia-boho-chic .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border: 1.5px solid #dcc5a1; border-radius: 10px; background: var(--ia-surface); }
+.ia-boho-chic .ia-alert::before { content: ""; flex: none; width: 16px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M8 1.5 15 13H1z' fill='none' stroke='%233f6b5c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-boho-chic .ia-alert[data-tone=danger] { border-color: #d9a19a; background: #f9e6e2; color: #7d1f28; }
+.ia-boho-chic .ia-alert[data-tone=danger]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M8 1.5 15 13H1z' fill='none' stroke='%23a8323a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* menu: a linen popover, triangles between groups */
+.ia-boho-chic .ia-menu { padding: 6px; border: 1.5px solid #d4bd98; border-radius: 10px; background: var(--ia-surface); box-shadow: var(--ia-shadow); font-size: 14.5px; }
+.ia-boho-chic .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 7px; }
+.ia-boho-chic .ia-menu [role=menuitem]:hover { background: var(--ia-surface-2); }
+.ia-boho-chic .ia-menu [aria-disabled=true] { color: #8f879f; }
+.ia-boho-chic .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-boho-chic .ia-menu [role=separator] { height: 12px; margin: 2px 8px; background: var(--ia-triangles) left center / 22px 12px repeat-x; opacity: .8; }
+.ia-boho-chic .ia-menu kbd { border: 0; background: none; color: var(--ia-text-muted); }
+
+/* tooltip: an indigo tag */
+.ia-boho-chic [role=tooltip] { padding: 5px 10px; border-radius: 6px; background: var(--ia-text); color: #fbf1e1; font: 600 11.5px var(--ia-font-label); letter-spacing: .08em; }
+
+/* disclosure: linen rows with a turning triangle */
+.ia-boho-chic details { border: 1.5px solid #dcc5a1; border-radius: 10px; background: var(--ia-surface); }
+.ia-boho-chic details + details { margin-top: 8px; }
+.ia-boho-chic summary { padding: 11px 16px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 10px; }
+.ia-boho-chic summary::-webkit-details-marker { display: none; }
+.ia-boho-chic summary::before { content: ""; flex: none; width: 10px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12'%3E%3Cpath d='M1.5 1 9 6 1.5 11z' fill='none' stroke='%23a5532f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; transition: rotate .2s; }
+.ia-boho-chic details[open] summary::before { rotate: 90deg; }
+.ia-boho-chic summary:hover { color: var(--ia-accent); }
+.ia-boho-chic details p { margin: 0; padding: 0 16px 13px 36px; color: var(--ia-text-muted); }
+
+/* pricing */
+.ia-boho-chic .ia-price { font: 700 54px/1 var(--ia-font-display); letter-spacing: .02em; color: var(--ia-text); }
+.ia-boho-chic .ia-price small { font: 600 12px var(--ia-font-label); letter-spacing: .1em; text-transform: uppercase; margin-left: 4px; }
+.ia-boho-chic .ia-card ul { padding-left: 18px; }
+
+@media (max-width: 480px) {
+  .ia-boho-chic .ia-appbar { padding: 0 8px 10px 12px; gap: 8px; }
+  .ia-boho-chic .ia-brand { font-size: 24px; gap: 6px; }
+  .ia-boho-chic .ia-appbar button { padding: 0 12px; }
+  .ia-boho-chic .ia-card { padding: 28px 16px 18px; }
+}

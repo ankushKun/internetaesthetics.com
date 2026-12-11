@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Quicksand", "weights": "500;700" },
+    { "family": "M PLUS Rounded 1c", "weights": "400;700" },
+    { "family": "Great Vibes", "weights": "400" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Grade everything deep blue to white: a #0d1f58 to #060f30 night with a soft bloom of moonlight (#e8f2ff fading through #c8e1ff) from the top right corner and a few tiny stars. The moon is only light; never draw it.",
+    "Panels are deep glass, #0f2160 at about 90% with a 1px ice edge (#c8e1ff at 25 to 30%) and a faint blue bloom around them. Corners 16 to 22px, pills on buttons, tabs and badges.",
+    "The main action is an electric blue to violet gel (#1a5ff0 to #6a45f0) with white text and a blue glow; other buttons are ice-edged glass pills that glow on hover.",
+    "Headings glow: white Quicksand 700 with a white core and a blue bloom (0 0 10px and 0 0 24px). Reading text is M PLUS Rounded 1c 15px in #eaf2ff; muted #a9bfe8.",
+    "The brand is set in a thin stylised script (Great Vibes) with the same glow, next to a small glowing full-moon dot. Script appears nowhere else.",
+    "Audio visualiser bars are the one motif: blue to ice bars of uneven height as rules, under the app bar and between menu groups, and as segmented blue to violet progress.",
+    "Keep it cool: no warm daylight, earth tones or photographs; no characters, wings, feathers or petals. Status colours glow too: mint #6ff0c0, gold #ffd36e, pink #ff7aa8."
+  ]
+}

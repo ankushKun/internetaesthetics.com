@@ -1,0 +1,183 @@
+/* Nightcore, the 2010s sped-up music video look as an interface: deep moonlit blue graded to white, a soft bloom of
+   moonlight from one corner, glowing white type, electric blue and violet, and audio visualiser bars as dividers and
+   progress. A thin stylised script for the brand only. No characters, faces, moons drawn as pictures, wings or feathers;
+   the moon is only the light. */
+.ia-nightcore {
+  --ia-bg: #0b1a4a;
+  --ia-bg-image: radial-gradient(520px 460px at 97% -40px, rgb(255 255 255 / .75), rgb(220 236 255 / .4) 30%, rgb(200 225 255 / .12) 55%, transparent 72%), radial-gradient(1000px 720px at 92% 0, rgb(31 111 255 / .34), transparent 70%), radial-gradient(760px 560px at 0 900px, rgb(122 92 250 / .24), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='14' cy='22' r='1' opacity='.9'/%3E%3Ccircle cx='76' cy='9' r='.7' opacity='.6'/%3E%3Ccircle cx='131' cy='41' r='1.2' opacity='.8'/%3E%3Ccircle cx='48' cy='88' r='.7' opacity='.5'/%3E%3Ccircle cx='109' cy='118' r='1' opacity='.7'/%3E%3Ccircle cx='166' cy='97' r='.6' opacity='.5'/%3E%3Ccircle cx='22' cy='150' r='.8' opacity='.6'/%3E%3Ccircle cx='86' cy='164' r='1.1' opacity='.8'/%3E%3Ccircle cx='150' cy='162' r='.6' opacity='.5'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #0d1f58 0%, #0b1a4a 45%, #060f30 100%);
+  --ia-surface: #0f2160;
+  --ia-surface-2: #13286f;
+  --ia-text: #eaf2ff;
+  --ia-text-muted: #a9bfe8;
+  --ia-border: rgb(200 225 255 / .28);
+  --ia-accent: #1a5ff0;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #c8e1ff;
+  --ia-success: #6ff0c0;
+  --ia-warning: #ffd36e;
+  --ia-danger: #ff7aa8;
+  --ia-radius: 16px;
+  --ia-shadow: 0 0 0 1px rgb(200 225 255 / .1), 0 16px 40px -12px rgb(3 8 30 / .8), 0 0 30px -8px rgb(31 111 255 / .35);
+  --ia-font-body: "M PLUS Rounded 1c", "Quicksand", system-ui, sans-serif;
+  --ia-font-display: "Quicksand", "M PLUS Rounded 1c", system-ui, sans-serif;
+  --ia-font-mono: "DM Mono", ui-monospace, monospace;
+  --ia-font-script: "Great Vibes", cursive;
+  --ia-violet: #7a5cfa;
+  --ia-ice: #c8e1ff;
+  --ia-glow: 0 0 2px #fff, 0 0 10px rgb(120 170 255 / .9), 0 0 24px rgb(31 111 255 / .6);
+  --ia-gradient: linear-gradient(90deg, #1a5ff0 0%, #6a45f0 100%);
+  --ia-bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='14'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%231f6fff'/%3E%3Cstop offset='1' stop-color='%23c8e1ff'/%3E%3C/linearGradient%3E%3Cg fill='url(%23g)'%3E%3Crect x='0' y='8' width='3' height='6' rx='1'/%3E%3Crect x='5' y='4' width='3' height='10' rx='1'/%3E%3Crect x='10' y='9' width='3' height='5' rx='1'/%3E%3Crect x='15' y='2' width='3' height='12' rx='1'/%3E%3Crect x='20' y='6' width='3' height='8' rx='1'/%3E%3Crect x='25' y='10' width='3' height='4' rx='1'/%3E%3Crect x='30' y='3' width='3' height='11' rx='1'/%3E%3Crect x='35' y='7' width='3' height='7' rx='1'/%3E%3Crect x='40' y='1' width='3' height='13' rx='1'/%3E%3Crect x='45' y='9' width='3' height='5' rx='1'/%3E%3Crect x='50' y='5' width='3' height='9' rx='1'/%3E%3Crect x='55' y='8' width='3' height='6' rx='1'/%3E%3Crect x='60' y='3' width='3' height='11' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: glowing white headings, a thin script only for the brand */
+.ia-nightcore :is(h1, h2, h3) { font-family: var(--ia-font-display); color: #fff; letter-spacing: .01em; }
+.ia-nightcore h1 { font-size: 46px; font-weight: 700; line-height: 1.08; text-shadow: var(--ia-glow); }
+.ia-nightcore h2 { font-size: 24px; font-weight: 700; line-height: 1.2; text-shadow: 0 0 12px rgb(120 170 255 / .7); }
+.ia-nightcore h3 { font-size: 16px; font-weight: 700; color: var(--ia-ice); }
+.ia-nightcore a { color: #8fc0ff; text-decoration: underline; text-decoration-color: rgb(143 192 255 / .4); text-underline-offset: 3px; }
+.ia-nightcore a:hover { color: #fff; text-decoration-color: currentColor; text-shadow: 0 0 8px rgb(120 170 255 / .8); }
+.ia-nightcore small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-nightcore code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 6px; background: rgb(200 225 255 / .1); color: var(--ia-ice); }
+.ia-nightcore kbd { font: 700 11.5px var(--ia-font-body); padding: 1px 7px; border-radius: 6px; border: 1px solid rgb(200 225 255 / .4); background: rgb(200 225 255 / .08); color: #fff; }
+.ia-nightcore blockquote { margin: 0; padding: 10px 16px; border-left: 3px solid var(--ia-violet); border-radius: 0 12px 12px 0; background: rgb(122 92 250 / .14); color: #dbe6ff; }
+.ia-nightcore hr { border: 0; height: 14px; width: 100%; background: var(--ia-bars) left bottom / 64px 14px repeat-x; opacity: .85; }
+.ia-nightcore :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: glowing pills; the main action is an electric blue to violet gel */
+.ia-nightcore button { height: 40px; padding: 0 20px; border: 1px solid rgb(200 225 255 / .45); border-radius: 999px; cursor: pointer; color: #fff; background: rgb(200 225 255 / .08); font: 700 14px var(--ia-font-body); transition: background-color .15s, box-shadow .15s, transform .1s; }
+.ia-nightcore button:hover { background: rgb(200 225 255 / .16); box-shadow: 0 0 16px rgb(120 170 255 / .45); }
+.ia-nightcore button:active { transform: scale(.97); }
+.ia-nightcore button.ia-primary { border-color: rgb(200 225 255 / .6); background: var(--ia-gradient); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 18px rgb(31 111 255 / .6); }
+.ia-nightcore button.ia-primary:hover { background: linear-gradient(90deg, #2468f5, #7451f5); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 26px rgb(90 140 255 / .85); }
+.ia-nightcore button:disabled { cursor: default; opacity: .45; box-shadow: none; transform: none; }
+
+/* fields: deep wells with an ice edge that lights up */
+.ia-nightcore label { font-size: 14px; color: #dbe6ff; }
+.ia-nightcore :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea) { min-height: 42px; padding: 8px 14px; border: 1px solid rgb(200 225 255 / .3); border-radius: 12px; background-color: #081443; color: #fff; font: 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-nightcore :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea)::placeholder { color: #8aa3d6; }
+.ia-nightcore :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):hover { border-color: rgb(200 225 255 / .5); }
+.ia-nightcore :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):focus { outline: none; border-color: var(--ia-ice); box-shadow: 0 0 0 3px rgb(31 111 255 / .35), 0 0 16px rgb(120 170 255 / .4); }
+.ia-nightcore select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c8e1ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+.ia-nightcore input[type=search] { padding-left: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a9bfe8' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; }
+.ia-nightcore [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: 0 0 12px rgb(255 122 168 / .35) !important; }
+.ia-nightcore .ia-error { color: var(--ia-danger); font-size: 13px; }
+.ia-nightcore :is(input, select, textarea):disabled { opacity: .5; cursor: not-allowed; }
+.ia-nightcore fieldset { padding: 12px 16px 14px; border: 1px solid rgb(200 225 255 / .22); border-radius: 14px; background: rgb(8 20 67 / .4); }
+.ia-nightcore legend { padding: 0 6px; font: 700 13px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-ice); }
+
+/* checkbox and radio: glowing marks; the chosen radio is a small full moon */
+.ia-nightcore :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid rgb(200 225 255 / .55); background: #081443; cursor: pointer; display: grid; place-content: center; }
+.ia-nightcore input[type=checkbox] { border-radius: 6px; }
+.ia-nightcore input[type=radio] { border-radius: 50%; }
+.ia-nightcore input[type=checkbox]:checked { border-color: transparent; background: var(--ia-gradient); box-shadow: 0 0 12px rgb(31 111 255 / .7); }
+.ia-nightcore input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-nightcore input[type=radio]:checked { border-color: var(--ia-ice); }
+.ia-nightcore input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff, #c8e1ff); box-shadow: 0 0 8px #fff, 0 0 14px rgb(120 170 255 / .9); }
+
+/* switch: a dark slot that fills blue to violet, a glowing white knob */
+.ia-nightcore input[type=checkbox][role=switch] { width: 46px; height: 26px; border-radius: 13px; place-content: center start; padding: 0 3px; background: #081443; }
+.ia-nightcore input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #c8e1ff; transition: translate .2s; }
+.ia-nightcore input[type=checkbox][role=switch]:checked { border-color: transparent; background: var(--ia-gradient); box-shadow: 0 0 12px rgb(31 111 255 / .6); }
+.ia-nightcore input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: #fff; box-shadow: 0 0 10px #fff; }
+
+/* range: a glowing blue to violet line and a white moon knob */
+.ia-nightcore input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-nightcore input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--ia-gradient); box-shadow: 0 0 10px rgb(31 111 255 / .6); }
+.ia-nightcore input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff, #c8e1ff); box-shadow: 0 0 10px #fff, 0 0 20px rgb(120 170 255 / .9); }
+.ia-nightcore input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ia-gradient); }
+.ia-nightcore input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; }
+
+/* progress: a visualiser of blue to violet bars */
+.ia-nightcore progress { appearance: none; height: 12px; border: 0; border-radius: 4px; background: #081443; overflow: hidden; }
+.ia-nightcore progress::-webkit-progress-bar { background: #081443; }
+.ia-nightcore progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, transparent 0 1px, #081443 1px 3px, transparent 3px 7px), linear-gradient(90deg, #1f6fff, #7a5cfa 70%, #c8e1ff); box-shadow: 0 0 10px rgb(31 111 255 / .7); }
+.ia-nightcore progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, transparent 0 1px, #081443 1px 3px, transparent 3px 7px), linear-gradient(90deg, #1f6fff, #7a5cfa 70%, #c8e1ff); }
+
+/* app bar: a moonlit glass bar with the visualiser along its foot */
+.ia-nightcore .ia-appbar { min-height: 64px; padding: 0 12px 6px 20px; border: 1px solid rgb(200 225 255 / .25); border-radius: 18px; background: var(--ia-bars) left bottom / 64px 14px repeat-x, linear-gradient(180deg, rgb(19 40 111 / .92), rgb(11 26 74 / .92)); box-shadow: var(--ia-shadow); }
+.ia-nightcore .ia-brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 400 34px/1 var(--ia-font-script); text-decoration: none; text-shadow: var(--ia-glow); }
+.ia-nightcore .ia-brand::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff, #c8e1ff 70%); box-shadow: 0 0 10px #fff, 0 0 22px rgb(120 170 255 / .9); }
+.ia-nightcore .ia-brand:hover { color: #fff; text-decoration: none; }
+.ia-nightcore .ia-appbar nav { margin-left: 16px; }
+.ia-nightcore .ia-appbar nav a { padding: 7px 14px; border-radius: 999px; color: var(--ia-text-muted); font-weight: 700; font-size: 14px; text-decoration: none; }
+.ia-nightcore .ia-appbar nav a:hover { color: #fff; background: rgb(200 225 255 / .1); text-shadow: none; }
+.ia-nightcore .ia-appbar nav a[aria-current] { color: #fff; background: rgb(31 111 255 / .35); box-shadow: inset 0 0 0 1px rgb(200 225 255 / .45), 0 0 14px rgb(31 111 255 / .55); }
+.ia-nightcore .ia-appbar input[type=search] { min-height: 40px; border-radius: 999px; }
+
+/* window: deep glass under a blue to violet band, three small lights */
+.ia-nightcore .ia-window { border: 1px solid rgb(200 225 255 / .3); border-radius: 18px; background: rgb(15 33 96 / .92); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-nightcore .ia-window__bar { min-height: 50px; padding: 0 16px 0 18px; background: linear-gradient(180deg, #ffffff 0%, #dcebff 55%, #a9c9ff 100%); border-bottom: 1px solid rgb(120 170 255 / .8); box-shadow: 0 0 18px rgb(200 225 255 / .45); }
+.ia-nightcore .ia-window__title { font: 700 15px var(--ia-font-display); color: #0b1a4a; }
+.ia-nightcore .ia-window__controls { gap: 8px; }
+.ia-nightcore .ia-window__controls button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; }
+.ia-nightcore .ia-window__controls button:nth-child(1) { background: #1f6fff; box-shadow: 0 0 8px rgb(31 111 255 / .8); }
+.ia-nightcore .ia-window__controls button:nth-child(2) { background: #7a5cfa; box-shadow: 0 0 8px #7a5cfa; }
+.ia-nightcore .ia-window__controls button:nth-child(3) { background: #ff7aa8; box-shadow: 0 0 8px #ff7aa8; }
+.ia-nightcore .ia-window__controls button:hover { filter: brightness(1.15); }
+.ia-nightcore .ia-window__body { padding: 20px; }
+.ia-nightcore .ia-window__status { padding: 9px 18px; border-top: 1px solid rgb(200 225 255 / .18); background: rgb(6 15 48 / .6); color: var(--ia-text-muted); font: 12.5px var(--ia-font-mono); }
+
+/* card and hero: deep glass; the hero catches the moonlight in its corner */
+.ia-nightcore .ia-card { padding: 22px; border: 1px solid rgb(200 225 255 / .25); border-top-color: rgb(232 242 255 / .75); border-radius: 18px; background: linear-gradient(180deg, rgb(200 225 255 / .1), transparent 90px), rgb(15 33 96 / .9); box-shadow: var(--ia-shadow); }
+.ia-nightcore .ia-hero { border: 1px solid rgb(200 225 255 / .3); border-radius: 22px; background: radial-gradient(300px 240px at 100% 0, rgb(255 255 255 / .55), rgb(200 225 255 / .2) 40%, transparent 72%), radial-gradient(420px 300px at 80% 110%, rgb(122 92 250 / .35), transparent 70%), linear-gradient(160deg, #13286f, #0b1a4a); box-shadow: var(--ia-shadow); }
+.ia-nightcore .ia-hero h1 { font-size: clamp(32px, 5.4vw, 56px); }
+.ia-nightcore .ia-hero p { color: #c9d8f5; font-size: 17px; }
+
+/* tabs: a dark track, the chosen tab lit blue */
+.ia-nightcore [role=tablist] { gap: 4px; width: fit-content; max-width: 100%; flex-wrap: wrap; padding: 4px; border-radius: 999px; background: #081443; border: 1px solid rgb(200 225 255 / .2); }
+.ia-nightcore [role=tab] { height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ia-text-muted); font-size: 13.5px; box-shadow: none; }
+.ia-nightcore [role=tab]:hover { color: #fff; background: rgb(200 225 255 / .08); box-shadow: none; }
+.ia-nightcore [role=tab][aria-selected=true] { color: #fff; background: var(--ia-gradient); box-shadow: 0 0 12px rgb(31 111 255 / .55); }
+
+/* table: ice heads over a glowing line */
+.ia-nightcore table { font-size: 14px; }
+.ia-nightcore th { padding: 9px 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ia-ice); border-bottom: 1px solid rgb(120 170 255 / .7); box-shadow: 0 6px 10px -10px rgb(120 170 255 / .9); }
+.ia-nightcore td { padding: 10px 12px; border-bottom: 1px solid rgb(200 225 255 / .1); }
+.ia-nightcore tbody tr:hover td { background: rgb(31 111 255 / .14); }
+
+/* badges: glowing outlined pills */
+.ia-nightcore .ia-badge { height: 22px; padding: 0 10px; border: 1px solid rgb(143 192 255 / .6); border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #b9d6ff; background: rgb(31 111 255 / .16); box-shadow: 0 0 8px rgb(31 111 255 / .35); }
+.ia-nightcore .ia-badge[data-tone=success] { color: var(--ia-success); border-color: rgb(111 240 192 / .55); background: rgb(111 240 192 / .1); box-shadow: 0 0 8px rgb(111 240 192 / .3); }
+.ia-nightcore .ia-badge[data-tone=warning] { color: var(--ia-warning); border-color: rgb(255 211 110 / .55); background: rgb(255 211 110 / .1); box-shadow: 0 0 8px rgb(255 211 110 / .25); }
+.ia-nightcore .ia-badge[data-tone=danger] { color: var(--ia-danger); border-color: rgb(255 122 168 / .6); background: rgb(255 122 168 / .1); box-shadow: 0 0 8px rgb(255 122 168 / .3); }
+
+/* alert: deep glass with a glowing bar */
+.ia-nightcore .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border: 1px solid rgb(200 225 255 / .25); border-radius: 14px; background: rgb(15 33 96 / .9); }
+.ia-nightcore .ia-alert::before { content: ""; flex: none; width: 4px; height: 20px; border-radius: 2px; background: linear-gradient(#c8e1ff, #1f6fff); box-shadow: 0 0 10px rgb(120 170 255 / .9); }
+.ia-nightcore .ia-alert[data-tone=danger] { border-color: rgb(255 122 168 / .45); background: rgb(70 18 60 / .55); color: #ffd6e5; }
+.ia-nightcore .ia-alert[data-tone=danger]::before { background: linear-gradient(#ffd6e5, #ff7aa8); box-shadow: 0 0 10px rgb(255 122 168 / .9); }
+
+/* menu: deep glass, visualiser between groups */
+.ia-nightcore .ia-menu { padding: 6px; border: 1px solid rgb(200 225 255 / .3); border-radius: 14px; background: #0f2160; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-nightcore .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 9px; }
+.ia-nightcore .ia-menu [role=menuitem]:hover { background: rgb(31 111 255 / .3); color: #fff; }
+.ia-nightcore .ia-menu [aria-disabled=true] { color: #7088ba; }
+.ia-nightcore .ia-menu [aria-disabled=true]:hover { background: none; color: #7088ba; }
+.ia-nightcore .ia-menu [role=separator] { height: 10px; margin: 4px 10px; background: var(--ia-bars) left bottom / 46px 10px repeat-x; opacity: .7; }
+.ia-nightcore .ia-menu kbd { border: 0; background: none; color: var(--ia-text-muted); }
+
+/* tooltip: ice glass with deep blue text */
+.ia-nightcore [role=tooltip] { padding: 5px 11px; border-radius: 999px; background: #c8e1ff; color: #0b1a4a; font-size: 12.5px; font-weight: 700; box-shadow: 0 0 14px rgb(200 225 255 / .7); }
+
+/* disclosure: deep rows, a glowing chevron */
+.ia-nightcore details { border: 1px solid rgb(200 225 255 / .22); border-radius: 14px; background: rgb(15 33 96 / .85); }
+.ia-nightcore details + details { margin-top: 8px; }
+.ia-nightcore summary { padding: 12px 16px; font-weight: 700; color: #fff; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ia-nightcore summary::-webkit-details-marker { display: none; }
+.ia-nightcore summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ia-ice); border-bottom: 2px solid var(--ia-ice); rotate: 45deg; translate: 0 -2px; filter: drop-shadow(0 0 4px rgb(120 170 255 / .9)); transition: rotate .2s; }
+.ia-nightcore details[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.ia-nightcore details p { margin: 0; padding: 0 16px 13px; color: var(--ia-text-muted); }
+
+/* pricing */
+.ia-nightcore .ia-price { font-weight: 700; color: #fff; text-shadow: var(--ia-glow); }
+.ia-nightcore .ia-price small { text-shadow: none; }
+.ia-nightcore .ia-card ul { padding-left: 18px; color: #dbe6ff; }
+
+@media (max-width: 480px) {
+  .ia-nightcore .ia-appbar { padding: 0 8px 6px 14px; gap: 8px; }
+  .ia-nightcore .ia-brand { font-size: 28px; }
+  .ia-nightcore .ia-appbar button { padding: 0 14px; }
+}

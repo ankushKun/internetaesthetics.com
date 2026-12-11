@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Amatic SC", "weights": "400;700" },
+    { "family": "Josefin Sans", "weights": "600" },
+    { "family": "Work Sans", "weights": "400;500" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set the page in hazy golden-hour light: sand #efe2cb to #ead9bd under a sunny #f4a261 glow from the top right, with a faint linen weave. Never a cool or crisp white page.",
+    "The palette is warm and earthy: terracotta #c97c5d (darker #a5532f for the main action and text), sage #5b8e7d, sand #e8d5b7, sun #f4a261, with indigo #2e294e as the ink and the app bar.",
+    "One pattern only, a woven kilim band (terracotta and sage chevrons on sand, 10px tall): under the app bar, hemming window bars and crowning cards. Geometric line triangles are the small marks: brand, rules, menu separators, alert and disclosure markers.",
+    "A cream fringe hangs from the app bar; it is the only fringe. Watercolour washes of terracotta, sun and sage sit in the hero corners, never under reading text.",
+    "Display type is a condensed hand-drawn capital (Amatic SC 700, 56 to 72px); labels, buttons, tabs and table heads are Josefin Sans 600 caps tracked .12 to .14em; reading text is Work Sans 15px in #2e294e.",
+    "The main action is a flat terracotta #a5532f tag with cream text and a dashed running stitch 5px inside. No gloss, gradients on buttons or neon. Badges are swallow-tail pennants, like bunting.",
+    "Corners are soft (8 to 16px) and rules stitched (1 to 1.5px dashed). No feathers, dreamcatchers, cacti or suns as pictures."
+  ]
+}
