@@ -1,15 +1,21 @@
 {
   "fonts": [
-    { "family": "Federo", "weights": "400" },
-    { "family": "Figtree", "weights": "400;500;600;700" }
+    {
+      "family": "Federo",
+      "weights": "400"
+    },
+    {
+      "family": "Figtree",
+      "weights": "400;500;600;700"
+    }
   ],
   "notes": [
-    "Light is warm and optimistic: page #fbf7ea with a soft sunflower glow (#f2c94c at 22%) from the top right, ink is deep forest #1f3a2a, never grey on grey.",
-    "Panels are greenhouse glass: white at 72% over the page, 12px backdrop blur, a 1px #d6e3c2 edge and 20px corners. No gloss line, no aurora.",
-    "The main action is leaf green #2f6f3a with white text and a leaf-cut shape: 18px 4px 18px 4px corners. Badges share the leaf cut at 10px 2px.",
-    "Progress is a solar charge: a rounded 8px bar filling from #3e8e41 through #a8d672 to #f2c94c. Switches and checks turn leaf green #3e8e41.",
-    "Copper #a85c32 is the one metal: brand mark, window title hairline and small details only. Sky #2d84c4 is for focus rings and informational badges.",
-    "Set display type in an Art Nouveau-leaning face (Federo, 34px for h1, slightly tracked) and everything else in a rounded humanist sans (Figtree 400 to 700).",
-    "Shapes stay organic: pill tabs and nav, 12px fields, 20px panels; nothing square, nothing grimy, no neon."
+    "Light is warm and hopeful: page #fbf7ea with a sunflower glow (#f2c94c at 30%) from the top right and faint verdigris glazing bars (1px at 5 to 7% every 140px across, 180px down). Ink is deep forest #1f3a2a.",
+    "Panels are arched greenhouse panes: border-radius 48% 48% 18px 18px / 40px 40px 18px 18px, white glass at 66 to 82% with a 12px blur, framed by leading: a 1px copper #a85c32 line, 3px of glass, then a 1px verdigris #4f9a8a line.",
+    "Crown every pane with a stained-glass band: five equal segments #3e8e41, #a8d672, #f2c94c, #8fcfc6, #2d84c4 split by 2px #6b4a2b leading, 9px tall. Progress fills with leaded green-to-gold glass in the same way.",
+    "Divide with a whiplash line, never a straight rule: a 240px copper curve with a small verdigris spiral, under card titles and as hr.",
+    "The main action is leaf green #2f6f3a with a copper edge, a 2px sunflower inner line and a leaf-cut shape (22px 3px 22px 3px). Selected tabs and nav items get a 1.5px copper ring.",
+    "Display type is Federo, an Art Nouveau face: 34px h1, card titles centred, labels and table heads in tracked capitals in copper. Reading text is Figtree 15px.",
+    "No drawn leaves, cities or panels, no neon, no grime, no square corners. The ornament is in the frames and dividers only."
   ]
 }

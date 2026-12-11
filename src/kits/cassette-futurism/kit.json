@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Chakra Petch", "weights": "500;600;700" },
+    { "family": "Barlow", "weights": "400;500;600" },
+    { "family": "IBM Plex Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Build housings, not panels: beige plastic #e6dcc6 to #e2d7bf with a 1px #fffaf0 top highlight, a 3px #cfc3a8 moulded lip at the bottom and 6px corners, on a dim cockpit ground #1b1916 with faint vertical ribs.",
+    "Every button is a keycap: #f1e9d8 to #ddd1b8 face, 1px #9c8f74 edge and a 4px solid side shadow in the same colour that collapses to 1px on press. The main action is the orange key #e8741c with dark #1a1612 legend.",
+    "Data lives on CRTs set into the housing: #0d100c inside a 3 to 4px #2b2925 bezel with an inset shadow, phosphor green #5ff08c for values, amber #ffb000 for headings, menus and alerts.",
+    "State is shown with lamps: small round LEDs that glow amber, green or red (box-shadow 0 0 6px of their own colour). Checked boxes, radios, nav items, badges and alerts all use them.",
+    "Use the hardware stripe as the one decoration: four equal bands #f2a900, #e8741c, #c1272d, #6b3b1f, along the bottom of the black name strip, beside window titles and as the rule.",
+    "Type is squared techno caps for display, labels and keys (Chakra Petch 600 to 700, tracked .1 to .14em, a stand-in for Eurostile and Microgramma), a DIN-like grotesk for reading (Barlow 15px) and a mono for readouts (IBM Plex Mono).",
+    "Keep it hard-edged and mechanical: radii 2 to 6px, no glass, no gradients between hues, no pastel."
+  ]
+}
