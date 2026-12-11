@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    { "family": "Rubik Dirt", "weights": "400" },
+    { "family": "Saira Stencil One", "weights": "400" },
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Barlow", "weights": "400;500" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Stay monochrome or sepia: steel greys #1a1a1a, #232323 and #4d4d4d, light #d9d9d9, sepia #8c7b6b and #c9b8a6. Rust #a0522d is the only warmth; never use bright colour or clean flat white.",
+    "Build every surface as a steel plate: a brushed texture, fractal grime, 1px black edges, 2px corners and a hard black drop. Bolt the corners of cards and windows with 9px steel bolt heads.",
+    "Let rust bleed from one corner (#a0522d at about 40% fading out) and run in thin vertical drips; let sepia paint chips show through the window title plate.",
+    "Draw rules as pipes: a cylindrical grey gradient 8 to 10px tall with flange rings every 150px, under the app bar, as hr and as menu separators. The range is a pipe with a valve wheel.",
+    "Light comes from one hard source above, with deep vignetted shadow everywhere else.",
+    "The main action is a rusted plate (#a0522d to #6a3018) with #f2ebe4 stencilled caps; other buttons are steel. Chosen tabs, checks and the switch also turn rust.",
+    "Set the big heading in Rubik Dirt caps, titles in Saira Stencil One, labels, buttons and table heads in Barlow Semi Condensed 700 caps tracked .14em, reading text in Barlow 15px and readouts in Share Tech Mono."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Rye", "weights": "400" },
+    { "family": "Roboto Slab", "weights": "400;700" },
+    { "family": "Lora", "weights": "400;700" },
+    { "family": "Yellowtail", "weights": "400" }
+  ],
+  "notes": [
+    "Lay cream labels (#f2e8d5) on kraft paper (#cdb084 with a warm fibre grain), under warm low light that darkens to the edges. Ink is #2e2e2e; never use neon, chrome or futurist type.",
+    "Frame every label with a 2px ink rule and a 1px gold (#c9a227) hairline 8px inside it; the hero gets a 3px oxblood (#8c2f39) rule.",
+    "Forest (#3b5249) is the band colour: the app bar, table heads, checks and the on switch. Oxblood is the one action: the main button (with a gold hairline 3px inside) and the window title band.",
+    "Status speaks in ribbon banners with forked tails: ink for neutral, forest for success, mustard with ink text for warning, oxblood for danger.",
+    "Use circular seals as small marks only: the brand mark, the range thumb, alert marks. Ornamental flourishes (a rule with a diamond and curls) sit under card titles and as hr.",
+    "Mix vintage type: Rye (Western Victorian) for the big heading, brand and prices; Roboto Slab 700 caps tracked .06 to .14em (the Clarendon role) for titles, labels, buttons and table heads; Yellowtail script only for an established line and legends; Lora 15px for reading."
+  ]
+}

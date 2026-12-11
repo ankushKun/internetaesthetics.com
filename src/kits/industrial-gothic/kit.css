@@ -1,0 +1,191 @@
+/* Industrial gothic as a working product: dark steel plates bolted at the corners, rust bleeding from their edges,
+   grime and harsh light from one hard source, pipes as rules, stencilled and distressed type. Monochrome and sepia
+   with rust as the only warmth. Steel, bolts and pipes are the material; no machines, masks or faces are drawn. */
+.ia-industrial-gothic {
+  --ia-bg: #111111;
+  --ia-grime: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-brushed: repeating-linear-gradient(90deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 3px, rgb(0 0 0 / .05) 3px 4px, transparent 4px 7px);
+  --ia-rust-bleed: radial-gradient(55% 45% at 0% 0%, rgb(160 82 45 / .42), transparent 72%);
+  --ia-rust-drip: linear-gradient(180deg, rgb(160 82 45 / .5), rgb(160 82 45 / 0) 85%);
+  --ia-bolt: radial-gradient(circle at 40% 35%, #e6e6e6 0 1px, #9a9a9a 2px, #4d4d4d 3px, rgb(0 0 0 / .65) 3.6px, transparent 4.2px);
+  --ia-pipe: linear-gradient(180deg, #2a2a2a 0%, #6a6a6a 18%, #b5b5b5 32%, #6a6a6a 55%, #2a2a2a 82%, #141414 100%);
+  --ia-flanges: repeating-linear-gradient(90deg, transparent 0 136px, rgb(0 0 0 / .7) 136px 138px, #9a9a9a 138px 140px, #5a5a5a 140px 146px, rgb(0 0 0 / .7) 146px 148px);
+  --ia-surface: #232323;
+  --ia-surface-2: #1a1a1a;
+  --ia-text: #d9d9d9;
+  --ia-text-muted: #a3a09c;
+  --ia-border: #4d4d4d;
+  --ia-accent: #a0522d;
+  --ia-accent-text: #f2ebe4;
+  --ia-focus: #c9b8a6;
+  --ia-success: #8e9a78;
+  --ia-warning: #b49360;
+  --ia-danger: #c0603a;
+  --ia-radius: 2px;
+  --ia-shadow: 0 20px 38px -14px rgb(0 0 0 / .95), 0 2px 0 rgb(0 0 0 / .7);
+  --ia-font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "Saira Stencil One", "Barlow Semi Condensed", Impact, sans-serif;
+  --ia-font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --ia-font-label: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --ia-font-distress: "Rubik Dirt", "Saira Stencil One", Impact, sans-serif;
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background-color: var(--ia-bg);
+  background-image: radial-gradient(60% 45% at 28% -6%, rgb(230 230 230 / .16), transparent 70%), radial-gradient(130% 95% at 50% 40%, transparent 52%, rgb(0 0 0 / .75)), var(--ia-grime), var(--ia-rust-drip), var(--ia-rust-drip), var(--ia-rust-drip), linear-gradient(180deg, #1c1c1c, #0d0d0d);
+  background-size: auto, auto, 220px 220px, 3px 300px, 2px 220px, 4px 380px, auto;
+  background-position: 0 0, 0 0, 0 0, 14% 0, 58% 0, 86% 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+
+/* type: a distressed sans for the big heading, stencil for titles, condensed labelling caps for everything small */
+.ia-industrial-gothic :is(h1, h2, h3) { font-weight: 400; color: #e6e6e6; }
+.ia-industrial-gothic h1 { font: 44px/1 var(--ia-font-distress); text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 3px 0 #000; }
+.ia-industrial-gothic h2 { font: 26px/1.1 var(--ia-font-display); text-transform: uppercase; letter-spacing: .04em; }
+.ia-industrial-gothic h3 { font: 700 15px var(--ia-font-label); text-transform: uppercase; letter-spacing: .14em; color: #c9b8a6; }
+.ia-industrial-gothic a { color: #c9b8a6; text-decoration: underline; text-decoration-color: rgb(201 184 166 / .5); text-underline-offset: 3px; }
+.ia-industrial-gothic a:hover { color: #ece2d6; text-decoration-color: currentColor; }
+.ia-industrial-gothic small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-industrial-gothic code { font: 13.5px var(--ia-font-mono); padding: 1px 6px; border: 1px solid #3a3a3a; background: #141414; color: #d9cbb8; }
+.ia-industrial-gothic kbd { font: 700 11.5px var(--ia-font-label); padding: 1px 7px; border: 1px solid #0a0a0a; color: #e6e6e6; background: linear-gradient(180deg, #5a5a5a, #2e2e2e); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 2px 0 #000; }
+.ia-industrial-gothic blockquote { margin: 0; padding: 10px 16px; border-left: 4px solid #8c7b6b; background: var(--ia-grime), #1b1b1b; color: #c4bdb4; font-style: italic; }
+.ia-industrial-gothic hr { border: 0; height: 10px; width: 100%; background: var(--ia-flanges), var(--ia-pipe); box-shadow: 0 3px 4px rgb(0 0 0 / .6); }
+.ia-industrial-gothic :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: bolted steel plates; the main action is a rusted plate with cream stencilled lettering */
+.ia-industrial-gothic button { height: 38px; padding: 0 18px; border: 1px solid #0a0a0a; border-radius: var(--ia-radius); cursor: pointer; color: #e6e6e6; background: var(--ia-brushed), linear-gradient(180deg, #4a4a4a, #2c2c2c 55%, #232323); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 2px 0 #000; font: 700 13px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; transition: filter .15s, transform .1s; }
+.ia-industrial-gothic button:hover { filter: brightness(1.2); }
+.ia-industrial-gothic button:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgb(0 0 0 / .6); }
+.ia-industrial-gothic button.ia-primary { color: var(--ia-accent-text); border-color: #3a1608; background: var(--ia-grime), radial-gradient(70% 90% at 20% 10%, rgb(201 120 70 / .45), transparent 70%), linear-gradient(180deg, #a0522d, #7d3c1f 60%, #6a3018); box-shadow: inset 0 1px 0 rgb(255 200 170 / .25), 0 2px 0 #000; text-shadow: 0 1px 0 rgb(0 0 0 / .5); }
+.ia-industrial-gothic button:disabled { cursor: default; filter: none; transform: none; color: #6e6e6e; background: #1e1e1e; border-color: #2e2e2e; box-shadow: none; text-shadow: none; }
+
+/* fields: dark wells sunk into the plate */
+.ia-industrial-gothic label { font-size: 14.5px; color: #cfcfcf; }
+.ia-industrial-gothic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 12px; border: 1px solid #4d4d4d; border-radius: var(--ia-radius); background-color: #141414; color: #ececec; font: 15px var(--ia-font-body); box-shadow: inset 0 2px 4px rgb(0 0 0 / .7); transition: border-color .15s, box-shadow .15s; }
+.ia-industrial-gothic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea)::placeholder { color: #8a8a8a; }
+.ia-industrial-gothic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #6a6a6a; }
+.ia-industrial-gothic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #c9b8a6; box-shadow: inset 0 2px 4px rgb(0 0 0 / .7), 0 0 0 2px rgb(201 184 166 / .3); }
+.ia-industrial-gothic select:not([multiple]) { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23e6e6e6'/%3E%3C/svg%3E"), linear-gradient(90deg, #000 0 1px, transparent 1px), linear-gradient(180deg, #4a4a4a, #262626); background-size: 10px 6px, 32px 100%, 32px 100%; background-position: right 11px center, right 0 center, right 0 center; background-repeat: no-repeat; }
+.ia-industrial-gothic input[type=search] { padding-left: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23a3a09c' stroke-width='1.8'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 11px center; }
+.ia-industrial-gothic [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #20140f !important; }
+.ia-industrial-gothic .ia-error { color: #e08a66; font: 700 12.5px var(--ia-font-label); letter-spacing: .1em; text-transform: uppercase; }
+.ia-industrial-gothic .ia-error::before { content: "// "; }
+.ia-industrial-gothic :is(input, select, textarea):disabled { color: #6e6e6e; border-color: #2e2e2e; background-color: #191919; box-shadow: none; }
+.ia-industrial-gothic fieldset { padding: 12px 16px 16px; border: 1px solid #3a3a3a; border-radius: var(--ia-radius); background: rgb(0 0 0 / .18); }
+.ia-industrial-gothic legend { padding: 0 8px; font: 700 12.5px var(--ia-font-label); letter-spacing: .16em; text-transform: uppercase; color: #c9b8a6; }
+
+/* checkbox and radio: steel squares and bolt heads; rust when chosen */
+.ia-industrial-gothic :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1px solid #0a0a0a; background: linear-gradient(180deg, #3e3e3e, #222); box-shadow: inset 0 1px 0 rgb(255 255 255 / .15), 0 1px 0 #000; cursor: pointer; display: grid; place-content: center; }
+.ia-industrial-gothic input[type=checkbox] { border-radius: 2px; }
+.ia-industrial-gothic input[type=radio] { border-radius: 50%; }
+.ia-industrial-gothic :is(input[type=checkbox], input[type=radio]):hover { background: linear-gradient(180deg, #4e4e4e, #2a2a2a); }
+.ia-industrial-gothic input[type=checkbox]:checked { background: linear-gradient(180deg, #a0522d, #6a3018); }
+.ia-industrial-gothic input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2px solid #f2ebe4; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-industrial-gothic input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #e0a07a 0 15%, #a0522d 55%, #5a2810); box-shadow: 0 0 0 1px #000; }
+
+/* switch: a dark slot with a steel lever; rust when on */
+.ia-industrial-gothic input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 3px; background: #0e0e0e; box-shadow: inset 0 2px 4px rgb(0 0 0 / .9); place-content: center start; padding: 0 3px; }
+.ia-industrial-gothic input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 1px solid #000; border-radius: 2px; rotate: 0deg; background: var(--ia-brushed), linear-gradient(180deg, #b5b5b5, #6a6a6a 55%, #4a4a4a); box-shadow: 0 1px 2px rgb(0 0 0 / .8); transition: translate .2s; }
+.ia-industrial-gothic input[type=checkbox][role=switch]:checked { background: linear-gradient(180deg, #8a4526, #5e2a14); }
+.ia-industrial-gothic input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a pipe with a valve wheel */
+.ia-industrial-gothic input[type=range] { appearance: none; height: 30px; background: transparent; }
+.ia-industrial-gothic input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--ia-pipe); box-shadow: 0 2px 3px rgb(0 0 0 / .7); }
+.ia-industrial-gothic input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; border: 2px solid #1a1a1a; background: radial-gradient(circle, #6a6a6a 0 3px, transparent 3.5px), repeating-conic-gradient(#8a8a8a 0 14deg, transparent 14deg 60deg), radial-gradient(circle, transparent 0 7px, #9a9a9a 7.5px 9px, transparent 9.5px), #2a2a2a; box-shadow: 0 2px 3px rgb(0 0 0 / .8); }
+.ia-industrial-gothic input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: var(--ia-pipe); }
+.ia-industrial-gothic input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #1a1a1a; background: repeating-conic-gradient(#8a8a8a 0 14deg, #2a2a2a 14deg 60deg); }
+
+/* progress: a gauge of iron segments */
+.ia-industrial-gothic progress { appearance: none; height: 14px; border: 1px solid #0a0a0a; border-radius: 1px; background: #0e0e0e; overflow: hidden; box-shadow: inset 0 2px 3px rgb(0 0 0 / .9), 0 1px 0 rgb(255 255 255 / .08); }
+.ia-industrial-gothic progress::-webkit-progress-bar { background: #0e0e0e; }
+.ia-industrial-gothic progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, transparent 0 10px, #0e0e0e 10px 12px), linear-gradient(180deg, #c9b8a6, #8c7b6b 60%, #6e6050); }
+.ia-industrial-gothic progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, transparent 0 10px, #0e0e0e 10px 12px), linear-gradient(180deg, #c9b8a6, #8c7b6b 60%, #6e6050); }
+
+/* app bar: a steel gantry with a pipe run along its foot */
+.ia-industrial-gothic .ia-appbar { min-height: 62px; padding: 0 16px 10px 20px; border: 1px solid #0a0a0a; border-radius: var(--ia-radius); background-image: var(--ia-flanges), var(--ia-pipe), var(--ia-brushed), var(--ia-grime), linear-gradient(180deg, #2e2e2e, #1c1c1c); background-size: 100% 10px, 100% 10px, auto, 220px 220px, auto; background-position: left bottom, left bottom, 0 0, 0 0, 0 0; background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat; box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), var(--ia-shadow); }
+.ia-industrial-gothic .ia-brand { display: flex; align-items: center; gap: 10px; color: #e6e6e6; font: 24px var(--ia-font-distress); letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+.ia-industrial-gothic .ia-brand::before { content: ""; width: 16px; height: 16px; border: 1px solid #000; background: radial-gradient(circle, #1a1a1a 0 2px, transparent 2.5px), linear-gradient(180deg, #b5b5b5, #5a5a5a); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.ia-industrial-gothic .ia-brand:hover { color: #fff; }
+.ia-industrial-gothic .ia-appbar nav { margin-left: 22px; gap: 4px; }
+.ia-industrial-gothic .ia-appbar nav a { padding: 6px 12px; border-bottom: 2px solid transparent; color: #b8b4ae; font: 700 13px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.ia-industrial-gothic .ia-appbar nav a:hover { color: #ececec; background: rgb(255 255 255 / .05); }
+.ia-industrial-gothic .ia-appbar nav a[aria-current] { color: #f2ebe4; border-bottom-color: #a0522d; background: rgb(160 82 45 / .18); }
+
+/* window: a bolted steel frame; the title plate is chipped paint over steel */
+.ia-industrial-gothic .ia-window { border: 1px solid #000; border-radius: var(--ia-radius); background: #1d1d1d; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), var(--ia-shadow); }
+.ia-industrial-gothic .ia-window__bar { min-height: 42px; padding: 0 12px 0 30px; border-bottom: 2px solid #000; background-image: var(--ia-bolt), radial-gradient(9px 4px at 58% 78%, rgb(140 123 107 / .35) 92%, transparent 100%), radial-gradient(6px 3px at 66% 22%, rgb(140 123 107 / .3) 92%, transparent 100%), radial-gradient(12px 5px at 76% 60%, rgb(140 123 107 / .3) 92%, transparent 100%), var(--ia-grime), var(--ia-brushed), linear-gradient(180deg, #3d3d3d, #2a2a2a); background-size: 9px 9px, auto, auto, auto, 220px 220px, auto, auto; background-position: 11px center, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat; }
+.ia-industrial-gothic .ia-window__title { font: 17px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; color: #ececec; text-shadow: 0 2px 0 #000; }
+.ia-industrial-gothic .ia-window__controls { gap: 5px; }
+.ia-industrial-gothic .ia-window__controls button { width: 22px; height: 22px; padding: 0; border: 1px solid #000; border-radius: 2px; background: linear-gradient(180deg, #5a5a5a, #2a2a2a); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2); display: grid; place-items: center; letter-spacing: 0; }
+.ia-industrial-gothic .ia-window__controls button::before { content: ""; background: #d9d9d9; }
+.ia-industrial-gothic .ia-window__controls button:nth-child(1)::before { width: 9px; height: 2px; }
+.ia-industrial-gothic .ia-window__controls button:nth-child(2)::before { width: 8px; height: 8px; background: none; border: 2px solid #d9d9d9; }
+.ia-industrial-gothic .ia-window__controls button:last-child { background: linear-gradient(180deg, #a0522d, #6a3018); }
+.ia-industrial-gothic .ia-window__controls button:last-child::before { width: 10px; height: 10px; background: linear-gradient(45deg, transparent 42%, #f2ebe4 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, #f2ebe4 42% 58%, transparent 58%); }
+.ia-industrial-gothic .ia-window__body { padding: 18px; background-image: var(--ia-rust-bleed), var(--ia-grime), var(--ia-brushed), linear-gradient(var(--ia-surface), var(--ia-surface)); background-size: auto, 220px 220px, auto, auto; background-repeat: no-repeat, repeat, repeat, no-repeat; }
+.ia-industrial-gothic .ia-window__status { padding: 7px 14px; border-top: 1px solid #000; background: #141414; color: var(--ia-text-muted); font: 12.5px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* card: a steel plate bolted at each corner, rust bleeding from one edge */
+.ia-industrial-gothic .ia-card { padding: 24px; border: 1px solid #000; border-radius: var(--ia-radius); background-image: var(--ia-bolt), var(--ia-bolt), var(--ia-bolt), var(--ia-bolt), var(--ia-rust-drip), var(--ia-rust-bleed), var(--ia-grime), var(--ia-brushed), linear-gradient(180deg, #282828, #1e1e1e); background-size: 9px 9px, 9px 9px, 9px 9px, 9px 9px, 3px 70px, auto, 220px 220px, auto, auto; background-position: 6px 6px, right 6px top 6px, left 6px bottom 6px, right 6px bottom 6px, 18% 0, 0 0, 0 0, 0 0, 0 0; background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), var(--ia-shadow); }
+
+/* tabs: stencilled plates; the open one is rust */
+.ia-industrial-gothic [role=tablist] { gap: 3px; border-bottom: 2px solid #3a3a3a; }
+.ia-industrial-gothic [role=tab] { height: 34px; padding: 0 16px; margin-bottom: -2px; border: 1px solid #000; border-bottom: 0; border-radius: 2px 2px 0 0; color: #b8b4ae; background: linear-gradient(180deg, #333, #222); box-shadow: inset 0 1px 0 rgb(255 255 255 / .1); }
+.ia-industrial-gothic [role=tab]:active { transform: none; }
+.ia-industrial-gothic [role=tab][aria-selected=true] { color: #f2ebe4; background: linear-gradient(180deg, #a0522d, #7d3c1f); }
+
+/* table: a stamped ledger with a black head band */
+.ia-industrial-gothic table { font-size: 14.5px; border: 1px solid #000; background: rgb(0 0 0 / .2); }
+.ia-industrial-gothic th { padding: 8px 12px; font: 700 12px var(--ia-font-label); letter-spacing: .16em; text-transform: uppercase; color: #c9b8a6; background: #0f0f0f; border-bottom: 2px solid #4d4d4d; }
+.ia-industrial-gothic td { padding: 8px 12px; border-bottom: 1px solid #333; }
+.ia-industrial-gothic tbody tr:hover td { background: rgb(160 82 45 / .14); }
+
+/* badges: stencilled tags on stamped metal */
+.ia-industrial-gothic .ia-badge { height: 22px; padding: 0 9px; border: 1px solid #5a5a5a; border-radius: 1px; font: 700 11px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; color: #e0e0e0; background: #2e2e2e; }
+.ia-industrial-gothic .ia-badge[data-tone=success] { color: #dbe3cc; border-color: #6e7a5c; background: #353c2b; }
+.ia-industrial-gothic .ia-badge[data-tone=warning] { color: #f0dcb4; border-color: #8c7450; background: #463a26; }
+.ia-industrial-gothic .ia-badge[data-tone=danger] { color: #f6c6ae; border-color: #a0522d; background: #4a2213; }
+
+/* alerts: a work order on a steel slip; danger is rust */
+.ia-industrial-gothic .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border: 1px solid #3a3a3a; border-left: 4px solid #8c7b6b; background: var(--ia-grime), #1d1d1d; color: #d9d9d9; }
+.ia-industrial-gothic .ia-alert::before { content: "NOTICE"; flex: none; padding: 1px 6px; font: 700 10.5px var(--ia-font-label); letter-spacing: .16em; color: #111; background: #c9b8a6; }
+.ia-industrial-gothic .ia-alert[data-tone=danger] { border-color: #5a2a16; border-left-color: #a0522d; background: var(--ia-grime), #241510; color: #f0cdbb; }
+.ia-industrial-gothic .ia-alert[data-tone=danger]::before { content: "FAULT"; color: #f2ebe4; background: #a0522d; }
+
+/* menu: a black panel; the hovered line lights rust */
+.ia-industrial-gothic .ia-menu { padding: 6px; border: 1px solid #000; background: #161616; color: #d9d9d9; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), var(--ia-shadow); font-size: 14.5px; }
+.ia-industrial-gothic .ia-menu [role=menuitem] { padding: 6px 12px; }
+.ia-industrial-gothic .ia-menu [role=menuitem]:hover { background: #a0522d; color: #f2ebe4; }
+.ia-industrial-gothic .ia-menu [aria-disabled=true] { color: #6e6e6e; }
+.ia-industrial-gothic .ia-menu [aria-disabled=true]:hover { background: none; color: #6e6e6e; }
+.ia-industrial-gothic .ia-menu [role=separator] { height: 6px; margin: 6px 2px; background: var(--ia-pipe); }
+.ia-industrial-gothic .ia-menu kbd { color: #e6e6e6; }
+
+/* tooltip: a paper tag wired to the steel */
+.ia-industrial-gothic [role=tooltip] { padding: 4px 10px; border: 1px solid #000; background: #d9d9d9; color: #111; font: 700 11.5px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; box-shadow: var(--ia-shadow); }
+
+/* disclosure: steel hatches */
+.ia-industrial-gothic details { border: 1px solid #000; background: #1d1d1d; }
+.ia-industrial-gothic details + details { margin-top: 6px; }
+.ia-industrial-gothic summary { padding: 10px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font: 700 13.5px var(--ia-font-label); letter-spacing: .1em; text-transform: uppercase; color: #e6e6e6; background: var(--ia-brushed), linear-gradient(180deg, #303030, #242424); }
+.ia-industrial-gothic summary::-webkit-details-marker { display: none; }
+.ia-industrial-gothic summary::before { content: ""; width: 0; height: 0; border: 5px solid transparent; border-left: 7px solid #a0522d; translate: 2px 0; transition: rotate .15s; }
+.ia-industrial-gothic details[open] summary::before { rotate: 90deg; }
+.ia-industrial-gothic summary:hover { filter: brightness(1.15); }
+.ia-industrial-gothic details p { margin: 0; padding: 10px 14px 12px 34px; color: var(--ia-text-muted); }
+
+/* hero: one hard light falling on a corroded plate */
+.ia-industrial-gothic .ia-hero { border: 1px solid #000; background-image: radial-gradient(55% 80% at 78% -10%, rgb(230 230 230 / .2), transparent 70%), var(--ia-rust-drip), var(--ia-rust-drip), var(--ia-rust-bleed), var(--ia-grime), var(--ia-brushed), linear-gradient(180deg, #262626, #151515); background-size: auto, 4px 120px, 3px 80px, auto, 220px 220px, auto, auto; background-position: 0 0, 70% 0, 82% 0, 0 0, 0 0, 0 0, 0 0; background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), var(--ia-shadow); }
+.ia-industrial-gothic .ia-hero h1 { font-size: 46px; max-width: 17ch; }
+.ia-industrial-gothic .ia-hero > p { color: #c4bdb4; font-size: 16px; }
+.ia-industrial-gothic .ia-price { font: 40px/1 var(--ia-font-display); color: #e6e6e6; }
+.ia-industrial-gothic .ia-price small { font: 700 12px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-industrial-gothic .ia-pricing .ia-card:nth-child(2) { border-color: #a0522d; box-shadow: inset 0 0 0 1px #a0522d, var(--ia-shadow); }
+
+@media (max-width: 480px) {
+  .ia-industrial-gothic .ia-appbar { gap: 8px; padding-left: 12px; padding-right: 10px; }
+  .ia-industrial-gothic .ia-brand { font-size: 19px; }
+  .ia-industrial-gothic .ia-appbar button { padding: 0 12px; }
+  .ia-industrial-gothic h1, .ia-industrial-gothic .ia-hero h1 { font-size: 32px; }
+  .ia-industrial-gothic [role=tab] { padding: 0 10px; }
+}
