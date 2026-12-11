@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Belleza", "weights": "400" },
+    { "family": "Tinos", "weights": "400;700" },
+    { "family": "Cinzel", "weights": "400;600" }
+  ],
+  "notes": [
+    "Set everything on white pages in even studio light: a near-white #f7f9fc to #e9eef6 ground, white panels and soft drop shadows (0 1px 2px plus 4px 8px 18px at 28% navy), as if each panel were a cut-out object on a lightbox. No dark backgrounds, no grunge.",
+    "Use the entry palette as topic colours: navy #1d3f8c for structure and headings, gold #f4c430, green #2e8b57 and red #b22222 as bright accents. Colour-code panels with a 6px top band and carry all four as a band along the foot of the hero and as the rule.",
+    "Type is classical and timeless: Optima-like Belleza for titles and controls, Times (Tinos) 16px for reading, Copperplate capitals (Cinzel 600, 11 to 13px, tracked .12em to .14em) for labels, legends, table heads and the masthead.",
+    "The main action is a gold tile with navy type and a navy hairline; other buttons are white tiles with a 1.5px navy edge. Both cast a short 2px 3px navy shadow and press into it. Corners stay nearly square (2 to 3px).",
+    "Draw thin labelled-diagram callout lines: a 1px navy leader that runs from a panel title and ends in a 4px dot. Use it only beside section titles.",
+    "Fact boxes explain: alerts are 'did you know' boxes with a gold left bar on pale gold #fff6d6 and a navy info disc; the selected radio has a gold centre, checks fill navy, the switch turns green.",
+    "Keep it sincere and instantly clear, never ironic: no stock photos are drawn, so globes, microscopes and busts never appear; the clarity of the layout carries the encyclopedia feel."
+  ]
+}

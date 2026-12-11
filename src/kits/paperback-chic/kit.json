@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Fraunces", "weights": "300;400" },
+    { "family": "Caprasimo", "weights": "400" },
+    { "family": "DM Sans", "weights": "400;500;700" }
+  ],
+  "notes": [
+    "Print everything on cream paper: #f3e9d2 ground and #fbf5e7 sheets with a fine warm grain (fractal noise at about 9%), in soft warm daylight. Never neon, chrome or a harsh black ground.",
+    "Colour is soft flat fields from the entry palette, never gradients between hues: peach #f7c59f, sage #8fb996, slate #4f6d7a and coral #e26d5a. Stack them as bands along the foot of the cover (hero), across the top of each plan and under a centred title.",
+    "Set titles in a warm retro serif (Fraunces 300 to 400, Recoleta-style) in slate #34505c, the brand and prices in a soft Cooper-like serif (Caprasimo), and reading text in DM Sans at 15px in #3b3a33.",
+    "Lay it out airy and centred: the hero, card titles and plans are centred, with generous padding (20 to 24px) and 12 to 20px corners. Pills for buttons, tabs and badges.",
+    "The main action is coral deepened to #b9493a with cream #fffaf0 text so it holds 4.5:1; other buttons are slate outlines. Sage marks checks, the chosen tab and progress; the chosen radio and the slider bead are coral.",
+    "The brand wears a small publisher's roundel (peach centre, cream ring, coral edge); window controls are three flat colour dots.",
+    "Do not draw the entry's motifs (fruit, grains, suns, hills, farm scenes); the flat colour fields and the serif carry the paperback feel."
+  ]
+}

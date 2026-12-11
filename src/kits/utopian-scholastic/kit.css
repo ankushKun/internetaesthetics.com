@@ -1,0 +1,203 @@
+/* Utopian scholastic: the idealised 1990s learning look of Encarta, DK books and science centres. White pages in
+   even studio light, cut-out panels with soft drop shadows, Optima-like titles, Times for reading, Copperplate
+   capitals for labels, colour-coded topic bands and thin labelled-diagram callout lines. Bright, sincere, clear. */
+.ia-utopian-scholastic {
+  --ia-bg: #f4f6fa;
+  --ia-bg-image: radial-gradient(120% 70% at 50% -10%, #ffffff 0%, rgb(255 255 255 / 0) 70%), linear-gradient(180deg, #f7f9fc 0%, #e9eef6 100%);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f1f4f9;
+  --ia-text: #1c2433;
+  --ia-text-muted: #4a5568;
+  --ia-heading: #1d3f8c;
+  --ia-border: #c3cbda;
+  --ia-navy: #1d3f8c;
+  --ia-navy-deep: #142d66;
+  --ia-gold: #f4c430;
+  --ia-gold-pale: #fff6d6;
+  --ia-green: #2e8b57;
+  --ia-red: #b22222;
+  --ia-accent: #1d3f8c;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #f4c430;
+  --ia-success: #2e8b57;
+  --ia-warning: #8a6400;
+  --ia-danger: #b22222;
+  --ia-radius: 3px;
+  --ia-shadow: 0 1px 2px rgb(20 45 102 / .14), 6px 8px 12px -3px rgb(20 45 102 / .24);
+  --ia-masthead: linear-gradient(180deg, #3463c2 0%, #1d3f8c 48%, #16357a 100%);
+  --ia-topics: linear-gradient(90deg, #1d3f8c 0 25%, #f4c430 25% 50%, #2e8b57 50% 75%, #b22222 75% 100%);
+  --ia-font-body: "Tinos", "Times New Roman", Times, serif;
+  --ia-font-display: "Belleza", Optima, "Optima Nova", Candara, "Gill Sans", sans-serif;
+  --ia-font-label: "Cinzel", "Copperplate", "Copperplate Gothic Light", serif;
+  --ia-font-mono: "Courier New", ui-monospace, Menlo, monospace;
+  color: var(--ia-text);
+  font: 16px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Optima-like titles in navy, Times for reading, Copperplate capitals for small labels */
+.ia-utopian-scholastic :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-heading); letter-spacing: .01em; }
+.ia-utopian-scholastic h1 { font-size: 38px; line-height: 1.15; }
+.ia-utopian-scholastic h2 { font-size: 24px; line-height: 1.25; }
+.ia-utopian-scholastic h3 { font-size: 18px; line-height: 1.3; }
+.ia-utopian-scholastic a { color: var(--ia-navy); text-decoration: underline; text-decoration-color: var(--ia-gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-utopian-scholastic a:hover { color: var(--ia-red); text-decoration-color: var(--ia-red); }
+.ia-utopian-scholastic small { color: var(--ia-text-muted); font-size: 13.5px; }
+.ia-utopian-scholastic strong { font-weight: 700; }
+.ia-utopian-scholastic code { font: 14px var(--ia-font-mono); padding: 1px 5px; border-radius: 2px; background: var(--ia-surface-2); color: var(--ia-navy-deep); }
+.ia-utopian-scholastic kbd { font: 13px var(--ia-font-display); padding: 0 6px; border: 1px solid var(--ia-border); border-radius: 3px; background: #fff; box-shadow: 0 2px 0 var(--ia-border); color: var(--ia-navy); }
+.ia-utopian-scholastic blockquote { margin: 0; padding: 12px 16px; border-left: 4px solid var(--ia-green); background: #eef7f1; color: #1d4d33; font-style: italic; }
+.ia-utopian-scholastic hr { width: 100%; height: 4px; border: 0; background: var(--ia-topics); }
+.ia-utopian-scholastic :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ia-navy); }
+
+/* buttons: clean cut-out tiles; the main action is a gold "go" tile with navy type */
+.ia-utopian-scholastic button { height: 38px; padding: 0 18px; border: 1.5px solid var(--ia-navy); border-radius: var(--ia-radius); background: #fff; color: var(--ia-navy); font: 15px var(--ia-font-display); letter-spacing: .03em; cursor: pointer; box-shadow: 2px 3px 0 rgb(29 63 140 / .18); transition: background-color .15s, box-shadow .15s, translate .1s; }
+.ia-utopian-scholastic button:hover { background: var(--ia-surface-2); box-shadow: 3px 4px 0 rgb(29 63 140 / .24); }
+.ia-utopian-scholastic button:active { translate: 1px 2px; box-shadow: 0 0 0 rgb(29 63 140 / .2); }
+.ia-utopian-scholastic button.ia-primary { border-color: var(--ia-navy); background: linear-gradient(180deg, #fad75e, #f4c430 55%, #e8b41c); color: var(--ia-navy-deep); font-weight: 400; }
+.ia-utopian-scholastic button.ia-primary:hover { background: linear-gradient(180deg, #fde07c, #f8cf4a 55%, #efbf2c); }
+.ia-utopian-scholastic button:disabled { cursor: default; translate: none; border-color: #d3d9e4; background: #f3f5f8; color: #8b95a5; box-shadow: none; }
+
+/* fields: white wells with a navy hairline */
+.ia-utopian-scholastic label { font: 15px var(--ia-font-display); color: var(--ia-navy); letter-spacing: .01em; }
+.ia-utopian-scholastic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 12px; border: 1px solid var(--ia-border); border-bottom-color: #9aa6bd; border-radius: var(--ia-radius); background-color: #fff; color: var(--ia-text); font: 16px var(--ia-font-body); box-shadow: inset 0 1px 2px rgb(20 45 102 / .08); }
+.ia-utopian-scholastic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #8e9bb5; }
+.ia-utopian-scholastic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-navy); box-shadow: 0 0 0 3px rgb(244 196 48 / .55); }
+.ia-utopian-scholastic ::placeholder { color: #7a8699; font-style: italic; }
+.ia-utopian-scholastic select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23ffffff'/%3E%3C/svg%3E"), linear-gradient(var(--ia-navy), var(--ia-navy)); background-repeat: no-repeat; background-size: 10px 6px, 30px 100%; background-position: right 10px center, right 0 top 0; }
+.ia-utopian-scholastic input[type=search] { padding-left: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%231d3f8c' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 11px center; }
+.ia-utopian-scholastic [aria-invalid=true] { border-color: var(--ia-red) !important; background-color: #fff5f5 !important; }
+.ia-utopian-scholastic .ia-error { color: var(--ia-red); font: 14px var(--ia-font-display); }
+.ia-utopian-scholastic .ia-error::before { content: "\25B2  "; font-size: 10px; }
+.ia-utopian-scholastic :is(input, select, textarea):disabled { background: #f3f5f8; color: #8b95a5; border-color: #dde2ea; box-shadow: none; }
+.ia-utopian-scholastic fieldset { padding: 12px 16px 14px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface-2); }
+.ia-utopian-scholastic legend { padding: 0 6px; font: 600 11px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-navy); }
+
+/* checkbox and radio: navy outlines, navy fills; the chosen radio carries a gold centre */
+.ia-utopian-scholastic :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid var(--ia-navy); background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-utopian-scholastic input[type=checkbox] { border-radius: 2px; }
+.ia-utopian-scholastic input[type=radio] { border-radius: 50%; }
+.ia-utopian-scholastic :is(input[type=checkbox], input[type=radio]):hover { background: var(--ia-gold-pale); }
+.ia-utopian-scholastic input[type=checkbox]:checked { background: var(--ia-navy); }
+.ia-utopian-scholastic input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-utopian-scholastic input[type=radio]:checked { background: var(--ia-navy); }
+.ia-utopian-scholastic input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-gold); }
+
+/* switch: a grey groove that turns green, a white cut-out knob */
+.ia-utopian-scholastic input[type=checkbox][role=switch] { width: 42px; height: 22px; border-radius: 11px; border-color: #8e9bb5; background: #dfe4ec; place-content: center start; padding: 0 2px; transition: background-color .2s; }
+.ia-utopian-scholastic input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 1px solid #8e9bb5; border-radius: 50%; rotate: 0deg; background: #fff; box-shadow: 1px 2px 3px rgb(20 45 102 / .3); transition: translate .2s; }
+.ia-utopian-scholastic input[type=checkbox][role=switch]:checked { border-color: #226b42; background: var(--ia-green); }
+.ia-utopian-scholastic input[type=checkbox][role=switch]:checked::before { translate: 20px 0; border-color: #226b42; }
+
+/* range: a navy rule with a gold marker, like a scale on a diagram */
+.ia-utopian-scholastic input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-utopian-scholastic input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ia-navy), var(--ia-navy)) no-repeat, #cfd6e3; }
+.ia-utopian-scholastic input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border: 2px solid var(--ia-navy); border-radius: 50%; background: var(--ia-gold); box-shadow: 1px 2px 3px rgb(20 45 102 / .3); }
+.ia-utopian-scholastic input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ia-navy); }
+.ia-utopian-scholastic input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid var(--ia-navy); border-radius: 50%; background: var(--ia-gold); }
+
+/* progress: a green fact bar in a navy outline */
+.ia-utopian-scholastic progress { appearance: none; height: 14px; border: 1px solid var(--ia-navy); border-radius: 2px; background: #eef1f6; overflow: hidden; }
+.ia-utopian-scholastic progress::-webkit-progress-bar { background: #eef1f6; }
+.ia-utopian-scholastic progress::-webkit-progress-value { background: var(--ia-green); }
+.ia-utopian-scholastic progress::-moz-progress-bar { background: var(--ia-green); }
+
+/* app bar: a navy masthead with a gold rule, the topic colours on the edge */
+.ia-utopian-scholastic .ia-appbar { height: 60px; padding: 0 12px 0 18px; border-radius: var(--ia-radius); background: var(--ia-masthead); border-bottom: 4px solid var(--ia-gold); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), var(--ia-shadow); color: #fff; }
+.ia-utopian-scholastic .ia-brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 600 18px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.ia-utopian-scholastic .ia-brand::before { content: ""; width: 22px; height: 22px; border: 2px solid #fff; background: conic-gradient(var(--ia-gold) 0 25%, var(--ia-green) 0 50%, var(--ia-red) 0 75%, #6f93d6 0); box-shadow: 2px 2px 0 rgb(0 0 0 / .25); }
+.ia-utopian-scholastic .ia-brand:hover { color: #fff; }
+.ia-utopian-scholastic .ia-appbar nav { margin-left: 12px; gap: 2px; }
+.ia-utopian-scholastic .ia-appbar nav a { padding: 6px 12px; color: #e6ecf8; font: 15px var(--ia-font-display); letter-spacing: .03em; text-decoration: none; border-radius: 2px; }
+.ia-utopian-scholastic .ia-appbar nav a:hover { color: #fff; background: rgb(255 255 255 / .12); }
+.ia-utopian-scholastic .ia-appbar nav a[aria-current] { color: var(--ia-navy-deep); background: var(--ia-gold); }
+.ia-utopian-scholastic .ia-appbar input[type=search] { border-color: #0f2350; }
+
+/* window: a cut-out page with a navy title band and a gold rule, square white controls */
+.ia-utopian-scholastic .ia-window { border: 1px solid #9aa6bd; border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-utopian-scholastic .ia-window__bar { min-height: 42px; padding: 0 8px 0 16px; background: var(--ia-masthead); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); border-bottom: 3px solid var(--ia-gold); }
+.ia-utopian-scholastic .ia-window__title { font: 600 13px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.ia-utopian-scholastic .ia-window__controls { gap: 4px; }
+.ia-utopian-scholastic .ia-window__controls button { width: 22px; height: 22px; padding: 0; border: 1px solid #fff; border-radius: 2px; background: transparent; box-shadow: none; display: grid; place-items: center; }
+.ia-utopian-scholastic .ia-window__controls button:hover { background: rgb(255 255 255 / .16); }
+.ia-utopian-scholastic .ia-window__controls button::before { content: ""; }
+.ia-utopian-scholastic .ia-window__controls button:nth-child(1)::before { width: 10px; height: 2px; margin-top: 8px; background: #fff; }
+.ia-utopian-scholastic .ia-window__controls button:nth-child(2)::before { width: 10px; height: 9px; border: 1.5px solid #fff; border-top-width: 3px; }
+.ia-utopian-scholastic .ia-window__controls button:nth-child(3) { border-color: var(--ia-gold); background: var(--ia-gold); }
+.ia-utopian-scholastic .ia-window__controls button:nth-child(3)::before { content: "\2715"; font: 700 11px/1 Arial, sans-serif; color: var(--ia-navy-deep); }
+.ia-utopian-scholastic .ia-window__body { padding: 18px; }
+.ia-utopian-scholastic .ia-window__status { padding: 6px 16px; border-top: 1px solid var(--ia-border); background: var(--ia-surface-2); color: var(--ia-text-muted); font: 12px var(--ia-font-display); letter-spacing: .03em; }
+
+/* card: a cut-out topic panel with a colour-coded band and a labelled-diagram callout line from its title */
+.ia-utopian-scholastic .ia-card { padding: 20px; border: 1px solid #ccd3e0; border-top: 6px solid var(--ia-gold); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-utopian-scholastic .ia-stack .ia-card:nth-child(2) { border-top-color: var(--ia-green); }
+.ia-utopian-scholastic .ia-card > h2 { display: flex; align-items: center; gap: 12px; }
+.ia-utopian-scholastic .ia-card > h2::after { content: ""; flex: 1 1 auto; min-width: 24px; height: 8px; background: radial-gradient(circle 4px at calc(100% - 4px) 50%, var(--ia-navy) 98%, transparent) no-repeat, linear-gradient(var(--ia-navy), var(--ia-navy)) no-repeat left 50% / calc(100% - 6px) 1px; opacity: .55; }
+
+/* tabs: book-chapter tabs, navy when open */
+.ia-utopian-scholastic [role=tablist] { gap: 4px; border-bottom: 2px solid var(--ia-navy); }
+.ia-utopian-scholastic [role=tab] { height: 32px; margin-bottom: -2px; padding: 0 16px; border: 1px solid var(--ia-border); border-bottom: 2px solid var(--ia-navy); border-radius: 3px 3px 0 0; background: var(--ia-surface-2); box-shadow: none; color: var(--ia-navy); font: 14px var(--ia-font-display); }
+.ia-utopian-scholastic [role=tab]:hover { background: var(--ia-gold-pale); box-shadow: none; }
+.ia-utopian-scholastic [role=tab][aria-selected=true] { border-color: var(--ia-navy); background: var(--ia-navy); color: #fff; }
+
+/* table: an index of facts with Copperplate heads and a navy rule */
+.ia-utopian-scholastic table { font-size: 15px; }
+.ia-utopian-scholastic th { padding: 8px 10px; border-bottom: 2px solid var(--ia-navy); background: var(--ia-surface-2); font: 600 11px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; color: var(--ia-navy); }
+.ia-utopian-scholastic td { padding: 7px 10px; border-bottom: 1px solid #e1e6ef; }
+.ia-utopian-scholastic tbody tr:hover td { background: var(--ia-gold-pale); }
+
+/* badges: small solid colour chips in the topic colours */
+.ia-utopian-scholastic .ia-badge { height: 20px; padding: 0 8px; border-radius: 2px; font: 12px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--ia-navy); }
+.ia-utopian-scholastic .ia-badge[data-tone=success] { background: var(--ia-green); }
+.ia-utopian-scholastic .ia-badge[data-tone=warning] { background: var(--ia-gold); color: var(--ia-navy-deep); }
+.ia-utopian-scholastic .ia-badge[data-tone=danger] { background: var(--ia-red); }
+
+/* alert: a "did you know" fact box with a gold bar and a navy info disc */
+.ia-utopian-scholastic .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-left: 5px solid var(--ia-gold); background: var(--ia-gold-pale); color: #3b2f00; box-shadow: 0 1px 2px rgb(20 45 102 / .12); }
+.ia-utopian-scholastic .ia-alert::before { content: "i"; flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--ia-navy); color: #fff; font: italic 700 13px/1 Georgia, serif; }
+.ia-utopian-scholastic .ia-alert[data-tone=danger] { border-left-color: var(--ia-red); background: #fdeeee; color: #6e1212; }
+.ia-utopian-scholastic .ia-alert[data-tone=danger]::before { content: "!"; background: var(--ia-red); font-style: normal; }
+
+/* menu: a cut-out index card */
+.ia-utopian-scholastic .ia-menu { padding: 4px; border: 1px solid #9aa6bd; border-top: 3px solid var(--ia-navy); border-radius: var(--ia-radius); background: #fff; box-shadow: var(--ia-shadow); font: 15px var(--ia-font-display); }
+.ia-utopian-scholastic .ia-menu [role=menuitem] { padding: 6px 12px; border-radius: 2px; color: var(--ia-text); }
+.ia-utopian-scholastic .ia-menu [role=menuitem]:hover { background: var(--ia-navy); color: #fff; }
+.ia-utopian-scholastic .ia-menu [role=menuitem]:hover kbd { color: var(--ia-navy); }
+.ia-utopian-scholastic .ia-menu [aria-disabled=true] { color: #8b95a5; }
+.ia-utopian-scholastic .ia-menu [aria-disabled=true]:hover { background: none; color: #8b95a5; }
+.ia-utopian-scholastic .ia-menu [role=separator] { height: 1px; margin: 4px 8px; background: var(--ia-border); }
+
+/* tooltip */
+.ia-utopian-scholastic [role=tooltip] { padding: 5px 10px; border-radius: 2px; background: var(--ia-navy); color: #fff; font: 13px var(--ia-font-display); box-shadow: 2px 3px 8px rgb(20 45 102 / .3); }
+
+/* disclosure: fact-file entries with a numbered-diagram style marker */
+.ia-utopian-scholastic details { border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: #fff; box-shadow: 0 1px 2px rgb(20 45 102 / .1); }
+.ia-utopian-scholastic details + details { margin-top: 8px; }
+.ia-utopian-scholastic summary { padding: 9px 14px; display: flex; align-items: center; gap: 10px; color: var(--ia-navy); font: 16px var(--ia-font-display); list-style: none; }
+.ia-utopian-scholastic summary::-webkit-details-marker { display: none; }
+.ia-utopian-scholastic summary::before { content: "+"; flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--ia-gold); color: var(--ia-navy-deep); font: 700 15px/1 Arial, sans-serif; }
+.ia-utopian-scholastic details[open] summary::before { content: "\2212"; background: var(--ia-navy); color: #fff; }
+.ia-utopian-scholastic summary:hover { background: var(--ia-surface-2); }
+.ia-utopian-scholastic details p { margin: 0; padding: 0 14px 12px 44px; color: var(--ia-text-muted); }
+
+/* hero: a white title page in studio light, the topic colours along its foot */
+.ia-utopian-scholastic .ia-hero { border: 1px solid #ccd3e0; border-radius: var(--ia-radius); box-shadow: var(--ia-shadow); padding-bottom: 52px; background: var(--ia-topics) left bottom / 100% 10px no-repeat, radial-gradient(70% 90% at 85% 20%, #ffffff 0%, #eef2f9 70%) , #fff; }
+.ia-utopian-scholastic .ia-hero h1 { font-size: clamp(30px, 4.6vw, 44px); color: var(--ia-navy); }
+.ia-utopian-scholastic .ia-hero p { color: var(--ia-text-muted); font-size: 18px; }
+
+/* pricing: topic-coded plans */
+.ia-utopian-scholastic .ia-pricing .ia-card:nth-child(1) { border-top-color: var(--ia-navy); }
+.ia-utopian-scholastic .ia-pricing .ia-card:nth-child(2) { border-top-color: var(--ia-gold); }
+.ia-utopian-scholastic .ia-pricing .ia-card:nth-child(3) { border-top-color: var(--ia-green); }
+.ia-utopian-scholastic .ia-price { font: 400 36px/1 var(--ia-font-display); color: var(--ia-navy); }
+.ia-utopian-scholastic .ia-price small { font: 14px var(--ia-font-body); color: var(--ia-text-muted); margin-left: 4px; }
+.ia-utopian-scholastic .ia-pricing ul { padding-left: 20px; color: var(--ia-text-muted); }
+.ia-utopian-scholastic .ia-pricing li::marker { color: var(--ia-red); }
+
+@media (max-width: 480px) {
+  .ia-utopian-scholastic .ia-appbar { gap: 8px; padding: 0 8px 0 12px; }
+  .ia-utopian-scholastic .ia-brand { font-size: 15px; letter-spacing: .08em; }
+  .ia-utopian-scholastic .ia-window__body, .ia-utopian-scholastic .ia-card { padding: 16px; }
+  .ia-utopian-scholastic [role=tablist] { flex-wrap: wrap; }
+  .ia-utopian-scholastic [role=tab] { padding: 0 12px; }
+}
