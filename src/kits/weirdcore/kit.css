@@ -1,0 +1,175 @@
+/* Weirdcore: an amateur early-2000s page that feels slightly wrong. Default system faces used oddly (Times for
+   headings in red with a white outline, Comic for labels, Arial for text), flat MS Paint fills, bevels in the wrong
+   colours, a carpet-beige wall with JPEG blocking, red arrows. One thing per screen sits off-kilter. Still usable. */
+.ia-weirdcore {
+  --ia-bg: #d6cfc4;
+  --ia-bg-image: radial-gradient(130% 100% at 50% 35%, transparent 50%, rgb(26 26 26 / .3)), repeating-linear-gradient(0deg, rgb(0 0 0 / .022) 0 8px, transparent 8px 24px), repeating-linear-gradient(90deg, rgb(255 255 255 / .03) 0 8px, transparent 8px 40px), linear-gradient(180deg, #ddd7cd 0%, #d6cfc4 60%, #a9a38c 60.15%, #b3ad96 72%, #9d977f 100%);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f1ede6;
+  --ia-text: #1a1a1a;
+  --ia-text-muted: #4d4a45;
+  --ia-heading: #ff0000;
+  --ia-border: #1a1a1a;
+  --ia-accent: #3a6b35;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #ff0000;
+  --ia-success: #3a6b35;
+  --ia-warning: #8a6d00;
+  --ia-danger: #cc0000;
+  --ia-pale: #bfd7ea;
+  --ia-link: #0000ee;
+  --ia-radius: 0px;
+  --ia-shadow: 4px 4px 0 #bfd7ea;
+  --ia-outline: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 3px 3px 0 #1a1a1a;
+  --ia-font-body: Arial, "Arimo", Helvetica, sans-serif;
+  --ia-font-display: "Times New Roman", "Tinos", Times, serif;
+  --ia-font-mono: "Courier New", Courier, ui-monospace, monospace;
+  --ia-font-label: "Comic Sans MS", "Comic Neue", cursive;
+  color: var(--ia-text);
+  font: 15px/1.45 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Times headings in red with a white outline and a hard black drop, like a WordArt edit */
+.ia-weirdcore :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 700; color: var(--ia-heading); letter-spacing: 0; }
+.ia-weirdcore :is(h1, h2) { text-shadow: var(--ia-outline); }
+.ia-weirdcore h1 { font-size: 40px; line-height: 1.05; }
+.ia-weirdcore h2 { font-size: 26px; line-height: 1.15; }
+.ia-weirdcore h3 { font-size: 19px; color: var(--ia-accent); text-decoration: underline 2px #ff0000; text-underline-offset: 4px; }
+.ia-weirdcore h3 .ia-badge { text-decoration: none; }
+.ia-weirdcore a { color: var(--ia-link); text-decoration: underline; }
+.ia-weirdcore a:visited { color: #551a8b; }
+.ia-weirdcore a:hover { color: #ff0000; }
+.ia-weirdcore small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-weirdcore code { font: 13.5px var(--ia-font-mono); color: #3a6b35; background: #ffff99; padding: 0 3px; }
+.ia-weirdcore kbd { font: 700 12px var(--ia-font-body); padding: 0 5px; border: 2px solid; border-color: #fff #1a1a1a #1a1a1a #fff; background: #d6cfc4; }
+.ia-weirdcore blockquote { margin: 0; padding: 6px 12px; border-left: 6px double #ff0000; font: italic 16px var(--ia-font-display); color: #1a1a1a; background: #f1ede6; }
+.ia-weirdcore hr { width: 100%; height: 0; border: 0; border-top: 3px dotted #ff0000; }
+.ia-weirdcore :focus-visible { outline: 3px dashed var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: flat white boxes with a black edge and a shadow in the wrong colour; the main action is moss green */
+.ia-weirdcore button { min-height: 34px; padding: 0 14px; border: 2px solid #1a1a1a; border-radius: 0; background: #fff; color: #1a1a1a; font: 700 14px var(--ia-font-body); cursor: pointer; box-shadow: 3px 3px 0 #bfd7ea; }
+.ia-weirdcore button:hover { background: #ffff99; }
+.ia-weirdcore button:active { translate: 2px 2px; box-shadow: 1px 1px 0 #bfd7ea; }
+.ia-weirdcore button.ia-primary { background: #3a6b35; color: #fff; box-shadow: 3px 3px 0 #ff0000; }
+.ia-weirdcore button.ia-primary:hover { background: #1a1a1a; }
+.ia-weirdcore button:disabled { cursor: default; color: #77736c; background: #e6e1d9; border-style: dashed; box-shadow: none; translate: none; }
+
+/* fields: white boxes with a bevel lit from the wrong side */
+.ia-weirdcore label { font: 700 13.5px var(--ia-font-label); color: #1a1a1a; }
+.ia-weirdcore :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea) { min-height: 34px; padding: 5px 9px; border: 2px solid; border-color: #bfd7ea #1a1a1a #1a1a1a #bfd7ea; border-radius: 0; background-color: #fff; color: #1a1a1a; font: 15px var(--ia-font-body); }
+.ia-weirdcore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: 3px dashed #ff0000; outline-offset: 1px; }
+.ia-weirdcore select:not([multiple]) { appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23ff0000'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; }
+.ia-weirdcore input[type=search] { padding-left: 30px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%231a1a1a' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 9px center; }
+.ia-weirdcore [aria-invalid=true] { border-color: #ff0000 !important; background-color: #fff2f2 !important; }
+.ia-weirdcore .ia-error { color: var(--ia-danger); font: 700 13px var(--ia-font-body); }
+.ia-weirdcore .ia-error::before { content: "\2192  "; }
+.ia-weirdcore :is(input, select, textarea):disabled { background: #e6e1d9; color: #77736c; border-style: dashed; }
+.ia-weirdcore fieldset { padding: 10px 14px 12px; border: 2px dotted #3a6b35; }
+.ia-weirdcore legend { padding: 0 6px; font: 700 14px var(--ia-font-label); color: #3a6b35; background: #fff; }
+
+/* checkbox, radio and switch: plain boxes; a checked box gets a red X, which is a little wrong */
+.ia-weirdcore :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 2px solid #1a1a1a; background: #fff; display: grid; place-content: center; cursor: pointer; }
+.ia-weirdcore input[type=radio] { border-radius: 50%; }
+.ia-weirdcore input[type=checkbox]:checked::before { content: "X"; font: 900 14px/1 var(--ia-font-body); color: #ff0000; }
+.ia-weirdcore input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3a6b35; }
+.ia-weirdcore input[type=checkbox][role=switch] { width: 44px; height: 22px; border-radius: 0; background: #bfd7ea; place-content: center start; padding: 0 2px; }
+.ia-weirdcore input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 14px; background: #1a1a1a; transition: translate .15s; }
+.ia-weirdcore input[type=checkbox][role=switch]:checked { background: #3a6b35; }
+.ia-weirdcore input[type=checkbox][role=switch]:checked::before { content: ""; translate: 20px 0; background: #fff; }
+
+/* range and progress */
+.ia-weirdcore input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-weirdcore input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #1a1a1a; }
+.ia-weirdcore input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 20px; margin-top: -8px; border: 2px solid #1a1a1a; background: #ff0000; }
+.ia-weirdcore input[type=range]::-moz-range-track { height: 4px; background: #1a1a1a; }
+.ia-weirdcore input[type=range]::-moz-range-thumb { width: 12px; height: 18px; border: 2px solid #1a1a1a; border-radius: 0; background: #ff0000; }
+.ia-weirdcore progress { appearance: none; height: 16px; border: 2px solid #1a1a1a; background: #fff; }
+.ia-weirdcore progress::-webkit-progress-bar { background: #fff; }
+.ia-weirdcore progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, #3a6b35 0 10px, #5c8f55 10px 12px); }
+.ia-weirdcore progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, #3a6b35 0 10px, #5c8f55 10px 12px); }
+
+/* app bar: a flat pale blue strip with default blue links */
+.ia-weirdcore .ia-appbar { min-height: 52px; padding: 6px 12px; border: 2px solid #1a1a1a; background: #bfd7ea; box-shadow: 5px 5px 0 #3a6b35; }
+.ia-weirdcore .ia-brand { display: flex; align-items: center; gap: 8px; color: #1a1a1a; font: italic 700 22px var(--ia-font-display); text-decoration: none; }
+.ia-weirdcore .ia-brand::before { content: ""; width: 14px; height: 14px; background: #ff0000; border: 2px solid #1a1a1a; }
+.ia-weirdcore .ia-brand:hover { color: #1a1a1a; }
+.ia-weirdcore .ia-appbar nav { margin-left: 18px; gap: 14px; }
+.ia-weirdcore .ia-appbar nav a { font-size: 15px; }
+.ia-weirdcore .ia-appbar nav a[aria-current] { color: #1a1a1a; font-weight: 700; text-decoration: none; }
+.ia-weirdcore .ia-appbar nav a[aria-current]::before { content: "\2192 "; color: #ff0000; }
+
+/* window: a plain dialog with a pale blue title bar and a thick moss edge on one side only */
+.ia-weirdcore .ia-window { border: 2px solid #1a1a1a; border-left: 8px solid #3a6b35; background: #fff; box-shadow: var(--ia-shadow); }
+.ia-weirdcore .ia-window__bar { min-height: 34px; padding: 2px 4px 2px 12px; background: #bfd7ea; border-bottom: 2px solid #1a1a1a; }
+.ia-weirdcore .ia-window__title { font: 700 17px var(--ia-font-display); color: #1a1a1a; text-shadow: none; }
+.ia-weirdcore .ia-window__controls { gap: 3px; }
+.ia-weirdcore .ia-window__controls button { width: 24px; min-height: 22px; height: 22px; padding: 0; border-width: 2px; box-shadow: none; display: grid; place-items: center; font: 700 12px/1 var(--ia-font-body); }
+.ia-weirdcore .ia-window__controls button:nth-child(1)::before { content: "_"; margin-top: -6px; }
+.ia-weirdcore .ia-window__controls button:nth-child(2)::before { content: "\25A1"; }
+.ia-weirdcore .ia-window__controls button:last-child { background: #ff0000; color: #fff; }
+.ia-weirdcore .ia-window__controls button:last-child::before { content: "X"; }
+.ia-weirdcore .ia-window__body { padding: 16px; }
+.ia-weirdcore .ia-window__status { padding: 5px 12px; border-top: 2px dotted #1a1a1a; background: #f1ede6; color: var(--ia-text-muted); font: 12.5px var(--ia-font-mono); }
+
+/* card: a white box; the first card's heading sits a little crooked, the one thing off on the screen */
+.ia-weirdcore .ia-card { padding: 18px; border: 2px solid #1a1a1a; background: #fff; box-shadow: var(--ia-shadow); }
+.ia-weirdcore .ia-stack > .ia-card:first-child > h2 { rotate: -3deg; transform-origin: left center; width: fit-content; }
+
+/* tabs: Times italic, the chosen one underlined with a red wave */
+.ia-weirdcore [role=tablist] { gap: 18px; border-bottom: 2px solid #1a1a1a; }
+.ia-weirdcore [role=tab] { min-height: 32px; padding: 0 2px; border: 0; background: none; box-shadow: none; font: italic 17px var(--ia-font-display); color: #4d4a45; }
+.ia-weirdcore [role=tab]:hover { background: none; color: #1a1a1a; }
+.ia-weirdcore [role=tab]:active { translate: none; }
+.ia-weirdcore [role=tab][aria-selected=true] { color: #1a1a1a; font-weight: 700; text-decoration: underline wavy #ff0000 2px; text-underline-offset: 6px; }
+
+/* table: Comic heads on pale blue, a yellow highlighter on the hovered row */
+.ia-weirdcore table { font-size: 14px; border: 2px solid #1a1a1a; background: #fff; }
+.ia-weirdcore th { padding: 6px 10px; font: 700 13px var(--ia-font-label); background: #bfd7ea; border-bottom: 2px solid #1a1a1a; }
+.ia-weirdcore td { padding: 6px 10px; border-bottom: 1px dotted #9b958c; }
+.ia-weirdcore tbody tr:nth-child(even) td { background: #f1ede6; }
+.ia-weirdcore tbody tr:hover td { background: #ffff66; }
+
+/* badges: flat saturated labels */
+.ia-weirdcore .ia-badge { height: 20px; padding: 0 7px; border: 2px solid #1a1a1a; font: 700 11.5px var(--ia-font-body); text-transform: uppercase; background: #bfd7ea; color: #1a1a1a; }
+.ia-weirdcore .ia-badge[data-tone=success] { background: #3a6b35; color: #fff; }
+.ia-weirdcore .ia-badge[data-tone=warning] { background: #ffff66; }
+.ia-weirdcore .ia-badge[data-tone=danger] { background: #cc0000; color: #fff; }
+
+/* alerts: a red arrow points at the message */
+.ia-weirdcore .ia-alert { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 2px dashed #3a6b35; background: #fff; font-weight: 700; }
+.ia-weirdcore .ia-alert::before { content: "\2192"; color: #ff0000; font: 900 22px/1 var(--ia-font-body); }
+.ia-weirdcore .ia-alert[data-tone=danger] { border-color: #ff0000; background: #fff2f2; color: #990000; }
+
+/* menu and tooltip */
+.ia-weirdcore .ia-menu { padding: 3px; border: 2px solid #1a1a1a; background: #fff; box-shadow: var(--ia-shadow); }
+.ia-weirdcore .ia-menu [role=menuitem] { padding: 6px 10px; }
+.ia-weirdcore .ia-menu [role=menuitem]:hover { background: #1a1a1a; color: #fff; }
+.ia-weirdcore .ia-menu [aria-disabled=true] { color: #8a857c; }
+.ia-weirdcore .ia-menu [aria-disabled=true]:hover { background: none; color: #8a857c; }
+.ia-weirdcore .ia-menu [role=separator] { margin: 3px 4px; border-top: 2px dotted #ff0000; }
+.ia-weirdcore .ia-menu kbd { border: 0; background: none; color: #4d4a45; font-weight: 400; }
+.ia-weirdcore [role=tooltip] { padding: 3px 7px; border: 1px solid #1a1a1a; background: #ffffe1; color: #1a1a1a; font-size: 12.5px; }
+
+/* disclosure */
+.ia-weirdcore details { border: 2px solid #1a1a1a; background: #fff; }
+.ia-weirdcore details + details { margin-top: 6px; }
+.ia-weirdcore summary { padding: 8px 12px; list-style: none; display: flex; align-items: center; gap: 8px; font: 700 15px var(--ia-font-display); }
+.ia-weirdcore summary::-webkit-details-marker { display: none; }
+.ia-weirdcore summary::before { content: "\25B6"; color: #ff0000; font-size: 11px; transition: rotate .15s; }
+.ia-weirdcore details[open] summary::before { rotate: 90deg; }
+.ia-weirdcore summary:hover { background: #ffff99; }
+.ia-weirdcore details p { margin: 0; padding: 0 12px 10px 32px; }
+
+/* hero and pricing */
+.ia-weirdcore .ia-hero { border: 2px solid #1a1a1a; background: #bfd7ea; box-shadow: 6px 6px 0 #3a6b35; }
+.ia-weirdcore .ia-hero h1 { rotate: -2.5deg; transform-origin: left center; }
+.ia-weirdcore .ia-pricing .ia-card { box-shadow: 4px 4px 0 #3a6b35; }
+.ia-weirdcore .ia-price { font-family: var(--ia-font-display); color: #1a1a1a; }
+
+@media (max-width: 480px) {
+  .ia-weirdcore h1 { font-size: 32px; }
+  .ia-weirdcore .ia-appbar { gap: 8px; }
+  .ia-weirdcore .ia-brand { font-size: 19px; }
+  .ia-weirdcore button { padding: 0 10px; }
+}

@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Arimo", "weights": "400;700" },
+    { "family": "Tinos", "weights": "400;700" },
+    { "family": "Comic Neue", "weights": "700" }
+  ],
+  "notes": [
+    "Use the default system faces as an amateur would around 2000, a little wrongly: Times New Roman (Tinos) bold for headings, Arial (Arimo) for text at 15px, Comic Sans (Comic Neue) bold for labels, legends and table heads.",
+    "Headings are red #ff0000 with a 1px white outline and a hard 3px black drop, like a WordArt edit. Body text stays plain #1a1a1a on white, so it reads at full contrast.",
+    "Fills are flat and saturated, never polished: white boxes with 2px #1a1a1a edges, carpet beige #d6cfc4 behind, pale blue #bfd7ea bars, moss #3a6b35 for the main action, yellow #ffff66 for highlights. No gradients on controls, no rounded corners, no blur.",
+    "Put the shadow in the wrong colour: hard offset shadows are pale blue or moss green, and field bevels are lit from the wrong side (#bfd7ea top left, #1a1a1a bottom right).",
+    "Point at things with red: arrows before alerts, errors and the current nav item, a red X in a checked box, a red wavy underline on the chosen tab, dotted red rules.",
+    "Let exactly one thing per screen sit off-kilter (a heading rotated about 2 degrees); everything else stays square and usable.",
+    "The wall is a flat beige room with faint 8px JPEG blocking and a darker floor band; leave out eyes, faces, doors and any imagery. The unease comes from type and colour alone."
+  ]
+}

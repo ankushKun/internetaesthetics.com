@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Michroma", "weights": "400" },
+    { "family": "Exo 2", "weights": "400;700" }
+  ],
+  "notes": [
+    "Set everything in a black void (#02030a) crossed by thin laser beams: 1px magenta #ff1e8c, cyan #00c8ff and violet diagonals at different angles, plus a faint flat 40px cyan grid at 5%. Never a perspective floor, never a sunset.",
+    "Content sits in black glass panels (#0a0b18 at 94%) framed by a 2px airbrushed chrome border (#f6f8fc to #b0b7c3 to #5e6575 to #dfe4ec), 6 to 10px corners, with a soft magenta glow around.",
+    "Headings are wide Microgramma-style capitals (Michroma) tracked .06em: white with a magenta and cyan glow for h1, cyan for h2. Body text is Exo 2 at 15px in #e8ecf6.",
+    "The main action is a solid magenta beam (#ff5aa8 to #d40f70) with black text and a pink glow; every other button is a cyan laser tube outline with glowing edges and uppercase tracked labels.",
+    "Light state with lasers: a 2px cyan underline with a glow for the current tab and nav item, a magenta bar for menu hover, a glowing magenta dot for the chosen radio.",
+    "Chrome spheres are the only objects: the slider thumb, the switch knob and the window controls (the close one magenta).",
+    "Colour jobs: magenta acts, cyan informs and focuses, violet #5b2c83 frames title bars and the switch track; badges are outlined neon tags."
+  ]
+}
