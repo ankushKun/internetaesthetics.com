@@ -1,11 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Win from "../../components/Win.astro";
-import { get } from "../../lib/data";
+import { allFamilies, ranked } from "../../lib/data";
 import { hasPreview, kits, previewSize } from "../../lib/kits";
 import { crumbs, graph, page } from "../../lib/seo";
 
-const list = [...kits.values()].filter(hasPreview).map((k) => ({ k, a: get(k.id), size: previewSize(k) }));
+const list = ranked.filter((a) => kits.has(a.id) && hasPreview(kits.get(a.id)!)).map((a) => ({ a, size: previewSize(kits.get(a.id)!) }));
+// grouped by family, families in their usual order, looks most popular first
+const groups = allFamilies.map((f) => ({ f, items: list.filter(({ a }) => a.family === f.id) })).filter((g) => g.items.length);
 const title = "UI kits: internet aesthetics as ready stylesheets";
 const description = `${list.length} internet aesthetics as UI kits: one stylesheet each with tokens, fonts and styled components, from ${list.slice(0, 3).map(({ a }) => a.name).join(", ")} on. Link one, or let an agent read it over the MCP server.`;
 const jsonld = graph(
@@ -20,14 +22,19 @@ const use = `<link rel="stylesheet" href="https://internetaesthetics.com/kits/{i
 <Base title={title} description={description} path="/kits/" nav="/kits/" jsonld={jsonld}>
   <div class="wrap">
     <div class="head"><h1>ui kits</h1><p class="lede">each look as one stylesheet. the class names are shared, so switching looks means switching one link.</p></div>
-    <div class="kgrid">
-      {list.map(({ a, size }) => (
-        <a class="winlink" href={`/aesthetics/${a.id}/#kit`}>
-          <Win sm title={`ia-${a.id}`}><img src={`/kits/${a.id}.jpg`} width={size.width} height={size.height} alt={`The ${a.name} UI kit`} loading="lazy" decoding="async" /></Win>
-          <span class="cap lc">{a.name}</span>
-        </a>
-      ))}
-    </div>
+    {groups.map(({ f, items }) => (
+      <section class="kfam" aria-labelledby={`f-${f.id}`}>
+        <h2 id={`f-${f.id}`}>{f.name.toLowerCase()} <span>{items.length}</span></h2>
+        <div class="kgrid">
+          {items.map(({ a, size }) => (
+            <a class="winlink" href={`/aesthetics/${a.id}/#kit`}>
+              <Win sm title={`ia-${a.id}`}><img src={`/kits/${a.id}.jpg`} width={size.width} height={size.height} alt={`The ${a.name} UI kit`} loading="lazy" decoding="async" /></Win>
+              <span class="cap lc">{a.name}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
     <div class="kuse">
       <Win term title="use one">
         <button slot="tools" class="copy" type="button" data-copy-from="kituse">copy</button>
@@ -39,6 +46,9 @@ const use = `<link rel="stylesheet" href="https://internetaesthetics.com/kits/{i
 </Base>
 
 <style is:global>
+.kfam+.kfam{margin-top:56px}
+.kfam h2{font-size:clamp(19px,1.7vw,22px);letter-spacing:-.025em;margin:0 0 18px}
+.kfam h2 span{font:500 13px var(--mono);color:var(--faint);letter-spacing:0;margin-left:4px}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:30px 22px}
 .kgrid img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;object-position:top}
 .kuse{display:grid;gap:12px;max-width:720px;margin-top:56px}
