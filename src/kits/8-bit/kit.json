@@ -1,0 +1,31 @@
+{
+  "fonts": [
+    { "family": "Press Start 2P", "weights": "400" },
+    { "family": "VT323", "weights": "400" }
+  ],
+  "copy": {
+    "brand": "Pixel Quest",
+    "nav": ["Play", "Scores", "Options"],
+    "cta": "Insert coin",
+    "h1": "Press start",
+    "lede": "A tiny world in sixteen colours, three hearts and one more continue.",
+    "primary": "New game",
+    "secondary": "Continue",
+    "window": "Name entry",
+    "label": "Enter your name",
+    "value": "Hero",
+    "check": "Sound effects on",
+    "badges": ["Lv 12", "HP 48", "x 03"],
+    "action": "Start",
+    "list": [["Potion", "Restores 20 HP"], ["Gold coin", "x 99 in your purse"], ["Old key", "Opens the north gate"]]
+  },
+  "notes": [
+    "Use one fixed 16 colour palette and nothing between its colours (here PICO-8's): night #1d2b53, black #000000, white #fff1e8, grey #c2c3c7, red #ff004d with shade #7e2553 and light #ff77a8, gold #ffec27 over orange #ffa300, green #00e436 over forest #008751, blue #29adff, brick #ab5236.",
+    "Draw every edge on a 4px pixel: frames are four 4px box-shadow offsets that leave the corner pixel out, never border-radius, never blur, never a soft gradient. A two-colour split with a hard stop is the only gradient.",
+    "Set UI text in an 8x8 bitmap face (Press Start 2P) at multiples of 4px: 8px for counters, 12px for labels and buttons, 16px to 40px for titles, uppercase. Longer lines go in a terminal face (VT323) at 22 to 24px.",
+    "Put content in black dialogue boxes with a white 4px notched frame and a black outer rim, the box title set into the top edge in gold.",
+    "Shade buttons like blocks: a 4px darker edge bottom right and a 4px lighter edge top left, swapped when pressed as the button drops 4px. The main action is red with white text and a 2px dark red text shadow.",
+    "Mark the current choice with a white pixel triangle cursor to its left (in menus it bobs 4px, .8s, steps(1)), and give list rows a 40px framed sprite tile; draw sprites on a grid, one colour per pixel, scaled by whole numbers.",
+    "Build the backdrop as a level: a starfield of single pixels on night blue, stepped green hills on the horizon, bricks below it, and let titles sit in the sky with banded gold lettering and a hard 4px shadow."
+  ]
+}

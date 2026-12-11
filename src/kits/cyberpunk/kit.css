@@ -1,0 +1,176 @@
+/* Cyberpunk, after the HUD and terminal interfaces of cyberpunk games, films and augmented-ui: near-black ground,
+   acid yellow as the one loud colour, cyan and magenta neon for data and alarms, corners cut with clip-path,
+   uppercase condensed type, monospace readouts, scanlines, chromatic glitch offsets and warning stripes. */
+.ia-cyberpunk {
+  --ia-bg: #07070c;
+  --ia-surface: #0f0f17;
+  --ia-surface-2: #16161f;
+  --ia-text: #e6f6ff;
+  --ia-text-muted: #7f8aa3;
+  --ia-yellow: #fcee0a;
+  --ia-cyan: #00f0ff;
+  --ia-magenta: #ff2a6d;
+  --ia-violet: #7a00ff;
+  --ia-line: #2a2a38;
+  --ia-grid: rgb(252 238 10 / .045);
+  --ia-cut: 14px;
+  --ia-cut-sm: 8px;
+  --ia-glitch: -2px 0 #ff2a6d, 2px 0 #00f0ff;
+  --ia-glow-cyan: 0 0 12px rgb(0 240 255 / .45);
+  --ia-glow-magenta: 0 0 14px rgb(255 42 109 / .55);
+  --ia-stripes: repeating-linear-gradient(-45deg, #fcee0a 0 8px, #07070c 8px 16px);
+  --ia-scanlines: repeating-linear-gradient(180deg, rgb(255 255 255 / .03) 0 1px, transparent 1px 3px);
+  --ia-font-display: "Rajdhani", "Arial Narrow", sans-serif;
+  --ia-font-mono: "Share Tech Mono", "Consolas", ui-monospace, monospace;
+  --ia-font-body: "Rajdhani", "Arial Narrow", sans-serif;
+  position: relative;
+  color: var(--ia-text);
+  font: 600 16px/1.4 var(--ia-font-body);
+  background-color: var(--ia-bg);
+  background-image:
+    radial-gradient(60% 50% at 88% 18%, rgb(255 42 109 / .16), transparent 70%),
+    radial-gradient(50% 60% at 6% 100%, rgb(0 240 255 / .1), transparent 70%),
+    linear-gradient(var(--ia-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ia-grid) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  overflow-x: clip;
+}
+.ia-cyberpunk::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ia-scanlines); z-index: 5; }
+
+/* the cut corner shapes every surface shares */
+.ia-cyberpunk .ia-btn,
+.ia-cyberpunk .ia-btn::before { clip-path: polygon(0 0, calc(100% - var(--ia-cut-sm)) 0, 100% var(--ia-cut-sm), 100% 100%, var(--ia-cut-sm) 100%, 0 calc(100% - var(--ia-cut-sm))); }
+
+/* buttons: acid yellow slab with cut corners; the secondary is a 1px yellow outline drawn as a layer */
+.ia-cyberpunk .ia-btn {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 42px; padding: 0 24px;
+  border: 0; cursor: pointer; font: 600 15px/1 var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ia-yellow); background: var(--ia-yellow); transition: filter .12s ease, transform .12s ease;
+}
+.ia-cyberpunk .ia-btn::before { content: ""; position: absolute; inset: 1px; background: var(--ia-bg); z-index: -1; }
+.ia-cyberpunk .ia-btn--primary { color: #07070c; }
+.ia-cyberpunk .ia-btn--primary::before { display: none; }
+.ia-cyberpunk .ia-btn--primary::after { content: ""; width: 7px; height: 7px; background: #07070c; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.ia-cyberpunk .ia-btn:hover { filter: drop-shadow(0 0 8px rgb(252 238 10 / .55)); }
+.ia-cyberpunk .ia-btn:hover { text-shadow: none; }
+.ia-cyberpunk .ia-btn:active { transform: translate(1px, 1px); filter: brightness(.9); }
+.ia-cyberpunk .ia-btn:focus-visible { outline: 1px solid var(--ia-cyan); outline-offset: 4px; }
+
+/* the nav: a dark HUD strip with a yellow rule, indexed mono links */
+.ia-cyberpunk .ia-nav {
+  position: relative; display: flex; align-items: center; gap: 4px; height: 50px; padding: 0 6px 0 18px; counter-reset: nav;
+  background: linear-gradient(180deg, var(--ia-surface-2), var(--ia-surface));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  box-shadow: inset 0 -2px 0 var(--ia-yellow);
+}
+.ia-cyberpunk .ia-brand { display: flex; align-items: center; gap: 12px; margin-right: auto; font: 600 22px/1 var(--ia-font-display); letter-spacing: .08em; color: var(--ia-text); text-shadow: var(--ia-glitch); }
+.ia-cyberpunk .ia-brand::before { content: ""; width: 22px; height: 22px; background: var(--ia-yellow); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); box-shadow: none; }
+.ia-cyberpunk .ia-nav a {
+  counter-increment: nav; position: relative; padding: 8px 14px; font: 400 13px/1 var(--ia-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ia-text-muted); text-decoration: none;
+}
+.ia-cyberpunk .ia-nav a::before { content: "0" counter(nav) " "; color: var(--ia-magenta); }
+.ia-cyberpunk .ia-nav a:first-of-type { color: var(--ia-yellow); }
+.ia-cyberpunk .ia-nav a:first-of-type::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -3px; height: 2px; background: var(--ia-yellow); box-shadow: 0 0 8px var(--ia-yellow); }
+.ia-cyberpunk .ia-nav a:hover { color: var(--ia-cyan); }
+.ia-cyberpunk .ia-nav .ia-btn { height: 36px; margin-left: 12px; padding: 0 18px; font-size: 13px; }
+
+/* hero: glitched uppercase headline, a mono status readout above, a vertical neon sign on the right */
+.ia-cyberpunk .ia-hero { position: relative; padding: 6px 0 0; }
+.ia-cyberpunk .ia-hero::before {
+  content: "// SYS.NODE_07 :: LINK STABLE :: 23:47:09"; display: block; margin-bottom: 12px; font: 400 12px/1 var(--ia-font-mono); letter-spacing: .14em; color: var(--ia-cyan); text-shadow: var(--ia-glow-cyan);
+}
+.ia-cyberpunk .ia-hero::after {
+  content: "ネオン市場"; position: absolute; right: 3%; top: -4px; writing-mode: vertical-rl; padding: 14px 9px; font: 700 30px/1 "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; letter-spacing: .12em;
+  color: #ffd1df; border: 2px solid var(--ia-magenta); background: rgb(255 42 109 / .08); text-shadow: 0 0 6px var(--ia-magenta), 0 0 18px var(--ia-magenta); box-shadow: var(--ia-glow-magenta), inset 0 0 14px rgb(255 42 109 / .35);
+}
+.ia-cyberpunk .ia-hero h1 {
+  margin: 0; max-width: 24ch; font: 600 70px/.9 var(--ia-font-display); letter-spacing: .01em; text-transform: uppercase; color: var(--ia-text); text-shadow: var(--ia-glitch);
+}
+.ia-cyberpunk .ia-hero p { max-width: 56ch; margin: 12px 0 0; padding-left: 12px; border-left: 2px solid var(--ia-magenta); font: 600 18px/1.4 var(--ia-font-body); color: var(--ia-text-muted); }
+
+/* a HUD readout beside the actions: mono labels over a segmented signal meter */
+.ia-cyberpunk .ia-hero .ia-row { position: relative; }
+.ia-cyberpunk .ia-hero .ia-row::after {
+  content: "SIGNAL // 87%\A HEAT   // LOW"; white-space: pre; position: absolute; right: 17%; bottom: -2px; width: 190px; padding: 8px 12px 20px; border-left: 2px solid var(--ia-cyan);
+  font: 400 12px/1.5 var(--ia-font-mono); letter-spacing: .12em; color: var(--ia-cyan); background:
+    repeating-linear-gradient(90deg, var(--ia-cyan) 0 12px, transparent 12px 16px) 12px calc(100% - 8px) / 140px 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--ia-line) 0 12px, transparent 12px 16px) 12px calc(100% - 8px) / 166px 6px no-repeat,
+    linear-gradient(90deg, rgb(0 240 255 / .08), transparent);
+}
+
+/* the window: a terminal panel with cut corners, a yellow title strip and warning stripes */
+.ia-cyberpunk .ia-window {
+  position: relative; background: var(--ia-cyan); padding: 1px;
+  clip-path: polygon(0 0, calc(100% - var(--ia-cut)) 0, 100% var(--ia-cut), 100% 100%, var(--ia-cut) 100%, 0 calc(100% - var(--ia-cut)));
+  filter: drop-shadow(0 0 10px rgb(0 240 255 / .25));
+}
+.ia-cyberpunk .ia-window__bar {
+  display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 12px; background: var(--ia-yellow); color: #07070c;
+  clip-path: polygon(0 0, calc(100% - var(--ia-cut)) 0, 100% var(--ia-cut), 100% 100%, 0 100%);
+}
+.ia-cyberpunk .ia-window__title { margin-right: auto; font: 400 13px/1 var(--ia-font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.ia-cyberpunk .ia-window__title::before { content: "> "; }
+.ia-cyberpunk .ia-window__controls { display: flex; gap: 5px; margin-right: 10px; }
+.ia-cyberpunk .ia-window__controls i { width: 10px; height: 10px; border: 1.5px solid #07070c; }
+.ia-cyberpunk .ia-window__controls i:last-child { background: #07070c; }
+.ia-cyberpunk .ia-window__body {
+  display: grid; gap: 11px; padding: 12px 18px 18px; background: var(--ia-scanlines), linear-gradient(180deg, #0c1016, #08090e);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--ia-cut) 100%, 0 calc(100% - var(--ia-cut)));
+}
+.ia-cyberpunk .ia-window__body::after { content: ""; height: 6px; margin: 0 -18px -18px; background: var(--ia-stripes); opacity: .9; order: 99; }
+.ia-cyberpunk .ia-window__body > .ia-btn { justify-self: start; }
+
+/* fields: a mono readout on a dark well, label as a tiny uppercase tag */
+.ia-cyberpunk .ia-field { display: grid; gap: 6px; }
+.ia-cyberpunk .ia-field > span { font: 400 11px/1 var(--ia-font-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ia-cyan); }
+.ia-cyberpunk .ia-input {
+  width: 100%; height: 36px; padding: 0 12px; border: 0; border-bottom: 2px solid var(--ia-cyan); outline: 0; border-radius: 0;
+  font: 400 16px/1 var(--ia-font-mono); color: var(--ia-yellow); background: rgb(0 240 255 / .06); caret-color: var(--ia-yellow);
+}
+.ia-cyberpunk .ia-input:focus { background: rgb(0 240 255 / .12); box-shadow: 0 6px 12px -6px rgb(0 240 255 / .6); }
+.ia-cyberpunk .ia-check { display: flex; align-items: center; gap: 10px; font: 600 15px/1 var(--ia-font-body); letter-spacing: .04em; color: var(--ia-text); }
+.ia-cyberpunk .ia-check input {
+  appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--ia-cyan); background: transparent; display: grid; place-items: center; cursor: pointer;
+}
+.ia-cyberpunk .ia-check input:checked::before { content: ""; width: 8px; height: 8px; background: var(--ia-cyan); box-shadow: var(--ia-glow-cyan); }
+
+/* badges: slanted tags, each colour with one meaning (yellow status, magenta alarm, cyan data) */
+.ia-cyberpunk .ia-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ia-cyberpunk .ia-badge {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 12px; font: 400 11px/1 var(--ia-font-mono); letter-spacing: .14em; text-transform: uppercase;
+  color: #07070c; background: var(--ia-cyan); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.ia-cyberpunk .ia-badge:nth-child(2) { background: var(--ia-yellow); }
+.ia-cyberpunk .ia-badge:nth-child(3) { color: #fff; background: var(--ia-magenta); }
+.ia-cyberpunk .ia-badge:nth-child(3)::before { content: ""; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #fff; }
+
+/* panel and list: a data feed with indexed rows and status tags */
+.ia-cyberpunk .ia-panel {
+  position: relative; padding: 38px 0 4px; background: linear-gradient(180deg, var(--ia-surface-2), var(--ia-surface)); counter-reset: row;
+  clip-path: polygon(var(--ia-cut) 0, 100% 0, 100% calc(100% - var(--ia-cut)), calc(100% - var(--ia-cut)) 100%, 0 100%, 0 var(--ia-cut));
+  box-shadow: inset 0 0 0 1px var(--ia-line);
+}
+.ia-cyberpunk .ia-panel::before {
+  content: "// FEED.CONTRACTS"; position: absolute; left: 18px; top: 14px; font: 400 12px/1 var(--ia-font-mono); letter-spacing: .14em; color: var(--ia-yellow);
+}
+.ia-cyberpunk .ia-panel::after { content: ""; position: absolute; right: 18px; top: 14px; width: 64px; height: 10px; background: var(--ia-stripes); }
+.ia-cyberpunk .ia-list { list-style: none; margin: 0; padding: 0; }
+.ia-cyberpunk .ia-list li {
+  counter-increment: row; position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; padding: 9px 84px 9px 18px; border-top: 1px solid var(--ia-line);
+}
+.ia-cyberpunk .ia-list li::before { content: "0" counter(row); grid-row: span 2; align-self: center; font: 400 20px/1 var(--ia-font-mono); color: var(--ia-magenta); text-shadow: var(--ia-glow-magenta); }
+.ia-cyberpunk .ia-list li::after { content: "[ OPEN ]"; position: absolute; right: 18px; top: 50%; translate: 0 -50%; font: 400 11px/1 var(--ia-font-mono); letter-spacing: .1em; color: var(--ia-cyan); }
+.ia-cyberpunk .ia-list li:first-child { background: linear-gradient(90deg, rgb(252 238 10 / .1), transparent 70%); box-shadow: inset 2px 0 0 var(--ia-yellow); }
+.ia-cyberpunk .ia-list li:first-child::after { content: "[ HOT ]"; color: var(--ia-yellow); }
+.ia-cyberpunk .ia-list b { font: 600 18px/1.15 var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--ia-text); }
+.ia-cyberpunk .ia-list span { font: 400 13px/1.3 var(--ia-font-mono); color: var(--ia-text-muted); }
+
+@media (max-width: 760px) {
+  .ia-cyberpunk .ia-nav a { display: none; }
+  .ia-cyberpunk .ia-hero::after, .ia-cyberpunk .ia-hero .ia-row::after { display: none; }
+  .ia-cyberpunk .ia-hero h1 { font-size: 46px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ia-cyberpunk .ia-btn--primary:hover { animation: ia-cyberpunk-glitch .24s steps(2) 1; }
+  @keyframes ia-cyberpunk-glitch { 0% { transform: translate(2px, 0); } 50% { transform: translate(-2px, 1px); } 100% { transform: none; } }
+}

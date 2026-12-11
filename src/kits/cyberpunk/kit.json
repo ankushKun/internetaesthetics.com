@@ -1,0 +1,58 @@
+{
+  "fonts": [
+    {
+      "family": "Rajdhani",
+      "weights": "600"
+    },
+    {
+      "family": "Share Tech Mono",
+      "weights": "400"
+    }
+  ],
+  "copy": {
+    "brand": "SPLICE//NET",
+    "nav": [
+      "Contracts",
+      "Implants",
+      "Comms"
+    ],
+    "cta": "Jack in",
+    "h1": "Run the city after dark",
+    "lede": "Contracts, chrome and contraband for freelancers who live between the neon and the noise.",
+    "primary": "Browse contracts",
+    "secondary": "Read the briefing",
+    "window": "Uplink // node 07",
+    "label": "Handle",
+    "value": "ghost_relay",
+    "check": "Encrypt my comms",
+    "badges": [
+      "Encrypted",
+      "Tier 3",
+      "Live"
+    ],
+    "action": "Connect",
+    "list": [
+      [
+        "Optic implant MK.II",
+        "2,400 cr, in stock"
+      ],
+      [
+        "Data heist, sector 9",
+        "Payout 18,000 cr"
+      ],
+      [
+        "Clinic on 4th street",
+        "Open all night, no questions"
+      ]
+    ]
+  },
+  "notes": [
+    "Ground is near-black #07070c with a 40px grid of acid yellow at 4.5% opacity and 1px scanlines every 3px; one magenta haze (#ff2a6d at 16%) sits behind the hero.",
+    "Acid yellow #fcee0a is the one loud colour: the primary button, title strips and the active nav rule. Cyan #00f0ff carries data and inputs; magenta #ff2a6d marks indexes, alarms and live states.",
+    "Cut corners, never rounded: clip-path removes an 8px corner on buttons and 14px on panels, top right and bottom left. Border radius stays 0 everywhere.",
+    "Headlines are Rajdhani 600 in uppercase at 70px with line-height .9 and a chromatic offset: text-shadow -2px 0 #ff2a6d, 2px 0 #00f0ff.",
+    "Every label, readout and nav link is Share Tech Mono in uppercase, 11 to 13px, tracked .1em to .18em, often prefixed with // or an index like 01.",
+    "Add one piece of signage and one hazard: a vertical katakana sign in a magenta neon frame, and yellow and black warning stripes at 45 degrees on a panel edge.",
+    "Glow only on neon things (signs, active rules, the checkbox), 8 to 14px blur in the element's own colour. Glitch motion runs once on hover and only when reduced motion is off."
+  ]
+}

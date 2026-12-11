@@ -1,0 +1,190 @@
+/* Synthwave, after the 2010s retrowave revival of 1980s sleeve art and arcade screens: a dusk sky over a glowing
+   magenta perspective grid, a striped sun on the horizon, chrome caps, neon brush script, neon tube borders on
+   dark glass, and CRT scanlines. Everything that lights up glows in two layers; nothing has a soft grey shadow. */
+.ia-synthwave {
+  --ia-bg: #0d0221;
+  --ia-sky: linear-gradient(180deg, #0d0221 0%, #1a0638 28%, #2b0f54 52%, #6a1268 74%, #ff2e97 100%);
+  --ia-sun: linear-gradient(180deg, #ffe66d 0%, #ffb347 26%, #ff9e00 40%, #ff2e97 70%, #ab20fd 100%);
+  --ia-chrome: linear-gradient(180deg, #e8f7ff 0%, #8fd3ff 34%, #ffffff 49%, #2b0f54 50%, #5b1a8c 60%, #ff2e97 82%, #ffd1ec 100%);
+  --ia-scanlines: repeating-linear-gradient(180deg, transparent 0 2px, rgb(0 0 0 / .28) 2px 3px);
+  --ia-glass: #0d0221cc;
+  --ia-surface: #120430;
+  --ia-text: #f3e9ff;
+  --ia-text-muted: #b89ad8;
+  --ia-magenta: #ff2e97;
+  --ia-cyan: #00e5ff;
+  --ia-orange: #ff9e00;
+  --ia-violet: #ab20fd;
+  --ia-night: #2b0f54;
+  --ia-glow-cyan: 0 0 6px #00e5ff, 0 0 18px rgb(0 229 255 / .55);
+  --ia-glow-magenta: 0 0 6px #ff2e97, 0 0 18px rgb(255 46 151 / .55);
+  --ia-radius: 2px;
+  --ia-font-display: "Orbitron", "Eurostile", "Microgramma", sans-serif;
+  --ia-font-body: "Exo 2", "Eurostile", system-ui, sans-serif;
+  --ia-font-script: "Mr Dafoe", "Brush Script MT", cursive;
+  position: relative; isolation: isolate; overflow-x: clip;
+  color: var(--ia-text);
+  font: 15px/1.45 var(--ia-font-body);
+  background: var(--ia-sky) 0 0 / 100% 330px no-repeat, var(--ia-bg);
+}
+
+/* the floor: a magenta grid running to the horizon, each line a bright core with a wider glow */
+.ia-synthwave::before {
+  content: ""; position: absolute; z-index: -2; left: -100%; right: -100%; top: 330px; height: 1400px;
+  background:
+    linear-gradient(90deg, #ff2e97 0 2px, transparent 2px) 50% 0 / 70px 70px,
+    linear-gradient(180deg, #ff2e97 0 2px, transparent 2px) 0 0 / 70px 70px,
+    linear-gradient(90deg, rgb(255 46 151 / .35) 0 8px, transparent 8px) calc(50% - 3px) 0 / 70px 70px,
+    linear-gradient(180deg, rgb(255 46 151 / .35) 0 8px, transparent 8px) 0 -3px / 70px 70px,
+    #0d0221;
+  transform: perspective(260px) rotateX(62deg); transform-origin: 50% 0;
+}
+/* the horizon: wireframe mountains and the hot line where the sky meets the grid */
+.ia-synthwave::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 268px; height: 66px; pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0 60px, #ffd1ec 60px 62px, rgb(255 46 151 / .6) 62px 64px, transparent 64px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cg stroke='%2300e5ff' stroke-width='1.2' fill='%231a0638'%3E%3Cpath d='M0 60 40 50 80 56 130 46 180 58 220 52 270 60Z'/%3E%3Cpath d='M300 60 352 30 392 46 446 6 500 40 540 22 600 60Z'/%3E%3C/g%3E%3Cg stroke='%2300e5ff' stroke-width='.6' fill='none' opacity='.7'%3E%3Cpath d='M446 6 426 60M446 6 474 60M352 30 344 60M540 22 552 60M392 46 400 60'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 62px no-repeat;
+  filter: drop-shadow(0 0 4px rgb(0 229 255 / .5));
+}
+
+/* buttons: forward-leaning, neon; the main one is a magenta to violet fill */
+.ia-synthwave .ia-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 20px;
+  border: 2px solid var(--ia-cyan); border-radius: var(--ia-radius); cursor: pointer; transform: skewX(-12deg);
+  font: 700 12px var(--ia-font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-cyan);
+  background: rgb(0 229 255 / .06); box-shadow: var(--ia-glow-cyan), inset 0 0 10px rgb(0 229 255 / .3);
+  text-shadow: 0 0 8px rgb(0 229 255 / .8); transition: filter .15s, transform .1s;
+}
+.ia-synthwave .ia-btn--primary {
+  color: #fff; border-color: #ffd1ec; text-shadow: 0 1px 0 rgb(80 0 60 / .6);
+  background: linear-gradient(180deg, #ff6fbd 0%, #ff2e97 45%, #ab20fd 100%);
+  box-shadow: var(--ia-glow-magenta), inset 0 1px 0 rgb(255 255 255 / .5);
+}
+.ia-synthwave .ia-btn:hover { filter: brightness(1.15) saturate(1.1); }
+.ia-synthwave .ia-btn:active { transform: skewX(-12deg) translateY(1px); filter: brightness(.9); }
+.ia-synthwave .ia-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* the nav: a dark strip with a magenta to cyan tube along its foot, the brand in neon script */
+.ia-synthwave .ia-nav {
+  display: flex; align-items: center; gap: 6px; height: 50px; padding: 0 4px 0 2px;
+  border-bottom: 2px solid transparent;
+  background: linear-gradient(var(--ia-bg), var(--ia-bg)) padding-box, linear-gradient(90deg, var(--ia-magenta), var(--ia-violet) 50%, var(--ia-cyan)) border-box;
+  box-shadow: 0 6px 16px -6px rgb(255 46 151 / .55), 0 2px 18px -4px rgb(0 229 255 / .35);
+}
+.ia-synthwave .ia-brand {
+  margin-right: auto; padding: 0 10px 6px 4px; font: 400 38px/1 var(--ia-font-script); color: #ffe2f2; transform: rotate(-5deg);
+  text-shadow: 0 0 2px #fff, 0 0 8px var(--ia-magenta), 0 0 20px var(--ia-magenta), 0 0 40px rgb(255 46 151 / .6); white-space: nowrap;
+}
+.ia-synthwave .ia-nav a {
+  position: relative; padding: 8px 14px; font: 500 12px var(--ia-font-display); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--ia-text-muted);
+}
+.ia-synthwave .ia-nav a:first-of-type { color: #fff; text-shadow: var(--ia-glow-cyan); }
+.ia-synthwave .ia-nav a:first-of-type::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; background: var(--ia-cyan); box-shadow: var(--ia-glow-cyan); }
+.ia-synthwave .ia-nav a:hover { color: #fff; }
+.ia-synthwave .ia-nav .ia-btn { margin-left: 10px; height: 32px; }
+
+/* the hero: chrome caps on the dusk sky, a striped sun sinking into the horizon on the right */
+.ia-synthwave .ia-hero { position: relative; padding: 6px 0 0; min-height: 206px; }
+.ia-synthwave .ia-hero h1 {
+  position: relative; display: inline-block; margin: 0; padding-right: 8px; transform: skewX(-10deg);
+  font: 900 70px/1 var(--ia-font-display); letter-spacing: .04em; white-space: nowrap;
+  background: var(--ia-chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / .7);
+  filter: drop-shadow(0 3px 0 #1a0638) drop-shadow(0 0 10px rgb(255 46 151 / .65));
+}
+.ia-synthwave .ia-hero p { max-width: 640px; margin: 16px 0 0; font-size: 17px; color: #e7d6ff; text-shadow: 0 1px 2px #0d0221; }
+.ia-synthwave .ia-hero::before {
+  content: ""; position: absolute; z-index: -1; right: 30px; top: -40px; width: 420px; height: 300px; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 46 151 / .55), rgb(171 32 253 / .25) 55%, transparent);
+}
+.ia-synthwave .ia-hero::after {
+  content: ""; position: absolute; z-index: -1; right: 96px; top: 4px; width: 288px; height: 226px; border-radius: 144px 144px 0 0; pointer-events: none;
+  background: var(--ia-sun);
+  -webkit-mask: linear-gradient(#000 0 52%, transparent 52% 56%, #000 56% 65%, transparent 65% 70%, #000 70% 77%, transparent 77% 84%, #000 84% 89%, transparent 89% 96%, #000 96%);
+  mask: linear-gradient(#000 0 52%, transparent 52% 56%, #000 56% 65%, transparent 65% 70%, #000 70% 77%, transparent 77% 84%, #000 84% 89%, transparent 89% 96%, #000 96%);
+}
+
+/* windows: dark glass behind a cyan tube, a magenta to cyan title strip, scanlines across the body */
+.ia-synthwave .ia-window, .ia-synthwave .ia-panel {
+  position: relative; border: 2px solid var(--ia-cyan); border-radius: var(--ia-radius);
+  background: var(--ia-scanlines), var(--ia-glass); box-shadow: var(--ia-glow-cyan), inset 0 0 22px rgb(0 229 255 / .18);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.ia-synthwave .ia-window__bar {
+  display: flex; align-items: center; height: 28px; padding: 0 8px 0 12px;
+  background: linear-gradient(90deg, var(--ia-magenta), var(--ia-violet) 55%, #3a1aa8);
+  border-bottom: 2px solid var(--ia-cyan);
+}
+.ia-synthwave .ia-window__title { margin-right: auto; font: 900 11px var(--ia-font-display); letter-spacing: .24em; text-transform: uppercase; color: #fff; text-shadow: 0 0 6px rgb(255 255 255 / .6); }
+.ia-synthwave .ia-window__title::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 6px #ff3b3b; vertical-align: 1px; }
+.ia-synthwave .ia-window__controls { display: flex; gap: 6px; }
+.ia-synthwave .ia-window__controls i { width: 12px; height: 12px; border: 1.5px solid #fff; transform: skewX(-12deg); box-shadow: 0 0 5px rgb(255 255 255 / .7); }
+.ia-synthwave .ia-window__controls i:last-child { background: #fff; }
+.ia-synthwave .ia-window__body { display: grid; gap: 11px; justify-items: start; padding: 14px 18px 16px; }
+.ia-synthwave .ia-window__body > .ia-field { justify-self: stretch; }
+
+.ia-synthwave .ia-field { display: grid; gap: 6px; }
+.ia-synthwave .ia-field > span { font: 500 10px var(--ia-font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-synthwave .ia-input {
+  height: 34px; padding: 0 12px; border: 0; border-bottom: 2px solid var(--ia-magenta); border-radius: 0; outline: none;
+  font: 900 20px var(--ia-font-display); letter-spacing: .3em; color: var(--ia-cyan); text-shadow: var(--ia-glow-cyan);
+  background: linear-gradient(180deg, rgb(255 46 151 / 0), rgb(255 46 151 / .14)), #0d0221; box-shadow: 0 6px 12px -6px rgb(255 46 151 / .7);
+}
+.ia-synthwave .ia-input:focus { border-bottom-color: var(--ia-cyan); box-shadow: 0 6px 12px -6px rgb(0 229 255 / .8); }
+.ia-synthwave .ia-check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ia-text); }
+.ia-synthwave .ia-check input {
+  appearance: none; -webkit-appearance: none; margin: 0; width: 16px; height: 16px; border: 2px solid var(--ia-magenta); border-radius: 0;
+  background: #0d0221; box-shadow: var(--ia-glow-magenta); transform: skewX(-12deg);
+}
+.ia-synthwave .ia-check input:checked {
+  background: var(--ia-magenta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 5 9 10 3' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+.ia-synthwave .ia-badge {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border: 1.5px solid var(--ia-orange); transform: skewX(-12deg);
+  font: 700 10px var(--ia-font-display); letter-spacing: .2em; text-transform: uppercase; color: #ffd08a;
+  box-shadow: 0 0 6px rgb(255 158 0 / .8), inset 0 0 6px rgb(255 158 0 / .3); text-shadow: 0 0 6px rgb(255 158 0 / .8);
+}
+.ia-synthwave .ia-badge:nth-child(2) { border-color: var(--ia-cyan); color: #b8f7ff; box-shadow: var(--ia-glow-cyan); text-shadow: 0 0 6px var(--ia-cyan); }
+.ia-synthwave .ia-badge:nth-child(3) { border-color: var(--ia-magenta); color: #ffc2e2; box-shadow: var(--ia-glow-magenta); text-shadow: 0 0 6px var(--ia-magenta); }
+
+/* the panel: a tracklist on a magenta tube, each track with a flat prop icon */
+.ia-synthwave .ia-panel { padding: 8px; border-color: var(--ia-magenta); box-shadow: var(--ia-glow-magenta), inset 0 0 22px rgb(255 46 151 / .18); }
+.ia-synthwave .ia-list { list-style: none; margin: 0; padding: 0; }
+.ia-synthwave .ia-list li { display: grid; grid-template-columns: 44px 1fr auto; column-gap: 14px; align-items: center; padding: 10px 10px; border-bottom: 1px solid rgb(255 46 151 / .25); }
+.ia-synthwave .ia-list li:last-child { border-bottom: 0; }
+.ia-synthwave .ia-list li::before {
+  content: ""; grid-row: span 2; width: 44px; height: 44px; border: 1.5px solid var(--ia-cyan); box-shadow: 0 0 6px rgb(0 229 255 / .6);
+  background:
+    linear-gradient(transparent 58%, #1a0638 58% 63%, transparent 63% 72%, #1a0638 72% 78%, transparent 78% 86%, #1a0638 86% 93%, transparent 93%),
+    radial-gradient(circle at 50% 100%, #ffe66d 0, #ff9e00 30%, #ff2e97 55%, transparent 56%) 50% 70% / 100% 100% no-repeat,
+    linear-gradient(180deg, #1a0638, #6a1268);
+}
+.ia-synthwave .ia-list li:nth-child(2)::before {
+  background:
+    radial-gradient(circle at 34% 50%, #ffd1ec 0 2px, #0d0221 2.5px 4px, #ffd1ec 4.5px 6px, transparent 6.5px),
+    radial-gradient(circle at 66% 50%, #ffd1ec 0 2px, #0d0221 2.5px 4px, #ffd1ec 4.5px 6px, transparent 6.5px),
+    linear-gradient(#0d0221, #0d0221) 50% 50% / 24px 14px no-repeat,
+    linear-gradient(180deg, var(--ia-orange) 0 30%, var(--ia-magenta) 30% 70%, var(--ia-violet) 70%) 50% 50% / 34px 24px no-repeat,
+    #0d0221;
+}
+.ia-synthwave .ia-list li:nth-child(3)::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M2 30 14 16 22 24 30 12 42 30' fill='none' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Cpath d='M0 34h44M0 38h44M22 30 4 44M22 30 40 44M22 30v14' stroke='%23ff2e97' stroke-width='1'/%3E%3C/svg%3E") center / 100% no-repeat,
+    #0d0221;
+}
+.ia-synthwave .ia-list b { font: 700 13px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; color: #fff; }
+.ia-synthwave .ia-list span { grid-column: 2; font-size: 13px; letter-spacing: .06em; color: var(--ia-text-muted); }
+.ia-synthwave .ia-list li:first-child { background: linear-gradient(90deg, rgb(0 229 255 / .16), transparent 80%); }
+.ia-synthwave .ia-list li:first-child b { color: var(--ia-cyan); text-shadow: var(--ia-glow-cyan); }
+.ia-synthwave .ia-list li:hover { background: linear-gradient(90deg, rgb(255 46 151 / .2), transparent 80%); }
+.ia-synthwave .ia-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+@media (max-width: 760px) {
+  .ia-synthwave .ia-nav a { display: none; }
+  .ia-synthwave .ia-brand { font-size: 32px; }
+  .ia-synthwave .ia-hero { min-height: 0; }
+  .ia-synthwave .ia-hero h1 { font-size: 38px; white-space: normal; }
+  .ia-synthwave .ia-hero::before { right: -120px; width: 320px; }
+  .ia-synthwave .ia-hero::after { right: -40px; top: 70px; width: 160px; height: 132px; opacity: .55; }
+}

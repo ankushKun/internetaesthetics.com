@@ -1,0 +1,32 @@
+{
+  "fonts": [
+    { "family": "Orbitron", "weights": "500;900" },
+    { "family": "Exo 2", "weights": "400;700" },
+    { "family": "Mr Dafoe", "weights": "400" }
+  ],
+  "copy": {
+    "brand": "Nightdrive",
+    "nav": ["Tracks", "Tour", "Tapes"],
+    "cta": "Play",
+    "h1": "MIDNIGHT RUN",
+    "lede": "A new tape for the coast road after dark. Eleven tracks, one sunset, no brakes.",
+    "primary": "Press play",
+    "secondary": "Watch the video",
+    "window": "Player 1",
+    "label": "Enter your initials",
+    "value": "AXL",
+    "check": "Save to cassette",
+    "badges": ["Hi-Fi", "Stereo", "1986"],
+    "action": "Start",
+    "list": [["Neon Coastline", "04:31  side a"], ["Chrome Horizon", "05:12  side a"], ["Last Arcade", "03:58  side b"]]
+  },
+  "notes": [
+    "Set the scene at dusk: a sky from #0d0221 at the top through #2b0f54 to a hot band of #ff2e97 at the horizon, over a near black floor (#0d0221) ruled with a magenta (#ff2e97) perspective grid that glows.",
+    "Put a striped sun on the horizon: a disc from #ffe66d through #ff9e00 to #ff2e97 and #ab20fd, solid on top and cut by horizontal gaps that widen toward the bottom, with a soft #ff2e97 halo behind it.",
+    "Set headlines in wide chrome caps (Orbitron 900, or Eurostile and Microgramma): text filled with a sky-to-horizon gradient that breaks hard at the middle (#e8f7ff to #ffffff, then #2b0f54 to #ff2e97), a thin white edge and a magenta glow. Pair them with a neon brush script (Mr Dafoe) for the logo.",
+    "Everything that lights up is neon tube: a 1 to 2px line in #00e5ff or #ff2e97 with two glows, 0 0 6px and 0 0 18px of the same colour. Never a soft grey shadow.",
+    "Buttons lean forward like speed italics: skewX(-12deg), Orbitron caps tracked .16em. The main one is a #ff2e97 to #ab20fd fill with a magenta glow; the second is a cyan outline tube.",
+    "Panels are dark glass (#0d0221 at 80%) behind a cyan or magenta tube border, with 1px scanlines (2px off, 1px dark) across them like a CRT, and labels in small tracked caps.",
+    "Use the era's props as flat icons: striped suns, cassettes with two reels, wireframe mountains, palms and wedge sports cars. Keep copy about night, roads, tapes and arcades; never daylight, earth tones or flat modern UI."
+  ]
+}

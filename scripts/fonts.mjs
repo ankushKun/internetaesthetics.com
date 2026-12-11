@@ -44,11 +44,20 @@ for (const id of await readdir(new URL("src/kits/", root)).catch(() => [])) {
 for (const [family, weights] of families) {
   const w = weights.split(";").map(Number);
   const range = w.length > 1 ? `${Math.min(...w)}..${Math.max(...w)}` : String(w[0]);
-  let sheet = await css(`family=${family.replace(/ /g, "+")}:wght@${range}`);
-  if (!latin(sheet)) sheet = await css(`family=${family.replace(/ /g, "+")}:wght@${weights}`);
-  const url = latin(sheet) ?? sheet.match(/url\((https:[^)]+\.woff2)\)/)?.[1];
-  if (!url) { console.warn("no kit font", family); continue; }
-  await save(url, `public/fonts/kits/${family.toLowerCase().replace(/ /g, "-")}.woff2`);
+  const name = family.toLowerCase().replace(/ /g, "-");
+  const variable = latin(await css(`family=${family.replace(/ /g, "+")}:wght@${range}`));
+  if (variable || w.length === 1) {
+    const url = variable ?? latin(await css(`family=${family.replace(/ /g, "+")}:wght@${weights}`));
+    if (url) await save(url, `public/fonts/kits/${name}.woff2`);
+    else console.warn("no kit font", family);
+    continue;
+  }
+  // a static family with several weights: one file per weight, named <family>-<weight>.woff2 (the kit page reads these)
+  for (const n of w) {
+    const url = latin(await css(`family=${family.replace(/ /g, "+")}:wght@${n}`));
+    if (url) await save(url, `public/fonts/kits/${name}-${n}.woff2`);
+    else console.warn("no kit font", family, n);
+  }
 }
 console.log("kit fonts:", families.size);
 console.log("display fonts:", Object.keys(done).length);

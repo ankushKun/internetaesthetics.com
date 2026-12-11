@@ -1,4 +1,5 @@
 ---
+import { existsSync } from "node:fs";
 // A kit's showcase: every part on one screen, styled only by the kit. Embedded on its entry page and rendered for
 // the preview image agents receive. Fonts are self-hosted copies of the kit's Google Fonts.
 import { get } from "../../lib/data";
@@ -11,7 +12,13 @@ const { k } = Astro.props;
 const a = get(k.id);
 const path = `/kits/${k.id}/`;
 const slug = (f: string) => f.toLowerCase().replace(/ /g, "-");
-const faces = k.fonts.map((f) => `@font-face{font-family:"${f.family}";src:url(/fonts/kits/${slug(f.family)}.woff2) format("woff2");font-weight:100 900;font-display:swap}`).join("");
+// the weight range is the weights the kit lists: a static family lists one, so the browser never fakes another
+const range = (w: string) => { const n = w.split(";").map(Number); return `${Math.min(...n)} ${Math.max(...n)}`; };
+const face = (family: string, file: string, weight: string) => `@font-face{font-family:"${family}";src:url(/fonts/kits/${file}.woff2) format("woff2");font-weight:${weight};font-display:swap}`;
+// one variable file per family, or one file per weight for a static family (scripts/fonts.mjs decides)
+const faces = k.fonts
+  .map((f) => (existsSync(`public/fonts/kits/${slug(f.family)}.woff2`) ? face(f.family, slug(f.family), range(f.weights)) : f.weights.split(";").map((n) => face(f.family, `${slug(f.family)}-${n}`, n)).join("")))
+  .join("");
 const LAYOUT = `body{margin:0}.ia-page{box-sizing:border-box;min-height:100vh;padding:24px 36px 40px;display:grid;gap:30px;align-content:start}.ia-page *{box-sizing:border-box}.ia-hero .ia-row{margin-top:26px}.ia-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:760px){.ia-page{padding:16px 16px 40px}.ia-grid{grid-template-columns:minmax(0,1fr)}.ia-nav a{display:none}}`;
 const title = `${a.name} UI kit: tokens and components`;
 const description = `A ${a.name} UI kit to copy or link: design tokens, buttons, windows, inputs, badges and lists in one stylesheet, from Internet Aesthetics.`;
