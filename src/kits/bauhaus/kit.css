@@ -1,0 +1,143 @@
+/* Bauhaus, after Herbert Bayer's 1923 exhibition poster and universal alphabet, Joost Schmidt's posters and the
+   Dessau printed matter: red, yellow and blue with black on off-white paper, the three primary forms as structure,
+   heavy black rules, asymmetric composition, one geometric sans in lowercase. No ornament, no shadows, no curves
+   on corners. */
+.ia-bauhaus {
+  --ia-bg: #f5f1e8;
+  --ia-surface: #fbf9f3;
+  --ia-ink: #111111;
+  --ia-text: #111111;
+  --ia-text-muted: #4a4741;
+  --ia-red: #e53935;
+  --ia-yellow: #fdd835;
+  --ia-blue: #1e50a2;
+  --ia-rule: 6px;
+  --ia-rule-thin: 3px;
+  --ia-radius: 0px;
+  --ia-font-display: "Jost", "Futura", "Century Gothic", "Avenir", sans-serif;
+  --ia-font-body: "Jost", "Futura", "Century Gothic", "Avenir", sans-serif;
+  color: var(--ia-text);
+  font: 400 16px/1.45 var(--ia-font-body);
+  background: var(--ia-bg);
+  text-transform: lowercase;
+}
+
+/* buttons: plain rectangles; the main one a red field with a black arrow block, hover inverts to black */
+.ia-bauhaus .ia-btn {
+  display: inline-flex; align-items: stretch; height: 48px; padding: 0; border: var(--ia-rule-thin) solid var(--ia-ink); border-radius: 0;
+  font: 500 17px/1 var(--ia-font-body); text-transform: lowercase; letter-spacing: .01em; color: var(--ia-ink); background: transparent; cursor: pointer;
+  transition: background-color .12s, color .12s;
+}
+.ia-bauhaus .ia-btn { align-items: center; padding: 0 20px; }
+.ia-bauhaus .ia-btn--primary { padding: 0 0 0 20px; gap: 20px; background: var(--ia-red); }
+.ia-bauhaus .ia-btn--primary::after {
+  content: ""; align-self: stretch; width: 44px; background: var(--ia-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23f5f1e8' stroke-width='2.5'%3E%3Cpath d='M2 10h15M11 4l6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+.ia-bauhaus .ia-btn:hover { background-color: var(--ia-ink); color: var(--ia-bg); }
+.ia-bauhaus .ia-btn--primary:hover::after { background-color: var(--ia-red); }
+.ia-bauhaus .ia-btn:active { background-color: var(--ia-blue); color: #fff; }
+.ia-bauhaus .ia-btn:focus-visible { outline: var(--ia-rule-thin) solid var(--ia-blue); outline-offset: 3px; }
+
+/* the nav: a heavy black rule under a lowercase line; the mark is the three forms */
+.ia-bauhaus .ia-nav { display: flex; align-items: center; gap: 30px; height: 54px; border-bottom: var(--ia-rule) solid var(--ia-ink); }
+.ia-bauhaus .ia-brand { display: flex; align-items: center; gap: 14px; margin-right: auto; font: 700 26px/1 var(--ia-font-display); letter-spacing: -.01em; }
+.ia-bauhaus .ia-brand::before {
+  content: ""; width: 70px; height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 24'%3E%3Cpolygon points='0,24 12,0 24,24' fill='%23fdd835'/%3E%3Crect x='23' y='0' width='24' height='24' fill='%23e53935'/%3E%3Ccircle cx='58' cy='12' r='12' fill='%231e50a2'/%3E%3C/svg%3E") left center / contain no-repeat;
+}
+.ia-bauhaus .ia-nav a { position: relative; padding: 8px 0; font-size: 17px; color: var(--ia-ink); text-decoration: none; }
+.ia-bauhaus .ia-nav a::before { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 4px; background: var(--ia-ink); transform: scaleX(0); transform-origin: left; transition: transform .15s; }
+.ia-bauhaus .ia-nav a:hover::before, .ia-bauhaus .ia-nav a:first-of-type::before { transform: none; }
+.ia-bauhaus .ia-nav a:first-of-type::before { background: var(--ia-red); }
+.ia-bauhaus .ia-nav .ia-btn { height: 40px; margin-left: 6px; font-size: 16px; }
+.ia-bauhaus .ia-nav .ia-btn::after { width: 36px; background-size: 16px; }
+
+/* the hero: weighted left, a poster composition right, one line running up a blue bar */
+.ia-bauhaus .ia-hero { position: relative; padding: 0 440px 0 0; min-height: 222px; }
+.ia-bauhaus .ia-hero h1 { margin: 0; max-width: 7.6em; font: 500 60px/.95 var(--ia-font-display); letter-spacing: -.025em; }
+.ia-bauhaus .ia-hero p { max-width: 44em; margin: 16px 0 0; padding-left: 16px; border-left: var(--ia-rule) solid var(--ia-yellow); font-size: 17px; line-height: 1.4; color: var(--ia-text-muted); }
+.ia-bauhaus .ia-hero::before, .ia-bauhaus .ia-hero::after { content: ""; position: absolute; pointer-events: none; }
+.ia-bauhaus .ia-hero::before {
+  right: 58px; top: 0; width: 370px; height: 222px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 370 222'%3E%3Cline x1='0' y1='40' x2='370' y2='40' stroke='%23111111' stroke-width='3'/%3E%3Crect x='300' y='0' width='10' height='208' fill='%23111111'/%3E%3Ccircle cx='118' cy='106' r='96' fill='%23fdd835'/%3E%3Crect x='170' y='62' width='110' height='110' fill='%23e53935'/%3E%3Crect x='170' y='62' width='34' height='34' fill='%23111111'/%3E%3Cpolygon points='226,208 274,124 322,208' fill='%231e50a2'/%3E%3Crect x='0' y='208' width='370' height='14' fill='%23111111'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ia-bauhaus .ia-hero::after {
+  content: "dessau 1926"; right: 0; top: 0; width: 44px; height: 222px; display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; transform: rotate(180deg); background: var(--ia-blue); color: var(--ia-bg);
+  font: 500 17px/1 var(--ia-font-display); letter-spacing: .32em;
+}
+.ia-bauhaus .ia-hero .ia-row { gap: 16px; }
+
+/* the window: a yellow poster field under a black band; the controls are the three forms */
+.ia-bauhaus .ia-window { border: var(--ia-rule-thin) solid var(--ia-ink); background: var(--ia-yellow); }
+.ia-bauhaus .ia-window__bar { display: flex; align-items: center; height: 40px; padding: 0 14px 0 18px; background: var(--ia-ink); color: var(--ia-bg); }
+.ia-bauhaus .ia-window__title { margin-right: auto; font: 500 17px var(--ia-font-display); letter-spacing: .04em; }
+.ia-bauhaus .ia-window__title::before { content: "01"; margin-right: 14px; font-weight: 700; color: var(--ia-yellow); }
+.ia-bauhaus .ia-window__controls { display: flex; gap: 10px; align-items: center; }
+.ia-bauhaus .ia-window__controls i { width: 16px; height: 16px; }
+.ia-bauhaus .ia-window__controls i:nth-child(1) { background: var(--ia-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ia-bauhaus .ia-window__controls i:nth-child(2) { background: var(--ia-red); }
+.ia-bauhaus .ia-window__controls i:nth-child(3) { border-radius: 50%; background: var(--ia-blue); box-shadow: 0 0 0 2px var(--ia-bg); }
+.ia-bauhaus .ia-window__body { display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center; justify-items: start; padding: 14px 20px 16px; }
+.ia-bauhaus .ia-window__body > .ia-field { grid-column: 1 / -1; justify-self: stretch; }
+.ia-bauhaus .ia-window__body > .ia-btn { grid-column: 1 / -1; height: 42px; }
+
+/* fields: a label with a small red square, the value written on a heavy rule */
+.ia-bauhaus .ia-field { display: grid; gap: 4px; font-size: 14px; font-weight: 500; letter-spacing: .04em; }
+.ia-bauhaus .ia-field > span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; background: var(--ia-red); }
+.ia-bauhaus .ia-input {
+  height: 38px; padding: 0 2px; border: 0; border-bottom: var(--ia-rule-thin) solid var(--ia-ink); border-radius: 0; outline: none;
+  font: 400 22px var(--ia-font-body); color: var(--ia-ink); background: transparent;
+}
+.ia-bauhaus .ia-input:focus { border-bottom-color: var(--ia-blue); background: rgb(255 255 255 / .35); }
+.ia-bauhaus .ia-check { display: flex; align-items: center; gap: 12px; font-size: 16px; cursor: pointer; }
+.ia-bauhaus .ia-check input {
+  appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: var(--ia-rule-thin) solid var(--ia-ink); border-radius: 0; background: var(--ia-surface); cursor: pointer;
+}
+.ia-bauhaus .ia-check input:checked { background: var(--ia-blue); box-shadow: inset 0 0 0 3px var(--ia-surface); }
+
+/* badges: flat colour blocks, each led by its form */
+.ia-bauhaus .ia-badge { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 10px; font: 500 14px/1 var(--ia-font-body); letter-spacing: .06em; color: var(--ia-bg); background: var(--ia-ink); }
+.ia-bauhaus .ia-badge::before { content: ""; width: 11px; height: 11px; background: var(--ia-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ia-bauhaus .ia-badge:nth-child(2) { background: var(--ia-red); color: var(--ia-ink); }
+.ia-bauhaus .ia-badge:nth-child(2)::before { background: var(--ia-ink); clip-path: none; }
+.ia-bauhaus .ia-badge:nth-child(3) { background: var(--ia-blue); }
+.ia-bauhaus .ia-badge:nth-child(3)::before { background: var(--ia-bg); clip-path: none; border-radius: 50%; }
+
+/* the panel: rows stacked under heavy rules, a numbered form for each, an arrow to the right */
+.ia-bauhaus .ia-panel { border-top: var(--ia-rule) solid var(--ia-ink); border-bottom: var(--ia-rule-thin) solid var(--ia-ink); background: var(--ia-surface); }
+.ia-bauhaus .ia-list { list-style: none; margin: 0; padding: 0; counter-reset: row; }
+.ia-bauhaus .ia-list li {
+  position: relative; display: grid; grid-template-columns: 44px 54px 1fr; column-gap: 0; align-items: center; padding: 11px 52px 11px 16px; cursor: pointer;
+  counter-increment: row; transition: background-color .12s;
+}
+.ia-bauhaus .ia-list li + li { border-top: var(--ia-rule-thin) solid var(--ia-ink); }
+.ia-bauhaus .ia-list li::before { content: counter(row, decimal-leading-zero); grid-row: span 2; font: 700 15px var(--ia-font-display); letter-spacing: .04em; }
+.ia-bauhaus .ia-list li > b { grid-column: 3; }
+.ia-bauhaus .ia-list li > span { grid-column: 3; }
+.ia-bauhaus .ia-list li > b::before { content: ""; position: absolute; left: 60px; top: 50%; width: 32px; height: 32px; margin-top: -16px; background: var(--form-c); clip-path: var(--form); border-radius: var(--form-r, 0); }
+.ia-bauhaus .ia-list li:nth-child(1) { --form-c: var(--ia-yellow); --form: polygon(50% 0, 100% 100%, 0 100%); }
+.ia-bauhaus .ia-list li:nth-child(2) { --form-c: var(--ia-red); --form: none; }
+.ia-bauhaus .ia-list li:nth-child(3) { --form-c: var(--ia-blue); --form: none; --form-r: 50%; }
+.ia-bauhaus .ia-list li::after {
+  content: ""; position: absolute; right: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; transition: transform .15s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23111111' stroke-width='2.5'%3E%3Cpath d='M2 10h15M11 4l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ia-bauhaus .ia-list li:hover { background: var(--ia-yellow); }
+.ia-bauhaus .ia-list li:hover::after { transform: translateX(4px); }
+.ia-bauhaus .ia-list b { font: 500 21px/1.1 var(--ia-font-display); letter-spacing: -.01em; }
+.ia-bauhaus .ia-list span { font-size: 15px; color: var(--ia-text-muted); }
+.ia-bauhaus .ia-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+@media (max-width: 760px) {
+  .ia-bauhaus .ia-nav { gap: 14px; height: 56px; }
+  .ia-bauhaus .ia-nav a { display: none; }
+  .ia-bauhaus .ia-hero { padding: 150px 0 0; min-height: 0; }
+  .ia-bauhaus .ia-window__body { grid-template-columns: 1fr; }
+  .ia-bauhaus .ia-hero h1 { font-size: 46px; }
+  .ia-bauhaus .ia-hero::before { left: 0; right: 52px; width: auto; height: 130px; top: 0; background-position: left center; }
+  .ia-bauhaus .ia-hero::after { top: 0; height: 130px; font-size: 12px; letter-spacing: .2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ia-bauhaus .ia-btn, .ia-bauhaus .ia-nav a::before, .ia-bauhaus .ia-list li, .ia-bauhaus .ia-list li::after { transition: none; }
+}

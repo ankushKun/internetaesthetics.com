@@ -1,0 +1,62 @@
+{
+  "fonts": [
+    {
+      "family": "Fraunces",
+      "weights": "300;400;500"
+    },
+    {
+      "family": "Lora",
+      "weights": "400;500;600"
+    },
+    {
+      "family": "Homemade Apple",
+      "weights": "400"
+    }
+  ],
+  "copy": {
+    "brand": "Meadowsweet",
+    "nav": [
+      "Garden",
+      "Pantry",
+      "Almanac"
+    ],
+    "cta": "Order",
+    "h1": "Slow mornings and warm bread.",
+    "lede": "Jams, seeds and sourdough from a small garden at the end of the lane, packed by hand.",
+    "primary": "Visit the farm stand",
+    "secondary": "Read the almanac",
+    "window": "Seed swap",
+    "label": "Your name",
+    "value": "Clementine",
+    "check": "Send me the planting letter",
+    "badges": [
+      "Homegrown",
+      "Small batch",
+      "In season"
+    ],
+    "action": "Add me to the list",
+    "list": [
+      [
+        "Strawberry and rose jam",
+        "Small batch, picked in June"
+      ],
+      [
+        "Wildflower seed mix",
+        "For bees and borders"
+      ],
+      [
+        "Country sourdough",
+        "Baked on Saturday mornings"
+      ]
+    ]
+  },
+  "notes": [
+    "Lay everything on cream linen (#f6efdc to #f3ead4) with a faint 1px weave at 4% and soft golden window light from the top left; never pure white, never a dark ground.",
+    "Edge the page like a tablecloth: an 18px band of sage gingham (two crossing repeating stripes of #6a994e at 42% on #fbf7ea, 8px squares) cut into 24px scallops below it.",
+    "Set headlines in Fraunces Light (300) at about 56px in walnut ink #4a3426, sentence case; body in Lora 16 to 18px in #7a6553; one handwritten accent per area in Homemade Apple in berry #c8505e or blue pen #2f4f7a.",
+    "Buttons and tags are sewn fabric labels: 6px corners, a 1.5px border, and a dashed running stitch 6px inside (outline-offset: -6px). The main action is sage #6a994e with cream text; others are cream with a brown #8d6e63 border.",
+    "Cards are paper: recipe cards on blue rules (#b7c7da every 32px) under a double rose rule, held on with two strips of gingham washi tape tilted 5 to 6 degrees; a card may tilt -0.6 degrees, no more.",
+    "Draw, don't icon: loose brown pen line (#5b4232, 0.8 to 1.6px) over a slightly offset watercolour wash in the palette (berry #d9576b, butter #e9c46a, leaf #a7c957, rose #f4acb7). Subjects are wildflowers, jam, bread, teapots and jugs.",
+    "Keep it soft and handmade: rounded 3 to 6px corners, warm brown shadows (rgb(91 66 50 / .5)), stitched dashes instead of hard borders. No neon, chrome, glossy plastic, sans serif labels or urban grit."
+  ]
+}

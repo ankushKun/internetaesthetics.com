@@ -1,0 +1,62 @@
+{
+  "fonts": [
+    {
+      "family": "Michroma",
+      "weights": "400"
+    },
+    {
+      "family": "Saira",
+      "weights": "400;600"
+    },
+    {
+      "family": "Silkscreen",
+      "weights": "400"
+    }
+  ],
+  "copy": {
+    "brand": "Lumen 2K",
+    "nav": [
+      "Gadgets",
+      "Downloads",
+      "Club"
+    ],
+    "cta": "Log in",
+    "h1": "The future is clear.",
+    "lede": "Translucent hardware, liquid chrome and 64 MB of music in your pocket. Ready for the new millennium.",
+    "primary": "Get connected",
+    "secondary": "Watch the demo",
+    "window": "MUSIC.DECK v2.0",
+    "label": "Choose a screen name",
+    "value": "liquid_2k",
+    "check": "Sync over USB",
+    "badges": [
+      "64 MB",
+      "USB",
+      "MP3"
+    ],
+    "action": "Download",
+    "list": [
+      [
+        "Clear Disc",
+        "Skip-free, 74 minutes"
+      ],
+      [
+        "Orbit Pager",
+        "Messages from anywhere"
+      ],
+      [
+        "Helix Cam",
+        "0.3 megapixels, 2x zoom"
+      ]
+    ]
+  },
+  "notes": [
+    "Light everything like a studio product shot: an icy ground from #f8fbfd to #c9d6df with a faint 24px blueprint grid in #1e5aa8 at 7%, one soft white hotspot top right, and broad swoosh arcs in #1e5aa8 and #19a3c8 at 10% with a thin white highlight line.",
+    "Make hardware out of translucent candy plastic you can see the parts through: Bondi #19a3c8, tangerine #ff7a1a and lime #b6f000 at 45 to 65% over the content, with a white specular glint top left (an ellipse at 30% 24%) and a lighter caustic pooling at the bottom edge.",
+    "Frame chrome in brushed aluminium: 1px vertical hairlines every 3px over a gradient from #fbfcfd to #dbe2e8, a hard step to #b8c4ce at the middle, back up to #eef2f5; a 1px white top edge and a #7f8e9b border.",
+    "Give shells blobby, uneven corners (34px 34px 16px 34px on windows, 30px 14px 30px 30px on panels) and round only buttons, badges and jewels fully. Nothing is a plain rectangle.",
+    "Set headlines in wide extended caps (Michroma, or Eurostile and Microgramma) filled with liquid chrome: a vertical gradient from #5d7387 to white, a hard break to #22394d at 52%, then back to #dfe8ef, with a 1px #1e344a stroke at 55% and a soft drop shadow. Labels in the same face at 9 to 12px, tracked .14 to .18em.",
+    "Show data on LCDs: an inset #a9dcee to #9fd3e8 screen with 1px scanlines and #0d2f45 pixel type (Silkscreen), for inputs, window titles and readouts like SYS.2000 // ONLINE.",
+    "The main action is a tangerine candy capsule (#ffb578 to #ff7a1a to #d85800) with white caps text and a warm light pipe under it; other buttons are brushed aluminium capsules. Avoid warm earth tones, rustic texture and flat matte colour with no sheen."
+  ]
+}

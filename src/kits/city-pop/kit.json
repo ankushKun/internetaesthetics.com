@@ -1,0 +1,58 @@
+{
+  "fonts": [
+    {
+      "family": "Jost",
+      "weights": "500;600;700;800"
+    },
+    {
+      "family": "Yellowtail",
+      "weights": "400"
+    }
+  ],
+  "copy": {
+    "brand": "Shoreline",
+    "nav": [
+      "Albums",
+      "Radio",
+      "Tour"
+    ],
+    "cta": "Listen",
+    "h1": "Seaside Nights",
+    "lede": "海辺の夜とプール。Eight songs for the coast road and the last train home.",
+    "primary": "Play side A",
+    "secondary": "Lyrics and credits",
+    "window": "Request a song",
+    "label": "Your radio name",
+    "value": "night owl, Kobe",
+    "check": "Dedicate it on air",
+    "badges": [
+      "Stereo",
+      "Side A",
+      "1984"
+    ],
+    "action": "Send request",
+    "list": [
+      [
+        "Poolside Telephone",
+        "5:02, side a"
+      ],
+      [
+        "Last Train to Bayside",
+        "4:36, side a"
+      ],
+      [
+        "Sunset on Route 134",
+        "6:11, side b"
+      ]
+    ]
+  },
+  "notes": [
+    "Paint the sky flat and airbrushed: cobalt #0a2a8c at the top through #1d52d4 and #6fa8ff to a warm #ffc6ad haze at the horizon, then a #1b8bd8 sea band with white sparkle dashes, a pink-white deck (#fde8ee) and a turquoise pool (#3cb6f0) with drawn ripples.",
+    "Give every shape a hard shadow and no blur: a solid #0b1d5a offset of 4px on buttons, 6 to 8px on cards, sleeves and records, like the flat shade in sleeve illustrations.",
+    "Set headlines in oblique Futura-style caps (Jost 800 italic, or Futura and Avant Garde) at 66px, tracked .05em, white with a 4px #0b1d5a drop, and colour only the first letter coral #ff6b5e. Mix in a line of Japanese.",
+    "Use a 70s and 80s script (Yellowtail) only for the logo, beside a small sunset disc of #ffd54f over coral stripes.",
+    "Frame things like records: a white #fffaf2 LP sleeve with a painted scene, a black vinyl with a coral label sliding out, and cassette J-card spines and title bars striped coral #ff6b5e, orange #ffa94d, yellow #ffd54f and turquoise #3cb6f0.",
+    "Paint the scenery flat: palm silhouettes in #0d3a2a and #14553c, pastel modernist cubes in pink #f7a9bd and mint #bfe9d6 with white awnings, an island and a sailboat on the horizon. Never gloomy skies, grunge or clutter.",
+    "Buttons and badges are pills with a 2px #0b1d5a edge in italic caps tracked .14em: coral for the main action, paper white for the second, aqua #a8e6fa, salmon #ffb8ad and lemon #ffe38a for badges."
+  ]
+}

@@ -35,7 +35,7 @@ await writeFile(new URL("src/data/display-fonts.json", root), JSON.stringify(don
 
 // UI kits need whole fonts, not name subsets: the latin subset of every family a kit names, one variable file each
 await mkdir(new URL("public/fonts/kits/", root), { recursive: true });
-const { readdir } = await import("node:fs/promises");
+const { readdir, rm } = await import("node:fs/promises");
 const families = new Map();
 for (const id of await readdir(new URL("src/kits/", root)).catch(() => [])) {
   const kit = JSON.parse(await readFile(new URL(`src/kits/${id}/kit.json`, root), "utf8"));
@@ -50,6 +50,7 @@ for (const [family, weights] of families) {
     const url = variable ?? latin(await css(`family=${family.replace(/ /g, "+")}:wght@${weights}`));
     if (url) await save(url, `public/fonts/kits/${name}.woff2`);
     else console.warn("no kit font", family);
+    for (const n of w) await rm(new URL(`public/fonts/kits/${name}-${n}.woff2`, root), { force: true }); // stale per-weight copies
     continue;
   }
   // a static family with several weights: one file per weight, named <family>-<weight>.woff2 (the kit page reads these)
@@ -58,6 +59,7 @@ for (const [family, weights] of families) {
     if (url) await save(url, `public/fonts/kits/${name}-${n}.woff2`);
     else console.warn("no kit font", family, n);
   }
+  await rm(new URL(`public/fonts/kits/${name}.woff2`, root), { force: true }); // the page would prefer a stale variable copy
 }
 console.log("kit fonts:", families.size);
 console.log("display fonts:", Object.keys(done).length);
