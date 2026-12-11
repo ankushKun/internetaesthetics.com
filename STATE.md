@@ -130,3 +130,17 @@ Open:
 - MCP Registry listing as com.internetaesthetics/internet-aesthetics (HTTP auth key served by the Worker, then mcp-publisher publish).
 - Cline MCP Marketplace submission (needs a 400x400 logo).
 - Site bug seen while making README art: poster tiles break wide display faces mid-word (Synthwave in Monoton, 8-Bit at its hyphen).
+
+## Phase 10: UI kits, get_kit, DESIGN.md (2026-12-12, overnight /goal run)
+- Goal: give design agents everything prebuilt to recreate a look: kits (stylesheet + components + preview), tokens, DESIGN.md, references.
+- Kits: src/kits/<id>/kit.css (scoped under .ia-<id>, tokens --ia-*) + kit.json (fonts, showcase copy, notes with exact values). Shared classes: ia-btn(--primary), ia-nav, ia-brand, ia-hero, ia-window(__bar, __title, __controls, __body), ia-field, ia-input, ia-check, ia-badge, ia-panel, ia-list, ia-row. Built into /kits/<id>/ (showcase), /kits/<id>.css (export), entry JSON `kit`, entry Markdown and the entry page "ui kit" section. Preview public/kits/<id>.jpg is 1200x600, rendered with the scratchpad kitshot.mjs (viewport screenshot, not fullPage).
+- Quality bar (user feedback on the first Frutiger Aero kit: "sloppy"): kits must look like the era's real UI, not a modern SaaS page in new colours. Study real references first. Frutiger Aero is now Vista style: aurora backdrop, dark glass toolbar, streaked glass window frames, green gel primary, orbs, caption buttons with glyphs.
+- MCP: get_kit (text: rules, stylesheet, components, Tailwind; image block: the preview jpeg; image:false skips it). list_aesthetics marks kit:true. get_aesthetic format "design" returns DESIGN.md.
+- DESIGN.md (google-labs-code/design.md alpha) for every entry at /aesthetics/{id}/DESIGN.md, from src/lib/designmd.ts. All 168 pass `npx @google/design.md lint` with no warnings. It replaced the old "design" prompt target (which guessed colour roles).
+- Peer session (reference research) owns src/data/inspiration.json and src/assets/shots/; I commit its batches. 157 refs across 33 entries as of 6aef6b1.
+- Checked: 36 tests, pnpm check ok, deployed with wrangler (Workers Builds did not pick up pushes quickly; deploy by hand).
+
+Next:
+- More kits at the same bar: vaporwave, y2k-futurism, synthwave, dark-academia, neobrutalism, skeuomorphism, webcore/old-web, 8-bit.
+- A /kits/ index page once there are several.
+- Poster bug (wide display faces breaking mid-word).
