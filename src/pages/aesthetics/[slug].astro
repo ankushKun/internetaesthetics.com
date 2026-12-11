@@ -1,0 +1,241 @@
+---
+import Base from "../../layouts/Base.astro";
+import Win from "../../components/Win.astro";
+import Pic from "../../components/Pic.astro";
+import Poster from "../../components/Poster.astro";
+import FileTile from "../../components/FileTile.astro";
+import DesignRefs from "../../components/DesignRefs.astro";
+import { all, coinedBy, familyById, familyUrl, fontName, fontStack, get, hostOf, image, inspirationOf, shotImage, pairId, pairsOf, refsOf, UPDATED_LABEL, type Aesthetic } from "../../lib/data";
+import { DEFAULT_SUBJECT, SUBJECT, TARGETS, prompts } from "../../lib/prompts";
+import { citation, crumbs, graph, imageNode, page, term } from "../../lib/seo";
+import { refImage, shareCard, shortSummary } from "../../lib/entry";
+
+export const getStaticPaths = () => all.map((a) => ({ params: { slug: a.id }, props: { a } }));
+interface Props { a: Aesthetic }
+const { a } = Astro.props;
+
+const path = `/aesthetics/${a.id}/`;
+const f = familyById.get(a.family);
+const refs = refsOf(a);
+const design = inspirationOf(a);
+const [lead, second] = refs;
+const related = a.related.map(get).slice(0, 4);
+const pair = pairsOf(a)[0];
+const pairOther = pair ? get(pair.a === a.id ? pair.b : pair.a) : null;
+const named = coinedBy(a);
+const tint = a.palette[2] ?? a.palette[0];
+const p = prompts(a);
+const ratio = (file: string) => {
+  const m = image(file);
+  return `${m.width}/${m.height}`;
+};
+const tall = (file: string) => (image(file).height > image(file).width ? "portrait" : "");
+
+const title = `${a.name} aesthetic: palette, type, references and prompts`;
+const description = shortSummary(a);
+const full = await Promise.all(refs.map(async (r) => ({ r, img: await refImage(r) })));
+const card = lead ? await shareCard(lead) : null;
+const jsonld = graph(
+  page("WebPage", path, title, description, {
+    about: { "@id": `https://internetaesthetics.com${path}#term` },
+    breadcrumb: { "@id": `https://internetaesthetics.com${path}#crumbs` },
+    ...(full[0] ? { primaryImageOfPage: { "@id": `https://internetaesthetics.com/#ref-${full[0].r.id}` } } : {}),
+    ...(design.length ? { citation: design.map(citation) } : {}),
+  }),
+  term(a),
+  { ...crumbs([["Aesthetics", "/aesthetics/"], ...(f ? [[f.name, familyUrl(f)] as [string, string]] : []), [a.name, path]]), "@id": `https://internetaesthetics.com${path}#crumbs` },
+  ...full.map(({ r, img }) => imageNode(r, img.src, img.width, img.height)),
+);
+---
+<Base title={title} description={description} path={path} nav="/aesthetics/" jsonld={jsonld} md={`/aesthetics/${a.id}.md`} hero={a} fonts={related} image={card && lead ? { ...card, alt: lead.title } : undefined}>
+  <div class="wrap top">
+    <div>
+      <nav class="path" aria-label="Breadcrumb"><a href="/aesthetics/">aesthetics</a><span aria-hidden="true">/</span>{f && <><a href={familyUrl(f)}>{f.name}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{a.name}</span></nav>
+      <h1 class="lc" style={`font-family:${fontStack(a)}`}>{a.name}</h1>
+      {a.aliases.length > 0 && <p class="aka">also called {a.aliases.join(", ")}</p>}
+      <p class="sum">{a.summary}</p>
+      <div class="facts"><span class="chip static">{a.era}</span>{f && <a class="chip" href={familyUrl(f)}>{f.name}</a>}{named && <span class="chip static">named by {named}</span>}</div>
+    </div>
+    <div class="stack">
+      {lead && second && (
+        <>
+          <figure class:list={["w1", tall(lead.file)]}><Win sm><span class="th" style={`aspect-ratio:${ratio(lead.file)}`}><Pic file={lead.file} alt={lead.title} widths={[400, 800]} sizes="(max-width: 900px) 74vw, 390px" priority /></span></Win></figure>
+          <figure class:list={["w2", tall(second.file)]}><Win sm><span class="th" style={`aspect-ratio:${ratio(second.file)}`}><Pic file={second.file} alt={second.title} widths={[300, 600]} sizes="(max-width: 900px) 52vw, 270px" eager /></span></Win></figure>
+        </>
+      )}
+      {lead && !second && <figure class:list={["only", tall(lead.file)]}><Win sm><span class="th" style={`aspect-ratio:${ratio(lead.file)}`}><Pic file={lead.file} alt={lead.title} widths={[440, 880]} sizes="(max-width: 900px) 84vw, 440px" priority /></span></Win></figure>}
+      {!lead && design[0] && <figure class="only"><Win sm title={hostOf(design[0].url)}><span class="th shot"><Pic src={shotImage(design[0].shot)} alt={`Screenshot of ${design[0].title}`} widths={[440, 880]} sizes="(max-width: 900px) 84vw, 440px" priority /></span></Win></figure>}
+      {!lead && !design[0] && <figure class="only"><Win sm tint={tint}><span class="th"><Poster a={a} /></span></Win></figure>}
+    </div>
+  </div>
+
+  <section class="sec" id="look"><div class="wrap">
+    <div><h2>what does {a.name.toLowerCase()} look like?</h2></div>
+    <div>
+      <p class="origin">{a.origin}</p>
+      <ul class="marks">
+        <li><b>markers</b><span>{a.markers.join(". ")}.</span></li>
+        <li><b>motifs</b><span>{a.motifs.join(", ")}</span></li>
+        {a.lighting && <li><b>light</b><span>{a.lighting}</span></li>}
+        {a.avoid.length > 0 && <li><b>not this</b><span>{a.avoid.join(", ")}</span></li>}
+      </ul>
+    </div>
+  </div></section>
+
+  {design.length > 0 && (
+    <section class="sec" id="design"><div class="wrap">
+      <div><h2>design references</h2><p class="note">sites and work that do {a.name.toLowerCase()} well, best first. credited to their makers and linked. the screenshots are ours</p></div>
+      <DesignRefs refs={design} />
+    </div></section>
+  )}
+
+  <section class="sec" id="palette"><div class="wrap">
+    <div><h2>palette</h2><p class="note">click a colour to copy its hex</p></div>
+    <Win title="colors"><div class="pal">{a.palette.map((h) => <button class="copy" type="button" data-copy={h} style={`background:${h}`} aria-label={`Copy ${h}`}><span>{h}</span></button>)}</div></Win>
+  </div></section>
+
+  <section class="sec" id="type"><div class="wrap">
+    <div><h2>type</h2><p class="note">{fontName(a) ? `set in ${fontName(a)}, the closest free stand-in` : "no free stand-in yet, shown in inter"}</p></div>
+    <div class="types">
+      <div><span class="faint small">signature face</span><p class="face" style={`font-family:${fontStack(a)}`}>{a.type[0] ?? a.name}</p></div>
+      <div><span class="faint small">also seen</span><ul>{a.type.length > 1 ? a.type.slice(1, 4).map((t) => <li>{t}</li>) : <li class="sub">nothing else recorded</li>}</ul></div>
+    </div>
+  </div></section>
+
+  {refs.length > 0 && (
+  <section class="sec" id="references"><div class="wrap">
+    <div><h2>public domain images</h2><p class="note">public domain or cc0 only, each with its maker and where it is held</p></div>
+    <div class="refs">
+      {refs.map((r) => (
+        <figure>
+          <Win sm><span class="th" style={`aspect-ratio:${ratio(r.file)}`}><Pic file={r.file} alt={r.title} widths={[300, 600]} sizes="(max-width: 600px) 92vw, 240px" /></span></Win>
+          <figcaption class="cap"><b>{r.title}</b>{[r.by, r.year].filter(Boolean).join(", ").toLowerCase()}<br /><span class="badge ok">{r.licence === "CC0" ? "cc0" : "public domain"}</span> <a href={r.source}>wikimedia commons</a></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div></section>
+  )}
+
+  <section class="sec" id="prompts"><div class="wrap">
+    <div><h2>prompts</h2><p class="note">built from this entry, so they change when it is corrected</p></div>
+    <Win id="pwin">
+      <span slot="tools" class="ptools"><span class="tabs" role="tablist" aria-label="Prompt format">{TARGETS.map(([k, n], i) => <button class="tab" type="button" role="tab" id={`t-${k}`} aria-controls={`p-${k}`} aria-selected={i === 0 ? "true" : "false"} data-t={k}>{n}</button>)}</span><button class="copy" type="button" data-copy-from="p-image">copy</button></span>
+      <div class="subj"><label for="subject">subject</label><input id="subject" value={DEFAULT_SUBJECT} autocomplete="off" /></div>
+      {TARGETS.map(([k], i) => (
+        <pre class="ptext" id={`p-${k}`} role="tabpanel" aria-labelledby={`t-${k}`} hidden={i > 0}>{p[k].split(SUBJECT).map((part, j) => <>{j > 0 && <span data-subject>{DEFAULT_SUBJECT}</span>}{part}</>)}</pre>
+      ))}
+    </Win>
+  </div></section>
+
+  <section class="sec" id="agents"><div class="wrap">
+    <div><h2>for agents</h2><p class="note">the same entry as json and markdown</p></div>
+    <Win term title="terminal">
+      <button slot="tools" class="copy" type="button" data-copy-from="agentcmd">copy</button>
+      <pre id="agentcmd">curl https://internetaesthetics.com/api/v1/aesthetics/{a.id}.json
+curl https://internetaesthetics.com/aesthetics/{a.id}.md</pre>
+    </Win>
+  </div></section>
+
+  {related.length > 0 && (
+    <section class="sec" id="related"><div class="wrap">
+      <div><h2>related</h2>{pair && pairOther && <p class="note"><a href={`/compare/${pairId(pair)}/`}>{a.name.toLowerCase()} vs {pairOther.name.toLowerCase()}</a></p>}</div>
+      <div class="files four">{related.map((r) => <FileTile a={r} />)}</div>
+    </div></section>
+  )}
+
+  <section class="sec" id="sources"><div class="wrap">
+    <div><h2>sources</h2><p class="note">written in our own words. research is cited by name, never linked or embedded. last reviewed {UPDATED_LABEL}.</p></div>
+    <ul class="srcs">{a.sources.length ? a.sources.map((s) => <li>{s}</li>) : <li class="sub">sources are being written up.</li>}</ul>
+  </div></section>
+</Base>
+
+<script>
+  const win = document.getElementById("pwin")!;
+  const copy = win.querySelector<HTMLButtonElement>(".ptools .copy")!;
+  const tabs = [...win.querySelectorAll<HTMLButtonElement>("[data-t]")];
+  const show = (t: HTMLButtonElement) => {
+    for (const b of tabs) {
+      const on = b === t;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(`p-${b.dataset.t}`)!.hidden = !on;
+    }
+    copy.dataset.copyFrom = `p-${t.dataset.t}`;
+  };
+  win.querySelector(".tabs")!.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>("[data-t]");
+    if (b) show(b);
+  });
+  win.querySelector(".tabs")!.addEventListener("keydown", (e) => {
+    const k = (e as KeyboardEvent).key;
+    if (k !== "ArrowRight" && k !== "ArrowLeft") return;
+    const i = tabs.findIndex((b) => b.getAttribute("aria-selected") === "true");
+    const next = tabs[(i + (k === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    show(next);
+    next.focus();
+  });
+  tabs.forEach((b, i) => (b.tabIndex = i === 0 ? 0 : -1));
+  const input = document.getElementById("subject") as HTMLInputElement;
+  input.addEventListener("input", () => {
+    const v = input.value.trim() || input.defaultValue;
+    document.querySelectorAll("[data-subject]").forEach((s) => (s.textContent = v));
+  });
+</script>
+
+<style is:global>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:28px clamp(40px,5vw,72px)}
+.top h1{font-size:clamp(44px,6.4vw,88px);line-height:.98;margin-top:22px;overflow-wrap:anywhere}
+.aka{margin-top:14px;font-size:15px;color:var(--faint);text-transform:lowercase}
+.sum{font-size:clamp(17px,1.45vw,20px);line-height:1.5;margin-top:18px;max-width:50ch;color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip.static{cursor:default}
+.stack{position:relative;aspect-ratio:1/.86;max-width:520px;width:100%;justify-self:center}
+.stack figure{margin:0}
+.stack .th.shot{aspect-ratio:16/10}
+.stack .th.shot img{object-position:top}
+.stack .w1{position:absolute;left:0;top:0;width:74%}
+.stack .w2{position:absolute;right:0;bottom:0;width:52%}
+.stack .only{position:absolute;inset:4% 8% auto 8%}
+.stack .w1.portrait{width:54%}
+.stack .w2.portrait{width:40%}
+.stack .only.portrait{left:50%;right:auto;width:62%;transform:translateX(-50%)}
+.sec{padding-block:clamp(36px,4.5vw,64px);border-top:1px solid var(--line)}
+.sec>.wrap{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:clamp(18px,4vw,64px)}
+/* the heading stays beside a long section while it scrolls */
+.sec>.wrap>:first-child{position:sticky;top:84px;align-self:start}
+.sec h2{font-size:clamp(22px,2.1vw,28px);letter-spacing:-.03em}
+.sec .note{font-size:14.5px;color:var(--faint);margin-top:8px;max-width:28ch;line-height:1.5;text-transform:lowercase}
+.origin{font-size:clamp(18px,1.5vw,21px);line-height:1.5;letter-spacing:-.01em;max-width:58ch}
+.marks{list-style:none;margin:26px 0 0;padding:0}
+.marks li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.marks li b{font-weight:500;color:var(--faint);font-size:13.5px;padding-top:2px;text-transform:lowercase}
+.pal{display:flex;height:120px}
+.pal .copy{flex:1;min-width:0;height:auto;border:0;border-radius:0;padding:0;position:relative;transition:flex .25s var(--ease)}
+.pal .copy:active{scale:1}
+@media(hover:hover) and (pointer:fine){.pal .copy:hover{flex:1.4}}
+.pal .copy span{position:absolute;left:8px;bottom:8px;font:500 11.5px var(--mono);padding:2px 7px;border-radius:999px;background:rgb(255 255 255 / .85);color:#0a0a0a;box-shadow:0 0 0 1px rgb(0 0 0 / .1)}
+.types{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:end}
+.types .face{font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.02em;margin:8px 0;overflow-wrap:anywhere}
+.types ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:18px;letter-spacing:-.01em}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px;align-items:start}
+.refs figure{margin:0}
+.refs .cap{margin-top:9px;line-height:1.4}
+.refs .cap b{display:block;font-weight:500;color:var(--ink);font-size:14px;text-transform:lowercase}
+.ptools{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.tabs{display:flex;gap:4px;margin-left:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tab{height:22px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:none;font-size:12px;color:var(--sub);cursor:pointer;text-transform:lowercase;white-space:nowrap;transition:color .15s ease,scale .15s var(--ease)}
+@media(hover:hover) and (pointer:fine){.tab:hover{color:var(--ink)}}
+.tab[aria-selected=true]{background:light-dark(#fff,#555);border-color:light-dark(#a0a0a0,#666);color:var(--ink)}
+#pwin>.tb{gap:7px}
+#pwin>.tb>.tools{flex:1;margin-left:0}
+.subj{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--faint)}
+.subj input{flex:1;font:16px var(--sans);height:34px;padding:0 10px;border:1px solid var(--line2);border-radius:7px;background:var(--card);color:var(--ink)}
+.ptext{padding:16px 18px;white-space:pre-wrap;min-height:170px}
+.ptext [data-subject]{background:color-mix(in srgb,var(--blue) 14%,transparent);border-radius:3px}
+.files.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.srcs{list-style:none;margin:0;padding:0}
+.srcs li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.srcs li:first-child{border-top:0;padding-top:0}
+@media(max-width:900px){.top,.types{grid-template-columns:minmax(0,1fr)}.sec>.wrap{grid-template-columns:minmax(0,1fr)}.sec>.wrap>:first-child{position:static}.stack{max-width:420px}.sec .note{max-width:none}}
+@media(max-width:600px){.marks li{grid-template-columns:minmax(0,1fr);gap:2px}.pal{height:92px}.pal .copy span{left:4px;bottom:5px;font-size:10px;padding:1px 4px}.files.four{grid-template-columns:repeat(2,minmax(0,1fr))}.refs{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+</style>

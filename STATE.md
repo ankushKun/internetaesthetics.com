@@ -1,0 +1,93 @@
+# internetaesthetics.com build
+
+## Goal
+A static Astro site that implements the approved prototype (early-2000s desktop, modelled on heyclicky.com) as the real site, tuned for search engines, answer engines and agents, and fast on a phone.
+
+## Done when
+- `pnpm build` produces a static site in `dist/` with no client framework.
+- `pnpm check` (scripts/check.mjs) passes on `dist/`: every HTML page has one h1, a unique title and description, a canonical with a trailing slash, JSON-LD that parses, a Markdown alternate where one exists; every img has width, height and alt; no link points at creators' or third-party content hosts except Wikimedia Commons file pages; no em or en dashes in copy.
+- Lighthouse (mobile, local `astro preview`) on `/` and `/aesthetics/frutiger-aero/`: performance 95+, accessibility, best practices and SEO 100.
+- Checked by eye at 1440px, 390px and in dark mode.
+
+## Scope
+- Pages: `/`, `/aesthetics/`, `/aesthetics/timeline/`, `/aesthetics/[slug]/` (168), `/families/[slug]/` (12), `/compare/`, `/compare/[a]-vs-[b]/` (8 curated), `/identify/`, `/developers/`, `/about/`, `404`.
+- Agent files: `/llms.txt`, `/llms-full.txt`, `/aesthetics/[slug].md`, `/api/v1/aesthetics.json`, `/api/v1/aesthetics/[slug].json`, `/api/v1/families.json`, `/search.json`, `/sitemap.xml`, `/robots.txt`.
+- Not in this step: live MCP server, keys, identify by embeddings, deploy.
+
+## Locked decisions
+- Astro 7.4.14 (7.5.0 is one day old). Only dependency: astro (sharp for images). pnpm with `minimumReleaseAge` 7 days.
+- Static output, `trailingSlash: "always"`, `build.format: "directory"`.
+- Fonts self-hosted in `public/fonts/`: Inter (400 to 600) and Geist Mono (400 to 500), latin only; each aesthetic's display face is a subset holding only the letters it shows.
+- Images: public domain or CC0 only, credited, processed by `astro:assets` to AVIF and WebP with fixed dimensions. Entries without an image show a type poster made from their palette.
+- Never link or embed creators' videos, posts, galleries or wikis. Research is cited by name in plain text.
+- UI copy lowercase, plain English, no em or en dashes.
+- JavaScript only where a page needs it: spotlight search, browse filters, identify, prompt tabs, copy buttons, clock.
+
+## Phases
+1. [x] Scaffold, tokens, base layout, menu bar, footer, fonts
+2. [x] Data import (research folder to `src/data/`, images to `src/assets/refs/`)
+3. [x] Pages
+4. [x] SEO and agent files
+5. [x] Check script, build, Lighthouse, screenshots
+6. [x] Report
+
+## Results (2026-12-11)
+- Build: 195 HTML pages plus 168 Markdown twins, 170 JSON files, llms.txt, llms-full.txt, sitemap.xml, search.json. About 25 s with a warm image cache.
+- `pnpm check`: passes.
+- Lighthouse 13.6 mobile on local preview: home 99/100/100/100, frutiger-aero 100/100/100/100, browse and identify performance 100. Accessibility, best practices and SEO 100 on every page type.
+- Checked by eye at 1440 and 390, light and dark.
+
+## Open
+- Contact address for suggestions and image removals (no form or email on the site yet).
+- Live MCP server, API keys, identify by embeddings, deploy.
+- Licence for the entry text and the API (not stated on the site yet).
+
+## Sources
+- Research and catalogue: /Users/weeblet/Developer/hypervoid-inc/internetaesthetics/research/
+- Prototype: /Users/weeblet/Developer/hypervoid-inc/internetaesthetics/prototype/
+
+## Phase 2: design references and generated kits (started 2026-12-11)
+Decisions from the founder:
+- Design references: credited card, our own screenshot of the work's page (live or Wayback Machine), link to it. Primary sources only, no Pinterest, social posts, fandom wikis or reposts.
+- Pilot 12 entries first (one per family), then the other 156 in batches after review: frutiger-aero, neobrutalism, vaporwave, cyberpunk, cottagecore, dark-academia, city-pop, 8-bit, risograph, bauhaus, kawaii, barbiecore.
+- Nano Banana 3 (gemini-nano-banana-3) sample set first: frutiger-aero, vaporwave, dark-academia, each a hero (2K), moodboard (2K), transparent UI kit (2K) and wallpaper (4K). Done: 12 images, about $0.79. Full-size originals and prompts in /Users/weeblet/Developer/hypervoid-inc/internetaesthetics/generated/nano-banana-3-sample/ (not in the public build).
+
+Done when:
+- [x] 12 pilot entries plus Technozen show 4 or 5 design references (62 total) with a working link, a credit and our screenshot; `pnpm check` passes with the reference hosts allowed. ankush.one sits second under Technozen.
+- [x] Generated kits tried, then removed at the founder's request (2026-12-11): the site shows no AI-generated content. Originals stay outside the site.
+- [x] Founder chose: top 74 entries (popularity 3+) next, period originals first, then review before the other 81.
+- [ ] Top 74: 8 research batches (scratchpad research/brief-b0..b7), run 4 at a time to spare the Wayback Machine; screenshot, review, integrate, `pnpm check`.
+
+Contact: aesthetics@ankush.one, on the about page, in the footer and in the Organization structured data.
+
+## Phase 3: polish pass (started 2026-12-11)
+Locked: stay inside the approved Aqua desktop design, tokens and copy rules. No new dependencies, no redesign.
+
+Baseline measured (dev server, slow network, cache off):
+- Home at 390: load CLS 0.095 (h1 wraps to two lines only after Inter loads).
+- Identify at 1440: load CLS 0.021 (drop image unsized until load; box also resizes on every sample click).
+- Browse: page height falls 7905 to 7097 (1440) and 18991 to 16203 (390) while scrolling (content-visibility guess on tiles).
+
+Done when:
+- [x] Bugs: mobile h1 shift, identify frame, browse tile heights, copy button width, clipped home JSON, white swatch label, timeline truncation, search hover. Also found and fixed: copy label stuck on "copied" after a double click; timeline gridlines stopped 900px down; browse filter input zoomed iOS (14px).
+- [x] Polish: no fake close x, two-row footer, hover and press states, one easing family, sticky section heads, calmer hero at 1020 to 1140, even phone strip, phone browse filters, softer dots.
+- [x] Motion: home hero entrance (once), page crossfade, phone menu fade, reduced motion collapses all of it.
+- [x] Verify: pnpm build, pnpm check, CLS re-measured under 0.01 on those pages, screenshots 1440, 1024, 390, light and dark.
+
+Results (2026-12-11, dev server, slow network, cache off):
+- Load CLS: home 390 0.095 to 0.0000; identify 1440 0.021 to 0.0006; browse page height now stable while scrolling (7102 at 1440, 16260 at 390).
+- LCP on home with the entrance: about 0.48 s at 390 and 1440 (0.45 s and 0.33 s with reduced motion). Lighthouse not re-run: not installed locally.
+- pnpm check: ok, 195 pages and 597 files.
+- Headless screenshot note: Playwright full-page capture restarts CSS animations; shoot with animations disabled.
+
+## Phase 4: landing hero and menu bar (2026-12-11)
+- Menu bar: orb plus wordmark as one home link (centred orb removed); nav items as pills with a filled current page; "api" dropped from the nav as a duplicate of "for agents", "about" added; aqua search field with the shortcut (ctrl k off Mac); bar is see-through at the top and turns to glass over the first 48px of scroll (CSS scroll timeline, solid fallback and under reduced motion); phone menu icon folds into a close mark, "for agents" in the phone menu.
+- Hero: desk windows sit inactive (grey lights) and become active under the pointer or keyboard focus; ASCII emoticons removed; main button reads "browse all 168 looks"; tagline in the secondary ink.
+- Checked: pnpm build, pnpm check ok (195 pages, 597 files), load CLS 0.0001 or less on home and an entry at 1440 and 390, screenshots 1440, 1024, 390, light and dark, keyboard order and phone menu in a browser.
+
+## Phase 5: spotlight search (2026-12-11)
+- Ranking moved to `src/scripts/find.ts` (pure) with `scripts/find.test.ts` (`pnpm test`, node's own runner, no dependency): 13 tests. Exact name, name start, name words, alias (and which alias), part of a name, word starts in motifs and eras (90s finds 1990s), typos last.
+- Real queries, before to after: frutigr, midcentury, 8bit, pc98 found nothing, now the right look; art no longer ranks Metalheart second; goth now Goth, Pastel Goth, Health Goth.
+- `search.json` gains `a` (aliases) and `y` (start year); existing fields unchanged. 84 KB, 28 KB gzipped.
+- Dialog: recent (localStorage `ia:recent`, this browser only), popular and pages when empty; families and pages as results; loading row after 150 ms, error row with retry, no results row with browse and suggest; esc clears then closes; arrows wrap; cmd or ctrl enter opens a new tab; "/" opens; page scroll locked; closes on pagehide; result count for screen readers.
+- Motion: keyboard opens are instant, pointer opens fade in 150 ms (panel and dimmer together), close fades in 100 ms, results never animate.

@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import Win from "../../components/Win.astro";
+import Thumb from "../../components/Thumb.astro";
+import { allPairs, get, pairId } from "../../lib/data";
+import { crumbs, graph, page } from "../../lib/seo";
+
+const pairs = allPairs.map((p) => ({ p, A: get(p.a), B: get(p.b) }));
+const title = "Compare internet aesthetics: the pairs people mix up";
+const description = `${pairs.length} pairs of internet aesthetics that get confused, side by side: ${pairs.slice(0, 3).map(({ A, B }) => `${A.name} vs ${B.name}`).join(", ")} and more.`;
+const jsonld = graph(
+  page("CollectionPage", "/compare/", title, description, {
+    mainEntity: { "@type": "ItemList", itemListElement: pairs.map(({ p, A, B }, i) => ({ "@type": "ListItem", position: i + 1, name: `${A.name} vs ${B.name}`, url: `https://internetaesthetics.com/compare/${pairId(p)}/` })) },
+  }),
+  crumbs([["Compare", "/compare/"]]),
+);
+---
+<Base title={title} description={description} path="/compare/" nav="/compare/" jsonld={jsonld} fonts={pairs.flatMap(({ A, B }) => [A, B])}>
+  <div class="wrap">
+    <div class="head"><h1>compare</h1><p class="lede">the pairs people mix up most, side by side, with how to tell them apart.</p></div>
+    <div class="pgrid">
+      {pairs.map(({ p, A, B }) => (
+        <a class="winlink" href={`/compare/${pairId(p)}/`}>
+          <Win sm><span class="two"><Thumb a={A} widths={[300, 600]} sizes="(max-width: 640px) 45vw, 260px" /><Thumb a={B} widths={[300, 600]} sizes="(max-width: 640px) 45vw, 260px" /></span></Win>
+          <span class="cap lc">{A.name} vs {B.name}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+</style>

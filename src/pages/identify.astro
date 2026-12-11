@@ -1,0 +1,188 @@
+---
+import Base from "../layouts/Base.astro";
+import Win from "../components/Win.astro";
+import Pic from "../components/Pic.astro";
+import { getImage } from "astro:assets";
+import { image, refByFile } from "../lib/data";
+import { graph, page } from "../lib/seo";
+
+const SAMPLES = ["hw-dreamcast-vmu-blue", "aurora-australis-from-orbit", "composition-8", "the-bookworm", "the-carlyle-miami-beach", "great-hall-shepard-hall"].map(refByFile);
+const samples = await Promise.all(
+  SAMPLES.map(async (r) => {
+    const out = await getImage({ src: image(r.file), width: 800, format: "webp", quality: 70 });
+    return { r, src: out.src, width: out.attributes.width as number, height: out.attributes.height as number };
+  }),
+);
+const first = samples[0];
+const title = "What aesthetic is this? Identify an image's aesthetic";
+const description = "Drop in a screenshot, poster or photo and see which internet aesthetics it matches, from Frutiger Aero to vaporwave. It runs in your browser, so nothing is uploaded.";
+const jsonld = graph(
+  page("WebPage", "/identify/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/identify/#app" } }),
+  {
+    "@type": "WebApplication",
+    "@id": "https://internetaesthetics.com/identify/#app",
+    name: "Aesthetic identifier",
+    url: "https://internetaesthetics.com/identify/",
+    applicationCategory: "DesignApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  },
+);
+---
+<Base title={title} description={description} path="/identify/" nav="/identify/" jsonld={jsonld}>
+  <div class="wrap">
+    <div class="head"><h1>what aesthetic is this?</h1></div>
+    <div class="tool">
+      <div>
+        <Win title={first.r.title.toLowerCase()} class="dropwin">
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="image/*" aria-label="Choose an image" />
+            <img id="subject" src={first.src} width={first.width} height={first.height} alt={first.r.title} fetchpriority="high" />
+            <span class="hint">drop an image here, or click to choose one</span>
+          </label>
+        </Win>
+        <div class="samples" role="group" aria-label="Sample images">
+          {samples.map((s, i) => (
+            <button type="button" aria-pressed={i === 0 ? "true" : "false"} aria-label={s.r.title} data-src={s.src} data-title={s.r.title} data-a={s.r.aesthetics.join(" ")}>
+              <Pic file={s.r.file} alt="" widths={[128]} sizes="64px" />
+            </button>
+          ))}
+        </div>
+        <p class="cap">samples are public domain or cc0. your own image never leaves your browser.</p>
+      </div>
+      <div>
+        <div class="bubs" aria-live="polite"><span class="bub">what aesthetic is this?</span><span class="bub orange" id="answer">looking...</span></div>
+        <div class="found" id="found"></div><span class="faint small">colours found in the image</span>
+        <div class="hits" id="hits"></div>
+        <p class="faint small fine">matches on colour, and on the public domain references in the collection when the image is one of them. composition, texture and type don't count yet.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  type Entry = { i: string; n: string; e: string; p: string[]; t: string };
+  type RGB = [number, number, number];
+  const $ = (id: string) => document.getElementById(id)!;
+  const img = $("subject") as HTMLImageElement;
+  const answer = $("answer"), found = $("found"), hits = $("hits");
+  const title = document.querySelector<HTMLElement>(".dropwin .tt")!;
+  const samples = [...document.querySelectorAll<HTMLButtonElement>(".samples button")];
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const rgb = (h: string): RGB => {
+    const n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const hex = (c: RGB) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+  // redmean colour distance: cheap and close enough to perceived difference
+  const dist = (a: RGB, b: RGB) => {
+    const rm = (a[0] + b[0]) / 2, dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
+    return Math.sqrt((2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db);
+  };
+  const colours = (im: HTMLImageElement) => {
+    const c = document.createElement("canvas");
+    const W = 96, H = Math.max(1, Math.round((96 * im.naturalHeight) / im.naturalWidth));
+    c.width = W;
+    c.height = H;
+    const x = c.getContext("2d", { willReadFrequently: true })!;
+    x.drawImage(im, 0, 0, W, H);
+    const d = x.getImageData(0, 0, W, H).data;
+    const bins = new Map<number, { n: number; r: number; g: number; b: number }>();
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 128) continue;
+      const k = ((d[i] >> 4) << 8) | ((d[i + 1] >> 4) << 4) | (d[i + 2] >> 4);
+      const e = bins.get(k) ?? { n: 0, r: 0, g: 0, b: 0 };
+      e.n++;
+      e.r += d[i];
+      e.g += d[i + 1];
+      e.b += d[i + 2];
+      bins.set(k, e);
+    }
+    const out: { c: RGB; n: number }[] = [];
+    for (const e of [...bins.values()].sort((p, q) => q.n - p.n)) {
+      const col: RGB = [(e.r / e.n) | 0, (e.g / e.n) | 0, (e.b / e.n) | 0];
+      if (out.every((o) => dist(o.c, col) > 90)) out.push({ c: col, n: e.n });
+      if (out.length === 6) break;
+    }
+    const tot = out.reduce((s, o) => s + o.n, 0) || 1;
+    return out.map((o) => ({ c: o.c, w: o.n / tot, hex: hex(o.c) }));
+  };
+  let data: Entry[] | null = null;
+  const run = async (known: string[]) => {
+    data ??= await fetch("/search.json").then((r) => r.json());
+    const cols = colours(img);
+    const ranked = data!
+      .map((a) => {
+        const p = a.p.map(rgb);
+        let s = 0;
+        for (const o of cols) s += o.w * Math.min(...p.map((q) => dist(q, o.c)));
+        const cover = p.reduce((t, q) => t + Math.min(...cols.map((o) => dist(q, o.c))), 0) / p.length;
+        let score = Math.max(0, 100 - (s * 0.6 + cover * 0.4) / 4.2);
+        if (known.includes(a.i)) score = Math.min(97, score + 30);
+        return { a, score };
+      })
+      .sort((x, y) => y.score - x.score)
+      .slice(0, 5);
+    found.innerHTML = cols.map((o) => `<i style="flex:${o.w.toFixed(3)};background:${o.hex}" title="${o.hex}"></i>`).join("");
+    answer.textContent = `${ranked[0].a.n.toLowerCase()}. ${ranked[0].score.toFixed(0)}% sure.`;
+    hits.innerHTML = ranked
+      .map(({ a, score }) => `<a class="hit" href="/aesthetics/${a.i}/"><span class="sw" style="background:linear-gradient(135deg,${a.p.join(",")})"></span><span><b>${esc(a.n)}</b><span class="meter"><i style="width:${score.toFixed(0)}%"></i></span></span><span class="p">${score.toFixed(0)}%</span></a>`)
+      .join("");
+  };
+  let known: string[] = (samples[0]?.dataset.a ?? "").split(" ");
+  const load = (src: string, name: string, k: string[]) => {
+    known = k;
+    answer.textContent = "looking...";
+    title.textContent = name.toLowerCase();
+    img.alt = name;
+    img.src = src;
+  };
+  img.addEventListener("load", () => run(known));
+  img.addEventListener("error", () => (answer.textContent = "that file isn't an image i can read."));
+  if (img.complete && img.naturalWidth) run(known);
+  for (const b of samples)
+    b.addEventListener("click", () => {
+      samples.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      load(b.dataset.src!, b.dataset.title!, b.dataset.a!.split(" "));
+    });
+  const pick = (f?: File) => {
+    if (!f) return;
+    samples.forEach((x) => x.setAttribute("aria-pressed", "false"));
+    load(URL.createObjectURL(f), f.name, []);
+  };
+  ($("file") as HTMLInputElement).addEventListener("change", (e) => pick((e.target as HTMLInputElement).files?.[0]));
+  const drop = $("drop");
+  for (const t of ["dragenter", "dragover"]) drop.addEventListener(t, (e) => (e.preventDefault(), drop.classList.add("over")));
+  for (const t of ["dragleave", "drop"]) drop.addEventListener(t, (e) => (e.preventDefault(), drop.classList.remove("over")));
+  drop.addEventListener("drop", (e) => pick((e as DragEvent).dataTransfer?.files[0]));
+</script>
+
+<style is:global>
+.tool{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:start}
+.drop{display:grid;place-items:center;gap:12px;text-align:center;padding:16px;position:relative;cursor:pointer;background:light-dark(#fafafa,#1b1b1b);transition:background-color .15s ease}
+.drop.over{background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+/* a fixed frame: nothing below moves when the image loads or a sample is swapped */
+.drop img{width:100%;height:420px;object-fit:contain}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .hint{font-size:13px;color:var(--faint)}
+.drop:focus-within{outline:2px solid var(--blue);outline-offset:-2px}
+.samples{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.samples button{padding:0;border:0;border-radius:7px;overflow:hidden;cursor:pointer;width:64px;height:64px;background:var(--card);box-shadow:0 0 0 1px var(--line2);transition:box-shadow .15s ease,scale .15s var(--ease)}
+.samples button[aria-pressed=true]{box-shadow:0 0 0 3px var(--blue)}
+.samples img{width:100%;height:100%;object-fit:cover}
+.found{display:flex;height:16px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px var(--line2);margin:22px 0 6px;background:var(--line)}
+.found i{height:100%}
+.hits{margin-top:18px;min-height:300px}
+.hit{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.hit .sw{width:44px;height:32px;border-radius:5px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15)}
+.hit b{font-weight:500;text-transform:lowercase;letter-spacing:-.01em}
+.hit:hover b{color:var(--blue)}
+.hit .p{font:500 13px var(--mono);color:var(--sub)}
+.meter{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:5px}
+.meter i{display:block;height:100%;background:var(--blue)}
+.fine{margin-top:16px;max-width:44ch}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.drop img{height:260px}}
+@media(max-width:520px){.samples{gap:8px}.samples button{width:46px;height:46px}}
+</style>

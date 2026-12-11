@@ -1,0 +1,10 @@
+---
+// Stands in for an entry with no public domain image yet: its name in its own typeface on its own palette.
+import { fontStack, posterInk, type Aesthetic } from "../lib/data";
+interface Props { a: Aesthetic }
+const { a } = Astro.props;
+const p = a.palette;
+const n = a.name.length;
+const fs = n <= 7 ? 21 : n <= 11 ? 16.5 : n <= 17 ? 13 : n <= 24 ? 11 : 9.5;
+---
+<span class="poster" style={`background:linear-gradient(165deg,${p[0]},${p[1] ?? p[0]});color:${posterInk(p)};font-family:${fontStack(a)}`} aria-hidden="true"><b style={`font-size:${fs}cqw`}>{a.name}</b><i>{p.slice(0, 6).map((c) => <s style={`background:${c}`}></s>)}</i></span>

@@ -1,0 +1,8 @@
+---
+// A desktop file: thumbnail, lowercase name that highlights blue on hover, start year.
+import Thumb from "./Thumb.astro";
+import { url, type Aesthetic } from "../lib/data";
+interface Props { a: Aesthetic; attrs?: Record<string, string> }
+const { a, attrs = {} } = Astro.props;
+---
+<a class="file" href={url(a)} {...attrs}><Thumb a={a} /><span class="nm">{a.name}</span><span class="yr">{a.start}</span></a>

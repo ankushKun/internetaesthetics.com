@@ -1,0 +1,62 @@
+[
+ {
+  "id": "early-internet-and-y2k",
+  "name": "Early internet and Y2K",
+  "note": "Looks born on screens between the late 1990s and early 2010s: glossy operating systems, chrome, translucent plastic and the early web."
+ },
+ {
+  "id": "corporate-and-tech",
+  "name": "Corporate and tech",
+  "note": "The visual language of software companies and offices, from skeuomorphic apps to flat illustration and brutalist web design."
+ },
+ {
+  "id": "nostalgia-and-dream",
+  "name": "Nostalgia and dream",
+  "note": "Looks built from memory: empty malls and hallways, VHS haze, dream logic and the late-night city."
+ },
+ {
+  "id": "futures-and-sci-fi",
+  "name": "Futures and sci-fi",
+  "note": "Futures imagined at different times: atomic age optimism, cassette-era machines, neon dystopias and green utopias."
+ },
+ {
+  "id": "nature-and-soft-life",
+  "name": "Nature and soft life",
+  "note": "Slow, natural and handmade: cottages, moss, linen, pale wood and warm daylight."
+ },
+ {
+  "id": "dark-and-gothic",
+  "name": "Dark and gothic",
+  "note": "Night, ruins, candles and black lace, from Romantic painting to mall goth and analog horror."
+ },
+ {
+  "id": "club-rave-and-music",
+  "name": "Club, rave and music",
+  "note": "Looks that came out of music scenes: rave flyers, club photography, city pop sleeves and internet microgenres."
+ },
+ {
+  "id": "games-and-3d",
+  "name": "Games and 3D",
+  "note": "Looks defined by the limits of game hardware: pixels, dithering, low polygon counts and early 3D."
+ },
+ {
+  "id": "craft-and-print",
+  "name": "Craft and print",
+  "note": "Looks made with paper, ink and scissors: zines, risograph, pulp covers and shop signage."
+ },
+ {
+  "id": "art-and-design-history",
+  "name": "Art and design history",
+  "note": "Movements from art and design history that the internet keeps reviving, from Bauhaus to Memphis."
+ },
+ {
+  "id": "kid-and-teen-pop",
+  "name": "Kid and teen pop",
+  "note": "Bright, cute and loud: toy colours, kawaii characters, stickers and neon."
+ },
+ {
+  "id": "fashion-led",
+  "name": "Fashion-led",
+  "note": "Looks that started on social feeds as ways of dressing and spread into interiors and graphics."
+ }
+]

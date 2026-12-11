@@ -1,0 +1,110 @@
+// Structured data. One @graph per page; ids are absolute URLs so entities link up across pages.
+import { NAME, SITE, UPDATED, familyById, type Aesthetic, type Inspiration, type Ref } from "./data";
+
+export const abs = (path: string) => new URL(path, SITE).href;
+const site = { "@id": `${SITE}/#site` };
+const publisher = { "@id": `${SITE}/#org` };
+const termSet = { "@id": `${SITE}/aesthetics/#set` };
+
+export const LICENCE = {
+  "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+  CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
+} as const;
+export const licenceUrl = (r: Pick<Ref, "licence">) => LICENCE[r.licence as keyof typeof LICENCE] ?? LICENCE["Public domain"];
+
+export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
+
+export const websiteNodes = () => [
+  {
+    "@type": "WebSite",
+    "@id": site["@id"],
+    url: `${SITE}/`,
+    name: NAME,
+    alternateName: "internetaesthetics.com",
+    description: "A field guide to the looks the internet has names for, from Frutiger Aero to liminal spaces, with palettes, type, public domain references and prompts.",
+    inLanguage: "en",
+    publisher,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${SITE}/aesthetics/?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
+  },
+  {
+    "@type": "Organization",
+    "@id": publisher["@id"],
+    name: NAME,
+    url: `${SITE}/`,
+    logo: abs("/favicon.svg"),
+    email: "aesthetics@ankush.one",
+    contactPoint: { "@type": "ContactPoint", email: "aesthetics@ankush.one", contactType: "editorial and takedown requests" },
+  },
+];
+
+export const crumbs = (items: [string, string][]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(path) })),
+});
+
+export const page = (type: string, path: string, name: string, description: string, extra: object = {}) => ({
+  "@type": type,
+  "@id": abs(path),
+  url: abs(path),
+  name,
+  description,
+  isPartOf: site,
+  inLanguage: "en",
+  dateModified: UPDATED,
+  ...extra,
+});
+
+export const term = (a: Aesthetic) => ({
+  "@type": "DefinedTerm",
+  "@id": `${abs(`/aesthetics/${a.id}/`)}#term`,
+  name: a.name,
+  ...(a.aliases.length ? { alternateName: a.aliases } : {}),
+  description: a.summary,
+  url: abs(`/aesthetics/${a.id}/`),
+  inDefinedTermSet: termSet,
+  termCode: a.id,
+});
+
+export const termSetNode = (ids: Aesthetic[]) => ({
+  "@type": "DefinedTermSet",
+  "@id": termSet["@id"],
+  name: "Internet aesthetics",
+  url: abs("/aesthetics/"),
+  hasDefinedTerm: ids.map((a) => ({ "@id": `${abs(`/aesthetics/${a.id}/`)}#term` })),
+});
+
+export const itemList = (path: string, list: Aesthetic[]) => ({
+  "@type": "ItemList",
+  "@id": `${abs(path)}#list`,
+  numberOfItems: list.length,
+  itemListElement: list.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/aesthetics/${a.id}/`), name: a.name })),
+});
+
+export const imageNode = (r: Ref, src: string, width: number, height: number) => ({
+  "@type": "ImageObject",
+  "@id": `${SITE}/#ref-${r.id}`,
+  contentUrl: abs(src),
+  width,
+  height,
+  name: r.title,
+  ...(r.by ? { creator: { "@type": "Person", name: r.by }, creditText: r.by } : {}),
+  ...(r.year ? { dateCreated: r.year } : {}),
+  license: licenceUrl(r),
+  acquireLicensePage: r.source,
+  copyrightNotice: r.licence === "CC0" ? "CC0 1.0, no rights reserved" : "Public domain",
+});
+
+/** A design reference as a cited work, so answer engines can see where the advice points. */
+export const citation = (r: Inspiration) => ({
+  "@type": r.kind === "website" ? "WebSite" : "CreativeWork",
+  name: r.title,
+  url: r.url,
+  creator: { "@type": "Organization", name: r.maker },
+  ...(r.year ? { dateCreated: r.year } : {}),
+});
+
+export const familyName = (a: Aesthetic) => familyById.get(a.family)?.name ?? "";

@@ -1,0 +1,118 @@
+---
+// The collection as a Finder window. Families are links to real pages; decade, colour and text filters run in the browser.
+import Win from "./Win.astro";
+import FileTile from "./FileTile.astro";
+import { all, allFamilies, coverOf, decadeLabel, decadeOf, DECADES, familyUrl, HUES, huesOf, inFamily, type Aesthetic } from "../lib/data";
+interface Props { list: Aesthetic[]; family?: string; view?: "icons" | "timeline" }
+const { list, family, view = "icons" } = Astro.props;
+const withImage = list.filter((a) => coverOf(a)).length;
+const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").toLowerCase();
+---
+<Win as="section" title="aesthetics" label="Aesthetics browser" class="browser">
+  <div class="fb">
+    <aside class="side" aria-label="Filters">
+      <nav class="fams" aria-labelledby="g-fam">
+        <p class="sh" id="g-fam">families</p>
+        <a class="row" href={view === "timeline" ? "/aesthetics/timeline/" : "/aesthetics/"} aria-current={!family ? "page" : undefined}><span>all</span><em>{all.length}</em></a>
+        {allFamilies.map((f) => <a class="row" href={familyUrl(f)} aria-current={family === f.id ? "page" : undefined}><span>{f.name}</span><em>{inFamily(f.id).length}</em></a>)}
+      </nav>
+      {view === "icons" && (
+        <>
+          <div role="group" aria-labelledby="g-dec"><p class="sh" id="g-dec">decade it started</p><div class="dec">{DECADES.map((d) => <button class="chip" type="button" data-d={d} aria-pressed="false">{decadeLabel(d)}</button>)}</div></div>
+          <div role="group" aria-labelledby="g-col"><p class="sh" id="g-col">contains a colour</p><div class="colors">{HUES.map(([n, c]) => <button type="button" data-c={n} aria-pressed="false" aria-label={n} title={n} style={`background:${c}`}></button>)}</div></div>
+        </>
+      )}
+    </aside>
+    <div class="main">
+      <div class="toolbar">
+        {view === "icons" ? <input type="search" id="bq" placeholder="filter" aria-label="Filter by name or motif" autocomplete="off" /> : <span>{list.length} by the year they started</span>}
+        <span class="seg"><a href="/aesthetics/" aria-current={view === "icons" ? "page" : undefined}>icons</a><a href="/aesthetics/timeline/" aria-current={view === "timeline" ? "page" : undefined}>timeline</a></span>
+      </div>
+      <div class="pane">
+        {view === "icons" ? (
+          <>
+            <div class="files grid">{list.map((a) => <FileTile a={a} attrs={{ "data-d": String(decadeOf(a)), "data-c": huesOf(a).join(" "), "data-s": terms(a) }} />)}</div>
+            <p class="empty" hidden>nothing matches all of those. <button class="gel sm" type="button" id="clear">clear filters</button></p>
+          </>
+        ) : <slot />}
+      </div>
+      <div class="status" id="bstatus" data-total={list.length}>{list.length} items, {withImage} with public domain images</div>
+    </div>
+  </div>
+</Win>
+
+<script>
+  const grid = document.querySelector<HTMLElement>(".browser .files.grid");
+  if (grid) {
+    const tiles = [...grid.querySelectorAll<HTMLElement>(".file")];
+    const status = document.getElementById("bstatus")!;
+    const empty = document.querySelector<HTMLElement>(".browser .empty")!;
+    const q = document.getElementById("bq") as HTMLInputElement;
+    const st: { d: string | null; c: string | null } = { d: null, c: null };
+    const total = tiles.length;
+    const initial = status.textContent;
+    const apply = () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const t of tiles) {
+        const ok = (!st.d || t.dataset.d === st.d) && (!st.c || t.dataset.c!.split(" ").includes(st.c)) && words.every((w) => t.dataset.s!.includes(w));
+        t.hidden = !ok;
+        if (ok) n++;
+      }
+      empty.hidden = n > 0;
+      status.textContent = n === total ? initial : `${n} of ${total} shown`;
+      document.querySelectorAll<HTMLElement>(".browser [data-d]:not(.file)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === st.d)));
+      document.querySelectorAll<HTMLElement>(".browser [data-c]:not(.file)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === st.c)));
+    };
+    document.querySelector(".browser .side")!.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>("button");
+      if (!b) return;
+      if (b.dataset.d) st.d = st.d === b.dataset.d ? null : b.dataset.d;
+      if (b.dataset.c) st.c = st.c === b.dataset.c ? null : b.dataset.c;
+      apply();
+    });
+    q.addEventListener("input", apply);
+    document.getElementById("clear")!.addEventListener("click", () => {
+      st.d = st.c = null;
+      q.value = "";
+      apply();
+    });
+    const fromUrl = new URLSearchParams(location.search).get("q");
+    if (fromUrl) {
+      q.value = fromUrl;
+      apply();
+    }
+  }
+</script>
+
+<style is:global>
+.browser .fb{display:grid;grid-template-columns:216px minmax(0,1fr)}
+.browser .side{border-right:1px solid var(--line);background:light-dark(#f6f6f6,#222);padding:14px 10px;font-size:14px}
+.browser .sh{font-size:11.5px;font-weight:500;color:var(--faint);margin:22px 8px 8px;text-transform:lowercase}
+.browser .fams .sh{margin-top:2px}
+.browser .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;font-size:14px;text-transform:lowercase;color:var(--ink);text-decoration:none}
+.browser .row:hover{background:light-dark(rgb(0 0 0 / .05),rgb(255 255 255 / .06))}
+.browser .row em{font-style:normal;font:500 11.5px var(--mono);color:var(--faint)}
+.browser .row[aria-current=page]{background:var(--blue);color:#fff}
+.browser .row[aria-current=page] em{color:#fff}
+.browser .dec{display:flex;flex-wrap:wrap;gap:5px;padding:0 6px}
+.browser .dec .chip{min-height:26px;padding:0 9px;font-size:12.5px}
+.browser .colors{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 8px}
+.browser .colors button{aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .18);transition:scale .15s var(--ease)}
+.browser .colors button:active{scale:.9}
+.browser .colors button[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
+.browser .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);background:light-dark(#fafafa,#232323);font-size:13px;color:var(--faint)}
+.browser .toolbar input{flex:1;max-width:280px;font:14px var(--sans);height:28px;padding:0 10px;border:1px solid var(--line2);border-radius:7px;background:var(--card);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden;flex:none}
+.seg a{display:inline-flex;align-items:center;border-right:1px solid var(--line2);background:linear-gradient(180deg,light-dark(#fff,#333),light-dark(#ececec,#262626));height:26px;padding:0 12px;font-size:12.5px;color:var(--ink);text-decoration:none;transition:scale .15s var(--ease)}
+.seg a:last-child{border-right:0}
+@media(hover:hover) and (pointer:fine){.seg a:not([aria-current=page]):hover{background:light-dark(#fff,#3a3a3a)}}
+.seg a[aria-current=page]{background:linear-gradient(180deg,#6aa6ff,#2f77f5);color:#fff}
+.browser .pane{padding:22px 20px 26px;min-height:420px}
+.browser .files.grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.browser .empty{padding:40px 0;text-align:center;color:var(--sub)}
+.browser .empty .gel{margin-left:8px}
+.browser .status{padding:8px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);background:light-dark(#fafafa,#232323)}
+@media(max-width:860px){.browser .fb{grid-template-columns:minmax(0,1fr)}.browser .side{border-right:0;border-bottom:1px solid var(--line);padding:12px}.browser .sh{margin:14px 4px 8px}.browser .fams .sh{display:none}.browser .fams{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 40px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.browser .fams::-webkit-scrollbar{display:none}.browser .row{flex:none;border:1px solid var(--line2);border-radius:999px;padding:4px 11px;white-space:nowrap}.browser .dec{padding:0 40px 2px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.browser .dec::-webkit-scrollbar{display:none}.browser .dec .chip{flex:none}.browser .toolbar input{font-size:16px}.browser .colors{grid-template-columns:repeat(12,minmax(0,26px));padding:0 2px}.browser .pane{padding:16px 12px}}
+@media(max-width:520px){.browser .files.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.browser .toolbar input{max-width:none}}
+</style>

@@ -1,0 +1,31 @@
+import type { APIRoute } from "astro";
+import { SITE, UPDATED, all, allFamilies, inFamily } from "../lib/data";
+import { shortSummary } from "../lib/entry";
+
+export const GET: APIRoute = () => {
+  const fams = allFamilies
+    .map((f) => `## ${f.name}\n\n${f.note}\n\n${inFamily(f.id).map((a) => `- [${a.name}](${SITE}/aesthetics/${a.id}.md): ${shortSummary(a)}`).join("\n")}`)
+    .join("\n\n");
+  const body = `# Internet Aesthetics
+
+> A field guide to ${all.length} internet aesthetics, from Frutiger Aero and Y2K to liminal spaces. Each entry gives what the look is, where it came from, its markers, motifs, palette and type, public domain references and prompts for image models and design agents.
+
+Every entry has a Markdown twin (the links below) and JSON at ${SITE}/api/v1/aesthetics/{id}.json. Images are public domain or CC0, credited to their makers. Last reviewed ${UPDATED}.
+
+${fams}
+
+## API
+
+- [MCP server](${SITE}/developers/#mcp): remote MCP at ${SITE}/mcp (Streamable HTTP, no key, read only). Tools: search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_prompt, match_palette, compare_aesthetics
+- [All entries as JSON](${SITE}/api/v1/aesthetics.json): short form of every entry
+- [Families as JSON](${SITE}/api/v1/families.json): the families and the entries in each
+- [Pairs as JSON](${SITE}/api/v1/pairs.json): pairs of aesthetics people confuse, with notes on telling them apart
+- [Everything in one file](${SITE}/llms-full.txt): every entry as Markdown
+
+## Optional
+
+- [About and image rights](${SITE}/about/): how entries are written and where images come from
+- [Compare](${SITE}/compare/): pairs of aesthetics that get confused, and how to tell them apart
+`;
+  return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
+};

@@ -1,0 +1,78 @@
+---
+import "../styles/global.css";
+import MenuBar from "../components/MenuBar.astro";
+import Footer from "../components/Footer.astro";
+import { NAME, allFamilies, fontOf, inFamily, type Aesthetic } from "../lib/data";
+import { abs } from "../lib/seo";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  nav?: string;
+  jsonld?: object;
+  md?: string;
+  /** Entries whose display face appears on the page. */
+  fonts?: Aesthetic[];
+  /** Entry whose display face sets the h1, preloaded. */
+  hero?: Aesthetic;
+  image?: { src: string; width: number; height: number; alt: string };
+  noindex?: boolean;
+}
+const { title, description, path, nav, jsonld, md, fonts = [], hero, image, noindex } = Astro.props;
+const og = image ?? { src: "/og.jpg", width: 1200, height: 630, alt: "Internet Aesthetics, a field guide to the looks the internet has names for" };
+const faces = [...new Map([...(hero ? [hero] : []), ...fonts].filter((a) => fontOf(a)).map((a) => [a.id, a])).values()];
+const faceCss = faces.map((a) => `@font-face{font-family:"${fontOf(a)}";src:url(/fonts/display/${a.id}.woff2) format("woff2");font-display:swap}`).join("");
+const SPECULATION = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
+const heroFont = hero && fontOf(hero) ? `/fonts/display/${hero.id}.woff2` : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(path)} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    {heroFont && <link rel="preload" href={heroFont} as="font" type="font/woff2" crossorigin />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
+    {md && <link rel="alternate" type="text/markdown" href={md} title="Markdown version" />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta property="og:type" content={hero ? "article" : "website"} />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta property="og:image" content={abs(og.src)} />
+    <meta property="og:image:width" content={String(og.width)} />
+    <meta property="og:image:height" content={String(og.height)} />
+    <meta property="og:image:alt" content={og.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {faceCss && <style is:inline set:html={faceCss} />}
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    <script is:inline type="speculationrules" set:html={SPECULATION} />
+  </head>
+  <body data-entry={hero?.id}>
+    <a class="skip" href="#main">skip to content</a>
+    <MenuBar current={nav} />
+    <main id="main"><slot /></main>
+    <Footer />
+    <dialog class="sd" id="sd" aria-label="Search the collection" data-families={JSON.stringify(allFamilies.map((f) => [f.id, f.name, inFamily(f.id).length]))}>
+      <div class="sbar">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l3.5 3.5"></path></svg>
+        <input id="sq" type="search" placeholder="search a name, colour, era or motif" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="sr" aria-autocomplete="list" aria-label="Search the collection" />
+        <button class="sx" type="button" aria-label="Close search"><kbd>esc</kbd><span>cancel</span></button>
+      </div>
+      <div id="sr" role="listbox" aria-label="Results"></div>
+      <div class="sf"><span class="cnt"></span><span class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd><span>move</span><kbd>↵</kbd><span>open</span><kbd>esc</kbd><span>close</span></span></div>
+      <span class="sr" role="status" id="sst"></span>
+    </dialog>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

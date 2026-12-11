@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import Browser from "../../components/Browser.astro";
+import { allFamilies, coverOf, familyUrl, inFamily, type Family } from "../../lib/data";
+import { crumbs, graph, itemList, page } from "../../lib/seo";
+
+export const getStaticPaths = () => allFamilies.map((f) => ({ params: { slug: f.id }, props: { f } }));
+interface Props { f: Family }
+const { f } = Astro.props;
+const list = inFamily(f.id);
+const path = familyUrl(f);
+const names = list.slice(0, 4).map((a) => a.name);
+const title = `${f.name} aesthetics: ${names.slice(0, 3).join(", ")} and more`;
+const description = `${f.note} ${list.length} aesthetics, including ${names.join(", ")}.`;
+const jsonld = graph(
+  page("CollectionPage", path, title, description, { mainEntity: { "@id": `https://internetaesthetics.com${path}#list` } }),
+  itemList(path, list),
+  crumbs([["Aesthetics", "/aesthetics/"], [f.name, path]]),
+);
+---
+<Base title={title} description={description} path={path} nav="/aesthetics/" jsonld={jsonld} fonts={list.filter((a) => !coverOf(a))}>
+  <div class="wrap">
+    <div class="head"><nav class="path center-path" aria-label="Breadcrumb"><a href="/aesthetics/">aesthetics</a><span aria-hidden="true">/</span><span aria-current="page">{f.name}</span></nav><h1 class="lc">{f.name}</h1><p class="lede">{f.note}</p></div>
+    <Browser list={list} family={f.id} />
+  </div>
+</Base>
+
+<style is:global>
+.center-path{justify-content:center;margin-bottom:14px}
+</style>

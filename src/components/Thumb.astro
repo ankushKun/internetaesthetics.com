@@ -1,0 +1,10 @@
+---
+// The picture for an entry: its cover reference when it has one, else its poster.
+import Pic from "./Pic.astro";
+import Poster from "./Poster.astro";
+import { coverOf, type Aesthetic } from "../lib/data";
+interface Props { a: Aesthetic; ratio?: string; sizes?: string; widths?: number[]; eager?: boolean; poster?: boolean }
+const { a, ratio, sizes = "(max-width: 640px) 45vw, 200px", widths = [240, 480], eager, poster } = Astro.props;
+const c = poster ? undefined : coverOf(a);
+---
+<span class="th" style={ratio ? `aspect-ratio:${ratio}` : undefined}>{c ? <Pic file={c.file} alt="" widths={widths} sizes={sizes} eager={eager} /> : <Poster a={a} />}</span>

@@ -1,0 +1,12 @@
+---
+// The one wallpaper panel: a CC0 sky photo under a blue wash, credited in the corner.
+import Pic from "./Pic.astro";
+import { skyRef } from "../lib/data";
+interface Props { id?: string; class?: string }
+const { id, class: cls } = Astro.props;
+---
+<section class:list={["sky", cls]} id={id}>
+  <Pic file={skyRef.file} alt="" class="wall" widths={[800, 1400, 2000]} sizes="(max-width: 1180px) 100vw, 1180px" />
+  <div class="in"><slot /></div>
+  <span class="credit">sky photo: {skyRef.by.toLowerCase()}, cc0, <a href={skyRef.source}>wikimedia commons</a></span>
+</section>

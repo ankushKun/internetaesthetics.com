@@ -1,0 +1,21 @@
+---
+// A public domain reference image: AVIF with a WebP fallback, sized for where it sits.
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { image } from "../lib/data";
+interface Props {
+  /** A reference image file name, or an already imported image. */
+  file?: string;
+  src?: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  eager?: boolean;
+  priority?: boolean;
+  class?: string;
+}
+const { file, src: given, alt, widths, sizes, eager, priority, class: cls } = Astro.props;
+const src = given ?? image(file!);
+const w = widths.filter((x) => x <= src.width);
+---
+<Picture src={src} alt={alt} widths={w.length ? w : [src.width]} sizes={sizes} formats={["avif"]} fallbackFormat="webp" quality={50} loading={eager || priority ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined} class={cls} />

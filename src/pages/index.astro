@@ -1,0 +1,157 @@
+---
+import Base from "../layouts/Base.astro";
+import Win from "../components/Win.astro";
+import Pic from "../components/Pic.astro";
+import Thumb from "../components/Thumb.astro";
+import FileTile from "../components/FileTile.astro";
+import Sky from "../components/Sky.astro";
+import { all, allFamilies, byId, compactJson, get, ranked, refByFile, trendingList, familyUrl, url, coverOf } from "../lib/data";
+import { graph, websiteNodes, page, itemList } from "../lib/seo";
+
+// the desktop: five windows of public domain images, two family folders, two colour stickers, two emoticons
+const DESK = [
+  ["vaporwave", "marble-bust-of-herodotos", "3/4", "left:2.6%;top:calc(4.6*var(--u));width:calc(13.2*var(--u))"],
+  ["retrofuturism", "building-a-space-colony-concept-art", "4/3", "left:34%;top:calc(1.8*var(--u));width:calc(14.9*var(--u))"],
+  ["miami-vice", "the-carlyle-miami-beach", "4/3", "right:4%;top:calc(3.6*var(--u));width:calc(18.4*var(--u))"],
+  ["dark-academia", "the-bookworm", "3/4", "right:2.6%;top:calc(27.6*var(--u));width:calc(11.7*var(--u))"],
+  ["cyberpunk", "shinjuku-neon-signs", "4/3", "left:3%;top:calc(30.6*var(--u));width:calc(17.4*var(--u))"],
+].filter(([id]) => byId.has(id));
+// entrance order: the biggest windows settle first, gaps shrink so the group reads as one wave
+const ENTER: Record<string, number> = { "miami-vice": 0.12, cyberpunk: 0.17, retrofuturism: 0.21, vaporwave: 0.24, "dark-academia": 0.26 };
+const wall = ranked.slice(0, 18);
+const idRef = refByFile("great-hall-shepard-hall");
+const idAnswer = get(idRef.aesthetics[0]);
+const demo = get("gen-x-soft-club");
+const demoJson = compactJson({ name: demo.name, era: demo.era, palette: demo.palette.slice(0, 4), motifs: demo.motifs.slice(0, 2) });
+const fonts = [...wall, ...trendingList.map((t) => t.a)].filter((a) => !coverOf(a));
+
+const title = "Internet Aesthetics: every look the internet has a name for";
+const description = `A field guide to ${all.length} internet aesthetics, from Frutiger Aero and Y2K to liminal spaces: what each one is, its palette and type, public domain references and ready prompts.`;
+const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/#list" } }), { ...itemList("/", wall), "@id": "https://internetaesthetics.com/#list" });
+---
+<Base title={title} description={description} path="/" jsonld={jsonld} fonts={fonts}>
+  <script is:inline>addEventListener("pagereveal",(e)=>{if(e.viewTransition)document.documentElement.classList.add("vt")})</script>
+  <section class="desk">
+    <div class="hello">
+      <h1>internet <br class="brk" />aesthetics</h1>
+      <p>every look the internet has a name for</p>
+      <div class="actions"><a class="gel blue" href="/aesthetics/">browse all {all.length} looks</a><a class="gel" href="/identify/">identify an image</a></div>
+    </div>
+    <div class="objs">
+      {DESK.map(([id, ref, ar, pos], i) => {
+        const a = get(id);
+        const r = refByFile(ref);
+        return (
+          <div class="obj" style={`${pos};--ar:${ar};--d:${ENTER[id] ?? 0.24}s`}>
+            <a class="winlink" href={url(a)}>
+              <Win as="span" sm><span class="th"><Pic file={r.file} alt={r.title} widths={[280, 560]} sizes="(max-width: 1020px) 270px, 265px" priority={i === 0} eager={i < 3} /></span></Win>
+              <span class="cap lc">{a.name}</span>
+            </a>
+          </div>
+        );
+      })}
+      <a class="obj deco icon" style="left:20.5%;top:calc(34.4*var(--u))" href={familyUrl("early-internet-and-y2k")}><i class="folder"></i><span>early internet</span></a>
+      <a class="obj deco icon" style="right:19%;top:calc(38.6*var(--u))" href={familyUrl("nostalgia-and-dream")}><i class="folder"></i><span>nostalgia</span></a>
+      <span class="obj deco sticker" style="left:24%;top:calc(5.4*var(--u));transform:rotate(-7deg)" aria-hidden="true"><i style="background:#85ced1"></i>#85ced1</span>
+      <span class="obj deco sticker" style="right:25.5%;top:calc(9.6*var(--u));transform:rotate(6deg)" aria-hidden="true"><i style="background:#ff6fb5"></i>#ff6fb5</span>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <Win as="section" title="aesthetics" class="big" label="The collection">
+      <div class="toolbar"><nav class="scroll-x" aria-label="Families"><a class="chip" href="/aesthetics/" aria-current="page">all</a>{allFamilies.map((f) => <a class="chip" href={familyUrl(f)}>{f.name}</a>)}</nav></div>
+      <div class="pane"><div class="files">{wall.map((a) => <FileTile a={a} />)}</div></div>
+      <div class="status"><span>{all.length} aesthetics</span><a href="/aesthetics/">open all</a></div>
+    </Win>
+  </div>
+
+  <section class="band"><div class="wrap row2">
+    <div>
+      <div class="bubs"><span class="bub">what aesthetic is this?</span><span class="bub orange">{idAnswer.name.toLowerCase()}.</span></div>
+      <h2 class="h3">there's a name for that</h2>
+      <p>drop in a screenshot, a poster or a photo and get the looks it belongs to.</p>
+      <div class="actions"><a class="gel sm" href="/identify/">identify an image</a></div>
+    </div>
+    <figure>
+      <Win title="identify"><Pic file={idRef.file} alt="A long, empty hall with a polished floor and hanging lamps" widths={[640, 1100]} sizes="(max-width: 760px) 92vw, 640px" class="wide" /></Win>
+      <figcaption class="cap">{idRef.title.toLowerCase()}. photo by {idRef.by.toLowerCase()}, {idRef.licence === "CC0" ? "cc0" : "public domain"}</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="center"><h2>rising now</h2><p class="lede">frutiger aero hit its highest search interest ever in november 2026.</p></div>
+    <div class="rise">
+      {trendingList.map(({ a, why }) => (
+        <a href={url(a)}><Win tint={a.palette[2] ?? a.palette[0]}><Thumb a={a} ratio="16/10" sizes="(max-width: 520px) 92vw, (max-width: 1020px) 45vw, 270px" widths={[300, 600]} /><span class="tx"><b>{a.name}</b>{why}</span></Win></a>
+      ))}
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <Sky>
+      <div>
+        <h2>give your agent the vocabulary</h2>
+        <p class="lede">every entry, palette and prompt as markdown, json and mcp. free to read, no key.</p>
+        <div class="actions"><a class="gel blue" href="/developers/">read the api</a><a class="gel" href="/llms.txt">llms.txt</a></div>
+      </div>
+      <Win term title="terminal">
+        <button slot="tools" class="copy" type="button" data-copy={`curl https://internetaesthetics.com/api/v1/aesthetics/${demo.id}.json`}>copy</button>
+        <pre>$ ia=https://internetaesthetics.com/api/v1
+$ curl $ia/aesthetics/{demo.id}.json
+
+{demoJson}</pre>
+      </Win>
+    </Sky>
+  </div>
+</Base>
+
+<style is:global>
+.desk{--u:min(1vw,14.4px);position:relative;max-width:1440px;margin:0 auto;min-height:calc(48.6*var(--u))}
+.hello{position:relative;z-index:2;text-align:center;padding:calc(18.8*var(--u)) 20px 0;pointer-events:none}
+.hello>*{pointer-events:auto}
+.hello h1{font-size:max(44px,calc(6.5*var(--u)));letter-spacing:-.055em;line-height:.95}
+.hello p{font-size:clamp(18px,1.6vw,21px);margin-top:16px;letter-spacing:-.01em;color:var(--sub)}
+.hello .actions{margin-top:30px;justify-content:center}
+.brk{display:none}
+.obj{position:absolute;z-index:1}
+/* the desk's windows sit inactive, grey lights like background windows in aqua; the one under the pointer or
+   keyboard focus becomes the active window: lights, lift and a deeper shadow land together, and it comes to the front */
+.desk .win{transition:box-shadow .25s var(--ease)}
+.desk .win>.tb>i{transition:background-color .2s ease}
+.desk .winlink:not(:hover):not(:focus-visible) .win>.tb>i{background:light-dark(#d4d4d1,#505050)}
+.obj:has(.winlink:hover),.obj:has(.winlink:focus-visible){z-index:3}
+.desk .winlink:is(:hover,:focus-visible) .win{box-shadow:inset 0 1px 0 var(--frame-hi),0 1px 1px light-dark(rgb(0 0 0 / .08),rgb(0 0 0 / .5)),0 34px 60px -26px light-dark(rgb(0 0 0 / .5),rgb(0 0 0 / 1))}
+.obj .th{aspect-ratio:var(--ar,4/3)}
+/* the hero enters once, as one wave: title, then line and buttons, then the windows by size; decoration only fades.
+   skipped when the page arrives through a crossfade, so there is one entrance at a time */
+@keyframes rise{from{opacity:0;translate:0 var(--y,10px)}}
+@keyframes settle{from{opacity:0;translate:0 8px;scale:.97}}
+@keyframes fade{from{opacity:0}}
+.hello h1{--y:12px;animation:rise .6s var(--ease) backwards}
+.hello p{--y:8px;animation:rise .55s var(--ease) .09s backwards}
+.hello .actions{--y:6px;animation:rise .5s var(--ease) .16s backwards}
+.obj:not(.deco){animation:settle .6s var(--ease) var(--d) backwards}
+.obj.deco{animation:fade .4s ease .32s backwards}
+.vt .desk *{animation:none!important}
+.big{max-width:1100px;margin:clamp(40px,6vw,84px) auto 0}
+.toolbar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);background:light-dark(#fafafa,#232323)}
+.pane{padding:22px 20px 24px}
+.status{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);background:light-dark(#fafafa,#232323)}
+.row2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:center}
+.row2 .h3{font-size:clamp(22px,2.2vw,28px);margin-top:26px;letter-spacing:-.03em}
+.row2 p{color:var(--sub);margin-top:8px;max-width:36ch;font-size:17px}
+.row2 figure{margin:0}
+.row2 .wide{width:100%;aspect-ratio:16/10;object-fit:cover}
+.rise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.rise>a{text-decoration:none;color:inherit;display:block;transition:transform .25s var(--ease)}
+.rise .tx{display:block;padding:14px 16px 16px;font-size:14.5px;color:var(--sub);line-height:1.45;text-transform:lowercase}
+.rise .tx b{display:block;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.02em;margin-bottom:3px}
+.sky .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,6vw,88px) clamp(20px,5vw,72px) clamp(44px,6vw,88px)}
+.sky pre{max-height:300px}
+@media(max-width:1140px){.obj.deco{display:none}}
+@media(max-width:1020px){.desk{min-height:0}.hello{padding-top:56px}.hello h1{font-size:clamp(44px,11vw,80px)}.objs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:36px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px;--y:10px;animation:rise .6s var(--ease) .22s backwards}.objs::-webkit-scrollbar{display:none}.obj{position:static!important;flex:none;width:auto!important;scroll-snap-align:start;transform:none!important}.obj:not(.deco){animation:none}.obj .th{height:clamp(150px,44vw,200px);width:auto}.rise{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.brk{display:inline}}
+@media(max-width:760px){.row2,.sky .in{grid-template-columns:minmax(0,1fr)}.pane{padding:16px 12px}.toolbar{padding:8px}}
+@media(max-width:640px){.big .files .file:nth-child(n+9){display:none}}
+@media(max-width:520px){.rise{grid-template-columns:minmax(0,1fr)}.hello .gel{width:100%;max-width:320px}}
+</style>

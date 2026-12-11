@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Win from "../components/Win.astro";
+import FileTile from "../components/FileTile.astro";
+import { ranked } from "../lib/data";
+const picks = ranked.slice(0, 4);
+---
+<Base title="Not found | Internet Aesthetics" description="That page isn't here. Browse the collection of internet aesthetics, or press Command K to search it by name, colour or era." path="/404/" noindex>
+  <div class="wrap nf">
+    <Win title="file not found" class="nfw">
+      <div class="nfin">
+        <h1>that page isn't here</h1>
+        <p class="sub">it may have moved. try the collection, or press ⌘K to search it.</p>
+        <div class="actions"><a class="gel blue sm" href="/aesthetics/">browse the collection</a><a class="gel sm" href="/">home</a></div>
+        <div class="files four">{picks.map((a) => <FileTile a={a} />)}</div>
+      </div>
+    </Win>
+  </div>
+</Base>
+
+<style is:global>
+.nf{padding-block:clamp(40px,8vw,120px)}
+.nfw{max-width:720px;margin:0 auto}
+.nfin{padding:clamp(24px,4vw,44px);text-align:center}
+.nfin h1{font-size:clamp(32px,4vw,48px)}
+.nfin p{margin-top:12px}
+.nfin .actions{justify-content:center;margin-bottom:36px}
+.files.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.files.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

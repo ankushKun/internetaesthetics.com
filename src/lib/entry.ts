@@ -1,0 +1,116 @@
+// One entry as the API and the Markdown twins serve it. Pages, JSON and Markdown all read from here.
+import { getImage } from "astro:assets";
+import { SITE, UPDATED, coinedBy, familyById, fontName, get, image, inspirationOf, pairId, pairsOf, refsOf, type Aesthetic, type Ref } from "./data";
+import { DEFAULT_SUBJECT, SUBJECT, TARGETS, filled, prompts } from "./prompts";
+import { licenceUrl } from "./seo";
+
+/** A stable full-size copy of a reference, for the API, structured data and share cards. */
+export const refImage = async (r: Pick<Ref, "file">) => {
+  const src = image(r.file);
+  const out = await getImage({ src, width: Math.min(1200, src.width), format: "jpg", quality: 78 });
+  return { src: out.src, width: out.attributes.width as number, height: out.attributes.height as number };
+};
+export const shareCard = async (r: Pick<Ref, "file">) => {
+  const out = await getImage({ src: image(r.file), width: 1200, height: 630, fit: "cover", format: "jpg", quality: 75 });
+  return { src: out.src, width: 1200, height: 630 };
+};
+
+/** First sentence when the summary is long, so descriptions fit a results page. */
+export const shortSummary = (a: Aesthetic) => {
+  if (a.summary.length <= 165) return a.summary;
+  const first = a.summary.match(/^.+?[.!?](\s|$)/)?.[0].trim();
+  return first && first.length >= 70 ? first : a.summary;
+};
+
+export const entry = async (a: Aesthetic) => {
+  const refs = await Promise.all(
+    refsOf(a).map(async (r) => ({
+      title: r.title,
+      by: r.by || null,
+      year: r.year || null,
+      licence: r.licence,
+      licence_url: licenceUrl(r),
+      source_page: r.source,
+      image: SITE + (await refImage(r)).src,
+    })),
+  );
+  return {
+    id: a.id,
+    name: a.name,
+    aliases: a.aliases,
+    family: { id: a.family, name: familyById.get(a.family)?.name ?? "" },
+    era: { label: a.era, start: a.start, end: a.end },
+    summary: a.summary,
+    origin: a.origin,
+    named_by: coinedBy(a) || null,
+    markers: a.markers,
+    motifs: a.motifs,
+    palette: a.palette,
+    type: { seen: a.type, free_display_face: fontName(a) },
+    lighting: a.lighting || null,
+    avoid: a.avoid,
+    related: a.related,
+    compare: pairsOf(a).map((p) => `${SITE}/compare/${pairId(p)}/`),
+    design_references: inspirationOf(a).map((r) => ({ title: r.title, kind: r.kind, maker: r.maker, year: r.year || null, url: r.url, archived: r.archived, look_for: r.look_for })),
+    references: refs,
+    prompts: Object.fromEntries(TARGETS.map(([k]) => [k, prompts(a)[k]])),
+    prompt_subject_placeholder: SUBJECT,
+    sources: a.sources,
+    confidence: a.confidence,
+    url: `${SITE}/aesthetics/${a.id}/`,
+    markdown: `${SITE}/aesthetics/${a.id}.md`,
+    updated: UPDATED,
+  };
+};
+
+const list = (xs: string[]) => xs.map((x) => `- ${x}`).join("\n");
+
+export const markdown = async (a: Aesthetic) => {
+  const e = await entry(a);
+  const p = prompts(a);
+  const related = a.related.map((id) => `- [${get(id).name}](${SITE}/aesthetics/${id}.md)`).join("\n");
+  return `# ${a.name}
+
+${a.summary}
+
+- Also called: ${a.aliases.join(", ") || "none recorded"}
+- Era: ${a.era} (${a.start} to ${a.end})
+- Family: ${e.family.name}
+${e.named_by ? `- Named by: ${e.named_by}\n` : ""}- Page: ${e.url}
+- Last reviewed: ${UPDATED}
+
+## Where it comes from
+
+${a.origin}
+
+## What it looks like
+
+${list(a.markers)}
+
+Motifs: ${a.motifs.join(", ")}.
+${a.lighting ? `\nLight: ${a.lighting}.\n` : ""}${a.avoid.length ? `\nNot this: ${a.avoid.join(", ")}.\n` : ""}
+## Palette
+
+${list(a.palette)}
+
+## Type
+
+${list(a.type)}
+${e.type.free_display_face ? `\nFree stand-in for display type: ${e.type.free_display_face}.\n` : ""}
+${e.design_references.length ? `## Design references\n\nWork that does ${a.name} well, best first. Credited to its makers.\n\n${e.design_references.map((r) => `- [${r.title}](${r.url}), ${r.maker}${r.year ? `, ${r.year}` : ""} (${r.kind}${r.archived ? ", Wayback Machine capture" : ""}). Look for: ${r.look_for}`).join("\n")}\n\n` : ""}## Public domain references
+
+${e.references.length ? e.references.map((r) => `- ${r.title}${r.by ? `, ${r.by}` : ""}${r.year ? `, ${r.year}` : ""}. ${r.licence}. Image: ${r.image}. Source: ${r.source_page}`).join("\n") : "None yet."}
+
+## Prompts
+
+The subject used here is "${DEFAULT_SUBJECT}". Swap in your own.
+
+${TARGETS.map(([k, n]) => `### ${n}\n\n\`\`\`\n${filled(p[k])}\n\`\`\``).join("\n\n")}
+${related ? `\n## Related\n\n${related}\n` : ""}
+## Sources
+
+Written in our own words. Research is cited by name only.
+
+${list(a.sources)}
+`;
+};

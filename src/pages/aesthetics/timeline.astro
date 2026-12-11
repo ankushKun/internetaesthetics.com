@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import Browser from "../../components/Browser.astro";
+import { all, byStart, lum, url } from "../../lib/data";
+import { crumbs, graph, itemList, page } from "../../lib/seo";
+
+const Y0 = 1920, Y1 = 2027;
+const X = (y: number) => ((Math.min(Math.max(y, Y0), Y1) - Y0) / (Y1 - Y0)) * 100;
+const TICKS = [1920, 1940, 1960, 1980, 1990, 2000, 2010, 2020];
+const title = "Timeline of internet aesthetics, 1920s to now";
+const description = `All ${all.length} internet aesthetics on one timeline, by the year each look started and how long it ran, from Art Deco and atompunk to Frutiger Aero, Y2K and the looks of the 2020s.`;
+const jsonld = graph(
+  page("CollectionPage", "/aesthetics/timeline/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/aesthetics/timeline/#list" } }),
+  itemList("/aesthetics/timeline/", byStart),
+  crumbs([["Aesthetics", "/aesthetics/"], ["Timeline", "/aesthetics/timeline/"]]),
+);
+---
+<Base title={title} description={description} path="/aesthetics/timeline/" nav="/aesthetics/" jsonld={jsonld}>
+  <div class="wrap">
+    <div class="head"><h1>timeline</h1><p class="lede">every aesthetic by the year it started. bars run to the year it faded, or to now.</p></div>
+    <Browser list={byStart} view="timeline">
+      <div class="tl"><ol class="in">
+        <li class="axis" aria-hidden="true">{TICKS.map((t) => <><span style={`left:${X(t)}%`}>{t}</span><i style={`left:${X(t)}%`}></i></>)}</li>
+        {byStart.map((a) => {
+          const L = X(a.start);
+          const W = Math.max(X(Math.max(a.end, a.start + 3)) - L, 9);
+          // a name too long for its bar sits beside it (after it, or before it near the right edge) in ink
+          const fits = W * 8.1 >= a.name.length * 6.6 + 16;
+          const side = fits ? undefined : L + W > 72 ? "out before" : "out";
+          const ink = fits ? `color:${lum(a.palette[0]) > 0.55 ? "#0a0a0a" : "#fff"};` : "";
+          return <li class="trow"><a class={side} href={url(a)} style={`left:${L}%;width:${W}%;${ink}background:linear-gradient(90deg,${a.palette[0]},${a.palette[1]})`}><span>{a.name}</span> <span class="sr">({a.start} to {a.end})</span></a></li>;
+        })}
+      </ol></div>
+    </Browser>
+  </div>
+</Base>
+
+<style is:global>
+.tl{overflow-x:auto}
+.tl .in{position:relative;min-width:820px;padding:34px 4px 8px;margin:0;list-style:none;overflow:hidden}
+.tl .axis{position:absolute;top:0;bottom:0;left:4px;right:4px}
+.tl .axis::after{content:"";position:absolute;left:0;right:0;top:26px;border-top:1px solid var(--line)}
+.tl .axis span{position:absolute;top:6px;font:500 11.5px var(--mono);color:var(--faint);transform:translateX(-50%)}
+.tl .axis span:first-child{transform:none}
+.tl .axis i{position:absolute;top:26px;bottom:0;width:1px;background:var(--line)}
+.trow{position:relative;height:26px;margin:3px 0}
+.trow a{position:absolute;height:22px;line-height:22px;border-radius:5px;display:block;padding:0 8px;font-size:12px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:lowercase;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .14),inset 0 1px 0 rgb(255 255 255 / .35)}
+.trow a.out{overflow:visible;color:var(--ink)}
+.trow a.out>span:first-child{position:absolute;left:100%;padding-left:7px}
+.trow a.out.before>span:first-child{left:auto;right:100%;padding:0 7px 0 0}
+.trow a:hover{outline:2px solid var(--blue)}
+.trow a.out:hover>span:first-child{color:var(--blue)}
+</style>

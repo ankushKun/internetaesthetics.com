@@ -1,0 +1,20 @@
+---
+// An Aqua window: traffic lights, an optional title, an optional tools slot, and a white content well.
+interface Props {
+  title?: string;
+  as?: "div" | "section" | "article" | "span" | "figure";
+  sm?: boolean;
+  tint?: string;
+  notes?: boolean;
+  term?: boolean;
+  class?: string;
+  id?: string;
+  label?: string;
+}
+const { title, as: Tag = "div", sm, tint, notes, term, class: cls, id, label } = Astro.props;
+const Inner = Tag === "span" ? "span" : "div";
+---
+<Tag class:list={["win", { sm, tint: !!tint, notes, term }, cls]} style={tint ? `--tint:${tint}` : undefined} id={id} aria-label={label}>
+  <Inner class="tb"><i></i><i></i><i></i>{title && <span class="tt">{title}</span>}{Astro.slots.has("tools") && <span class="tools"><slot name="tools" /></span>}</Inner>
+  <Inner class="ct"><slot /></Inner>
+</Tag>

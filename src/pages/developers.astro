@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+import Win from "../components/Win.astro";
+import { all, allFamilies, compactJson, get } from "../lib/data";
+import { entry } from "../lib/entry";
+import { graph, page } from "../lib/seo";
+import { TOOLS } from "../../worker/mcp.ts";
+
+const MCP = "https://internetaesthetics.com/mcp";
+const mcpJson = JSON.stringify({ mcpServers: { "internet-aesthetics": { url: MCP } } }, null, 2);
+const FILES = [
+  ["/llms.txt", "the collection as an index for language models, one line per entry"],
+  ["/llms-full.txt", "every entry in one markdown file"],
+  ["/aesthetics/{id}.md", "one entry as markdown: look, palette, type, references, prompts"],
+  ["/api/v1/aesthetics.json", `all ${all.length} entries, short form`],
+  ["/api/v1/aesthetics/{id}.json", "one entry in full, with references and prompt templates"],
+  ["/api/v1/families.json", `the ${allFamilies.length} families and the entries in each`],
+  ["/api/v1/pairs.json", "pairs people confuse, with notes on telling them apart"],
+];
+const demo = get("gen-x-soft-club");
+const e = await entry(demo);
+const sample = compactJson({ ...e, prompts: { image: e.prompts.image, "...": "midjourney, design, css" } });
+const instruction = `Before you design anything in a named aesthetic, read
+https://internetaesthetics.com/aesthetics/{id}.md
+(find the id in https://internetaesthetics.com/llms.txt).
+Use its palette and type, include its markers and motifs,
+and stay away from everything under "Not this".`;
+const title = "Internet aesthetics API and MCP server for agents";
+const description = `Every internet aesthetic as JSON, Markdown and a remote MCP server: ${all.length} entries with palettes, type, public domain references and prompt templates. Free to read, no key.`;
+const jsonld = graph(page("TechArticle", "/developers/", title, description, { headline: title }));
+---
+<Base title={title} description={description} path="/developers/" nav="/developers/" jsonld={jsonld}>
+  <div class="wrap">
+    <div class="head"><h1>api and agent files</h1><p class="lede">every entry, palette, typeface and prompt as json, markdown and mcp. free to read, no key.</p></div>
+    <div class="col">
+      <section class="ds" id="mcp">
+        <h2>connect over mcp</h2>
+        <p class="lede">a remote mcp server at <code>{MCP}</code>. read only, no key. in claude.ai, add it as a custom connector with that url.</p>
+        <Win term title="claude code">
+          <button slot="tools" class="copy" type="button" data-copy-from="mcp-cli">copy</button>
+          <pre id="mcp-cli">claude mcp add --transport http internet-aesthetics {MCP}</pre>
+        </Win>
+        <Win term title="cursor, windsurf and other clients" class="mt">
+          <button slot="tools" class="copy" type="button" data-copy-from="mcp-json">copy</button>
+          <pre id="mcp-json">{mcpJson}</pre>
+        </Win>
+        <Win title="tools" class="mt"><div class="scroll"><table><tbody>{TOOLS.map((t) => <tr><td><code>{t.name}</code></td><td class="sub lc">{t.description}</td></tr>)}</tbody></table></div></Win>
+      </section>
+      <section class="ds" id="files">
+        <h2>files</h2>
+        <p class="lede">plain https, cached at the edge. replace <code>{"{id}"}</code> with an entry's id, like <code>frutiger-aero</code>.</p>
+        <Win title="endpoints"><div class="scroll"><table><tbody>{FILES.map(([p, d]) => <tr><td><code>{p.includes("{id}") ? p : <a href={p}>{p}</a>}</code></td><td class="sub">{d}</td></tr>)}</tbody></table></div></Win>
+      </section>
+      <section class="ds" id="prompt">
+        <h2>put it in a prompt</h2>
+        <p class="lede">paste this into your agent's instructions and it will look entries up before it designs.</p>
+        <Win term title="instructions">
+          <button slot="tools" class="copy" type="button" data-copy-from="instr">copy</button>
+          <pre id="instr">{instruction}</pre>
+        </Win>
+      </section>
+      <section class="ds" id="example">
+        <h2>one entry</h2>
+        <p class="lede">what <a href={`/api/v1/aesthetics/${demo.id}.json`}>/api/v1/aesthetics/{demo.id}.json</a> returns. prompt templates keep <code>{"{subject}"}</code> for you to fill.</p>
+        <Win term title="response">
+          <button slot="tools" class="copy" type="button" data-copy={`curl https://internetaesthetics.com/api/v1/aesthetics/${demo.id}.json`}>copy curl</button>
+          <pre class="resp">{sample}</pre>
+        </Win>
+      </section>
+      <p class="center sub foot">images in the api are public domain or cc0, each with its maker and source page. <a href="/about/#rights">how images are chosen</a></p>
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+.col{max-width:860px;margin:0 auto}
+.ds{margin-bottom:clamp(48px,6vw,84px)}
+.ds>h2{font-size:clamp(26px,3vw,36px);text-align:center}
+.ds>.lede{text-align:center;margin:12px auto 26px;font-size:17px}
+td code{white-space:nowrap}
+.resp{max-height:420px;overflow:auto}
+.ds .mt{margin-top:14px}
+.foot{max-width:52ch;margin:0 auto 40px}
+</style>

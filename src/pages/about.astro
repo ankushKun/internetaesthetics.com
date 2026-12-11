@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Win from "../components/Win.astro";
+import { all, allRefs, UPDATED_LABEL } from "../lib/data";
+import { graph, page } from "../lib/seo";
+
+const title = "About Internet Aesthetics, and where its images come from";
+const description = `An independent field guide to ${all.length} internet aesthetics. Entries are written in our own words, and every image is public domain or CC0, credited to its maker.`;
+const jsonld = graph(page("AboutPage", "/about/", title, description));
+---
+<Base title={title} description={description} path="/about/" nav="/about/" jsonld={jsonld}>
+  <div class="wrap narrow">
+    <div class="head"><h1>about</h1></div>
+    <section class="blk">
+      <h2>what this is</h2>
+      <p>a field guide to the looks the internet has names for. each of the {all.length} entries says what the look is, where it came from, what marks it, its palette and type, and gives prompts for image models and design agents built from those facts.</p>
+      <p>many of these names were coined in online communities and spread on social feeds. we record who named a look when that is known, and we mark how sure the research is.</p>
+    </section>
+    <section class="blk" id="rights">
+      <Win notes title="image rights">
+        <p>every image here is real: nothing is ai generated. <mark>design references</mark> are sites and work by others that do a look well, shown as a small screenshot we took of the work's own page, credited to its maker and linked. <mark>public domain and cc0 images</mark>, {allRefs.length} so far, are credited to their makers with a link to their page on wikimedia commons.</p>
+        <p>we never repost other people's videos or social posts. research that informed an entry is cited by name on that entry.</p>
+        <p>made something we show and want it credited differently or taken down? email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a> and we act within two working days.</p>
+      </Win>
+    </section>
+    <section class="blk" id="contact">
+      <h2>suggest a look</h2>
+      <p>know a look we're missing, or a site that does one better than what we show? email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a>.</p>
+    </section>
+    <section class="blk">
+      <h2>how entries are kept</h2>
+      <p>entries are written in our own words from the products, software, print and media of each period, plus public domain collections. the whole collection was last reviewed on {UPDATED_LABEL}.</p>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+.narrow{max-width:720px}
+.blk{margin-bottom:clamp(40px,5vw,64px)}
+.blk h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+.blk p{color:var(--sub);font-size:17px}
+.blk p+p{margin-top:14px}
+.blk .notes p{color:var(--ink)}
+</style>

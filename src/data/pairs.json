@@ -1,0 +1,74 @@
+[
+ {
+  "a": "frutiger-aero",
+  "b": "frutiger-metro",
+  "notes": [
+   "Aero is glass, gloss and real photography of water, sky and grass; Metro is flat vector swooshes and colour blocks.",
+   "Aero keeps to sky blue, aqua and grass green; Metro runs through bright rainbow colours.",
+   "Metro comes from music players and media ads, so it feels loud and rhythmic; Aero feels calm and clean."
+  ]
+ },
+ {
+  "a": "yume-kawaii",
+  "b": "yami-kawaii",
+  "notes": [
+   "Both use pastel anime characters and cute motifs.",
+   "Yume Kawaii stays soft, dreamy and comforting.",
+   "Yami Kawaii corrupts the same cuteness with darker colours, glitches and sickly motifs such as bandages and pills."
+  ]
+ },
+ {
+  "a": "heisei-retro",
+  "b": "juminocore",
+  "notes": [
+   "Both draw on Japan's Heisei era objects: flip phones, Tamagotchis, purikura, magical girl anime.",
+   "Heisei Retro is the look as it existed in Japan in the 90s and 2000s.",
+   "Juminocore is a later internet aesthetic that collects those objects as nostalgia, so the difference is cultural and geographic context, not motifs."
+  ]
+ },
+ {
+  "a": "cybercore",
+  "b": "chromecore",
+  "notes": [
+   "Cybercore mixes retro futurism with early internet nostalgia: glowing interfaces, CRT textures, lens flares, retro anime.",
+   "Chromecore is the same moment made metallic and polished: CDs, digicams and game menus in chrome.",
+   "If it glows, lean Cybercore; if it reflects, lean Chromecore."
+  ]
+ },
+ {
+  "a": "liminal-space",
+  "b": "dreamcore",
+  "notes": [
+   "Both make familiar places feel uneasy.",
+   "Liminal Space is empty, muted and transitional: hallways, pools, malls after hours.",
+   "Dreamcore adds colour and dream logic: hazy pastels, floating eyes, endless clouds, odd text."
+  ]
+ },
+ {
+  "a": "frutiger-aero",
+  "b": "frutiger-eco",
+  "notes": [
+   "Eco is the Frutiger branch about nature and renewable energy: wind turbines, leaves, planet Earth.",
+   "Aero centres on glass technology and interfaces; Eco puts the green future first.",
+   "Eco is now often read as corporate greenwashing."
+  ]
+ },
+ {
+  "a": "y2k-futurism",
+  "b": "early-cyber",
+  "notes": [
+   "Early Cyber came first: the first designers on personal computers warping, pixelating and distorting images.",
+   "Y2K Futurism is the polished turn of the millennium: chrome, silver and translucent tech.",
+   "Early Cyber uses heatmap colours and raw effects; Y2K Futurism uses clean metallics."
+  ]
+ },
+ {
+  "a": "vaporwave",
+  "b": "miami-vice",
+  "notes": [
+   "Both lean on palm trees, pink and cyan, and the 1980s.",
+   "Miami Vice is the real thing: a 1984 TV show shot on location, with pastel Art Deco hotels, linen suits, sports cars and speedboats in hot sun.",
+   "Vaporwave came 25 years later and works from screens and samples: classical busts, Windows 95 windows, 3D grids, VHS glitches and Japanese text, collaged with a wink."
+  ]
+ }
+]

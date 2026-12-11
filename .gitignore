@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.wrangler/
+.dev.vars*
+# installed agent skills; skills-lock.json reinstalls them
+.agents/
+.claude/skills
+.taste-skill/

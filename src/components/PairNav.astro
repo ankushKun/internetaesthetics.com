@@ -1,0 +1,6 @@
+---
+import { allPairs, get, pairId } from "../lib/data";
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<nav class="pairs" aria-label="Pairs">{allPairs.map((p) => <a class="chip" href={`/compare/${pairId(p)}/`} aria-current={current === pairId(p) ? "page" : undefined}>{get(p.a).name} vs {get(p.b).name}</a>)}</nav>

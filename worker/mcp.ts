@@ -1,0 +1,269 @@
+// The remote MCP server: stateless Streamable HTTP, JSON replies, read-only tools over the site's own built JSON.
+// No keys and no sessions; every request stands alone, like the API it reads.
+import { index, rank } from "../src/scripts/find.ts";
+
+export type Assets = { fetch(input: Request | string): Promise<Response> };
+type Json = Record<string, any>;
+type Rpc = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Json };
+
+const ORIGIN = "https://internetaesthetics.com";
+const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
+const INSTRUCTIONS =
+  "A field guide to internet aesthetics (Frutiger Aero, vaporwave, liminal space and 160 more). Before designing anything in a named look, " +
+  "search for it, then get the entry: use its palette and type, include its markers and motifs, and stay away from everything under avoid. " +
+  "Images in entries are public domain or CC0 and must keep their credits.";
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "POST, GET, OPTIONS",
+  "access-control-allow-headers": "content-type, accept, authorization, mcp-protocol-version, mcp-session-id, last-event-id",
+  "access-control-expose-headers": "mcp-session-id, mcp-protocol-version",
+  "access-control-max-age": "86400",
+};
+
+class ToolError extends Error {}
+class Missing extends Error {}
+
+// the built files, read once per isolate
+const cache = new Map<string, Promise<any>>();
+const file = (assets: Assets, path: string, as: "json" | "text" = "json") => {
+  const key = `${as}:${path}`;
+  if (!cache.has(key))
+    cache.set(
+      key,
+      assets.fetch(new Request(ORIGIN + path)).then((r) => {
+        if (!r.ok) {
+          cache.delete(key);
+          throw new Missing(path);
+        }
+        return as === "json" ? r.json() : r.text();
+      }),
+    );
+  return cache.get(key)!;
+};
+const looks = (assets: Assets) => file(assets, "/api/v1/aesthetics.json").then((d) => d.aesthetics as Json[]);
+let searchIndex: Promise<ReturnType<typeof index>> | null = null;
+const searchable = (assets: Assets) =>
+  (searchIndex ??= file(assets, "/search.json").then((d: Json[]) => index(d.map((x) => ({ kind: "look", id: x.i, name: x.n, href: `${ORIGIN}/aesthetics/${x.i}/`, sub: x.e, aliases: x.a ?? [], words: x.t, p: x.p })))).catch((e) => {
+    searchIndex = null;
+    throw e;
+  }));
+
+// arguments
+const str = (a: Json, k: string, required = true) => {
+  const v = a[k];
+  if (v === undefined && !required) return undefined;
+  if (typeof v !== "string" || !v.trim()) throw new ToolError(`${k} must be a non-empty string`);
+  return v.trim();
+};
+const int = (a: Json, k: string, def: number, min: number, max: number) => {
+  const v = a[k] ?? def;
+  if (!Number.isInteger(v)) throw new ToolError(`${k} must be a whole number`);
+  return Math.min(max, Math.max(min, v));
+};
+const slug = (a: Json, k: string) => {
+  const v = str(a, k)!.toLowerCase();
+  if (!/^[a-z0-9-]+$/.test(v)) throw new ToolError(`${k} must be an aesthetic id like "frutiger-aero"; search_aesthetics finds ids`);
+  return v;
+};
+
+const entry = async (assets: Assets, id: string): Promise<Json> => {
+  try {
+    return await file(assets, `/api/v1/aesthetics/${id}.json`);
+  } catch (e) {
+    if (!(e instanceof Missing)) throw e;
+    const near = rank(await searchable(assets), id.replace(/-/g, " ")).slice(0, 3);
+    throw new ToolError(`No aesthetic has the id "${id}".${near.length ? ` Did you mean ${near.map((h) => `${h.item.id} (${h.item.name})`).join(", ")}?` : " search_aesthetics finds ids."}`);
+  }
+};
+
+// redmean colour distance, as the identify page uses
+type RGB = [number, number, number];
+const rgb = (h: string): RGB => {
+  const n = parseInt(h.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const dist = (a: RGB, b: RGB) => {
+  const rm = (a[0] + b[0]) / 2, dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
+  return Math.sqrt((2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db);
+};
+const hex = (v: unknown) => {
+  const s = typeof v === "string" ? v.trim().replace(/^#?/, "#").toLowerCase() : "";
+  if (/^#[0-9a-f]{3}$/.test(s)) return "#" + [...s.slice(1)].map((c) => c + c).join("");
+  if (/^#[0-9a-f]{6}$/.test(s)) return s;
+  throw new ToolError(`colors must be hex values like "#ff71ce"; got ${JSON.stringify(v)}`);
+};
+
+const ro = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
+export const TOOLS = [
+  {
+    name: "search_aesthetics",
+    title: "Search aesthetics",
+    description: "Find internet aesthetics by name, alias, colour, era or motif, for example \"y2k\", \"90s\", \"glossy\" or \"web 2.0\". Typos are tolerated. Returns ids for the other tools.",
+    inputSchema: { type: "object", properties: { query: { type: "string", description: "What to look for" }, limit: { type: "integer", minimum: 1, maximum: 25, default: 8 } }, required: ["query"] },
+    annotations: { title: "Search aesthetics", ...ro },
+  },
+  {
+    name: "get_aesthetic",
+    title: "Get an aesthetic",
+    description: "The full entry for one aesthetic: summary, origin, markers, motifs, palette, type, lighting, what to avoid, related looks, design references, public domain images with credits, prompt templates and sources.",
+    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, format: { type: "string", enum: ["json", "markdown"], default: "json" } }, required: ["id"] },
+    annotations: { title: "Get an aesthetic", ...ro },
+  },
+  {
+    name: "list_aesthetics",
+    title: "List aesthetics",
+    description: "Every aesthetic in short form, most popular first. Narrow it to one family, or to the decade a look started.",
+    inputSchema: { type: "object", properties: { family: { type: "string", description: "A family id from list_families" }, decade: { type: "integer", description: "The decade a look started, such as 1990" } } },
+    annotations: { title: "List aesthetics", ...ro },
+  },
+  {
+    name: "list_families",
+    title: "List families",
+    description: "The families the collection is grouped into, such as early internet and Y2K, or dark and gothic, with how many looks each holds.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "List families", ...ro },
+  },
+  {
+    name: "get_prompt",
+    title: "Get a prompt",
+    description: "A ready prompt for one aesthetic, built from its entry, with your subject filled in. Targets: image (general image models), midjourney, design (a brief for a design agent) and css (design tokens).",
+    inputSchema: { type: "object", properties: { id: { type: "string" }, target: { type: "string", enum: ["image", "midjourney", "design", "css"], default: "image" }, subject: { type: "string", description: 'What to make, such as "a product launch banner"' } }, required: ["id"] },
+    annotations: { title: "Get a prompt", ...ro },
+  },
+  {
+    name: "match_palette",
+    title: "Match a palette",
+    description: "Which aesthetics fit a set of colours. Pass hex colours taken from an image, a brand or a mood board; returns the closest looks with a fit from 0 to 100.",
+    inputSchema: { type: "object", properties: { colors: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 12, description: 'Hex colours such as "#ff71ce"' }, limit: { type: "integer", minimum: 1, maximum: 20, default: 5 } }, required: ["colors"] },
+    annotations: { title: "Match a palette", ...ro },
+  },
+  {
+    name: "compare_aesthetics",
+    title: "Compare two aesthetics",
+    description: "Two aesthetics side by side: eras, palettes, type, light, the motifs they share and the ones only each has, plus the editors' notes on telling them apart when the pair is one people often confuse.",
+    inputSchema: { type: "object", properties: { a: { type: "string", description: "An aesthetic id" }, b: { type: "string", description: "Another aesthetic id" } }, required: ["a", "b"] },
+    annotations: { title: "Compare two aesthetics", ...ro },
+  },
+];
+
+type Out = { data?: Json; text?: string };
+const run: Record<string, (a: Json, assets: Assets) => Promise<Out>> = {
+  async search_aesthetics(a, assets) {
+    const q = str(a, "query")!;
+    const hits = rank(await searchable(assets), q).slice(0, int(a, "limit", 8, 1, 25));
+    return { data: { query: q, results: hits.map(({ item, alias }) => ({ id: item.id, name: item.name, era: item.sub, palette: item.p, ...(alias ? { matched_alias: alias } : {}), url: item.href })) } };
+  },
+  async get_aesthetic(a, assets) {
+    const id = slug(a, "id");
+    if ((a.format ?? "json") === "markdown") {
+      await entry(assets, id);
+      return { text: await file(assets, `/aesthetics/${id}.md`, "text") };
+    }
+    return { data: await entry(assets, id) };
+  },
+  async list_aesthetics(a, assets) {
+    let list = await looks(assets);
+    const family = str(a, "family", false);
+    if (family) {
+      const fams: Json[] = (await file(assets, "/api/v1/families.json")).families;
+      if (!fams.some((f) => f.id === family)) throw new ToolError(`No family has the id "${family}". Families: ${fams.map((f) => f.id).join(", ")}`);
+      list = list.filter((x) => x.family.id === family);
+    }
+    if (a.decade !== undefined) {
+      const d = Math.floor(int(a, "decade", 0, 0, 3000) / 10) * 10;
+      list = list.filter((x) => x.era.start >= d && x.era.start < d + 10);
+    }
+    return { data: { count: list.length, aesthetics: list.map((x) => ({ id: x.id, name: x.name, family: x.family, era: x.era })) } };
+  },
+  async list_families(_a, assets) {
+    const fams: Json[] = (await file(assets, "/api/v1/families.json")).families;
+    return { data: { families: fams.map((f) => ({ id: f.id, name: f.name, note: f.note, count: f.aesthetics.length, url: f.url })) } };
+  },
+  async get_prompt(a, assets) {
+    const e = await entry(assets, slug(a, "id"));
+    const target = a.target ?? "image";
+    if (!(target in e.prompts)) throw new ToolError(`target must be one of ${Object.keys(e.prompts).join(", ")}`);
+    const subject = str(a, "subject", false);
+    const prompt = subject ? e.prompts[target].split(e.prompt_subject_placeholder).join(subject) : e.prompts[target];
+    return { text: prompt, data: { id: e.id, target, prompt } };
+  },
+  async match_palette(a, assets) {
+    if (!Array.isArray(a.colors) || !a.colors.length) throw new ToolError("colors must be a list of hex values");
+    const cols = a.colors.slice(0, 12).map(hex).map(rgb);
+    const w = 1 / cols.length;
+    const scored = (await looks(assets)).map((x) => {
+      const p = (x.palette as string[]).map(rgb);
+      const near = cols.reduce((s, c) => s + w * Math.min(...p.map((q) => dist(q, c))), 0);
+      const cover = p.reduce((s, q) => s + Math.min(...cols.map((c) => dist(q, c))), 0) / p.length;
+      return { id: x.id, name: x.name, fit: Math.round(Math.max(0, 100 - (near * 0.6 + cover * 0.4) / 4.2)), palette: x.palette, url: x.url };
+    });
+    return { data: { matches: scored.sort((x, y) => y.fit - x.fit).slice(0, int(a, "limit", 5, 1, 20)) } };
+  },
+  async compare_aesthetics(a, assets) {
+    const [A, B] = await Promise.all([entry(assets, slug(a, "a")), entry(assets, slug(a, "b"))]);
+    const low = (xs: string[]) => new Set(xs.map((s) => s.toLowerCase()));
+    const ma = low(A.motifs), mb = low(B.motifs);
+    const pairs: Json[] = (await file(assets, "/api/v1/pairs.json")).pairs;
+    const pair = pairs.find((p) => (p.a.id === A.id && p.b.id === B.id) || (p.a.id === B.id && p.b.id === A.id));
+    const side = (e: Json, own: string[]) => ({ id: e.id, name: e.name, family: e.family, era: e.era, palette: e.palette, type: e.type, lighting: e.lighting, motifs_only_here: own, url: e.url });
+    return {
+      data: {
+        a: side(A, A.motifs.filter((m: string) => !mb.has(m.toLowerCase()))),
+        b: side(B, B.motifs.filter((m: string) => !ma.has(m.toLowerCase()))),
+        shared_motifs: A.motifs.filter((m: string) => mb.has(m.toLowerCase())),
+        notes: pair?.notes ?? [],
+        ...(pair ? { compare_page: pair.url } : {}),
+      },
+    };
+  },
+};
+
+const ok = (id: Rpc["id"], result: Json) => ({ jsonrpc: "2.0", id, result });
+const fail = (id: Rpc["id"], code: number, message: string) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
+
+const answer = async (m: Rpc, assets: Assets) => {
+  if (m === null || typeof m !== "object" || m.jsonrpc !== "2.0" || typeof m.method !== "string") return fail(m?.id, -32600, "invalid request");
+  if (m.id === undefined) return null; // a notification: nothing to say back
+  const p = m.params ?? {};
+  switch (m.method) {
+    case "initialize":
+      return ok(m.id, { protocolVersion: VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : VERSIONS[0], capabilities: { tools: { listChanged: false } }, serverInfo: INFO, instructions: INSTRUCTIONS });
+    case "ping":
+      return ok(m.id, {});
+    case "tools/list":
+      return ok(m.id, { tools: TOOLS });
+    case "tools/call": {
+      const tool = run[p.name];
+      if (!tool) return fail(m.id, -32602, `unknown tool: ${p.name}`);
+      try {
+        const out = await tool(p.arguments ?? {}, assets);
+        const text = out.text ?? JSON.stringify(out.data, null, 2);
+        return ok(m.id, { content: [{ type: "text", text }], ...(out.data ? { structuredContent: out.data } : {}) });
+      } catch (e) {
+        if (e instanceof ToolError) return ok(m.id, { content: [{ type: "text", text: e.message }], isError: true });
+        return fail(m.id, -32603, "the collection could not be read; try again");
+      }
+    }
+    default:
+      return fail(m.id, -32601, `method not found: ${m.method}`);
+  }
+};
+
+const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { ...CORS, "content-type": "application/json", "cache-control": "no-store" } });
+
+export const handle = async (req: Request, assets: Assets): Promise<Response> => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  // no server-sent stream to open: every answer comes back on the POST that asked
+  if (req.method !== "POST") return new Response("POST JSON-RPC messages to this endpoint. See https://internetaesthetics.com/developers/#mcp\n", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
+  let msg: Rpc | Rpc[];
+  try {
+    msg = await req.json();
+  } catch {
+    return json(fail(null, -32700, "parse error"));
+  }
+  const many = Array.isArray(msg);
+  const out = (await Promise.all((many ? (msg as Rpc[]) : [msg as Rpc]).map((m) => answer(m, assets)))).filter(Boolean);
+  if (!out.length) return new Response(null, { status: 202, headers: CORS });
+  return json(many ? out : out[0]);
+};

@@ -1,0 +1,23 @@
+{
+  "name": "internetaesthetics",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy",
+    "check": "node scripts/check.mjs dist",
+    "test": "node --test scripts/*.test.ts",
+    "fonts": "node scripts/fonts.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "sharp": "0.35.6"
+  }
+}

@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import Win from "../../components/Win.astro";
+import Thumb from "../../components/Thumb.astro";
+import PairNav from "../../components/PairNav.astro";
+import { allPairs, familyById, get, pairId, url, type Pair } from "../../lib/data";
+import { crumbs, graph, page, term } from "../../lib/seo";
+
+export const getStaticPaths = () => allPairs.map((p) => ({ params: { pair: pairId(p) }, props: { p } }));
+interface Props { p: Pair }
+const { p } = Astro.props;
+const A = get(p.a), B = get(p.b);
+const path = `/compare/${pairId(p)}/`;
+const Y0 = 1920, Y1 = 2027;
+const X = (v: number) => ((Math.min(Math.max(v, Y0), Y1) - Y0) / (Y1 - Y0)) * 100;
+const lower = (xs: string[]) => new Set(xs.map((s) => s.toLowerCase()));
+const sA = lower(A.motifs), sB = lower(B.motifs);
+const shared = A.motifs.filter((m) => sB.has(m.toLowerCase()));
+const onlyA = A.motifs.filter((m) => !sB.has(m.toLowerCase()));
+const onlyB = B.motifs.filter((m) => !sA.has(m.toLowerCase()));
+const title = `${A.name} vs ${B.name}: how to tell them apart`;
+// as many of the editors' notes as fit a results page
+const description = p.notes.reduce((d, n) => (d.length < 110 ? `${d} ${n}` : d), `How to tell ${A.name} from ${B.name}.`).slice(0, 240);
+const jsonld = graph(
+  page("WebPage", path, title, description, { about: [{ "@id": `https://internetaesthetics.com${url(A)}#term` }, { "@id": `https://internetaesthetics.com${url(B)}#term` }] }),
+  term(A),
+  term(B),
+  crumbs([["Compare", "/compare/"], [`${A.name} vs ${B.name}`, path]]),
+);
+---
+<Base title={title} description={description} path={path} nav="/compare/" jsonld={jsonld} fonts={[A, B]}>
+  <div class="wrap">
+    <div class="head"><h1 class="lc">{A.name} vs {B.name}</h1><PairNav current={pairId(p)} /></div>
+    <div class="cols">
+      {[A, B].map((a) => (
+        <Win as="article" tint={a.palette[2] ?? a.palette[0]}>
+          <Thumb a={a} ratio="16/9" widths={[560, 1100]} sizes="(max-width: 760px) 92vw, 540px" />
+          <div class="pal" aria-hidden="true">{a.palette.map((h) => <i style={`background:${h}`}></i>)}</div>
+          <div class="bd">
+            <h2 class="lc"><a href={url(a)}>{a.name}</a></h2>
+            <p>{a.summary}</p>
+            <dl>
+              <div class="kv"><dt>era</dt><dd class="mono">{a.era}</dd></div>
+              <div class="kv"><dt>family</dt><dd class="lc">{familyById.get(a.family)?.name}</dd></div>
+              <div class="kv"><dt>palette</dt><dd class="mono">{a.palette.join(" ")}</dd></div>
+              <div class="kv"><dt>type</dt><dd>{a.type.join(", ")}</dd></div>
+              {a.lighting && <div class="kv"><dt>light</dt><dd>{a.lighting}</dd></div>}
+            </dl>
+          </div>
+        </Win>
+      ))}
+    </div>
+    <div class="era" role="img" aria-label={`${A.name} runs ${A.start} to ${A.end}; ${B.name} runs ${B.start} to ${B.end}`}>
+      {[A, B].map((a, i) => <i style={`top:${10 + i * 20}px;left:${X(a.start)}%;width:${Math.max(X(a.end) - X(a.start), 1.5)}%;background:linear-gradient(90deg,${a.palette[0]},${a.palette[1]})`}></i>)}
+      {[1940, 1960, 1980, 2000, 2020].map((t) => <span style={`left:${X(t)}%`}>{t}</span>)}
+    </div>
+    <div class="diff">
+      <div><h3 class="lc">only {A.name}</h3><ul>{onlyA.length ? onlyA.map((m) => <li>{m}</li>) : <li class="faint">nothing listed</li>}</ul></div>
+      <div><h3>shared</h3><ul>{shared.length ? shared.map((m) => <li>{m}</li>) : <li class="faint">no motifs in common</li>}</ul></div>
+      <div><h3 class="lc">only {B.name}</h3><ul>{onlyB.length ? onlyB.map((m) => <li>{m}</li>) : <li class="faint">nothing listed</li>}</ul></div>
+    </div>
+    <Win as="section" notes class="tell">
+      <h2>how to tell {A.name.toLowerCase()} and {B.name.toLowerCase()} apart</h2>
+      <ol>{p.notes.map((n) => <li>{n}</li>)}</ol>
+    </Win>
+  </div>
+</Base>
+
+<style is:global>
+.head h1{font-size:clamp(34px,5vw,64px)}
+.pairs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.cols .pal{display:flex;height:16px}
+.cols .pal i{flex:1}
+.bd{padding:18px 20px 8px}
+.bd h2{font-size:26px;letter-spacing:-.03em}
+.bd h2 a{color:inherit;text-decoration:none}
+.bd h2 a:hover{color:var(--blue)}
+.bd p{color:var(--sub);margin-top:8px;font-size:15.5px}
+.bd dl{margin:16px 0 0}
+.kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;font-size:14.5px;padding:10px 0;border-top:1px solid var(--line)}
+.kv dt{color:var(--faint);font-weight:500;font-size:13px}
+.kv dd{margin:0}
+.era{position:relative;height:54px;margin:34px 0 8px;border-top:1px solid var(--line)}
+.era i{position:absolute;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15)}
+.era span{position:absolute;top:-22px;font:500 11.5px var(--mono);color:var(--faint);transform:translateX(-50%)}
+.diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:8px}
+.diff h3{font-size:15px;letter-spacing:-.01em;font-weight:500;color:var(--faint);margin-bottom:8px}
+.diff ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:15px}
+.tell{max-width:760px;margin:44px auto 0}
+.tell h2{font-size:clamp(20px,2vw,24px);margin-bottom:16px}
+.tell ol{margin:0;padding-left:22px;display:grid;gap:10px}
+@media(max-width:760px){.cols,.diff{grid-template-columns:minmax(0,1fr)}}
+</style>
