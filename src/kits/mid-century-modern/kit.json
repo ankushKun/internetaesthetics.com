@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Josefin Sans", "weights": "600;700" },
+    { "family": "Work Sans", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Build on warm paper, not white: page #efe6d2, surfaces #fbf6ea, ink #2e2118. Walnut #6b4226 is the one dark material, used for the app bar and window bars with a fine vertical grain.",
+    "Colour comes in flat fields, never gradients between hues: burnt orange #b5481f for the main action, teal #2a7f7a for focus and selection, mustard #d9a13b for highlights, olive #6f7330 for success.",
+    "Mix generous radii with crisp rules: 22px corners on cards and windows, pill buttons and tabs, and a 2px walnut rule wherever a panel needs an edge.",
+    "Headings and labels are a geometric sans (Josefin Sans 600 to 700, or Futura); reading text is a clean grotesk (Work Sans 400 to 500). Labels and table heads go uppercase, tracked .12em.",
+    "Controls read like 1950s hardware: round knob thumbs on sliders, three coloured knobs as window controls, a filled dot for radios. No chrome and no glow.",
+    "Keep ornament to a small brand mark of three overlapping circles; no starbursts, boomerangs or drawn furniture.",
+    "Hover is a mustard wash (#f4e3b8); press nudges 1px down. Focus is a 3px teal ring offset 2px."
+  ]
+}

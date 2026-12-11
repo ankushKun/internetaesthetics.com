@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Righteous", "weights": "400" },
+    { "family": "Outfit", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Panels are cream enamel (#fbf5e6) on a pale turquoise sky (#bfe6e2 to #e9f3ee), framed in a 3px chrome trim: a silver gradient from #fbfbfb through #8f99a1 to #e8ecef, drawn as a border-box background so it follows the round corners.",
+    "Turquoise #1f8f88 carries selection, focus and the app bar; coral #c63c26 is the main action and the danger tone; mustard #f6c85f marks highlights and warnings. Body ink is #23262a.",
+    "Round everything like an instrument bezel: 20px corners on panels, full pills on buttons and tabs, circles for radios, window controls and slider knobs.",
+    "Headings and labels use a streamlined rounded display face (Righteous, or Futura where it is missing); reading text is a clean geometric sans (Outfit 400 to 500). Labels go uppercase, tracked .14em.",
+    "Gauges, not plain bars: progress and range tracks carry tick marks every 10%, the fill is coral, the knob is chrome with a coral centre.",
+    "Keep space-age ornament to one small four-point star in the brand mark; no rockets, planets, flying cars or domed cities.",
+    "Window controls are three indicator lamps (turquoise, mustard, coral) in chrome rings. Hover lightens a lamp; focus is a 3px turquoise ring."
+  ]
+}

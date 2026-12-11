@@ -1,0 +1,173 @@
+/* Retrofuturism, as a working interface: the future as the 1950s and 60s drew it. Cream enamel panels in chrome
+   trim on a pale turquoise sky, turquoise and coral and mustard, rounded instrument bezels, gauge-like progress and
+   sliders, a streamlined display face. One small star in the brand mark; no rockets or planets. */
+.ia-retrofuturism {
+  --ia-bg: #d6eee9;
+  --ia-bg-image: radial-gradient(90% 60% at 85% 0%, rgb(255 255 255 / .75), transparent 60%), linear-gradient(180deg, #bfe6e2 0%, #d6eee9 40%, #e9f3ee 100%);
+  --ia-surface: #fbf5e6;
+  --ia-surface-2: #fffdf6;
+  --ia-text: #23262a;
+  --ia-text-muted: #5b5f63;
+  --ia-border: #8f99a1;
+  --ia-accent: #c63c26;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #1f8f88;
+  --ia-success: #1d7a6f;
+  --ia-warning: #9a6a0a;
+  --ia-danger: #c63c26;
+  --ia-radius: 20px;
+  --ia-shadow: 0 14px 30px -16px rgb(20 70 70 / .45);
+  --ia-font-body: "Outfit", "Futura", "Century Gothic", system-ui, sans-serif;
+  --ia-font-display: "Righteous", "Futura", "Century Gothic", sans-serif;
+  --ia-font-mono: "Space Mono", ui-monospace, monospace;
+  --ia-turquoise: #1f8f88;
+  --ia-turquoise-light: #9fdcd5;
+  --ia-coral: #e8624a;
+  --ia-mustard: #f6c85f;
+  --ia-cream: #fbf5e6;
+  --ia-chrome: linear-gradient(135deg, #fbfbfb 0%, #c6ccd1 22%, #8f99a1 45%, #eef1f3 62%, #a9b2b9 80%, #e8ecef 100%);
+  --ia-ticks: repeating-linear-gradient(90deg, rgb(35 38 42 / .35) 0 1px, transparent 1px 10%);
+  color: var(--ia-text);
+  font: 400 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type */
+.ia-retrofuturism :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-text); }
+.ia-retrofuturism h1 { font-size: 36px; line-height: 1.05; letter-spacing: .01em; }
+.ia-retrofuturism h2 { font-size: 22px; line-height: 1.15; letter-spacing: .02em; }
+.ia-retrofuturism h3 { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--ia-turquoise); }
+.ia-retrofuturism a { color: #17716b; font-weight: 500; text-decoration: underline; text-decoration-color: var(--ia-coral); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-retrofuturism a:hover { color: var(--ia-accent); }
+.ia-retrofuturism small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-retrofuturism code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 6px; background: #e4f2ef; }
+.ia-retrofuturism kbd { font: 500 11.5px var(--ia-font-body); padding: 1px 7px; border: 1px solid #a9b2b9; border-radius: 6px; background: linear-gradient(180deg, #fff, #e3e7ea); box-shadow: 0 1px 0 #8f99a1; }
+.ia-retrofuturism blockquote { margin: 0; padding: 10px 18px; border-radius: 16px; background: #e4f2ef; border-left: 5px solid var(--ia-turquoise); font-family: var(--ia-font-display); font-size: 17px; }
+.ia-retrofuturism hr { width: 100%; height: 4px; border: 0; border-radius: 2px; background: var(--ia-chrome); }
+.ia-retrofuturism :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: chrome-rimmed pills; the main action is coral enamel */
+.ia-retrofuturism button { min-height: 40px; padding: 0 22px; border: 2px solid transparent; border-radius: 999px; cursor: pointer; color: var(--ia-text); background: linear-gradient(180deg, #fffdf6, #efe8d6) padding-box, var(--ia-chrome) border-box; font: 400 14px/1 var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 2px 4px rgb(30 60 60 / .2); transition: filter .15s, translate .1s; }
+.ia-retrofuturism button:hover { background: linear-gradient(180deg, #fff, #f6eedb) padding-box, var(--ia-chrome) border-box; filter: brightness(1.03); }
+.ia-retrofuturism button:active { translate: 0 1px; box-shadow: 0 1px 2px rgb(30 60 60 / .2); }
+.ia-retrofuturism button.ia-primary { color: #fff; background: linear-gradient(180deg, #d9533b, #c63c26 55%, #b23420) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism button.ia-primary:hover { background: linear-gradient(180deg, #e0603f, #cc432c 55%, #b83822) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism button:disabled { cursor: default; color: #9aa0a4; background: linear-gradient(#eef0ef, #eef0ef) padding-box, linear-gradient(#cfd5d9, #cfd5d9) border-box; box-shadow: none; translate: none; filter: none; }
+
+/* fields: cream wells in a thin chrome bezel */
+.ia-retrofuturism label { font-size: 14px; font-weight: 500; }
+.ia-retrofuturism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 16px; border: 2px solid transparent; border-radius: 14px; background: linear-gradient(var(--ia-surface-2), var(--ia-surface-2)) padding-box, var(--ia-chrome) border-box; color: var(--ia-text); box-shadow: inset 0 2px 3px rgb(30 60 60 / .12); transition: box-shadow .15s; }
+.ia-retrofuturism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: inset 0 2px 3px rgb(30 60 60 / .12), 0 0 0 3px rgb(31 143 136 / .35); }
+.ia-retrofuturism ::placeholder { color: #8a8f93; }
+.ia-retrofuturism select:not([multiple]) { appearance: none; padding-right: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='10' fill='%231f8f88' stroke='%23c6ccd1' stroke-width='2'/%3E%3Cpath d='M6.5 9.5l4.5 4 4.5-4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center, linear-gradient(var(--ia-surface-2), var(--ia-surface-2)) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism input[type=search] { padding-left: 40px; border-radius: 999px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%2323262a' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E") no-repeat 15px center, linear-gradient(var(--ia-surface-2), var(--ia-surface-2)) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism [aria-invalid=true] { background: linear-gradient(#fdeee9, #fdeee9) padding-box, linear-gradient(135deg, #e8624a, #c63c26) border-box !important; }
+.ia-retrofuturism .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 500; }
+.ia-retrofuturism :is(input, select, textarea):disabled { color: #9aa0a4; background: linear-gradient(#eef0ef, #eef0ef) padding-box, linear-gradient(#d6dbde, #d6dbde) border-box; box-shadow: none; }
+.ia-retrofuturism fieldset { padding: 12px 18px 16px; border: 2px solid #c6ccd1; border-radius: 18px; }
+.ia-retrofuturism legend { padding: 0 8px; font: 400 12px var(--ia-font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-turquoise); }
+
+/* checkbox and radio: chrome bezels, a turquoise check, a coral lamp */
+.ia-retrofuturism :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid transparent; background: linear-gradient(var(--ia-surface-2), var(--ia-surface-2)) padding-box, var(--ia-chrome) border-box; box-shadow: inset 0 1px 2px rgb(30 60 60 / .2); display: grid; place-content: center; cursor: pointer; }
+.ia-retrofuturism input[type=checkbox] { border-radius: 6px; }
+.ia-retrofuturism input[type=radio] { border-radius: 50%; }
+.ia-retrofuturism input[type=checkbox]:checked { background: linear-gradient(var(--ia-turquoise), var(--ia-turquoise)) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; translate: 0 -1px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-retrofuturism input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb39f, var(--ia-coral) 55%, #b23420); box-shadow: 0 0 5px rgb(232 98 74 / .6); }
+
+/* switch: a chrome-rimmed slot that fills with turquoise */
+.ia-retrofuturism input[type=checkbox][role=switch] { width: 48px; height: 26px; border-radius: 13px; place-content: center start; padding: 0 2px; background: linear-gradient(#e4e0d4, #e4e0d4) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; rotate: 0deg; translate: 0 0; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #c6ccd1 60%, #8f99a1); box-shadow: 0 1px 2px rgb(0 0 0 / .3); transition: translate .18s; }
+.ia-retrofuturism input[type=checkbox][role=switch]:checked { background: linear-gradient(var(--ia-turquoise), var(--ia-turquoise)) padding-box, var(--ia-chrome) border-box; box-shadow: none; }
+.ia-retrofuturism input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a gauge track with ticks and a chrome knob with a coral centre */
+.ia-retrofuturism input[type=range] { appearance: none; height: 30px; background: transparent; }
+.ia-retrofuturism input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--ia-ticks), #e4e0d4; box-shadow: inset 0 1px 2px rgb(30 60 60 / .25); }
+.ia-retrofuturism input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle, var(--ia-coral) 0 4px, transparent 4.5px), radial-gradient(circle at 40% 35%, #fff, #c6ccd1 55%, #8f99a1); box-shadow: 0 2px 4px rgb(0 0 0 / .3); }
+.ia-retrofuturism input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: var(--ia-ticks), #e4e0d4; }
+.ia-retrofuturism input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--ia-coral) 0 4px, transparent 4.5px), radial-gradient(circle at 40% 35%, #fff, #c6ccd1 55%, #8f99a1); }
+
+/* progress: a gauge with ticks and a coral needle-fill */
+.ia-retrofuturism progress { appearance: none; height: 14px; border: 2px solid transparent; border-radius: 8px; background: linear-gradient(#e4e0d4, #e4e0d4) padding-box, var(--ia-chrome) border-box; overflow: hidden; }
+.ia-retrofuturism progress::-webkit-progress-bar { background: var(--ia-ticks), #e4e0d4; border-radius: 6px; }
+.ia-retrofuturism progress::-webkit-progress-value { background: var(--ia-ticks), linear-gradient(90deg, var(--ia-mustard), var(--ia-coral)); border-radius: 6px; }
+.ia-retrofuturism progress::-moz-progress-bar { background: var(--ia-ticks), linear-gradient(90deg, var(--ia-mustard), var(--ia-coral)); }
+
+/* app bar: a turquoise fuselage with chrome trim, a small star mark */
+.ia-retrofuturism .ia-appbar { min-height: 62px; padding: 0 12px 0 22px; border: 3px solid transparent; border-radius: 999px; background: linear-gradient(180deg, #2aa39b, #1f8f88 55%, #187a74) padding-box, var(--ia-chrome) border-box; color: #fff; box-shadow: var(--ia-shadow); }
+.ia-retrofuturism .ia-brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 400 22px/1 var(--ia-font-display); letter-spacing: .04em; text-decoration: none; }
+.ia-retrofuturism .ia-brand::before { content: ""; width: 20px; height: 20px; background: var(--ia-mustard); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.ia-retrofuturism .ia-brand:hover { color: #fff; }
+.ia-retrofuturism .ia-appbar nav { margin-left: 20px; gap: 6px; }
+.ia-retrofuturism .ia-appbar nav a { padding: 7px 16px; border-radius: 999px; color: #e3f6f3; font: 400 13px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.ia-retrofuturism .ia-appbar nav a:hover { color: #fff; background: rgb(255 255 255 / .14); }
+.ia-retrofuturism .ia-appbar nav a[aria-current] { color: var(--ia-text); background: var(--ia-cream); box-shadow: inset 0 -2px 0 var(--ia-mustard); }
+
+/* window: an instrument panel with a chrome bezel and three indicator lamps */
+.ia-retrofuturism .ia-window { overflow: hidden; border: 3px solid transparent; border-radius: var(--ia-radius); background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+.ia-retrofuturism .ia-window__bar { min-height: 50px; padding: 0 16px 0 22px; background: linear-gradient(180deg, #f3f5f6, #d9dee2); border-bottom: 2px solid #b6bec4; }
+.ia-retrofuturism .ia-window__title { font: 400 15px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--ia-text); }
+.ia-retrofuturism .ia-window__controls { gap: 8px; }
+.ia-retrofuturism .ia-window__controls button { width: 18px; min-height: 18px; height: 18px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb39f, var(--ia-coral) 60%, #b23420) padding-box, var(--ia-chrome) border-box; box-shadow: none; }
+.ia-retrofuturism .ia-window__controls button:nth-child(1) { background: radial-gradient(circle at 40% 35%, #c9f1ec, #2aa39b 60%, #187a74) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism .ia-window__controls button:nth-child(2) { background: radial-gradient(circle at 40% 35%, #fff0c4, var(--ia-mustard) 60%, #c99a2e) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism .ia-window__controls button:hover { filter: brightness(1.12); }
+.ia-retrofuturism .ia-window__body { padding: 22px; }
+.ia-retrofuturism .ia-window__status { padding: 9px 22px; border-top: 2px solid #ddd5c0; color: var(--ia-text-muted); font: 400 12px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; }
+
+/* card: cream enamel in chrome trim */
+.ia-retrofuturism .ia-card { padding: 22px; border: 3px solid transparent; border-radius: var(--ia-radius); background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+
+/* tabs: a chrome-rimmed pill row, the selected one turquoise */
+.ia-retrofuturism [role=tablist] { gap: 4px; padding: 4px; width: fit-content; border: 2px solid transparent; border-radius: 999px; background: linear-gradient(#efe8d6, #efe8d6) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism [role=tab] { min-height: 32px; padding: 0 18px; border: 0; background: transparent; box-shadow: none; font-size: 12px; }
+.ia-retrofuturism [role=tab]:hover { background: rgb(255 255 255 / .7); }
+.ia-retrofuturism [role=tab][aria-selected=true] { color: #fff; background: var(--ia-turquoise); }
+
+/* table */
+.ia-retrofuturism table { font-size: 14px; }
+.ia-retrofuturism th { padding: 8px 12px; font: 400 12px var(--ia-font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-turquoise); border-bottom: 2px solid #b6bec4; }
+.ia-retrofuturism td { padding: 9px 12px; border-bottom: 1px solid #e3dcc8; }
+.ia-retrofuturism tbody tr:hover td { background: #fdf0c9; }
+
+/* badges: enamel pills */
+.ia-retrofuturism .ia-badge { height: 24px; padding: 0 11px; border-radius: 999px; background: var(--ia-turquoise-light); color: #0f4f4a; font: 400 11px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; }
+.ia-retrofuturism .ia-badge[data-tone=success] { background: #c5e8d6; color: #12553f; }
+.ia-retrofuturism .ia-badge[data-tone=warning] { background: var(--ia-mustard); color: #4d3500; }
+.ia-retrofuturism .ia-badge[data-tone=danger] { background: #f8cfc4; color: #8e2716; }
+
+/* alert: an enamel plate with an indicator lamp */
+.ia-retrofuturism .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(#e4f2ef, #e4f2ef) padding-box, var(--ia-chrome) border-box; color: #134a46; font-weight: 500; }
+.ia-retrofuturism .ia-alert::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #c9f1ec, #2aa39b 60%, #187a74); box-shadow: 0 0 6px rgb(42 163 155 / .6); }
+.ia-retrofuturism .ia-alert[data-tone=danger] { background: linear-gradient(#fdeee9, #fdeee9) padding-box, var(--ia-chrome) border-box; color: #7e2414; }
+.ia-retrofuturism .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 40% 35%, #ffb39f, var(--ia-coral) 60%, #b23420); box-shadow: 0 0 6px rgb(232 98 74 / .6); }
+
+/* menu */
+.ia-retrofuturism .ia-menu { padding: 8px; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(var(--ia-surface-2), var(--ia-surface-2)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-retrofuturism .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 10px; }
+.ia-retrofuturism .ia-menu [role=menuitem]:hover { background: var(--ia-turquoise); color: #fff; }
+.ia-retrofuturism .ia-menu [aria-disabled=true], .ia-retrofuturism .ia-menu [aria-disabled=true]:hover { color: #9aa0a4; background: none; }
+.ia-retrofuturism .ia-menu [role=separator] { height: 2px; margin: 6px 4px; background: var(--ia-chrome); }
+
+/* tooltip */
+.ia-retrofuturism [role=tooltip] { padding: 6px 12px; border-radius: 10px; background: #23262a; color: #fff; font-size: 13px; box-shadow: 0 0 0 2px var(--ia-mustard); }
+
+/* disclosure */
+.ia-retrofuturism details { border: 2px solid transparent; border-radius: 16px; background: linear-gradient(var(--ia-surface-2), var(--ia-surface-2)) padding-box, var(--ia-chrome) border-box; }
+.ia-retrofuturism details + details { margin-top: 8px; }
+.ia-retrofuturism summary { display: flex; align-items: center; gap: 12px; padding: 11px 14px; list-style: none; font: 400 15px var(--ia-font-display); letter-spacing: .02em; }
+.ia-retrofuturism summary::-webkit-details-marker { display: none; }
+.ia-retrofuturism summary::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #c6ccd1 55%, #8f99a1); box-shadow: inset 0 0 0 4px transparent; }
+.ia-retrofuturism details[open] summary::before { background: radial-gradient(circle at 40% 35%, #ffb39f, var(--ia-coral) 60%, #b23420); box-shadow: 0 0 6px rgb(232 98 74 / .6); }
+.ia-retrofuturism summary:hover { color: var(--ia-turquoise); }
+.ia-retrofuturism details p { margin: 0; padding: 0 14px 14px 40px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-retrofuturism .ia-appbar { padding: 0 8px 0 14px; gap: 10px; }
+  .ia-retrofuturism .ia-brand { font-size: 18px; }
+  .ia-retrofuturism button { padding: 0 14px; }
+  .ia-retrofuturism [role=tablist] { max-width: 100%; flex-wrap: wrap; }
+  .ia-retrofuturism [role=tab] { padding: 0 12px; }
+  .ia-retrofuturism .ia-card, .ia-retrofuturism .ia-window__body { padding: 16px; }
+}
