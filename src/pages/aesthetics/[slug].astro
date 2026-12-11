@@ -9,6 +9,7 @@ import { all, coinedBy, familyById, familyUrl, fontName, fontStack, get, hostOf,
 import { DEFAULT_SUBJECT, SUBJECT, TARGETS, prompts } from "../../lib/prompts";
 import { citation, crumbs, graph, imageNode, page, term } from "../../lib/seo";
 import { refImage, shareCard, shortSummary } from "../../lib/entry";
+import { hasPreview, kits } from "../../lib/kits";
 
 export const getStaticPaths = () => all.map((a) => ({ params: { slug: a.id }, props: { a } }));
 interface Props { a: Aesthetic }
@@ -22,6 +23,8 @@ const [lead, second] = refs;
 const related = a.related.map(get).slice(0, 4);
 const pair = pairsOf(a)[0];
 const pairOther = pair ? get(pair.a === a.id ? pair.b : pair.a) : null;
+const kit = kits.get(a.id);
+const kitUse = kit ? `<link rel="stylesheet" href="https://internetaesthetics.com/kits/${kit.id}.css">\n<body class="ia-${kit.id}">` : "";
 const named = coinedBy(a);
 const tint = a.palette[2] ?? a.palette[0];
 const p = prompts(a);
@@ -81,6 +84,21 @@ const jsonld = graph(
       </ul>
     </div>
   </div></section>
+
+  {kit && (
+    <section class="sec" id="kit"><div class="wrap">
+      <div><h2>ui kit</h2><p class="note">tokens and components in one stylesheet. link it or copy it, and agents get the same through the api and mcp</p></div>
+      <div class="kit">
+        <a class="winlink" href={`/kits/${kit.id}/`}><Win sm title={`ia-${kit.id}`}>{hasPreview(kit) ? <img src={`/kits/${kit.id}.jpg`} width="1200" height="600" alt={`The ${a.name} UI kit: navigation, hero, buttons, a window with an input and badges, and a list`} loading="lazy" decoding="async" /> : <span class="th"><Poster a={a} /></span>}</Win><span class="cap">open the live kit</span></a>
+        <Win term title="use it">
+          <button slot="tools" class="copy" type="button" data-copy-from="kit-use">copy</button>
+          <pre id="kit-use">{kitUse}</pre>
+        </Win>
+        <ul class="rules">{kit.notes.map((n) => <li>{n}</li>)}</ul>
+        <p class="kitlinks"><a href={`/kits/${kit.id}.css`}>kit.css</a><a href={`/api/v1/aesthetics/${a.id}.json`}>tokens and components as json</a><a href={`/aesthetics/${a.id}.md`}>as markdown</a></p>
+      </div>
+    </div></section>
+  )}
 
   {design.length > 0 && (
     <section class="sec" id="design"><div class="wrap">
@@ -237,6 +255,12 @@ curl https://internetaesthetics.com/aesthetics/{a.id}.md</pre>
 .ptext{padding:16px 18px;white-space:pre-wrap;min-height:170px}
 .ptext [data-subject]{background:color-mix(in srgb,var(--blue) 14%,transparent);border-radius:3px}
 .files.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kit{display:grid;gap:16px}
+.kit img{width:100%;height:auto}
+.rules{list-style:none;margin:6px 0 0;padding:0}
+.rules li{padding:10px 0 10px 22px;border-top:1px solid var(--line);font-size:15.5px;position:relative}
+.rules li::before{content:"";position:absolute;left:4px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.kitlinks{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
 .srcs{list-style:none;margin:0;padding:0}
 .srcs li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
 .srcs li:first-child{border-top:0;padding-top:0}

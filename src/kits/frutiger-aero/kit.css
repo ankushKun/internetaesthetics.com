@@ -1,0 +1,118 @@
+/* Frutiger Aero, after Windows Vista and its era: an aurora wallpaper, dark glass toolbars, tinted glass window
+   frames with light streaks, bright client areas, green and blue gel buttons, glossy orbs. Compact Segoe-style type. */
+.ia-frutiger-aero {
+  --ia-bg: #0b3a5c;
+  --ia-bg-image: radial-gradient(120% 22% at 78% 30%, rgb(170 255 210 / .55), transparent 70%), radial-gradient(90% 14% at 60% 36%, rgb(220 255 240 / .45), transparent 70%), radial-gradient(70% 30% at 90% 12%, rgb(110 230 255 / .55), transparent 70%), radial-gradient(50% 40% at 10% 20%, rgb(120 210 255 / .45), transparent 70%), radial-gradient(120% 35% at 50% 115%, rgb(60 200 140 / .35), transparent 70%), conic-gradient(from 200deg at 12% -12%, transparent 0deg, rgb(255 255 255 / .12) 7deg, transparent 15deg, rgb(255 255 255 / .08) 25deg, transparent 33deg, rgb(255 255 255 / .1) 45deg, transparent 55deg), linear-gradient(180deg, #2aa6d6 0%, #1580b3 40%, #0c5a87 75%, #083b5e 100%);
+  --ia-surface: #f3fafe;
+  --ia-surface-2: #dcefff;
+  --ia-glass: linear-gradient(135deg, rgb(255 255 255 / .55) 0%, rgb(175 220 250 / .32) 38%, rgb(90 160 220 / .38) 62%, rgb(190 230 255 / .45) 100%);
+  --ia-glass-streaks: repeating-linear-gradient(118deg, transparent 0 46px, rgb(255 255 255 / .14) 46px 74px, transparent 74px 150px);
+  --ia-toolbar: linear-gradient(180deg, #3c5f78 0%, #1d3a50 48%, #0f2536 52%, #17344a 100%);
+  --ia-text: #0c2b45;
+  --ia-text-muted: #4a6b85;
+  --ia-text-on-dark: #ffffff;
+  --ia-link: #0a63b5;
+  --ia-accent: #1e88e5;
+  --ia-go: #3cb84a;
+  --ia-border: #6f9cbf;
+  --ia-gloss: linear-gradient(180deg, rgb(255 255 255 / .9) 0%, rgb(255 255 255 / .35) 49%, rgb(255 255 255 / 0) 51%);
+  --ia-radius: 6px;
+  --ia-radius-window: 9px;
+  --ia-radius-pill: 999px;
+  --ia-shadow: 0 18px 40px -14px rgb(0 20 45 / .7);
+  --ia-glow: 0 0 10px rgb(255 255 255 / .95), 0 0 2px #fff;
+  --ia-font-display: "Segoe UI", "Mulish", "Frutiger", system-ui, sans-serif;
+  --ia-font-body: "Segoe UI", "Mulish", Tahoma, system-ui, sans-serif;
+  color: var(--ia-text);
+  font: 14px/1.45 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+  background-attachment: fixed;
+}
+
+/* gel buttons: a capsule with a hard gloss line across the middle */
+.ia-frutiger-aero .ia-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 18px;
+  border: 1px solid rgb(20 60 100 / .55); border-radius: var(--ia-radius-pill); cursor: pointer;
+  font: 600 13px var(--ia-font-body); color: #12324d;
+  background: var(--ia-gloss), linear-gradient(180deg, #ffffff, #cfe6f8 55%, #e6f4ff);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7), 0 1px 3px rgb(0 30 60 / .35);
+  transition: filter .15s, transform .1s;
+}
+.ia-frutiger-aero .ia-btn--primary {
+  color: #fff; border-color: #1f7a2a; text-shadow: 0 1px 1px rgb(0 50 0 / .55);
+  background: var(--ia-gloss), linear-gradient(180deg, #8ae86a, #3cb84a 55%, #1f9a35);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 0 12px rgb(130 255 120 / .35), 0 2px 5px rgb(0 40 0 / .4);
+}
+.ia-frutiger-aero .ia-btn:hover { filter: brightness(1.1) saturate(1.15); }
+.ia-frutiger-aero .ia-btn:active { transform: translateY(1px); filter: brightness(.94); }
+
+/* the toolbar: dark glass, a sheen on its top half, a lit active tab */
+.ia-frutiger-aero .ia-nav {
+  display: flex; align-items: center; gap: 2px; height: 42px; padding: 0 6px 0 12px; border: 1px solid #08182a; border-radius: var(--ia-radius-window);
+  background: var(--ia-toolbar); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .08), var(--ia-shadow);
+}
+.ia-frutiger-aero .ia-brand { display: flex; align-items: center; gap: 9px; margin-right: auto; font: 600 16px var(--ia-font-display); color: #fff; text-shadow: 0 0 8px rgb(140 220 255 / .8); }
+.ia-frutiger-aero .ia-brand::before {
+  content: ""; width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, rgb(255 255 255 / .95) 0 18%, transparent 40%), radial-gradient(circle at 50% 110%, #b6ff6a 0 28%, transparent 52%), radial-gradient(circle at 50% 60%, #3ec4ff, #0a63b5 75%);
+  box-shadow: 0 0 10px rgb(80 200 255 / .8), inset 0 -2px 4px rgb(0 40 90 / .4);
+}
+.ia-frutiger-aero .ia-nav a { padding: 6px 14px; border-radius: 4px; color: #e6f4ff; text-decoration: none; font-size: 13px; }
+.ia-frutiger-aero .ia-nav a:first-of-type { background: var(--ia-gloss), linear-gradient(180deg, rgb(130 200 255 / .55), rgb(40 120 190 / .45)); box-shadow: inset 0 0 0 1px rgb(180 230 255 / .5); color: #fff; }
+.ia-frutiger-aero .ia-nav a:hover { background: rgb(255 255 255 / .12); }
+.ia-frutiger-aero .ia-nav .ia-btn { margin-left: 10px; }
+
+/* the hero sits on the aurora: white type with a soft glow */
+.ia-frutiger-aero .ia-hero h1 { font: 300 52px/1.05 var(--ia-font-display); letter-spacing: -.01em; color: #fff; text-shadow: 0 0 24px rgb(160 235 255 / .8), 0 2px 2px rgb(0 40 80 / .45); }
+.ia-frutiger-aero .ia-hero p { margin-top: 10px; font-size: 17px; color: #d6f1ff; text-shadow: 0 1px 2px rgb(0 40 80 / .5); }
+
+/* windows: a tinted glass frame with streaks of light around a bright client area */
+.ia-frutiger-aero .ia-window {
+  position: relative; padding: 0 7px 7px; border: 1px solid rgb(5 25 45 / .75); border-radius: var(--ia-radius-window);
+  background: var(--ia-glass-streaks), var(--ia-glass); backdrop-filter: blur(16px) saturate(1.8); -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), var(--ia-shadow);
+}
+.ia-frutiger-aero .ia-window__bar { display: flex; align-items: center; height: 32px; padding: 0 0 0 6px; }
+.ia-frutiger-aero .ia-window__title { margin-right: auto; font: 13px var(--ia-font-display); color: #0b2338; text-shadow: var(--ia-glow); }
+.ia-frutiger-aero .ia-window__controls { display: flex; align-self: start; overflow: hidden; border: 1px solid rgb(10 40 70 / .6); border-top: 0; border-radius: 0 0 5px 5px; }
+.ia-frutiger-aero .ia-window__controls i { width: 26px; height: 18px; background: var(--ia-gloss), linear-gradient(180deg, rgb(220 240 255 / .7), rgb(120 175 220 / .6)); box-shadow: inset 1px 0 0 rgb(255 255 255 / .4); }
+.ia-frutiger-aero .ia-window__controls i:last-child { width: 42px; background: var(--ia-gloss), linear-gradient(180deg, #ee9a80, #c93a1c 60%, #e2603e); }
+.ia-frutiger-aero .ia-window__controls i { display: grid; place-items: center; }
+.ia-frutiger-aero .ia-window__controls i::before { content: ""; box-sizing: border-box; filter: drop-shadow(0 1px 0 rgb(0 30 60 / .5)); }
+.ia-frutiger-aero .ia-window__controls i:nth-child(1)::before { width: 9px; height: 3px; margin-top: 6px; background: #fff; border: 1px solid #2d5a85; }
+.ia-frutiger-aero .ia-window__controls i:nth-child(2)::before { width: 10px; height: 8px; border: 1px solid #2d5a85; border-top-width: 3px; box-shadow: inset 0 0 0 1px #fff; }
+.ia-frutiger-aero .ia-window__controls i:last-child::before { content: "\2715"; font: 700 11px/1 var(--ia-font-body); color: #fff; text-shadow: 0 0 3px rgb(120 20 0 / .8); }
+.ia-frutiger-aero .ia-window__body { display: grid; gap: 12px; justify-items: start; padding: 16px; border: 1px solid #7fa3bf; border-radius: 3px; background: linear-gradient(180deg, #ffffff, var(--ia-surface) 70%, #e8f5fd); }
+.ia-frutiger-aero .ia-window__body > .ia-field { justify-self: stretch; }
+
+.ia-frutiger-aero .ia-field { display: grid; gap: 5px; font-size: 12.5px; color: var(--ia-text-muted); }
+.ia-frutiger-aero .ia-input { height: 28px; padding: 0 8px; border: 1px solid #a7bfd3; border-top-color: #8da6ba; border-radius: 3px; font: 14px var(--ia-font-body); color: var(--ia-text); background: #fff; box-shadow: inset 0 1px 2px rgb(0 40 80 / .12); outline: none; }
+.ia-frutiger-aero .ia-input:focus { border-color: #3d9be8; box-shadow: 0 0 0 2px rgb(110 190 255 / .45), inset 0 1px 2px rgb(0 40 80 / .12); }
+.ia-frutiger-aero .ia-check { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.ia-frutiger-aero .ia-check input { accent-color: var(--ia-accent); width: 14px; height: 14px; }
+.ia-frutiger-aero .ia-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 9px; border: 1px solid #5c8fbd; border-radius: 3px; font-size: 11.5px; color: #0c3a63; background: var(--ia-gloss), linear-gradient(180deg, #e9f6ff, #b9dcf6); }
+
+/* the sidebar panel, as on the Vista product pages: pale blue, glossy headings, orb icons */
+.ia-frutiger-aero .ia-panel { padding: 6px; border: 1px solid rgb(5 25 45 / .7); border-radius: var(--ia-radius-window); background: var(--ia-glass-streaks), var(--ia-glass); backdrop-filter: blur(16px) saturate(1.8); -webkit-backdrop-filter: blur(16px) saturate(1.8); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), var(--ia-shadow); }
+.ia-frutiger-aero .ia-list { list-style: none; margin: 0; padding: 4px; border: 1px solid #7fa3bf; border-radius: 3px; background: linear-gradient(180deg, #ffffff, #e3f2fc); }
+.ia-frutiger-aero .ia-list li { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; padding: 9px 10px; border-radius: 4px; border: 1px solid transparent; }
+.ia-frutiger-aero .ia-list li::before {
+  content: ""; grid-row: span 2; width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, rgb(255 255 255 / .95) 0 16%, transparent 42%), radial-gradient(circle at 50% 120%, rgb(255 255 255 / .6), transparent 55%), radial-gradient(circle at 50% 55%, var(--orb, #3ec4ff), #0a4f8f 80%);
+  box-shadow: 0 2px 4px rgb(0 40 80 / .35);
+}
+.ia-frutiger-aero .ia-list li:nth-child(2)::before { --orb: #8ae86a; }
+.ia-frutiger-aero .ia-list li:nth-child(3)::before { --orb: #ffb347; }
+.ia-frutiger-aero .ia-list li:hover { border-color: #8fc3ea; background: var(--ia-gloss), linear-gradient(180deg, #f1f9ff, #cfe8fb); }
+.ia-frutiger-aero .ia-list b { font: 600 14px var(--ia-font-display); color: var(--ia-link); }
+.ia-frutiger-aero .ia-list span { font-size: 12.5px; color: var(--ia-text-muted); }
+.ia-frutiger-aero .ia-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* glass bubbles beside the hero: a hot highlight, a bright rim, colour pooling at the bottom */
+.ia-frutiger-aero .ia-hero { position: relative; }
+.ia-frutiger-aero .ia-hero::before, .ia-frutiger-aero .ia-hero::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 34% 26%, rgb(255 255 255 / .95) 0 7%, rgb(255 255 255 / .2) 16%, transparent 24%), radial-gradient(circle at 50% 82%, rgb(150 255 210 / .45), transparent 45%), radial-gradient(circle, transparent 58%, rgb(255 255 255 / .18) 66%, rgb(200 245 255 / .7) 71%, transparent 72%);
+}
+.ia-frutiger-aero .ia-hero::before { right: 9%; top: -18px; width: 200px; height: 200px; }
+.ia-frutiger-aero .ia-hero::after { right: 3%; top: 120px; width: 84px; height: 84px; }

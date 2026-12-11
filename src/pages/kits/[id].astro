@@ -1,0 +1,31 @@
+---
+// A kit's showcase: every part on one screen, styled only by the kit. Embedded on its entry page and rendered for
+// the preview image agents receive. Fonts are self-hosted copies of the kit's Google Fonts.
+import { get } from "../../lib/data";
+import { kits, showcase, type Kit } from "../../lib/kits";
+import { abs } from "../../lib/seo";
+
+export const getStaticPaths = () => [...kits.values()].map((k) => ({ params: { id: k.id }, props: { k } }));
+interface Props { k: Kit }
+const { k } = Astro.props;
+const a = get(k.id);
+const path = `/kits/${k.id}/`;
+const slug = (f: string) => f.toLowerCase().replace(/ /g, "-");
+const faces = k.fonts.map((f) => `@font-face{font-family:"${f.family}";src:url(/fonts/kits/${slug(f.family)}.woff2) format("woff2");font-weight:100 900;font-display:swap}`).join("");
+const LAYOUT = `body{margin:0}.ia-page{box-sizing:border-box;min-height:100vh;padding:24px 36px 40px;display:grid;gap:30px;align-content:start}.ia-page *{box-sizing:border-box}.ia-hero .ia-row{margin-top:26px}.ia-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:760px){.ia-page{padding:16px 16px 40px}.ia-grid{grid-template-columns:minmax(0,1fr)}.ia-nav a{display:none}}`;
+const title = `${a.name} UI kit: tokens and components`;
+const description = `A ${a.name} UI kit to copy or link: design tokens, buttons, windows, inputs, badges and lists in one stylesheet, from Internet Aesthetics.`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(path)} />
+    <link rel="alternate" type="text/css" href={`/kits/${k.id}.css`} title="Kit stylesheet" />
+    <style is:inline set:html={faces + LAYOUT + k.css} />
+  </head>
+  <body set:html={showcase(k)} />
+</html>

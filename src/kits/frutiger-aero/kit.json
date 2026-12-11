@@ -1,0 +1,27 @@
+{
+  "fonts": [{ "family": "Mulish", "weights": "400;600;800" }],
+  "copy": {
+    "brand": "skyline",
+    "nav": ["Home", "Photos", "Music"],
+    "cta": "Sign in",
+    "h1": "Your world, clearer.",
+    "lede": "Glass, light and a little bit of sky in everything you open.",
+    "primary": "Get started",
+    "secondary": "Take the tour",
+    "window": "Welcome Center",
+    "label": "Name your computer",
+    "value": "aero-pc",
+    "check": "Keep my photos in sync",
+    "badges": ["Fast", "Secure", "Wireless"],
+    "action": "Continue",
+    "list": [["Photo Gallery", "Your memories, beautifully"], ["Media Player", "Music that moves you"], ["Messenger", "Friends online: 12"]]
+  },
+  "notes": [
+    "Every raised surface gets a gloss: a white gradient on its top half that stops at a hard edge in the middle.",
+    "Panels are frosted glass: translucent white over the sky, a thin white border, a blur behind and a soft blue shadow below.",
+    "Backgrounds are sky to water: white at the top, cyan and blue lower down, with a green hill or aurora at the bottom edge.",
+    "Primary actions are blue gel pills; green means go or online.",
+    "Type is a clean humanist sans in light weights for headings, never condensed and never all caps.",
+    "Add depth with reflections and bubbles, not with dark colours; the whole screen stays bright."
+  ]
+}

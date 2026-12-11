@@ -32,4 +32,23 @@ for (const a of aesthetics) {
   done[a.id] = a.displayFont;
 }
 await writeFile(new URL("src/data/display-fonts.json", root), JSON.stringify(done, null, 1));
+
+// UI kits need whole fonts, not name subsets: the latin subset of every family a kit names, one variable file each
+await mkdir(new URL("public/fonts/kits/", root), { recursive: true });
+const { readdir } = await import("node:fs/promises");
+const families = new Map();
+for (const id of await readdir(new URL("src/kits/", root)).catch(() => [])) {
+  const kit = JSON.parse(await readFile(new URL(`src/kits/${id}/kit.json`, root), "utf8"));
+  for (const f of kit.fonts) families.set(f.family, f.weights);
+}
+for (const [family, weights] of families) {
+  const w = weights.split(";").map(Number);
+  const range = w.length > 1 ? `${Math.min(...w)}..${Math.max(...w)}` : String(w[0]);
+  let sheet = await css(`family=${family.replace(/ /g, "+")}:wght@${range}`);
+  if (!latin(sheet)) sheet = await css(`family=${family.replace(/ /g, "+")}:wght@${weights}`);
+  const url = latin(sheet) ?? sheet.match(/url\((https:[^)]+\.woff2)\)/)?.[1];
+  if (!url) { console.warn("no kit font", family); continue; }
+  await save(url, `public/fonts/kits/${family.toLowerCase().replace(/ /g, "-")}.woff2`);
+}
+console.log("kit fonts:", families.size);
 console.log("display fonts:", Object.keys(done).length);

@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import { SITE, UPDATED, coinedBy, familyById, fontName, get, image, inspirationOf, pairId, pairsOf, refsOf, type Aesthetic, type Ref } from "./data";
 import { DEFAULT_SUBJECT, SUBJECT, TARGETS, filled, prompts } from "./prompts";
 import { licenceUrl } from "./seo";
+import { kitJson, kits } from "./kits";
 
 /** A stable full-size copy of a reference, for the API, structured data and share cards. */
 export const refImage = async (r: Pick<Ref, "file">) => {
@@ -53,6 +54,7 @@ export const entry = async (a: Aesthetic) => {
     compare: pairsOf(a).map((p) => `${SITE}/compare/${pairId(p)}/`),
     design_references: inspirationOf(a).map((r) => ({ title: r.title, kind: r.kind, maker: r.maker, year: r.year || null, url: r.url, archived: r.archived, look_for: r.look_for })),
     references: refs,
+    kit: kits.has(a.id) ? kitJson(kits.get(a.id)!) : null,
     prompts: Object.fromEntries(TARGETS.map(([k]) => [k, prompts(a)[k]])),
     prompt_subject_placeholder: SUBJECT,
     sources: a.sources,
@@ -97,7 +99,32 @@ ${list(a.palette)}
 
 ${list(a.type)}
 ${e.type.free_display_face ? `\nFree stand-in for display type: ${e.type.free_display_face}.\n` : ""}
-${e.design_references.length ? `## Design references\n\nWork that does ${a.name} well, best first. Credited to its makers.\n\n${e.design_references.map((r) => `- [${r.title}](${r.url}), ${r.maker}${r.year ? `, ${r.year}` : ""} (${r.kind}${r.archived ? ", Wayback Machine capture" : ""}). Look for: ${r.look_for}`).join("\n")}\n\n` : ""}## Public domain references
+${e.kit ? `## UI kit
+
+A ready stylesheet for ${a.name}: tokens and components (nav, hero, buttons, window, input, badges, list).
+
+- Stylesheet: ${e.kit.stylesheet}
+- Live page: ${e.kit.page}
+${e.kit.preview ? `- Preview image: ${e.kit.preview}
+` : ""}- Use: ${e.kit.use}
+
+Keep to these:
+
+${list(e.kit.notes)}
+
+Tokens:
+
+\`\`\`css
+.${e.kit.root_class} {
+${Object.entries(e.kit.tokens).map(([k, v]) => `  ${k}: ${v};`).join("\n")}
+}
+\`\`\`
+
+Components:
+
+${e.kit.components.map((c) => `### ${c.name}\n\n\`\`\`html\n${c.html}\n\`\`\``).join("\n\n")}
+
+` : ""}${e.design_references.length ? `## Design references\n\nWork that does ${a.name} well, best first. Credited to its makers.\n\n${e.design_references.map((r) => `- [${r.title}](${r.url}), ${r.maker}${r.year ? `, ${r.year}` : ""} (${r.kind}${r.archived ? ", Wayback Machine capture" : ""}). Look for: ${r.look_for}`).join("\n")}\n\n` : ""}## Public domain references
 
 ${e.references.length ? e.references.map((r) => `- ${r.title}${r.by ? `, ${r.by}` : ""}${r.year ? `, ${r.year}` : ""}. ${r.licence}. Image: ${r.image}. Source: ${r.source_page}`).join("\n") : "None yet."}
 
