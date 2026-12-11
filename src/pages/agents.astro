@@ -15,6 +15,9 @@ const FILES = [
   ["/api/v1/aesthetics/{id}.json", "one entry in full, with references and prompt templates"],
   ["/api/v1/families.json", `the ${allFamilies.length} families and the entries in each`],
   ["/api/v1/pairs.json", "pairs people confuse, with notes on telling them apart"],
+  ["/api/v1/references.json", "every visual reference, with screenshot and thumbnail urls"],
+  ["/aesthetics/{id}/DESIGN.md", "one entry as a DESIGN.md: tokens in yaml plus do's and don'ts"],
+  ["/kits/{id}.css", "a look's ui kit: tokens, fonts and styled components"],
 ];
 const demo = get("gen-x-soft-club");
 const e = await entry(demo);

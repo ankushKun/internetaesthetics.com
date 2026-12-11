@@ -1,6 +1,6 @@
 // One entry as the API and the Markdown twins serve it. Pages, JSON and Markdown all read from here.
 import { getImage } from "astro:assets";
-import { SITE, UPDATED, coinedBy, familyById, fontName, get, image, inspirationOf, pairId, pairsOf, refsOf, type Aesthetic, type Ref } from "./data";
+import { SITE, UPDATED, coinedBy, familyById, fontName, get, image, inspirationOf, pairId, pairsOf, refsOf, shotImage, type Aesthetic, type Inspiration, type Ref } from "./data";
 import { DEFAULT_SUBJECT, SUBJECT, TARGETS, filled, prompts } from "./prompts";
 import { licenceUrl } from "./seo";
 import { kitJson, kits } from "./kits";
@@ -10,6 +10,13 @@ export const refImage = async (r: Pick<Ref, "file">) => {
   const src = image(r.file);
   const out = await getImage({ src, width: Math.min(1200, src.width), format: "jpg", quality: 78 });
   return { src: out.src, width: out.attributes.width as number, height: out.attributes.height as number };
+};
+/** A small copy for agents to look at inline: about 340 tokens for a 640x400 frame. */
+export const thumb = async (src: ImageMetadata) => SITE + (await getImage({ src, width: Math.min(640, src.width), format: "jpg", quality: 70 })).src;
+/** Our screenshot of a design reference, full size and as a thumbnail. */
+export const shotUrls = async (r: Pick<Inspiration, "shot">) => {
+  const src = shotImage(r.shot);
+  return { screenshot: SITE + (await getImage({ src, width: Math.min(1280, src.width), format: "jpg", quality: 80 })).src, thumb: await thumb(src) };
 };
 export const shareCard = async (r: Pick<Ref, "file">) => {
   const out = await getImage({ src: image(r.file), width: 1200, height: 630, fit: "cover", format: "jpg", quality: 75 });
@@ -33,6 +40,7 @@ export const entry = async (a: Aesthetic) => {
       licence_url: licenceUrl(r),
       source_page: r.source,
       image: SITE + (await refImage(r)).src,
+      thumb: await thumb(image(r.file)),
     })),
   );
   return {
@@ -52,7 +60,7 @@ export const entry = async (a: Aesthetic) => {
     avoid: a.avoid,
     related: a.related,
     compare: pairsOf(a).map((p) => `${SITE}/compare/${pairId(p)}/`),
-    design_references: inspirationOf(a).map((r) => ({ title: r.title, kind: r.kind, maker: r.maker, year: r.year || null, url: r.url, archived: r.archived, look_for: r.look_for })),
+    design_references: await Promise.all(inspirationOf(a).map(async (r) => ({ title: r.title, kind: r.kind, maker: r.maker, year: r.year || null, url: r.url, archived: r.archived, look_for: r.look_for, ...(await shotUrls(r)) }))),
     references: refs,
     kit: kits.has(a.id) ? kitJson(kits.get(a.id)!) : null,
     prompts: Object.fromEntries(TARGETS.map(([k]) => [k, prompts(a)[k]])),

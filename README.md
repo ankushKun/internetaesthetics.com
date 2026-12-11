@@ -499,6 +499,8 @@ Pass the server as a tool to the Responses API:
 | --- | --- |
 | `search_aesthetics` | Find looks by name, alias, colour, era or motif. Typos are fine. |
 | `get_aesthetic` | One entry in full, as JSON, Markdown or a DESIGN.md. |
+| `get_moodboard` | Start here: a plain brief in, the look that fits out, with its rules, UI kit and pictures of real work. |
+| `get_references` | Pictures of real work in a look, or matching a query, each with what to look for. |
 | `get_kit` | A ready UI kit for a look: stylesheet, component HTML, Tailwind theme and a picture of it. |
 | `get_prompt` | A ready prompt for one look with your subject filled in. |
 | `match_palette` | Which looks fit a set of hex colours. |
@@ -518,6 +520,7 @@ Plain HTTPS, no key, cached at the edge. Replace `{id}` with an entry's id, like
 | `/aesthetics/{id}/DESIGN.md` | One entry as a DESIGN.md: tokens in YAML plus do's and don'ts |
 | [`/api/v1/aesthetics.json`](https://internetaesthetics.com/api/v1/aesthetics.json) | Every entry, short form |
 | `/api/v1/aesthetics/{id}.json` | One entry in full, with references and prompt templates |
+| [`/api/v1/references.json`](https://internetaesthetics.com/api/v1/references.json) | Every visual reference, with screenshot and thumbnail URLs |
 | [`/api/v1/families.json`](https://internetaesthetics.com/api/v1/families.json) | The families and the entries in each |
 | [`/api/v1/pairs.json`](https://internetaesthetics.com/api/v1/pairs.json) | Pairs people confuse, with notes on telling them apart |
 | [`/skills/internet-aesthetics/SKILL.md`](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) | The Agent Skill |

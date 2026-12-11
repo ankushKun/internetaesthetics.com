@@ -32,9 +32,9 @@ test("an unknown protocol version gets the newest one the server speaks", async 
   assert.notEqual(result.protocolVersion, "1999-01-01");
 });
 
-test("lists eight read-only tools with object schemas", async () => {
+test("lists ten read-only tools with object schemas", async () => {
   const { result } = await rpc("tools/list");
-  assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_kit", "get_prompt", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);
+  assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_kit", "get_moodboard", "get_prompt", "get_references", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);
   for (const t of result.tools) {
     assert.equal(t.inputSchema.type, "object");
     assert.equal(t.annotations.readOnlyHint, true);
@@ -87,6 +87,43 @@ test("get_kit on a look without a kit names the kits there are", async () => {
   const r = await call("get_kit", { id: "goth" });
   assert.equal(r.isError, true);
   assert.match(r.content[0].text, /frutiger-aero/);
+});
+
+test("get_references shows a look's references as captioned pictures", async () => {
+  const r = await call("get_references", { id: "frutiger-aero", limit: 3 });
+  assert.equal(r.structuredContent.results.length, 3);
+  assert.ok(r.structuredContent.results.every((x: any) => x.aesthetic.id === "frutiger-aero" && x.thumb && x.screenshot));
+  const kinds = r.content.map((c: any) => c.type);
+  assert.deepEqual(kinds, ["text", "text", "image", "text", "image", "text", "image"]);
+  assert.match(r.content[1].text, /^1\. /);
+});
+
+test("get_references searches across looks by what to look for", async () => {
+  const r = await call("get_references", { query: "glass gel buttons aurora", images: false });
+  assert.ok(r.structuredContent.results.length > 0);
+  assert.ok(r.structuredContent.results.some((x: any) => x.aesthetic.id === "frutiger-aero"));
+  assert.ok(r.content.every((c: any) => c.type === "text"));
+});
+
+test("text-only clients get references without pictures unless they ask", async () => {
+  const init = await post({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "opencode", version: "1" } } });
+  const sid = init.headers.get("mcp-session-id")!;
+  const ask = async (args: unknown) => (await (await handle(new Request("https://internetaesthetics.com/mcp", { method: "POST", headers: { "content-type": "application/json", "mcp-session-id": sid }, body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "get_references", arguments: args } }) }), assets)).json()).result;
+  assert.ok((await ask({ id: "vaporwave" })).content.every((c: any) => c.type === "text"));
+  assert.ok((await ask({ id: "vaporwave", images: true })).content.some((c: any) => c.type === "image"));
+});
+
+test("get_moodboard turns a plain brief into a look with its kit and pictures", async () => {
+  const r = await call("get_moodboard", { brief: "candlelit library with old serif books" });
+  assert.equal(r.structuredContent.id, "dark-academia");
+  assert.ok(r.structuredContent.kit);
+  assert.match(r.content[0].text, /## Never/);
+  assert.ok(r.content.some((c: any) => c.type === "image"));
+});
+
+test("search falls back to any-word matching for briefs", async () => {
+  const r = await call("search_aesthetics", { query: "glossy music player for a 2000s vibe" });
+  assert.ok(r.structuredContent.results.length > 0);
 });
 
 test("list filters by family and decade", async () => {

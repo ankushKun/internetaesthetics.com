@@ -13,6 +13,8 @@ Use the MCP server when it is connected (`https://internetaesthetics.com/mcp`):
 
 | Tool | Use it to |
 | --- | --- |
+| `get_moodboard` | start here: a plain brief in, the look that fits out, with its rules, kit and pictures of real work |
+| `get_references` | pictures of real sites, products and public domain images in a look, or matching a query, each with what to look for |
 | `search_aesthetics` | find ids by name, alias, era, colour or motif; typos are fine |
 | `get_aesthetic` | read one entry in full (`format: "markdown"` reads best; `format: "design"` gives a DESIGN.md of tokens and rules) |
 | `get_kit` | get a ready UI kit when the look has one: stylesheet, component HTML, Tailwind theme and a picture of it |
@@ -35,7 +37,7 @@ Ids are lowercase with hyphens, like `frutiger-aero` or `y2k-futurism`.
 
 ## Design in a look
 
-1. Find the entry and read all of it before you start.
+1. Find the entry and read all of it before you start. `get_moodboard` does this in one call and shows pictures; look at them before you build.
 2. If the entry has a `kit`, start from it: link or copy its stylesheet, use its `ia-` classes, and compare your result with its preview picture. Rebuild it in the project's own stack when it has one.
 3. Use its palette as given. Keep the hex values; do not drift toward generic tones.
 4. Set type from its signature face, or the free stand-in the entry names.
