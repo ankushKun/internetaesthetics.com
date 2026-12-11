@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "VT323", "weights": "400" },
+    { "family": "JetBrains Mono", "weights": "400;600" }
+  ],
+  "notes": [
+    "The screen is a dark room CRT: page #050706 with 3px scanlines at 30% black, a soft vignette and a faint phosphor glow; panels #0b100d edged in dim phosphor green #2a5a3c with a 24px green bloom.",
+    "Menus, the main action and selections use the VCR on-screen display: blue #1f3fbf boxes with white text and a 2px #e8e8e8 frame; selection inverts to white with blue text.",
+    "Labels, titles, tabs, badges and buttons are VT323 in capitals at 19px or larger, tracked .06em. Reading text stays in a clean mono (JetBrains Mono 14px, #d9f2df) for 4.5:1 and up.",
+    "Phosphor green #2fbf71 marks data and success, amber #ffb000 marks warnings, links and focus, REC red #c8102e marks danger; a red REC dot leads the status line.",
+    "Only the big heading gets chroma bleed: white text with -2px red and 2px blue offsets and a soft glow. Everything else is crisp.",
+    "Progress is a segmented level meter of green blocks; the range thumb is a white tracking bar; rules are a band of tape tracking noise.",
+    "Corners stay square (2px at most). No bezels, no TV frames, no colour bars as decoration."
+  ]
+}

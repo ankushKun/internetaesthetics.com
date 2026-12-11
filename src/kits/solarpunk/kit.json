@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Federo", "weights": "400" },
+    { "family": "Figtree", "weights": "400;500;600;700" }
+  ],
+  "notes": [
+    "Light is warm and optimistic: page #fbf7ea with a soft sunflower glow (#f2c94c at 22%) from the top right, ink is deep forest #1f3a2a, never grey on grey.",
+    "Panels are greenhouse glass: white at 72% over the page, 12px backdrop blur, a 1px #d6e3c2 edge and 20px corners. No gloss line, no aurora.",
+    "The main action is leaf green #2f6f3a with white text and a leaf-cut shape: 18px 4px 18px 4px corners. Badges share the leaf cut at 10px 2px.",
+    "Progress is a solar charge: a rounded 8px bar filling from #3e8e41 through #a8d672 to #f2c94c. Switches and checks turn leaf green #3e8e41.",
+    "Copper #a85c32 is the one metal: brand mark, window title hairline and small details only. Sky #2d84c4 is for focus rings and informational badges.",
+    "Set display type in an Art Nouveau-leaning face (Federo, 34px for h1, slightly tracked) and everything else in a rounded humanist sans (Figtree 400 to 700).",
+    "Shapes stay organic: pill tabs and nav, 12px fields, 20px panels; nothing square, nothing grimy, no neon."
+  ]
+}

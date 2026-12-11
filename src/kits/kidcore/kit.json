@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Fredoka", "weights": "500;600;700" },
+    { "family": "Nunito", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Build on warm white, not grey: page #fff8e7 with a faint polka of red, yellow, blue and green dots at about 15%; surfaces #ffffff, ink #1d1a3a.",
+    "Outline with colour, never black: 3px borders in the toy primaries, blue #0057ff for windows, purple #8a3ffc for cards and menus, green #00b84a for checks and disclosure, yellow #ffd23f for the table head.",
+    "Give every raised control a plastic lip: a solid 4 to 6px bottom shadow in a darker shade of its own colour (blue #0057ff over #003fb8) and a white inner highlight on the top edge. No blur, no black offsets.",
+    "The main action is a blue toy button (#0057ff, white Fredoka 600); ordinary buttons are yellow #ffd23f with ink text. Hover lifts 1px, press sinks 3px into the lip.",
+    "Round everything: 18 to 22px on panels, pills for buttons, tabs, badges and switches, 7px on checkboxes.",
+    "Type is bubbly and rounded: Fredoka 600 to 700 for headings, labels and controls, Nunito 400 to 700 for reading text at 15px. The big heading is blue with a yellow 3px drop.",
+    "Rainbows are earned: the progress fill and the rule run red, orange, yellow, green, blue and purple in flat stops; nothing else uses more than two colours."
+  ]
+}

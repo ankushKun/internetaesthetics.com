@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Shippori Mincho", "weights": "400" },
+    { "family": "Albert Sans", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Build on warm off-white, never pure white: page #ece6da with a faint paper grain, surfaces #f8f5ef, ink #2f2c28. Colour stays muted: oak #c2b280, clay #8b6f4e, sage #6f7d60, stone #a69c8c.",
+    "Separate with 1px hairlines (#d8d0c2), not shadows or fills. Shadows, where used, are long and faint: 0 12px 32px -18px at 25% warm grey.",
+    "Leave room: 24px inside cards and windows, 40px controls, 12px between rows. Negative space is part of the design, not leftover.",
+    "Set headings in a restrained Mincho serif (Shippori Mincho 400, 32px for h1) and everything else in a quiet humanist sans (Albert Sans 400 to 600). Small labels, nav and table heads are 11 to 12px capitals tracked .14em.",
+    "The main action is a charcoal (#33302b) button with off-white text; other buttons are a 1px outline. Selection, focus and progress use clay #8b6f4e.",
+    "Corners stay soft and small: 4px on badges and checkboxes, 6px on controls, 8px on panels. Nothing glossy, nothing bright, no gradients between hues.",
+    "Window controls are three small outlined circles in stone; the current tab and nav item are marked by a 1px underline, never a filled pill."
+  ]
+}
