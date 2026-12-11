@@ -123,8 +123,12 @@ test("get_prompt fills in the subject", async () => {
 test("get_kit returns the stylesheet, components and a preview image", async () => {
   const r = await call("get_kit", { id: "frutiger-aero" });
   assert.equal(r.isError, undefined);
-  assert.match(r.structuredContent.css, /\.ia-frutiger-aero/);
-  assert.match(r.structuredContent.components.find((c: any) => c.name === "buttons").html, /ia-primary/);
+  assert.match(r.content[0].text, /\.ia-frutiger-aero/);
+  assert.match(r.content[0].text, /class="ia-primary"/);
+  assert.ok(r.structuredContent.components.includes("buttons"));
+  const tokens = await call("get_kit", { id: "frutiger-aero", part: "tokens", image: false });
+  assert.match(tokens.content[0].text, /@theme/);
+  assert.equal(tokens.structuredContent.tokens["--ia-accent"], "#1f6fd1");
   assert.match(r.content[0].text, /```css/);
   const img = r.content.find((c: any) => c.type === "image");
   assert.equal(img.mimeType, "image/jpeg");

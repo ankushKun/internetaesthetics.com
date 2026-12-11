@@ -180,7 +180,7 @@ export const TOOLS = [
     name: "get_kit",
     title: "Get a UI kit",
     description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for nav, hero, buttons, a window, an input, badges and a list, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered. Only some aesthetics have one; list_aesthetics marks them.",
-    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, image: { type: "boolean", default: true, description: "Include the preview picture (about 1,000 tokens)" } }, required: ["id"] },
+    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, part: { type: "string", enum: ["all", "css", "components", "tokens"], default: "all", description: "all: rules, stylesheet and component HTML; tokens: the tokens and a Tailwind v4 @theme" }, image: { type: "boolean", default: true, description: "Include the preview picture (about 1,000 tokens)" } }, required: ["id"] },
     annotations: { title: "Get a UI kit", ...ro },
   },
   {
@@ -230,7 +230,16 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
       await entry(assets, id);
       return { text: await file(assets, format === "design" ? `/aesthetics/${id}/DESIGN.md` : `/aesthetics/${id}.md`, "text") };
     }
-    return { data: await entry(assets, id) };
+    // the entry without what other calls serve in full: the kit (get_kit) and the DESIGN.md prompt (format "design")
+    const { kit, prompts, ...e } = await entry(assets, id);
+    const { design: _design, ...rest } = prompts;
+    return {
+      data: {
+        ...e,
+        prompts: { ...rest, design: 'get_aesthetic with format "design" returns it as a DESIGN.md' },
+        kit: kit ? { page: kit.page, stylesheet: kit.stylesheet, preview: kit.preview, root_class: kit.root_class, rules: kit.notes, more: `get_kit with id "${id}" returns the stylesheet and component HTML` } : null,
+      },
+    };
   },
   async list_aesthetics(a, assets) {
     let list = await looks(assets);
@@ -257,18 +266,24 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
       throw new ToolError(`${e.name} has no UI kit yet. Kits: ${have.join(", ")}. get_aesthetic has its palette, type and rules to build one.`);
     }
     const k = e.kit;
-    const css = await file(assets, `/kits/${e.id}.css`, "text");
+    const part = a.part ?? "all";
+    if (!["all", "css", "components", "tokens"].includes(part)) throw new ToolError('part must be "all", "css", "components" or "tokens"');
+    const has = (p: string) => part === "all" || part === p;
+    const css = has("css") ? await file(assets, `/kits/${e.id}.css`, "text") : "";
     const block = (lang: string, code: string) => "```" + lang + "\n" + code.trim() + "\n```";
     const text = [
       `# ${e.name} UI kit`,
       `${k.use}\nLive page: ${k.page}\nStylesheet: ${k.stylesheet}${k.preview ? `\nPreview: ${k.preview}` : ""}`,
       `## Rules\n${k.notes.map((n: string) => `- ${n}`).join("\n")}`,
-      `## Stylesheet\n${block("css", css)}`,
-      `## Components\n${k.components.map((c: Json) => `### ${c.name}\n${block("html", c.html)}`).join("\n\n")}`,
-      `## Tailwind v4\n${block("css", k.tailwind)}`,
+      ...(has("css") ? [`## Stylesheet\n${block("css", css)}`] : []),
+      ...(has("components") ? [`## Components\nThe same markup works in every kit.\n\n${k.components.map((c: Json) => `### ${c.name}\n${block("html", c.html)}`).join("\n\n")}`] : []),
+      ...(part === "tokens" ? [`## Tokens\n${block("css", Object.entries(k.tokens).map(([t, v]) => `${t}: ${v};`).join("\n"))}`, `## Tailwind v4\n${block("css", k.tailwind)}`] : []),
+      ...(part === "all" ? ["Tokens alone, or as a Tailwind v4 @theme: get_kit with part \"tokens\"."] : []),
     ].join("\n\n");
     const show = typeof a.image === "boolean" ? a.image : wants(a, ctx);
-    return { text, data: { id: e.id, name: e.name, ...k, css }, images: show && k.preview ? [{ url: `/kits/${e.id}.jpg` }] : [] };
+    // structured content stays small; the text carries the code
+    const data = { id: e.id, name: e.name, page: k.page, stylesheet: k.stylesheet, preview: k.preview, root_class: k.root_class, fonts: k.fonts, rules: k.notes, components: k.components.map((c: Json) => c.name), ...(part === "tokens" ? { tokens: k.tokens } : {}) };
+    return { text, data, images: show && k.preview ? [{ url: `/kits/${e.id}.jpg` }] : [] };
   },
   async get_references(a, assets, ctx) {
     const id = a.id === undefined ? undefined : slug(a, "id");
