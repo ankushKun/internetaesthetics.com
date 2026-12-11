@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Inter Tight", "weights": "300;400;500" },
+    { "family": "Special Elite", "weights": "400" }
+  ],
+  "notes": [
+    "Set everything on pale washed-out photo paper: a #ecebec ground under film grain (fractal noise at about 35%), one faded peach light leak in a top corner and a lilac one low on the opposite side. Nothing is saturated and nothing is glossy.",
+    "The palette is black, white and grey with faded pastel accents: charcoal #2b2b2b for the app bar, the main action and text; dusty blue #a3b9c9, lilac #d8b4e2, dusty rose #dcb2bd and sage #6b8f71 only as soft accents and tints.",
+    "Type is tiny and lowercase: Inter Tight 300 for headings (h1 44px), 15px text at #2b2b2b, labels and tabs in 12px lowercase tracked .06em. Captions, the status line, table heads and tooltips are typewriter (Special Elite), like a text overlay on a photo.",
+    "Panels are faded prints: #f6f5f5 with a 1px #d3cfd2 edge, 3px corners and a long soft shadow. A thin fishnet strip (a fine diagonal crosshatch at 50% charcoal, 8px tall) crowns cards and runs under the app bar; it is the only pattern.",
+    "The main action is a charcoal #2b2b2b button with pale #f2f2f2 text; other buttons are pale outlines. Selection is a lilac #e7d6ee tint with charcoal text; focus is a 2px lilac #9b7aa8 ring.",
+    "Fills that show progress run faded dusty blue to lilac to dusty rose, never bright. Badges are washed tints with dark ink: sage for saved, peach for syncing, rose for errors, lilac for new.",
+    "Keep the mood quiet: no exclamation marks, no bright colour, no crosses, roses or figures drawn in; the melancholy comes from the faded palette, the grain and the lowercase type."
+  ]
+}

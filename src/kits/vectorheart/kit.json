@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Chakra Petch", "weights": "500;600;700" },
+    { "family": "Barlow", "weights": "400;500;600" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Everything is flat: solid colour fields, no gradients, no blur, no gloss and no lighting. Depth comes from hard edges, cut corners and colour blocks, never shadows.",
+    "Use the entry's palette as given: signal orange #ff4f00, black #111111, white, process cyan #00a3e0, acid lime #c8d400 and light grey #e5e5e5. Orange is the main action and the active state; cyan marks focus and new things; lime marks success and the hazard bands.",
+    "Cut corners at 45 degrees (a 10px chamfer on panels, 6px on controls) and run 60 degree speed lines through the page background as hairlines. Diagonals are the only curves this look allows.",
+    "Type is industrial labelling: Chakra Petch 600 to 700 in capitals tracked .06 to .12em for headings, labels, buttons, tabs and table heads; Barlow 15px for text; Share Tech Mono for data strings, codes and the status line.",
+    "Label everything like equipment: a black-and-lime 45 degree hazard band under window titles and as rules, a barcode in the status bar, arrows before alerts, errors and open disclosures, and a small katakana tag beside the brand.",
+    "Panels are white with a 2px #111 edge; the window title bar is a flat orange field with black capitals, the table head a black band with white capitals, and the hero a black field with white type and a flat halftone dot patch.",
+    "Keep it hard-edged: no pastels, no soft gradients, no hand-drawn or organic lines, no swooshes or splats."
+  ]
+}
