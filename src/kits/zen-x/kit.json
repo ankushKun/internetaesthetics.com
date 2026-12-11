@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Belleza", "weights": "400" },
+    { "family": "Mulish", "weights": "300;400;600" }
+  ],
+  "notes": [
+    "Set the page on raked sand: #e4dccb with fine pale raking lines every 14px and one set of raked rings around a small stone in a corner. Keep everything else still; no loud colour, no clutter, no neon.",
+    "Panels are plain white with a 1px #d9d1bf hairline, 6px corners and one long soft shadow, in calm diffuse daylight. Use generous padding (22 to 26px) and let empty space do the work.",
+    "Carry the entry's materials as surfaces, never as drawings: a bamboo-slat blind (#c3b683 with node bands) for the app bar, still water with faint ripples (#e9eff2 to #ccdae1) for the window band and the hero, smooth river stones for buttons, radios and the slider thumb.",
+    "The main action is a dark river stone (#3b3a36 with a soft top-left light) with white text; other buttons are pale pebbles. Moss #5a6b48 marks checks and success, water #5b7a8c marks focus, links, the switch and progress.",
+    "Type is Optima (Belleza) at 400 for titles with a little tracking, and a light sans (Mulish 300) at 15.5px for reading. Hierarchy comes from size and space, never from heavy weight.",
+    "The brush-style display lives in one mark only: a brushed enso circle before the brand. Draw no stacked stones, bamboo plants, yoga figures or garden scenes."
+  ]
+}

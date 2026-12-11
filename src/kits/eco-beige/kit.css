@@ -1,0 +1,200 @@
+/* Eco-beige: the stripped-down, eco-minded early 1990s look of natural-goods shops, recycled packaging and earnest
+   catalogues. A textured beige plaster wall, recycled paper stock flecked with fibre, corrugated kraft board, linen,
+   raffia ties and twine, sage and dusty blue, Optima labels, Goudy for reading and a rough-edged old serif for titles.
+   Honest and down to earth: no neon, no chrome, no busy patterns. */
+.ia-eco-beige {
+  --ia-bg: #d8cbb1;
+  --ia-plaster: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .33 0 0 0 .32 -.08'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");
+  --ia-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 1.4 -.78'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)'/%3E%3C/svg%3E");
+  --ia-bg-image: radial-gradient(90% 60% at 30% -10%, rgb(255 250 238 / .55), transparent 70%), var(--ia-plaster), var(--ia-fibre);
+  --ia-surface: #efe8da;
+  --ia-surface-2: #e6dcc7;
+  --ia-text: #3f3628;
+  --ia-text-muted: #5f5444;
+  --ia-heading: #4a3b28;
+  --ia-border: #b9a684;
+  --ia-kraft: #a68a64;
+  --ia-kraft-deep: #7a6142;
+  --ia-sage: #6f7d5c;
+  --ia-sage-deep: #56633f;
+  --ia-sage-pale: #dfe3d3;
+  --ia-blue: #8a9ba8;
+  --ia-blue-deep: #4f6573;
+  --ia-blue-pale: #dde3e7;
+  --ia-accent: #56633f;
+  --ia-accent-text: #f7f2e6;
+  --ia-focus: #4f6573;
+  --ia-success: #4f5c38;
+  --ia-warning: #7a5a1c;
+  --ia-danger: #8e3b2a;
+  --ia-radius: 3px;
+  --ia-shadow: 0 1px 0 rgb(255 255 255 / .55) inset, 0 2px 0 rgb(122 97 66 / .16), 0 10px 22px -16px rgb(90 70 40 / .45);
+  --ia-paper: var(--ia-fibre), linear-gradient(180deg, #f2ecdf, #ebe3d2);
+  --ia-linen: repeating-linear-gradient(0deg, rgb(255 255 255 / .22) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(110 90 60 / .1) 0 1px, transparent 1px 3px);
+  --ia-raffia: linear-gradient(180deg, rgb(255 248 225 / .35), transparent 40%, rgb(90 66 30 / .25)), repeating-linear-gradient(112deg, #ead9ad 0 3px, #c09f62 3px 5px, #dcc38a 5px 8px, #a5864e 8px 9.5px);
+  --ia-cardboard: repeating-linear-gradient(0deg, rgb(255 240 210 / .22) 0 2px, rgb(90 70 40 / .12) 2px 5px), linear-gradient(180deg, #c7aa7c, #b8996a);
+  --ia-twine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' fill='none'%3E%3Cpath d='M0 3c5-2.4 10-2.4 15 0s10 2.4 15 0 7-1.6 10 0' stroke='%237a6142' stroke-width='1.3'/%3E%3C/svg%3E");
+  --ia-font-body: "Sorts Mill Goudy", "Goudy Old Style", Georgia, serif;
+  --ia-font-display: "IM Fell English", "Goudy Old Style", Georgia, serif;
+  --ia-font-label: "Belleza", Optima, Candara, "Gill Sans", sans-serif;
+  --ia-font-mono: "Courier New", ui-monospace, Menlo, monospace;
+  color: var(--ia-text);
+  font: 16.5px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: a rough-edged old serif for titles, Goudy for reading, Optima capitals for labels */
+.ia-eco-beige :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-heading); letter-spacing: 0; }
+.ia-eco-beige h1 { font-size: 40px; line-height: 1.1; }
+.ia-eco-beige h2 { font-size: 27px; line-height: 1.2; }
+.ia-eco-beige h3 { font-size: 20px; line-height: 1.3; }
+.ia-eco-beige a { color: var(--ia-blue-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ia-eco-beige a:hover { color: var(--ia-sage-deep); }
+.ia-eco-beige small { color: var(--ia-text-muted); font-size: 14px; }
+.ia-eco-beige strong { font-weight: 400; color: var(--ia-heading); text-decoration: underline; text-decoration-color: var(--ia-sage); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.ia-eco-beige code { font: 14px var(--ia-font-mono); padding: 0 5px; background: var(--ia-surface-2); color: #4a3b28; }
+.ia-eco-beige kbd { font: 12px var(--ia-font-label); padding: 0 6px; border: 1px solid var(--ia-border); border-radius: 2px; background: var(--ia-surface); color: var(--ia-text); box-shadow: 0 1.5px 0 var(--ia-border); }
+.ia-eco-beige blockquote { margin: 0; padding: 12px 18px; border-left: 3px solid var(--ia-sage); background: var(--ia-linen), var(--ia-sage-pale); color: #3c4430; font: 18px/1.45 var(--ia-font-display); }
+.ia-eco-beige hr { width: 100%; height: 6px; border: 0; background: var(--ia-twine) left center / 40px 6px repeat-x; }
+.ia-eco-beige :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: plain handmade tags; the main action is a sage card with cream type */
+.ia-eco-beige button { height: 40px; padding: 0 20px; border: 1.5px solid var(--ia-kraft-deep); border-radius: 3px 5px 4px 6px; background: var(--ia-paper); color: #4a3b28; font: 400 13px var(--ia-font-label); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; box-shadow: 0 2px 0 rgb(122 97 66 / .3); transition: background .15s, translate .1s, box-shadow .1s; }
+.ia-eco-beige button:hover { background: var(--ia-fibre), #e3d8c1; }
+.ia-eco-beige button:active { translate: 0 2px; box-shadow: none; }
+.ia-eco-beige button.ia-primary { border-color: #424d30; background: var(--ia-fibre), var(--ia-sage-deep); color: var(--ia-accent-text); box-shadow: 0 2px 0 #3b4429; }
+.ia-eco-beige button.ia-primary:hover { background: var(--ia-fibre), #4c5837; }
+.ia-eco-beige button:disabled { cursor: default; translate: none; box-shadow: none; border-color: #cbbd9f; background: #e7dfcf; color: #958a76; }
+
+/* fields: recycled paper wells with a kraft rule */
+.ia-eco-beige label { font: 400 12.5px var(--ia-font-label); color: var(--ia-text-muted); letter-spacing: .14em; text-transform: uppercase; }
+.ia-eco-beige :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1.5px solid var(--ia-border); border-radius: var(--ia-radius); background-color: #f7f2e7; color: var(--ia-text); font: 16px var(--ia-font-body); letter-spacing: 0; text-transform: none; }
+.ia-eco-beige :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-kraft-deep); }
+.ia-eco-beige :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-blue-deep); box-shadow: 0 0 0 3px rgb(79 101 115 / .2); }
+.ia-eco-beige ::placeholder { color: #8d8270; }
+.ia-eco-beige select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237a6142' stroke-width='1.6'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+.ia-eco-beige input[type=search] { padding-left: 36px; background: #f7f2e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%237a6142' stroke-width='1.6'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-eco-beige [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #f6e9e3 !important; }
+.ia-eco-beige .ia-error { color: var(--ia-danger); font-size: 14px; font-style: italic; }
+.ia-eco-beige :is(input, select, textarea):disabled { background: #e7dfcf; color: #958a76; border-color: #d4c7ab; }
+.ia-eco-beige fieldset { padding: 12px 16px 14px; border: 1.5px dashed var(--ia-border); border-radius: var(--ia-radius); }
+.ia-eco-beige legend { padding: 0 8px; font: 19px var(--ia-font-display); color: var(--ia-heading); letter-spacing: 0; text-transform: none; }
+
+/* checkbox and radio: plain kraft-edged marks; checks fill sage, the chosen radio a kraft dot */
+.ia-eco-beige :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid var(--ia-kraft-deep); background: #f7f2e7; cursor: pointer; display: grid; place-content: center; }
+.ia-eco-beige input[type=checkbox] { border-radius: 2px; }
+.ia-eco-beige input[type=radio] { border-radius: 50%; }
+.ia-eco-beige :is(input[type=checkbox], input[type=radio]):hover { background: var(--ia-surface-2); }
+.ia-eco-beige input[type=checkbox]:checked { border-color: #424d30; background: var(--ia-sage-deep); }
+.ia-eco-beige input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2px solid #f7f2e6; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-eco-beige input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-kraft-deep); }
+.ia-eco-beige label:has(> input[type=checkbox], > input[type=radio]) { font: 16px var(--ia-font-body); color: var(--ia-text); letter-spacing: 0; text-transform: none; }
+
+/* switch: a linen groove that fills sage */
+.ia-eco-beige input[type=checkbox][role=switch] { width: 42px; height: 24px; border-radius: 12px; border-color: var(--ia-border); background: var(--ia-linen), var(--ia-surface-2); place-content: center start; padding: 0 3px; transition: background-color .2s; }
+.ia-eco-beige input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-kraft-deep); transition: translate .2s, background-color .2s; }
+.ia-eco-beige input[type=checkbox][role=switch]:checked { border-color: #424d30; background: var(--ia-linen), var(--ia-sage-deep); }
+.ia-eco-beige input[type=checkbox][role=switch]:checked::before { translate: 18px 0; background: #f7f2e6; }
+
+/* range: a twine line with a wooden bead */
+.ia-eco-beige input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-eco-beige input[type=range]::-webkit-slider-runnable-track { height: 6px; background: var(--ia-twine) left center / 40px 6px repeat-x; }
+.ia-eco-beige input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9a77a, #8a6a44 70%); box-shadow: 0 1px 2px rgb(74 59 40 / .5); }
+.ia-eco-beige input[type=range]::-moz-range-track { height: 6px; background: var(--ia-twine) left center / 40px 6px repeat-x; }
+.ia-eco-beige input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9a77a, #8a6a44 70%); }
+
+/* progress: a kraft rail filling with sage */
+.ia-eco-beige progress { appearance: none; height: 10px; border: 1px solid var(--ia-border); border-radius: 2px; background: var(--ia-surface-2); overflow: hidden; }
+.ia-eco-beige progress::-webkit-progress-bar { background: var(--ia-linen), var(--ia-surface-2); }
+.ia-eco-beige progress::-webkit-progress-value { background: var(--ia-fibre), var(--ia-sage); }
+.ia-eco-beige progress::-moz-progress-bar { background: var(--ia-sage); }
+
+/* app bar: corrugated kraft board tied with a raffia strip */
+.ia-eco-beige .ia-appbar { height: 64px; padding: 0 12px 0 18px; border-radius: var(--ia-radius); background: var(--ia-raffia) left bottom / 100% 8px no-repeat, var(--ia-cardboard); box-shadow: var(--ia-shadow); }
+.ia-eco-beige .ia-brand { display: flex; align-items: center; gap: 9px; color: #2f2618; font: 25px var(--ia-font-display); text-decoration: none; }
+.ia-eco-beige .ia-brand::before { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #2f2618; background: radial-gradient(circle, var(--ia-sage-deep) 0 34%, transparent 36%); }
+.ia-eco-beige .ia-brand:hover { color: #2f2618; text-decoration: none; }
+.ia-eco-beige .ia-appbar nav { margin-left: 16px; gap: 4px; }
+.ia-eco-beige .ia-appbar nav a { padding: 5px 11px; color: #2f2618; font: 400 12.5px var(--ia-font-label); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
+.ia-eco-beige .ia-appbar nav a:hover { background: rgb(247 242 231 / .45); }
+.ia-eco-beige .ia-appbar nav a[aria-current] { background: var(--ia-paper); box-shadow: 0 1px 0 rgb(74 59 40 / .3); }
+
+/* window: a recycled paper sheet under a linen band */
+.ia-eco-beige .ia-window { border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-paper); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-eco-beige .ia-window__bar { min-height: 46px; padding: 0 14px 0 18px; background: var(--ia-linen), #ddd2bb; border-bottom: 1px solid var(--ia-border); }
+.ia-eco-beige .ia-window__title { font: 19px var(--ia-font-display); color: var(--ia-heading); }
+.ia-eco-beige .ia-window__controls { gap: 6px; }
+.ia-eco-beige .ia-window__controls button { width: 13px; height: 13px; padding: 0; border: 1.5px solid var(--ia-kraft-deep); border-radius: 50%; background: #f2ecdf; box-shadow: none; }
+.ia-eco-beige .ia-window__controls button:nth-child(3) { background: var(--ia-kraft-deep); }
+.ia-eco-beige .ia-window__controls button:hover { background: var(--ia-sage); }
+.ia-eco-beige .ia-window__body { padding: 20px; }
+.ia-eco-beige .ia-window__status { padding: 7px 18px; border-top: 1px dashed var(--ia-border); color: var(--ia-text-muted); font: 12px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; }
+
+/* card: a recycled paper sheet tied with a raffia strip */
+.ia-eco-beige .ia-card { padding: 24px; padding-top: 30px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-raffia) left top / 100% 8px no-repeat, var(--ia-paper); box-shadow: var(--ia-shadow); }
+.ia-eco-beige .ia-card > h2 { padding-bottom: 10px; background: var(--ia-twine) left bottom / 40px 6px repeat-x; background-size: 40px 6px; background-repeat: no-repeat; }
+
+/* tabs: Optima words, the chosen one a paper tag on the line */
+.ia-eco-beige [role=tablist] { gap: 4px; border-bottom: 1.5px solid var(--ia-border); }
+.ia-eco-beige [role=tab] { height: 34px; margin-bottom: -1.5px; padding: 0 14px; border: 1.5px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; background: transparent; box-shadow: none; color: var(--ia-text-muted); font: 400 12.5px var(--ia-font-label); letter-spacing: .14em; }
+.ia-eco-beige [role=tab]:hover { background: rgb(247 242 231 / .6); }
+.ia-eco-beige [role=tab][aria-selected=true] { border-color: var(--ia-border); background: #f7f2e7; color: var(--ia-heading); }
+
+/* table: catalogue rows on kraft rules */
+.ia-eco-beige table { font-size: 15.5px; }
+.ia-eco-beige th { padding: 8px 10px; border-bottom: 1.5px solid var(--ia-kraft-deep); font: 400 11.5px var(--ia-font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-kraft-deep); }
+.ia-eco-beige td { padding: 9px 10px; border-bottom: 1px dashed var(--ia-border); }
+.ia-eco-beige tbody tr:hover td { background: rgb(223 227 211 / .6); }
+
+/* badges: plain recycled paper labels */
+.ia-eco-beige .ia-badge { height: 21px; padding: 0 9px; border: 1px solid var(--ia-blue-deep); border-radius: 2px; font: 400 10.5px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-blue-deep); background: var(--ia-blue-pale); }
+.ia-eco-beige .ia-badge[data-tone=success] { border-color: var(--ia-sage-deep); background: var(--ia-sage-pale); color: #3c4430; }
+.ia-eco-beige .ia-badge[data-tone=warning] { border-color: #9a7a3c; background: #efe2c2; color: #6b4e16; }
+.ia-eco-beige .ia-badge[data-tone=danger] { border-color: var(--ia-danger); background: var(--ia-danger); color: #f7f2e6; }
+
+/* alert: a linen note with a plain round mark */
+.ia-eco-beige .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border: 1px solid #b7c3cb; border-radius: var(--ia-radius); background: var(--ia-linen), var(--ia-blue-pale); color: #34444e; }
+.ia-eco-beige .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ia-blue-deep); }
+.ia-eco-beige .ia-alert[data-tone=danger] { border-color: #d6b6ab; background: var(--ia-linen), #f3e4dd; color: #6e2c1f; }
+.ia-eco-beige .ia-alert[data-tone=danger]::before { border-color: var(--ia-danger); background: var(--ia-danger); }
+
+/* menu: a paper sheet */
+.ia-eco-beige .ia-menu { padding: 6px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-paper); box-shadow: var(--ia-shadow); }
+.ia-eco-beige .ia-menu [role=menuitem] { padding: 6px 12px; border-radius: 2px; }
+.ia-eco-beige .ia-menu [role=menuitem]:hover { background: var(--ia-sage-pale); }
+.ia-eco-beige .ia-menu [aria-disabled=true] { color: #958a76; }
+.ia-eco-beige .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-eco-beige .ia-menu [role=separator] { height: 6px; margin: 4px 10px; background: var(--ia-twine) left center / 40px 6px repeat-x; opacity: .7; }
+
+/* tooltip */
+.ia-eco-beige [role=tooltip] { padding: 5px 11px; border-radius: 2px; background: #4a3b28; color: #f7f2e6; font: italic 14px var(--ia-font-body); }
+
+/* disclosure: paper rows with a plus that turns */
+.ia-eco-beige details { border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-paper); }
+.ia-eco-beige details + details { margin-top: 8px; }
+.ia-eco-beige summary { padding: 10px 16px; display: flex; align-items: center; gap: 10px; color: var(--ia-heading); font: 18px var(--ia-font-display); list-style: none; }
+.ia-eco-beige summary::-webkit-details-marker { display: none; }
+.ia-eco-beige summary::before { content: "+"; flex: none; width: 18px; color: var(--ia-sage-deep); font: 22px/1 var(--ia-font-body); text-align: center; transition: rotate .15s; }
+.ia-eco-beige details[open] summary::before { rotate: 45deg; }
+.ia-eco-beige summary:hover { color: var(--ia-sage-deep); }
+.ia-eco-beige details p { margin: 0; padding: 0 16px 14px 44px; color: var(--ia-text-muted); }
+
+/* hero: a linen-wrapped board tied with a raffia band down its edge */
+.ia-eco-beige .ia-hero { padding: clamp(26px, 4.5vw, 48px); padding-left: clamp(40px, 6vw, 72px); border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-raffia) left top / 14px 100% no-repeat, var(--ia-linen), var(--ia-fibre), linear-gradient(180deg, #ece4d3, #e1d6bf); box-shadow: var(--ia-shadow); }
+.ia-eco-beige .ia-hero h1 { font-size: clamp(32px, 4.6vw, 48px); }
+.ia-eco-beige .ia-hero p { color: var(--ia-text-muted); font-size: 18px; }
+
+/* pricing: three paper sheets; the featured one tied in sage */
+.ia-eco-beige .ia-pricing .ia-card:nth-child(2) { border-color: var(--ia-sage); box-shadow: inset 0 0 0 1px var(--ia-sage), var(--ia-shadow); }
+.ia-eco-beige .ia-price { font: 38px/1 var(--ia-font-display); color: var(--ia-heading); }
+.ia-eco-beige .ia-price small { font: 400 14px var(--ia-font-body); color: var(--ia-text-muted); margin-left: 4px; }
+.ia-eco-beige .ia-pricing ul { padding-left: 18px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-eco-beige .ia-appbar { gap: 8px; padding: 0 8px 0 12px; }
+  .ia-eco-beige .ia-brand { font-size: 21px; }
+  .ia-eco-beige .ia-window__body, .ia-eco-beige .ia-card { padding: 16px; }
+  .ia-eco-beige .ia-card { padding-top: 24px; }
+  .ia-eco-beige [role=tablist] { flex-wrap: wrap; }
+  .ia-eco-beige [role=tab] { padding: 0 10px; }
+}

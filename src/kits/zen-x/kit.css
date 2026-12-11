@@ -1,0 +1,197 @@
+/* Zen-x: Gen X and boomer minimalism after zen gardens, day spas and 1990s wellness catalogues. A raked-sand ground
+   with one set of raked rings, white panels in calm diffuse daylight, a bamboo-slat blind for the app bar, still
+   water for the window band, smooth river-stone buttons, Optima titles and a light sans. Quiet, sparse, never loud. */
+.ia-zen-x {
+  --ia-bg: #e4dccb;
+  --ia-rings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none'%3E%3Ccircle cx='210' cy='210' r='200' fill='%23e4dccb'/%3E%3Cg stroke='%23fbf7ee' stroke-opacity='.75' stroke-width='1.4'%3E%3Ccircle cx='210' cy='210' r='36'/%3E%3Ccircle cx='210' cy='210' r='50'/%3E%3Ccircle cx='210' cy='210' r='64'/%3E%3Ccircle cx='210' cy='210' r='78'/%3E%3Ccircle cx='210' cy='210' r='92'/%3E%3Ccircle cx='210' cy='210' r='106'/%3E%3Ccircle cx='210' cy='210' r='120'/%3E%3Ccircle cx='210' cy='210' r='134'/%3E%3Ccircle cx='210' cy='210' r='148'/%3E%3Ccircle cx='210' cy='210' r='162'/%3E%3Ccircle cx='210' cy='210' r='176'/%3E%3Ccircle cx='210' cy='210' r='190'/%3E%3C/g%3E%3Ccircle cx='210' cy='210' r='26' fill='%23d4cbb7'/%3E%3C/svg%3E");
+  --ia-raked: repeating-linear-gradient(0deg, rgb(251 247 238 / .5) 0 1px, transparent 1px 4px, rgb(196 185 160 / .28) 4px 5px, transparent 5px 10px);
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  --ia-bg-image: radial-gradient(80% 50% at 50% -8%, rgb(255 255 255 / .75), transparent 70%), var(--ia-rings) right -60px top -80px / 420px 420px no-repeat, var(--ia-grain), var(--ia-raked);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f6f3ec;
+  --ia-text: #3b3a36;
+  --ia-text-muted: #5f5d55;
+  --ia-heading: #3b3a36;
+  --ia-border: #d9d1bf;
+  --ia-sand: #e4dccb;
+  --ia-moss: #7d8f69;
+  --ia-moss-deep: #5a6b48;
+  --ia-moss-pale: #e5ebdc;
+  --ia-water: #5b7a8c;
+  --ia-water-deep: #44606f;
+  --ia-water-pale: #e3eaee;
+  --ia-stone: #3b3a36;
+  --ia-accent: #3b3a36;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #5b7a8c;
+  --ia-success: #5a6b48;
+  --ia-warning: #7d5c1e;
+  --ia-danger: #9a3b2e;
+  --ia-radius: 6px;
+  --ia-shadow: 0 1px 2px rgb(59 58 54 / .06), 0 16px 34px -22px rgb(59 58 54 / .3);
+  --ia-ripple: repeating-radial-gradient(ellipse 140% 60% at 18% 120%, rgb(255 255 255 / 0) 0 9px, rgb(255 255 255 / .5) 9px 10.5px);
+  --ia-bamboo: repeating-linear-gradient(90deg, rgb(70 62 30 / .5) 0 1.5px, rgb(255 255 255 / .28) 1.5px 3px, transparent 3px 8px, rgb(70 62 30 / .1) 8px 11px), linear-gradient(90deg, transparent 0 38%, rgb(80 72 40 / .38) 38% calc(38% + 3px), rgb(255 250 230 / .4) calc(38% + 3px) calc(38% + 5px), transparent calc(38% + 5px) 76%, rgb(80 72 40 / .38) 76% calc(76% + 3px), rgb(255 250 230 / .4) calc(76% + 3px) calc(76% + 5px), transparent calc(76% + 5px)), linear-gradient(180deg, #ddd2a6, #c8bb88 55%, #b3a571);
+  --ia-stone-face: radial-gradient(120% 90% at 35% 25%, #6b6963 0%, #45443f 55%, #2f2e2b 100%);
+  --ia-font-body: "Mulish", "Helvetica Neue", "Gill Sans", system-ui, sans-serif;
+  --ia-font-display: "Belleza", Optima, "Optima Nova", Candara, "Gill Sans", sans-serif;
+  --ia-font-mono: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ia-text);
+  font: 300 15.5px/1.7 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Optima titles, a light sans for reading; hierarchy from size and space, never weight */
+.ia-zen-x :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-heading); letter-spacing: .02em; }
+.ia-zen-x h1 { font-size: 38px; line-height: 1.15; }
+.ia-zen-x h2 { font-size: 25px; line-height: 1.25; }
+.ia-zen-x h3 { font-size: 18px; line-height: 1.3; }
+.ia-zen-x strong { font-weight: 600; }
+.ia-zen-x a { color: var(--ia-water-deep); text-decoration: underline; text-decoration-color: rgb(91 122 140 / .45); text-underline-offset: 4px; }
+.ia-zen-x a:hover { text-decoration-color: currentColor; }
+.ia-zen-x small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-zen-x code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 4px; background: var(--ia-surface-2); color: var(--ia-stone); }
+.ia-zen-x kbd { font: 600 11.5px var(--ia-font-body); padding: 1px 7px; border: 1px solid var(--ia-border); border-radius: 4px; background: var(--ia-surface); color: var(--ia-text); }
+.ia-zen-x blockquote { margin: 0; padding: 10px 0 10px 18px; border-left: 2px solid var(--ia-moss); color: var(--ia-text-muted); font: 400 18px/1.5 var(--ia-font-display); }
+.ia-zen-x hr { width: 100%; height: 1px; border: 0; background: linear-gradient(90deg, transparent, var(--ia-border) 20% 80%, transparent); }
+.ia-zen-x :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: smooth river stones; the main action is the dark stone, others are pale pebbles */
+.ia-zen-x button { height: 40px; padding: 0 22px; border: 1px solid #cfc6b2; border-radius: 999px; background: radial-gradient(120% 90% at 35% 20%, #ffffff 0%, #f3efe6 60%, #e6dfd0 100%); color: var(--ia-stone); font: 400 14px var(--ia-font-body); letter-spacing: .06em; cursor: pointer; box-shadow: 0 2px 4px -2px rgb(59 58 54 / .25); transition: background .15s, box-shadow .15s, translate .1s; }
+.ia-zen-x button:hover { box-shadow: 0 4px 10px -4px rgb(59 58 54 / .35); }
+.ia-zen-x button:active { translate: 0 1px; box-shadow: none; }
+.ia-zen-x button.ia-primary { border-color: #2f2e2b; background: var(--ia-stone-face); color: #ffffff; }
+.ia-zen-x button.ia-primary:hover { background: radial-gradient(120% 90% at 35% 25%, #7a7871 0%, #4f4e48 55%, #353430 100%); }
+.ia-zen-x button:disabled { cursor: default; translate: none; box-shadow: none; border-color: #e1dacb; background: #f1ede4; color: #9a968b; }
+
+/* fields: white wells with one hairline, calm water on focus */
+.ia-zen-x label { font: 400 13.5px var(--ia-font-body); color: var(--ia-text); letter-spacing: .02em; }
+.ia-zen-x :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 14px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background-color: #fffdf9; color: var(--ia-text); font: 400 15px var(--ia-font-body); transition: border-color .2s, box-shadow .2s; }
+.ia-zen-x :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #bfb59f; }
+.ia-zen-x :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-water); box-shadow: 0 0 0 3px rgb(91 122 140 / .18); }
+.ia-zen-x ::placeholder { color: #8d897d; }
+.ia-zen-x select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none' stroke='%233b3a36' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M1 1 6 6 11 1'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.ia-zen-x input[type=search] { padding-left: 38px; background: #fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235f5d55' stroke-width='1.4'%3E%3Ccircle cx='6' cy='6' r='4.6'/%3E%3Cpath d='M9.6 9.6 13 13'/%3E%3C/svg%3E") no-repeat 14px center; }
+.ia-zen-x [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fbf3f1 !important; }
+.ia-zen-x .ia-error { color: var(--ia-danger); font-size: 13px; }
+.ia-zen-x :is(input, select, textarea):disabled { background: #f4f0e8; color: #9a968b; border-color: #e5dfd1; }
+.ia-zen-x fieldset { padding: 12px 16px 14px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); }
+.ia-zen-x legend { padding: 0 8px; font: 400 16px var(--ia-font-display); color: var(--ia-heading); letter-spacing: .04em; }
+
+/* checkbox and radio: quiet marks; checks fill moss, the chosen radio is a small dark stone */
+.ia-zen-x :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1px solid #9f9888; background: #fffdf9; cursor: pointer; display: grid; place-content: center; }
+.ia-zen-x input[type=checkbox] { border-radius: 4px; }
+.ia-zen-x input[type=radio] { border-radius: 50%; }
+.ia-zen-x :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-water); }
+.ia-zen-x input[type=checkbox]:checked { border-color: var(--ia-moss-deep); background: var(--ia-moss-deep); }
+.ia-zen-x input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 1.6px solid #ffffff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-zen-x input[type=radio]:checked { border-color: var(--ia-stone); }
+.ia-zen-x input[type=radio]:checked::before { content: ""; width: 10px; height: 8px; border-radius: 50%; background: var(--ia-stone-face); }
+
+/* switch: a pale groove that fills like still water */
+.ia-zen-x input[type=checkbox][role=switch] { width: 42px; height: 24px; border-radius: 12px; border-color: #c9c0ad; background: var(--ia-surface-2); place-content: center start; padding: 0 3px; transition: background-color .25s; }
+.ia-zen-x input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: radial-gradient(120% 90% at 35% 25%, #ffffff, #e2dccd); box-shadow: 0 1px 3px rgb(59 58 54 / .35); transition: translate .25s; }
+.ia-zen-x input[type=checkbox][role=switch]:checked { border-color: var(--ia-water-deep); background: var(--ia-ripple), var(--ia-water); }
+.ia-zen-x input[type=checkbox][role=switch]:checked::before { translate: 18px 0; }
+
+/* range: a raked line with a pebble */
+.ia-zen-x input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-zen-x input[type=range]::-webkit-slider-runnable-track { height: 2px; background: #b9b09c; }
+.ia-zen-x input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 16px; margin-top: -7px; border-radius: 50%; background: var(--ia-stone-face); box-shadow: 0 2px 4px rgb(59 58 54 / .35); }
+.ia-zen-x input[type=range]::-moz-range-track { height: 2px; background: #b9b09c; }
+.ia-zen-x input[type=range]::-moz-range-thumb { width: 22px; height: 16px; border: 0; border-radius: 50%; background: var(--ia-stone-face); }
+
+/* progress: still water rising along a thin channel */
+.ia-zen-x progress { appearance: none; height: 6px; border: 0; border-radius: 3px; background: var(--ia-surface-2); overflow: hidden; box-shadow: inset 0 0 0 1px var(--ia-border); }
+.ia-zen-x progress::-webkit-progress-bar { background: var(--ia-surface-2); }
+.ia-zen-x progress::-webkit-progress-value { border-radius: 3px; background: linear-gradient(90deg, #8aa3b1, var(--ia-water)); }
+.ia-zen-x progress::-moz-progress-bar { border-radius: 3px; background: linear-gradient(90deg, #8aa3b1, var(--ia-water)); }
+
+/* app bar: a rolled bamboo-slat blind, the brand a brushed enso circle */
+.ia-zen-x .ia-appbar { height: 64px; padding: 0 12px 0 18px; border-radius: var(--ia-radius); background: var(--ia-bamboo); box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), var(--ia-shadow); }
+.ia-zen-x .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-stone); font: 400 21px var(--ia-font-display); letter-spacing: .08em; text-decoration: none; }
+.ia-zen-x .ia-brand::before { content: ""; width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none'%3E%3Cpath d='M20.5 6.2A10 10 0 1 0 22.8 15' stroke='%233b3a36' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M21.6 9.4A10 10 0 0 1 22.9 13' stroke='%233b3a36' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-zen-x .ia-brand:hover { color: var(--ia-stone); text-decoration: none; }
+.ia-zen-x .ia-appbar nav { margin-left: 18px; gap: 4px; }
+.ia-zen-x .ia-appbar nav a { padding: 6px 12px; color: #2f2e2b; font: 400 14px var(--ia-font-body); letter-spacing: .06em; text-decoration: none; border-radius: 999px; }
+.ia-zen-x .ia-appbar nav a:hover { background: rgb(255 255 255 / .45); }
+.ia-zen-x .ia-appbar nav a[aria-current] { background: rgb(255 255 255 / .82); box-shadow: inset 0 0 0 1px rgb(59 58 54 / .15); }
+.ia-zen-x .ia-appbar input[type=search] { background-color: rgb(255 253 249 / .92); }
+
+/* window: a white panel under a band of still water */
+.ia-zen-x .ia-window { border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-zen-x .ia-window__bar { min-height: 46px; padding: 0 14px 0 20px; background: var(--ia-ripple), linear-gradient(180deg, #e9eff2, #d6e1e7); border-bottom: 1px solid #c6d3db; }
+.ia-zen-x .ia-window__title { font: 400 17px var(--ia-font-display); color: #2e4450; letter-spacing: .04em; }
+.ia-zen-x .ia-window__controls { gap: 8px; }
+.ia-zen-x .ia-window__controls button { width: 13px; height: 11px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(120% 90% at 35% 25%, #ffffff, #c9c2b2); box-shadow: 0 1px 2px rgb(59 58 54 / .35); }
+.ia-zen-x .ia-window__controls button:nth-child(3) { background: var(--ia-stone-face); }
+.ia-zen-x .ia-window__controls button:hover { translate: 0 -1px; }
+.ia-zen-x .ia-window__body { padding: 22px; }
+.ia-zen-x .ia-window__status { padding: 8px 20px; border-top: 1px solid var(--ia-border); background: var(--ia-surface-2); color: var(--ia-text-muted); font-size: 12.5px; letter-spacing: .04em; }
+
+/* card: a white sheet with generous space and a single moss line under its title */
+.ia-zen-x .ia-card { padding: 26px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-zen-x .ia-card > h2 { padding-bottom: 12px; background: linear-gradient(var(--ia-moss), var(--ia-moss)) left bottom / 36px 1.5px no-repeat; }
+
+/* tabs: words on a raked line; the chosen one sits on a short water line */
+.ia-zen-x [role=tablist] { gap: 6px; border-bottom: 1px solid var(--ia-border); }
+.ia-zen-x [role=tab] { height: 36px; padding: 0 14px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ia-text-muted); font: 400 14px var(--ia-font-body); letter-spacing: .06em; }
+.ia-zen-x [role=tab]:hover { background: transparent; box-shadow: none; color: var(--ia-stone); }
+.ia-zen-x [role=tab][aria-selected=true] { color: var(--ia-stone); box-shadow: inset 0 -2px 0 var(--ia-water); }
+
+/* table: airy rows on hairlines */
+.ia-zen-x table { font-size: 14.5px; }
+.ia-zen-x th { padding: 9px 10px; border-bottom: 1px solid #b9b09c; font: 600 11px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-zen-x td { padding: 10px; border-bottom: 1px solid #ece6da; }
+.ia-zen-x tbody tr:hover td { background: #f8f5ef; }
+
+/* badges: small pebble tags in moss, water and sand */
+.ia-zen-x .ia-badge { height: 22px; padding: 0 10px; border-radius: 999px; font: 600 11px var(--ia-font-body); letter-spacing: .08em; color: #2e4450; background: var(--ia-water-pale); }
+.ia-zen-x .ia-badge[data-tone=success] { background: var(--ia-moss-pale); color: #3e4b31; }
+.ia-zen-x .ia-badge[data-tone=warning] { background: #efe4cc; color: #6b4e16; }
+.ia-zen-x .ia-badge[data-tone=danger] { background: #9a3b2e; color: #ffffff; }
+
+/* alert: a quiet note with a small stone */
+.ia-zen-x .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #c6d3db; border-radius: var(--ia-radius); background: var(--ia-water-pale); color: #2e4450; }
+.ia-zen-x .ia-alert::before { content: ""; flex: none; width: 14px; height: 11px; border-radius: 50%; background: radial-gradient(120% 90% at 35% 25%, #8aa3b1, var(--ia-water-deep)); }
+.ia-zen-x .ia-alert[data-tone=danger] { border-color: #e0c3bd; background: #f8ecea; color: #6e2a20; }
+.ia-zen-x .ia-alert[data-tone=danger]::before { background: radial-gradient(120% 90% at 35% 25%, #c87a6e, #9a3b2e); }
+
+/* menu: a white sheet */
+.ia-zen-x .ia-menu { padding: 6px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-zen-x .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 4px; }
+.ia-zen-x .ia-menu [role=menuitem]:hover { background: var(--ia-water-pale); }
+.ia-zen-x .ia-menu [aria-disabled=true] { color: #a29d91; }
+.ia-zen-x .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-zen-x .ia-menu [role=separator] { height: 1px; margin: 5px 10px; background: var(--ia-border); }
+
+/* tooltip */
+.ia-zen-x [role=tooltip] { padding: 6px 12px; border-radius: 4px; background: var(--ia-stone); color: #ffffff; font: 400 12.5px var(--ia-font-body); letter-spacing: .03em; }
+
+/* disclosure: rows with a turning raked mark */
+.ia-zen-x details { border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); }
+.ia-zen-x details + details { margin-top: 8px; }
+.ia-zen-x summary { padding: 11px 16px; display: flex; align-items: center; gap: 12px; color: var(--ia-heading); font: 400 16px var(--ia-font-display); letter-spacing: .02em; list-style: none; }
+.ia-zen-x summary::-webkit-details-marker { display: none; }
+.ia-zen-x summary::before { content: ""; flex: none; width: 12px; height: 12px; background: linear-gradient(var(--ia-moss-deep), var(--ia-moss-deep)) center / 12px 1.5px no-repeat, linear-gradient(var(--ia-moss-deep), var(--ia-moss-deep)) center / 1.5px 12px no-repeat; transition: rotate .2s; }
+.ia-zen-x details[open] summary::before { rotate: 45deg; }
+.ia-zen-x summary:hover { color: var(--ia-water-deep); }
+.ia-zen-x details p { margin: 0; padding: 0 16px 14px 40px; color: var(--ia-text-muted); }
+
+/* hero: still water at dawn, the title floating over its reflection */
+.ia-zen-x .ia-hero { padding: clamp(28px, 5vw, 56px); border: 1px solid #c6d3db; border-radius: var(--ia-radius); background: var(--ia-ripple), linear-gradient(180deg, #f7f4ee 0%, #eef0ec 45%, #dfe7eb 70%, #ccdae1 100%); box-shadow: var(--ia-shadow); }
+.ia-zen-x .ia-hero h1 { font-size: clamp(30px, 4.4vw, 46px); letter-spacing: .03em; }
+.ia-zen-x .ia-hero p { color: #4a5157; font-size: 16.5px; }
+
+/* pricing: three quiet sheets; the featured one carries a moss line */
+.ia-zen-x .ia-pricing .ia-card:nth-child(2) { border-color: var(--ia-moss); box-shadow: inset 0 3px 0 var(--ia-moss), var(--ia-shadow); }
+.ia-zen-x .ia-price { font: 400 36px/1 var(--ia-font-display); color: var(--ia-stone); }
+.ia-zen-x .ia-price small { font: 300 13px var(--ia-font-body); color: var(--ia-text-muted); margin-left: 4px; }
+.ia-zen-x .ia-pricing ul { padding-left: 18px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-zen-x .ia-appbar { gap: 8px; padding: 0 8px 0 12px; }
+  .ia-zen-x .ia-brand { font-size: 18px; letter-spacing: .04em; }
+  .ia-zen-x .ia-window__body, .ia-zen-x .ia-card { padding: 16px; }
+  .ia-zen-x [role=tablist] { flex-wrap: wrap; }
+  .ia-zen-x [role=tab] { padding: 0 10px; }
+}

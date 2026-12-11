@@ -1,0 +1,24 @@
+{
+  "fonts": [
+    {
+      "family": "IM Fell English",
+      "weights": "400"
+    },
+    {
+      "family": "Sorts Mill Goudy",
+      "weights": "400"
+    },
+    {
+      "family": "Belleza",
+      "weights": "400"
+    }
+  ],
+  "notes": [
+    "Set the page on a textured beige plaster wall: #d8cbb1 with soft plaster mottling and sparse recycled-paper fibre flecks. Keep it calm: no neon, no chrome, no busy patterns.",
+    "Every surface is recycled paper stock #efe8da with fine dark fibre flecks, a 1px kraft #b9a684 edge, 3px corners and a short flat shadow; buttons are plain tags with slightly uneven corners (3px 5px 4px 6px).",
+    "Carry the natural materials as surfaces only: corrugated kraft board for the app bar, linen weave for the window band, alerts and the switch groove, a twisted raffia strip (#e4d1a1 to #b99c63) tying the app bar, card tops and the hero edge, and a wavy brown twine line for rules, the slider and menu separators. Draw no twigs, leaves or stones.",
+    "Colour is the entry palette: beige and cream for ground and paper, kraft #a68a64 for structure, sage #56633f for the main action (cream text), checks and progress, dusty blue #4f6573 for links, focus and notes.",
+    "Type is Optima (Belleza) in spaced capitals for labels, buttons, tabs and table heads, Goudy (Sorts Mill Goudy) at 16.5px for reading, and a rough-edged old serif (IM Fell English) for titles and prices.",
+    "Everything should look honest and handmade: flat fills, dashed paper rules, plain round marks, a wooden bead for the slider, and no gloss or gradients beyond soft daylight."
+  ]
+}
