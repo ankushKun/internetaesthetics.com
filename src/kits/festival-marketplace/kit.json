@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Ultra", "weights": "400" },
+    { "family": "Libre Caslon Text", "weights": "400;700" }
+  ],
+  "notes": [
+    "Set the page in bright atrium daylight: cream #f4e1c1 with a white glow from above and a faint scatter of confetti slips in the five palette colours. Never go dark, grungy or minimal.",
+    "Strong primaries next to pastels: navy-ink text #1b2346, red #c8102e for the one action (white text), blue #003da5 for the app bar and table heads, yellow #f2c500 for the current item and the hero, green #2e8b57 for on states; badges are pastel ticket stubs (sky, mint, butter, pink) with dark text.",
+    "Every surface is a shopfront: white panels with a 2px navy rule, 8px corners and a soft daylight shadow. Buttons carry a 3px navy lip and press into it.",
+    "Hang bunting under the app bar: navy string, pennants in red, yellow, blue, green and pink. Windows get a red and cream awning (16px stripes) with a scalloped hem, and the title hangs on a cream sign.",
+    "Cards wear an 18px picnic gingham band on top (two rows of 9px checks); pricing plans switch the gingham to red, blue and green.",
+    "Type is circus and Victorian: Ultra for headings, the brand and prices (the h1 with a white then red offset), Libre Caslon Text for reading, and its 700 caps tracked .14 to .16em for labels, tabs and table heads.",
+    "Separate with dots and diamonds: diamonds either side of the logo, dots between nav links, and a dot, diamond, dot rule for hr and menu separators."
+  ]
+}

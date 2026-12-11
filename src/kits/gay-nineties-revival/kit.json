@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Abril Fatface", "weights": "400" },
+    { "family": "Crimson Pro", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Set the page in lamp-lit oak: #3a2418 with a horizontal grain texture, faint wainscot seams every 160px and a warm amber glow (rgb(255 196 110 / .5)) falling from the top.",
+    "Make every surface a cream menu card (#f7ecd6, text #2e1a10, muted #6b4c38) framed by a 3px brass gradient border (#f3d77a, #b38a22, #ecc965, #8a6514) at 4px radius; cards add small gold corner scrolls.",
+    "Use leaded stained glass (amber #e0a33a, orange #c46a1b, old gold, fern #a8c256, burgundy #7a1f2b, 2px #2b1a10 leading) only for window title bars and the hero transom, never as a page background.",
+    "Use burgundy #7a1f2b with cream text and a 1px brass line inside for primary actions and the selected tab; secondary buttons are cream cards with a 1.5px #6b3e26 rule and a 2px drop.",
+    "Set headings, prices and legends in Abril Fatface (h1 burgundy, h2 #4a2c1c over a flourish rule); body in Crimson Pro 16px; labels, buttons and table heads in Crimson Pro 700 caps tracked .14 to .16em.",
+    "Reserve brass for controls you touch: slider rail and knob, switch knob, radio bead, kbd keys, the current nav plate; the progress bar is a burgundy and cream barber pole in a brass rim.",
+    "Keep it warm and hand-finished: no chrome, plastic, neon or cool blues, and no drawn lamps, ferns or bicycles; fern lives only in the success colour and the glass."
+  ]
+}
