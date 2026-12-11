@@ -15,6 +15,7 @@ Use the MCP server when it is connected (`https://internetaesthetics.com/mcp`):
 | --- | --- |
 | `search_aesthetics` | find ids by name, alias, era, colour or motif; typos are fine |
 | `get_aesthetic` | read one entry in full (`format: "markdown"` reads best) |
+| `get_kit` | get a ready UI kit when the look has one: stylesheet, component HTML, Tailwind theme and a picture of it |
 | `get_prompt` | get a ready prompt with your subject filled in (`image`, `midjourney`, `design`, `css`) |
 | `compare_aesthetics` | tell two close looks apart |
 | `match_palette` | find looks that fit a set of hex colours |
@@ -25,6 +26,7 @@ Without MCP, the same data is plain HTTPS, no key:
 - Index of every entry: `https://internetaesthetics.com/llms.txt`
 - One entry as Markdown: `https://internetaesthetics.com/aesthetics/{id}.md`
 - One entry as JSON: `https://internetaesthetics.com/api/v1/aesthetics/{id}.json`
+- A UI kit, when the look has one: `https://internetaesthetics.com/kits/{id}.css`, live at `https://internetaesthetics.com/kits/{id}/`
 - Search index: `https://internetaesthetics.com/search.json`
 - Pairs people confuse: `https://internetaesthetics.com/api/v1/pairs.json`
 
@@ -33,12 +35,13 @@ Ids are lowercase with hyphens, like `frutiger-aero` or `y2k-futurism`.
 ## Design in a look
 
 1. Find the entry and read all of it before you start.
-2. Use its palette as given. Keep the hex values; do not drift toward generic tones.
-3. Set type from its signature face, or the free stand-in the entry names.
-4. Put its markers and motifs in the work, and match its lighting.
-5. Stay away from everything the entry lists under avoid ("Not this").
-6. For images, start from the entry's prompt for your target and fill in the subject.
-7. If the user's words fit two looks, compare them and say which one you used and why.
+2. If the entry has a `kit`, start from it: link or copy its stylesheet, use its `ia-` classes, and compare your result with its preview picture. Rebuild it in the project's own stack when it has one.
+3. Use its palette as given. Keep the hex values; do not drift toward generic tones.
+4. Set type from its signature face, or the free stand-in the entry names.
+5. Put its markers and motifs in the work, and match its lighting.
+6. Stay away from everything the entry lists under avoid ("Not this").
+7. For images, start from the entry's prompt for your target and fill in the subject.
+8. If the user's words fit two looks, compare them and say which one you used and why.
 
 ## Name a look
 

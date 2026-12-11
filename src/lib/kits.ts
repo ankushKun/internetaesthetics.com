@@ -3,6 +3,11 @@
 // under .ia-<id>) and kit.json (fonts, sample copy for the showcase, notes on applying it). The showcase page, the
 // exported CSS, the tokens in each format and the component snippets are all built from those two files.
 
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+const SITE_URL = "https://internetaesthetics.com";
+
 export type KitMeta = {
   /** Google Fonts families and weights, e.g. { family: "Mulish", weights: "400;600;800" } */
   fonts: { family: string; weights: string }[];
@@ -114,9 +119,6 @@ export const dtcg = (k: Kit) => {
   );
 };
 
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-const SITE_URL = "https://internetaesthetics.com";
 /** Whether the kit's preview image has been rendered into public/kits/. */
 export const hasPreview = (k: Kit) => existsSync(join(process.cwd(), "public/kits", `${k.id}.jpg`));
 

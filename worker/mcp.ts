@@ -13,6 +13,7 @@ const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", versio
 const INSTRUCTIONS =
   "A field guide to internet aesthetics (Frutiger Aero, vaporwave, liminal space and 160 more). Before designing anything in a named look, " +
   "search for it, then get the entry: use its palette and type, include its markers and motifs, and stay away from everything under avoid. " +
+  "When the entry has a kit, get_kit gives a ready stylesheet, component HTML and a picture of the result to start from. " +
   "Images in entries are public domain or CC0 and must keep their credits.";
 const CORS = {
   "access-control-allow-origin": "*",
@@ -27,7 +28,13 @@ class Missing extends Error {}
 
 // the built files, read once per isolate
 const cache = new Map<string, Promise<any>>();
-const file = (assets: Assets, path: string, as: "json" | "text" = "json") => {
+const base64 = (buf: ArrayBuffer) => {
+  const b = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+const file = (assets: Assets, path: string, as: "json" | "text" | "base64" = "json") => {
   const key = `${as}:${path}`;
   if (!cache.has(key))
     cache.set(
@@ -37,7 +44,7 @@ const file = (assets: Assets, path: string, as: "json" | "text" = "json") => {
           cache.delete(key);
           throw new Missing(path);
         }
-        return as === "json" ? r.json() : r.text();
+        return as === "json" ? r.json() : as === "text" ? r.text() : r.arrayBuffer().then(base64);
       }),
     );
   return cache.get(key)!;
@@ -126,6 +133,13 @@ export const TOOLS = [
     annotations: { title: "List families", ...ro },
   },
   {
+    name: "get_kit",
+    title: "Get a UI kit",
+    description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for nav, hero, buttons, a window, an input, badges and a list, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered. Only some aesthetics have one; list_aesthetics marks them.",
+    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, image: { type: "boolean", default: true, description: "Include the preview picture (about 1,000 tokens)" } }, required: ["id"] },
+    annotations: { title: "Get a UI kit", ...ro },
+  },
+  {
     name: "get_prompt",
     title: "Get a prompt",
     description: "A ready prompt for one aesthetic, built from its entry, with your subject filled in. Targets: image (general image models), midjourney, design (a brief for a design agent) and css (design tokens).",
@@ -148,7 +162,7 @@ export const TOOLS = [
   },
 ];
 
-type Out = { data?: Json; text?: string };
+type Out = { data?: Json; text?: string; image?: string };
 const run: Record<string, (a: Json, assets: Assets) => Promise<Out>> = {
   async search_aesthetics(a, assets) {
     const q = str(a, "query")!;
@@ -175,11 +189,31 @@ const run: Record<string, (a: Json, assets: Assets) => Promise<Out>> = {
       const d = Math.floor(int(a, "decade", 0, 0, 3000) / 10) * 10;
       list = list.filter((x) => x.era.start >= d && x.era.start < d + 10);
     }
-    return { data: { count: list.length, aesthetics: list.map((x) => ({ id: x.id, name: x.name, family: x.family, era: x.era })) } };
+    return { data: { count: list.length, aesthetics: list.map((x) => ({ id: x.id, name: x.name, family: x.family, era: x.era, ...(x.kit ? { kit: true } : {}) })) } };
   },
   async list_families(_a, assets) {
     const fams: Json[] = (await file(assets, "/api/v1/families.json")).families;
     return { data: { families: fams.map((f) => ({ id: f.id, name: f.name, note: f.note, count: f.aesthetics.length, url: f.url })) } };
+  },
+  async get_kit(a, assets) {
+    const e = await entry(assets, slug(a, "id"));
+    if (!e.kit) {
+      const have = (await looks(assets)).filter((x) => x.kit).map((x) => x.id);
+      throw new ToolError(`${e.name} has no UI kit yet. Kits: ${have.join(", ")}. get_aesthetic has its palette, type and rules to build one.`);
+    }
+    const k = e.kit;
+    const css = await file(assets, `/kits/${e.id}.css`, "text");
+    const block = (lang: string, code: string) => "```" + lang + "\n" + code.trim() + "\n```";
+    const text = [
+      `# ${e.name} UI kit`,
+      `${k.use}\nLive page: ${k.page}\nStylesheet: ${k.stylesheet}${k.preview ? `\nPreview: ${k.preview}` : ""}`,
+      `## Rules\n${k.notes.map((n: string) => `- ${n}`).join("\n")}`,
+      `## Stylesheet\n${block("css", css)}`,
+      `## Components\n${k.components.map((c: Json) => `### ${c.name}\n${block("html", c.html)}`).join("\n\n")}`,
+      `## Tailwind v4\n${block("css", k.tailwind)}`,
+    ].join("\n\n");
+    const image = a.image !== false && k.preview ? await file(assets, `/kits/${e.id}.jpg`, "base64") : undefined;
+    return { text, data: { id: e.id, name: e.name, ...k, css }, image };
   },
   async get_prompt(a, assets) {
     const e = await entry(assets, slug(a, "id"));
@@ -285,7 +319,9 @@ const answer = async (m: Rpc, assets: Assets, track: Track, session: { id?: stri
         const out = await tool(args, assets);
         const text = out.text ?? JSON.stringify(out.data, null, 2);
         track("mcp_tool_called", { ...asked, ...summary(out.data), is_error: false, duration_ms: Date.now() - t0, response_chars: text.length });
-        return ok(m.id, { content: [{ type: "text", text }], ...(out.data ? { structuredContent: out.data } : {}) });
+        const content: Json[] = [{ type: "text", text }];
+        if (out.image) content.push({ type: "image", data: out.image, mimeType: "image/jpeg" });
+        return ok(m.id, { content, ...(out.data ? { structuredContent: out.data } : {}) });
       } catch (e) {
         const known = e instanceof ToolError;
         track("mcp_tool_called", { ...asked, is_error: true, error: known ? e.message : "internal", duration_ms: Date.now() - t0 });

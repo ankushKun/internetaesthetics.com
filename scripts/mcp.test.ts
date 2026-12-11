@@ -32,9 +32,9 @@ test("an unknown protocol version gets the newest one the server speaks", async 
   assert.notEqual(result.protocolVersion, "1999-01-01");
 });
 
-test("lists seven read-only tools with object schemas", async () => {
+test("lists eight read-only tools with object schemas", async () => {
   const { result } = await rpc("tools/list");
-  assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_prompt", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);
+  assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_kit", "get_prompt", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);
   for (const t of result.tools) {
     assert.equal(t.inputSchema.type, "object");
     assert.equal(t.annotations.readOnlyHint, true);
@@ -61,6 +61,25 @@ test("get_aesthetic returns the full entry, or its markdown", async () => {
 test("get_prompt fills in the subject", async () => {
   const r = await call("get_prompt", { id: "vaporwave", target: "image", subject: "a tea shop menu" });
   assert.match(r.content[0].text, /^a tea shop menu, in the Vaporwave aesthetic/);
+});
+
+test("get_kit returns the stylesheet, components and a preview image", async () => {
+  const r = await call("get_kit", { id: "frutiger-aero" });
+  assert.equal(r.isError, undefined);
+  assert.match(r.structuredContent.css, /\.ia-frutiger-aero/);
+  assert.match(r.structuredContent.components.find((c: any) => c.name === "button").html, /ia-btn/);
+  assert.match(r.content[0].text, /```css/);
+  const img = r.content.find((c: any) => c.type === "image");
+  assert.equal(img.mimeType, "image/jpeg");
+  assert.equal(Buffer.from(img.data, "base64").subarray(0, 2).toString("hex"), "ffd8");
+  const plain = await call("get_kit", { id: "frutiger-aero", image: false });
+  assert.ok(!plain.content.some((c: any) => c.type === "image"));
+});
+
+test("get_kit on a look without a kit names the kits there are", async () => {
+  const r = await call("get_kit", { id: "goth" });
+  assert.equal(r.isError, true);
+  assert.match(r.content[0].text, /frutiger-aero/);
 });
 
 test("list filters by family and decade", async () => {

@@ -499,6 +499,7 @@ Pass the server as a tool to the Responses API:
 | --- | --- |
 | `search_aesthetics` | Find looks by name, alias, colour, era or motif. Typos are fine. |
 | `get_aesthetic` | One entry in full, as JSON or Markdown. |
+| `get_kit` | A ready UI kit for a look: stylesheet, component HTML, Tailwind theme and a picture of it. |
 | `get_prompt` | A ready prompt for one look with your subject filled in. |
 | `match_palette` | Which looks fit a set of hex colours. |
 | `compare_aesthetics` | Two looks side by side, with the editors' notes for pairs people confuse. |
