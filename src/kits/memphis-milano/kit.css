@@ -1,0 +1,172 @@
+/* Memphis Milano, after Sottsass and du Pasquier: clashing pastel and primary blocks with black and white, thick
+   black outlines, Bacterio squiggles and dot grids in small bands, zigzag rules, one rounded corner per block.
+   Colour blocks stack; nothing casts a shadow. */
+.ia-memphis-milano {
+  --ia-bg: #fdf6e8;
+  --ia-surface: #ffffff;
+  --ia-surface-2: #fff3d1;
+  --ia-text: #111111;
+  --ia-text-muted: #4a4a4a;
+  --ia-border: #111111;
+  --ia-accent: #ff6f91;
+  --ia-accent-text: #111111;
+  --ia-focus: #6a4c93;
+  --ia-success: #3fbf8c;
+  --ia-warning: #ffd23f;
+  --ia-danger: #e63946;
+  --ia-radius: 0px;
+  --ia-shadow: none;
+  --ia-font-body: "Poppins", "Century Gothic", Arial, system-ui, sans-serif;
+  --ia-font-display: "Syne", "Avant Garde", "Century Gothic", sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-pink: #ff6f91;
+  --ia-cyan: #00b8d9;
+  --ia-yellow: #ffd23f;
+  --ia-purple: #6a4c93;
+  --ia-line: 3px solid #111;
+  --ia-corner: 28px;
+  --ia-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14'%3E%3Crect width='44' height='14' fill='%23fff'/%3E%3Cg fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 9c2-5 4 3 6-1s4-3 6 1'/%3E%3Cpath d='M24 5c2-4 4 3 6 0s4-3 6 1'/%3E%3Cpath d='M38 11c1-2 2 1 3 0'/%3E%3C/g%3E%3C/svg%3E");
+  --ia-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23ffd23f'/%3E%3Ccircle cx='5' cy='5' r='1.6' fill='%23111'/%3E%3C/svg%3E");
+  --ia-zigzag: linear-gradient(135deg, #111 25%, transparent 25%) -5px 0 / 10px 10px, linear-gradient(225deg, #111 25%, transparent 25%) -5px 0 / 10px 10px;
+  color: var(--ia-text);
+  font: 400 15px/1.55 var(--ia-font-body);
+  background-color: var(--ia-bg);
+  background-image: radial-gradient(circle, rgb(255 111 145 / .45) 0 2px, transparent 2.5px), radial-gradient(circle, rgb(0 184 217 / .4) 0 1.5px, transparent 2px), radial-gradient(circle, rgb(17 17 17 / .3) 0 1px, transparent 1.5px), radial-gradient(circle, rgb(255 210 63 / .6) 0 2.5px, transparent 3px);
+  background-size: 97px 89px, 71px 113px, 53px 61px, 131px 103px;
+  background-position: 11px 23px, 40px 7px, 5px 37px, 70px 60px;
+}
+
+/* type */
+.ia-memphis-milano :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.ia-memphis-milano h1 { font-size: 46px; }
+.ia-memphis-milano h2 { font-size: 24px; }
+.ia-memphis-milano h3 { font: 600 17px var(--ia-font-body); }
+.ia-memphis-milano a { color: #111; font-weight: 500; text-decoration: underline 3px var(--ia-cyan); text-underline-offset: 3px; }
+.ia-memphis-milano a:hover { text-decoration-color: var(--ia-pink); }
+.ia-memphis-milano small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-memphis-milano code { font: 13.5px var(--ia-font-mono); padding: 1px 6px; background: var(--ia-yellow); border: 2px solid #111; }
+.ia-memphis-milano kbd { font: 600 12px var(--ia-font-body); padding: 1px 7px; background: #fff; border: 2px solid #111; border-bottom-width: 4px; }
+.ia-memphis-milano blockquote { margin: 0; padding: 12px 16px 12px 20px; border: var(--ia-line); border-left: 14px solid var(--ia-pink); background: #fff; font-weight: 500; }
+.ia-memphis-milano hr { border: 0; height: 10px; width: 100%; background: var(--ia-zigzag); }
+.ia-memphis-milano :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: flat blocks, black outline, yellow on hover */
+.ia-memphis-milano button { height: 40px; padding: 0 18px; border: 2.5px solid #111; border-radius: 0; background: #fff; color: #111; font: 600 14px var(--ia-font-body); cursor: pointer; transition: background-color .12s, translate .12s; }
+.ia-memphis-milano button:hover { background: var(--ia-yellow); }
+.ia-memphis-milano button:active { translate: 0 1px; }
+.ia-memphis-milano button.ia-primary { background: var(--ia-pink); border-radius: 0 20px 0 0; }
+.ia-memphis-milano button.ia-primary:hover { background: var(--ia-yellow); }
+.ia-memphis-milano button:disabled { cursor: default; color: #8a8a8a; border-color: #b9b9b9; border-style: dashed; background: #fff; translate: none; }
+
+/* fields */
+.ia-memphis-milano label { font: 600 13px var(--ia-font-body); }
+.ia-memphis-milano :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 12px; border: 2.5px solid #111; border-radius: 0; background-color: #fff; color: #111; font: 400 15px var(--ia-font-body); }
+.ia-memphis-milano :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+.ia-memphis-milano select:not([multiple]) { appearance: none; padding-right: 48px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23111'/%3E%3C/svg%3E") right 12px center no-repeat, linear-gradient(#111, #111) right 36px top / 2.5px 100% no-repeat, linear-gradient(var(--ia-cyan), var(--ia-cyan)) right / 36px 100% no-repeat, #fff; }
+.ia-memphis-milano input[type=search] { padding-left: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='2.5'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-memphis-milano [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #ffe9ec !important; }
+.ia-memphis-milano .ia-error { color: #b3202c; font: 600 13px var(--ia-font-body); }
+.ia-memphis-milano :is(input, select, textarea):disabled { color: #8a8a8a; border-style: dashed; border-color: #9a9a9a; background: #f4f1ea; }
+.ia-memphis-milano fieldset { padding: 12px 16px 16px; border: 2.5px solid #111; border-radius: 0 0 var(--ia-corner) 0; }
+.ia-memphis-milano legend { padding: 2px 10px; background: var(--ia-cyan); border: 2.5px solid #111; font: 700 13px var(--ia-font-display); }
+
+/* checkbox, radio, switch */
+.ia-memphis-milano :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2.5px solid #111; background: #fff; display: grid; place-content: center; cursor: pointer; }
+.ia-memphis-milano input[type=radio] { border-radius: 50%; }
+.ia-memphis-milano input[type=checkbox]:checked { background: var(--ia-yellow); }
+.ia-memphis-milano input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 3px solid #111; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-memphis-milano input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-pink); box-shadow: 0 0 0 2px #111; }
+.ia-memphis-milano input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; place-content: center start; padding: 0 3px; background: #fff; transition: background-color .15s; }
+.ia-memphis-milano input[type=checkbox][role=switch]::before { content: ""; width: 14px; height: 14px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #111; transition: translate .15s; }
+.ia-memphis-milano input[type=checkbox][role=switch]:checked { background: var(--ia-cyan); }
+.ia-memphis-milano input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range and progress */
+.ia-memphis-milano input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-memphis-milano input[type=range]::-webkit-slider-runnable-track { height: 8px; border: 2.5px solid #111; background: linear-gradient(90deg, var(--ia-cyan), var(--ia-purple)); }
+.ia-memphis-milano input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -9.5px; border: 2.5px solid #111; border-radius: 50%; background: var(--ia-pink); }
+.ia-memphis-milano input[type=range]::-moz-range-track { height: 8px; border: 2.5px solid #111; background: linear-gradient(90deg, var(--ia-cyan), var(--ia-purple)); }
+.ia-memphis-milano input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 2.5px solid #111; border-radius: 50%; background: var(--ia-pink); }
+.ia-memphis-milano progress { appearance: none; height: 18px; border: 2.5px solid #111; border-radius: 0; background: #fff; overflow: hidden; }
+.ia-memphis-milano progress::-webkit-progress-bar { background: #fff; }
+.ia-memphis-milano progress::-webkit-progress-value { background: repeating-linear-gradient(-45deg, var(--ia-pink) 0 8px, var(--ia-yellow) 8px 16px); border-right: 2.5px solid #111; }
+.ia-memphis-milano progress::-moz-progress-bar { background: repeating-linear-gradient(-45deg, var(--ia-pink) 0 8px, var(--ia-yellow) 8px 16px); }
+
+/* app bar: white block over a squiggle strip */
+.ia-memphis-milano .ia-appbar { min-height: 62px; padding: 0 12px 10px 18px; border: var(--ia-line); background: var(--ia-squiggle) bottom left / 44px 10px repeat-x, #fff; }
+.ia-memphis-milano .ia-brand { display: flex; align-items: center; gap: 10px; color: #111; font: 800 22px var(--ia-font-display); text-decoration: none; letter-spacing: -.02em; }
+.ia-memphis-milano .ia-brand::before { content: ""; width: 26px; height: 13px; border: 2.5px solid #111; border-bottom: 0; border-radius: 13px 13px 0 0; background: var(--ia-pink); box-shadow: 8px 6px 0 -3px var(--ia-cyan); }
+.ia-memphis-milano .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-memphis-milano .ia-appbar nav a { padding: 6px 12px; border: 2.5px solid transparent; font: 600 14px var(--ia-font-body); text-decoration: none; }
+.ia-memphis-milano .ia-appbar nav a:hover { border-color: #111; background: var(--ia-yellow); }
+.ia-memphis-milano .ia-appbar nav a[aria-current] { border-color: #111; background: var(--ia-cyan); }
+
+/* window: a pink title block over a dot band, one rounded corner */
+.ia-memphis-milano .ia-window { border: var(--ia-line); border-radius: 0 var(--ia-corner) 0 0; background: #fff; overflow: hidden; }
+.ia-memphis-milano .ia-window__bar { min-height: 48px; padding: 0 14px 0 16px; background: var(--ia-pink); border-bottom: var(--ia-line); }
+.ia-memphis-milano .ia-window__title { font: 800 17px var(--ia-font-display); letter-spacing: -.01em; }
+.ia-memphis-milano .ia-window__controls { gap: 8px; margin-right: 8px; }
+.ia-memphis-milano .ia-window__controls button { width: 18px; height: 18px; padding: 0; border: 2.5px solid #111; }
+.ia-memphis-milano .ia-window__controls button:nth-child(1) { border-radius: 50%; background: var(--ia-yellow); }
+.ia-memphis-milano .ia-window__controls button:nth-child(2) { background: var(--ia-cyan); }
+.ia-memphis-milano .ia-window__controls button:nth-child(3) { background: #111; }
+.ia-memphis-milano .ia-window__controls button:hover { background: #fff; }
+.ia-memphis-milano .ia-window__body { padding: 28px 18px 18px; background: linear-gradient(#111, #111) 0 10px / 100% 2.5px no-repeat, var(--ia-dots) 0 0 / 10px 10px repeat-x, #fff; }
+.ia-memphis-milano .ia-window__status { padding: 8px 18px; border-top: var(--ia-line); background: var(--ia-yellow); font: 600 13px var(--ia-font-body); }
+
+/* card: white block, dot band on top, one rounded corner */
+.ia-memphis-milano .ia-card { padding: 30px 20px 20px; border: var(--ia-line); border-radius: 0 0 var(--ia-corner) 0; background: linear-gradient(#111, #111) 0 12px / 100% 2.5px no-repeat, var(--ia-dots) 0 0 / 10px 12px repeat-x, #fff; }
+.ia-memphis-milano .ia-card + .ia-card { border-radius: 0 var(--ia-corner) 0 0; background: linear-gradient(#111, #111) 0 12px / 100% 2.5px no-repeat, linear-gradient(var(--ia-cyan), var(--ia-cyan)) 0 0 / 100% 12px no-repeat, #fff; }
+
+/* tabs: blocks in a row */
+.ia-memphis-milano [role=tablist] { gap: 0; }
+.ia-memphis-milano [role=tab] { height: 38px; padding: 0 16px; border: 2.5px solid #111; margin-left: -2.5px; background: #fff; font: 600 14px var(--ia-font-body); }
+.ia-memphis-milano [role=tab]:first-child { margin-left: 0; }
+.ia-memphis-milano [role=tab][aria-selected=true] { background: var(--ia-yellow); }
+
+/* table */
+.ia-memphis-milano table { border: 2.5px solid #111; font-size: 14px; background: #fff; }
+.ia-memphis-milano th { padding: 10px 12px; background: #111; color: #fff; font: 600 13px var(--ia-font-body); }
+.ia-memphis-milano td { padding: 9px 12px; border-top: 1.5px solid rgb(17 17 17 / .2); }
+.ia-memphis-milano tbody tr:hover td { background: #ffe5ec; }
+
+/* badges: square tags */
+.ia-memphis-milano .ia-badge { height: 22px; padding: 0 8px; border: 2px solid #111; background: var(--ia-purple); color: #fff; font: 600 12px var(--ia-font-body); }
+.ia-memphis-milano .ia-badge[data-tone=success] { background: var(--ia-success); color: #111; }
+.ia-memphis-milano .ia-badge[data-tone=warning] { background: var(--ia-yellow); color: #111; }
+.ia-memphis-milano .ia-badge[data-tone=danger] { background: var(--ia-danger); color: #111; }
+
+/* alerts */
+.ia-memphis-milano .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 2.5px solid #111; background: #e3f8fc; font-weight: 500; }
+.ia-memphis-milano .ia-alert::before { content: ""; flex: none; width: 16px; height: 16px; border: 2.5px solid #111; border-radius: 50%; background: var(--ia-cyan); }
+.ia-memphis-milano .ia-alert[data-tone=danger] { background: #ffe2e6; }
+.ia-memphis-milano .ia-alert[data-tone=danger]::before { border-radius: 0; rotate: 45deg; background: var(--ia-pink); }
+
+/* menu */
+.ia-memphis-milano .ia-menu { padding: 6px; border: var(--ia-line); background: #fff; font-size: 14px; }
+.ia-memphis-milano .ia-menu [role=menuitem] { padding: 7px 12px; font-weight: 500; }
+.ia-memphis-milano .ia-menu [role=menuitem]:hover { background: var(--ia-cyan); }
+.ia-memphis-milano .ia-menu [aria-disabled=true] { color: #8a8a8a; }
+.ia-memphis-milano .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-memphis-milano .ia-menu [role=separator] { height: 10px; margin: 6px 4px; background: var(--ia-zigzag); }
+.ia-memphis-milano .ia-menu kbd { border-width: 2px; }
+
+/* tooltip */
+.ia-memphis-milano [role=tooltip] { padding: 6px 10px; border: 2.5px solid #111; background: var(--ia-yellow); color: #111; font: 600 12.5px var(--ia-font-body); }
+
+/* disclosure */
+.ia-memphis-milano details { border: 2.5px solid #111; background: #fff; }
+.ia-memphis-milano details + details { margin-top: 8px; }
+.ia-memphis-milano summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font: 700 15px var(--ia-font-display); list-style: none; }
+.ia-memphis-milano summary::-webkit-details-marker { display: none; }
+.ia-memphis-milano summary::before { content: ""; width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid var(--ia-pink); filter: drop-shadow(1.5px 0 0 #111) drop-shadow(-1px 0 0 #111); transition: rotate .15s; translate: 3px 0; }
+.ia-memphis-milano details[open] summary::before { rotate: 90deg; }
+.ia-memphis-milano summary:hover { background: #fff3d1; }
+.ia-memphis-milano details p { margin: 0; padding: 0 14px 12px 38px; }
+
+@media (max-width: 480px) {
+  .ia-memphis-milano h1 { font-size: 36px; }
+  .ia-memphis-milano [role=tab] { padding: 0 10px; }
+  .ia-memphis-milano .ia-card { padding: 28px 14px 16px; }
+  .ia-memphis-milano .ia-window__body { padding-left: 14px; padding-right: 14px; }
+}

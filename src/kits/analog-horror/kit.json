@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Atkinson Hyperlegible", "weights": "400;700" },
+    { "family": "Space Mono", "weights": "400" }
+  ],
+  "notes": [
+    "The screen is a station off the air: navy black #080b14 with 3px scanlines at 22% black, fine tape noise at 7% and a cold blue glow from the top. Content sits on flat institutional panels: blue #1d3459 for cards, black #05070c for wells.",
+    "Headings, labels, buttons, tabs and table heads are Barlow Semi Condensed in capitals, tracked .1em to .2em, white #f2f2f2 or broadcast grey #bfbfbf. Reading text stays in Atkinson Hyperlegible 15px #e6e9ef for 4.5:1 and up.",
+    "Emergency language marks state: window title bands and danger alerts are flat EAS red #c1121f with white capitals; warnings are caution yellow #f2c14e with black text. Never a gradient on them.",
+    "The main action is a white caption plate (#f2f2f2, black #05070c capitals); other buttons are 2px white outlines that invert on hover. Corners are square everywhere.",
+    "SMPTE colour bars appear only as a 6px functional strip under the app bar and above window bodies, never as decoration or as a test card.",
+    "Only the big heading jitters: white capitals with a 2px red and a -1px blue offset at half strength, as if the tracking slipped. Everything else is crisp and calm.",
+    "Progress is a row of white blocks on black like a broadcast countdown; readouts and the status line are Space Mono capitals."
+  ]
+}

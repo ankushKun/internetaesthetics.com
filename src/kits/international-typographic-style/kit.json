@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Inter Tight", "weights": "400;500;700;800" }
+  ],
+  "notes": [
+    "Let the grid and the type do the work: flush-left, ragged-right text on a strict column grid, generous whitespace, no centring, no ornament.",
+    "Use black #111111, white and one red #e30613; grey #6b6b6b for secondary text and #d9d9d9 for hairlines. Blue #005bac only marks keyboard focus and success.",
+    "Set everything in a Helvetica-like grotesk (Helvetica Neue, else Inter Tight): headings 700 to 800 at -0.03em with line-height 1, body 400 at 15px, labels 500 at 12px.",
+    "Build hierarchy from size and weight, never from colour or decoration: a 56px h1 sits next to 12px labels on the same page.",
+    "Modules are white rectangles with square corners and a 1px black edge; a window carries a solid black bar with its title in white. No shadows, no gradients, no radius.",
+    "The main action is a solid red block with white text; other buttons are 1.5px black outlines that invert to black on hover.",
+    "Number sections: cards carry a red two-digit index (01, 02) above their heading, the Swiss poster habit of letting numbers order the page."
+  ]
+}

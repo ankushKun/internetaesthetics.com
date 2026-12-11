@@ -1,0 +1,172 @@
+/* Seapunk, as a working interface: early 2010s Tumblr ocean rave. Deep water with caustic light, dark teal glass
+   panels with holographic edges, aqua, seafoam, lilac and pink, wavy dividers, a slightly glitchy layered heading.
+   The ocean is light and colour only: no dolphins, shells, pyramids or drawn water. */
+.ia-seapunk {
+  --ia-bg: #042633;
+  --ia-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .02' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 1 0 0 0 0 .95 0 0 0 -1.6 1.15'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23c)' opacity='.2'/%3E%3C/svg%3E"), linear-gradient(115deg, rgb(0 255 213 / .16), rgb(200 162 255 / .14) 40%, rgb(255 179 222 / .1) 60%, transparent 75%), linear-gradient(180deg, #0a5a6e 0%, #064556 40%, #04303e 100%);
+  --ia-surface: #052e3b;
+  --ia-surface-2: #073a4a;
+  --ia-text: #e9fffb;
+  --ia-text-muted: #9fd9d4;
+  --ia-border: #2a8a90;
+  --ia-accent: #00ffd5;
+  --ia-accent-text: #04232e;
+  --ia-focus: #ffb3de;
+  --ia-success: #7effd4;
+  --ia-warning: #fff3a8;
+  --ia-danger: #ff7fb8;
+  --ia-radius: 22px;
+  --ia-shadow: 0 0 0 1px rgb(0 255 213 / .08), 0 20px 50px -24px rgb(0 0 0 / .8), 0 0 40px -10px rgb(0 255 213 / .18);
+  --ia-font-body: "Quicksand", "Trebuchet MS", system-ui, sans-serif;
+  --ia-font-display: "Unbounded", "Quicksand", system-ui, sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-holo: linear-gradient(120deg, #00ffd5 0%, #7effd4 22%, #c8a2ff 55%, #ffb3de 82%, #00b7eb 100%);
+  --ia-holo-line: linear-gradient(120deg, #00ffd5, #00b7eb 30%, #c8a2ff 60%, #ffb3de 85%, #00ffd5);
+  --ia-glass: rgb(5 46 59 / .88);
+  --ia-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5q10 -8 20 0t20 0' fill='none' stroke='%2300ffd5' stroke-width='2'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 500 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type */
+.ia-seapunk :is(h1, h2, h3) { font-family: var(--ia-font-display); line-height: 1.1; letter-spacing: -.01em; color: #f2fffd; }
+.ia-seapunk h1 { font-size: 38px; font-weight: 800; background: var(--ia-holo); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(2px 2px 0 rgb(200 162 255 / .55)); }
+.ia-seapunk h2 { font-size: 21px; font-weight: 700; text-shadow: 2px 1px 0 rgb(200 162 255 / .45); }
+.ia-seapunk h3 { font-size: 14px; font-weight: 700; color: #7effd4; text-transform: uppercase; letter-spacing: .08em; }
+.ia-seapunk a { color: #00ffd5; text-decoration: underline wavy rgb(0 255 213 / .55); text-underline-offset: 4px; }
+.ia-seapunk a:hover { color: #ffb3de; text-decoration-color: #ffb3de; }
+.ia-seapunk small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-seapunk code { font: 13px var(--ia-font-mono); padding: 1px 7px; border-radius: 8px; background: rgb(0 255 213 / .12); color: #7effd4; }
+.ia-seapunk kbd { font: 700 11px var(--ia-font-display); padding: 1px 7px; border-radius: 8px; border: 1px solid #00ffd5; color: #00ffd5; }
+.ia-seapunk blockquote { margin: 0; padding: 10px 16px; border-left: 3px solid; border-image: var(--ia-holo-line) 1; background: rgb(200 162 255 / .08); color: #f2fffd; }
+.ia-seapunk hr { border: 0; height: 10px; width: 100%; background: var(--ia-wave) repeat-x center / 40px 10px; }
+.ia-seapunk :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: aqua outlines on glass; the main action is the holo pill */
+.ia-seapunk button { height: 38px; padding: 0 20px; border: 1.5px solid #00ffd5; border-radius: 999px; background: rgb(0 255 213 / .06); color: #00ffd5; font: 600 13px var(--ia-font-display); letter-spacing: .02em; cursor: pointer; transition: background-color .15s, box-shadow .15s, color .15s; }
+.ia-seapunk button:hover { background: rgb(0 255 213 / .16); box-shadow: 0 0 16px rgb(0 255 213 / .35); }
+.ia-seapunk button:active { translate: 0 1px; }
+.ia-seapunk button.ia-primary { border-color: transparent; background: var(--ia-holo); color: #04232e; box-shadow: 0 0 18px rgb(200 162 255 / .35); }
+.ia-seapunk button.ia-primary:hover { filter: brightness(1.08) saturate(1.1); box-shadow: 0 0 24px rgb(255 179 222 / .5); }
+.ia-seapunk button:disabled { cursor: default; border-color: #2a5a64; background: transparent; color: #5f8f94; box-shadow: none; filter: none; }
+
+/* fields: deep wells with a holo edge on focus */
+.ia-seapunk label { font-size: 13.5px; font-weight: 600; color: #bff5ee; }
+.ia-seapunk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 14px; border: 1px solid #2a8a90; border-radius: 14px; background-color: #031f2b; color: #e9fffb; font: 500 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-seapunk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #00ffd5; }
+.ia-seapunk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #c8a2ff; box-shadow: 0 0 0 3px rgb(200 162 255 / .3), 0 0 18px rgb(0 255 213 / .25); }
+.ia-seapunk input::placeholder { color: #6fa9ab; }
+.ia-seapunk select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2300ffd5' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"), linear-gradient(#031f2b, #031f2b); background-repeat: no-repeat; background-position: right 14px center, 0 0; }
+.ia-seapunk input[type=search] { padding-left: 36px; background: #031f2b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2300ffd5' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 14px center; border-radius: 999px; }
+.ia-seapunk [aria-invalid=true] { border-color: #ff7fb8 !important; box-shadow: 0 0 0 3px rgb(255 127 184 / .22); }
+.ia-seapunk .ia-error { color: #ff9cc8; font-size: 13px; font-weight: 600; }
+.ia-seapunk :is(input, select, textarea):disabled { border-style: dashed; border-color: #2a5a64; color: #6f9da1; background-color: rgb(3 31 43 / .5); }
+.ia-seapunk fieldset { padding: 12px 16px 14px; border: 1px solid #1f6a72; border-radius: 18px; }
+.ia-seapunk legend { padding: 0 8px; font: 700 12px var(--ia-font-display); text-transform: uppercase; letter-spacing: .1em; color: #7effd4; }
+
+/* choices: aqua boxes, holo pearls, a holo switch */
+.ia-seapunk :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid #00ffd5; background: #031f2b; cursor: pointer; display: grid; place-content: center; transition: background .15s, box-shadow .15s; }
+.ia-seapunk input[type=checkbox] { border-radius: 7px; }
+.ia-seapunk input[type=radio] { border-radius: 50%; }
+.ia-seapunk :is(input[type=checkbox], input[type=radio]):hover { box-shadow: 0 0 12px rgb(0 255 213 / .4); }
+.ia-seapunk input[type=checkbox]:checked { background: #00ffd5; }
+.ia-seapunk input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #04232e; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-seapunk input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, transparent 40%), var(--ia-holo); box-shadow: 0 0 8px rgb(200 162 255 / .6); }
+.ia-seapunk input[type=checkbox][role=switch] { width: 44px; height: 24px; border-radius: 999px; place-content: center start; padding: 0 3px; border-color: #2a8a90; }
+.ia-seapunk input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #5f8f94; transition: translate .2s, background .2s; }
+.ia-seapunk input[type=checkbox][role=switch]:checked { background: var(--ia-holo); border-color: transparent; }
+.ia-seapunk input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: #04232e; }
+
+/* range: a holo track and a pearl */
+.ia-seapunk input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-seapunk input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ia-holo); }
+.ia-seapunk input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; border: 2px solid #04232e; background: radial-gradient(circle at 35% 30%, #fff 0 25%, #d9fff8 55%, #9fe7f0); box-shadow: 0 0 12px rgb(0 255 213 / .6); }
+.ia-seapunk input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--ia-holo); }
+.ia-seapunk input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #04232e; background: radial-gradient(circle at 35% 30%, #fff 0 25%, #d9fff8 55%, #9fe7f0); }
+
+/* progress: holographic fill on a deep track */
+.ia-seapunk progress { appearance: none; height: 10px; border: 0; border-radius: 999px; background: #031f2b; overflow: hidden; box-shadow: inset 0 0 0 1px #1f6a72; }
+.ia-seapunk progress::-webkit-progress-bar { background: #031f2b; border-radius: 999px; }
+.ia-seapunk progress::-webkit-progress-value { background: var(--ia-holo); border-radius: 999px; }
+.ia-seapunk progress::-moz-progress-bar { background: var(--ia-holo); border-radius: 999px; }
+
+/* app bar: a glass capsule with a holo edge */
+.ia-seapunk .ia-appbar { height: 60px; padding: 0 10px 0 22px; border-radius: 999px; background: linear-gradient(var(--ia-glass), var(--ia-glass)) padding-box, var(--ia-holo-line) border-box; border: 1px solid transparent; backdrop-filter: blur(10px); box-shadow: var(--ia-shadow); }
+.ia-seapunk .ia-brand { display: flex; align-items: center; gap: 8px; color: #f2fffd; font: 800 19px var(--ia-font-display); text-decoration: none; text-shadow: 2px 1px 0 rgb(200 162 255 / .5); }
+.ia-seapunk .ia-brand::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 15%, transparent 38%), conic-gradient(from 200deg, #00ffd5, #c8a2ff, #ffb3de, #00b7eb, #00ffd5); box-shadow: 0 0 12px rgb(0 255 213 / .6); }
+.ia-seapunk .ia-brand:hover { color: #f2fffd; }
+.ia-seapunk .ia-appbar nav { margin-left: 16px; gap: 4px; }
+.ia-seapunk .ia-appbar nav a { padding: 7px 14px; border-radius: 999px; color: #bff5ee; font: 600 13px var(--ia-font-display); text-decoration: none; }
+.ia-seapunk .ia-appbar nav a:hover { color: #00ffd5; background: rgb(0 255 213 / .08); }
+.ia-seapunk .ia-appbar nav a[aria-current] { background: var(--ia-holo); color: #04232e; }
+
+/* window: glass with a holo title band and a layered echo */
+.ia-seapunk .ia-window { border-radius: 24px; background: linear-gradient(var(--ia-glass), var(--ia-glass)) padding-box, var(--ia-holo-line) border-box; border: 1px solid transparent; backdrop-filter: blur(10px); box-shadow: 6px 6px 0 -1px rgb(200 162 255 / .22), var(--ia-shadow); overflow: hidden; }
+.ia-seapunk .ia-window__bar { min-height: 46px; padding: 0 14px 0 20px; background: var(--ia-holo); }
+.ia-seapunk .ia-window__title { font: 700 14px var(--ia-font-display); color: #04232e; letter-spacing: .02em; text-shadow: 1px 1px 0 rgb(255 255 255 / .45); }
+.ia-seapunk .ia-window__controls { gap: 7px; }
+.ia-seapunk .ia-window__controls button { width: 15px; height: 15px; padding: 0; border: 1.5px solid #04232e; border-radius: 50%; background: rgb(255 255 255 / .55); box-shadow: none; display: grid; place-items: center; }
+.ia-seapunk .ia-window__controls button:hover { background: #fff; box-shadow: none; }
+.ia-seapunk .ia-window__controls button:last-child { background: #ffb3de; }
+.ia-seapunk .ia-window__body { padding: 20px; }
+.ia-seapunk .ia-window__status { padding: 8px 20px; border-top: 1px solid #1f6a72; color: var(--ia-text-muted); font: 500 12.5px var(--ia-font-body); }
+
+/* card: dark teal glass with a holo edge; headings get the wave */
+.ia-seapunk .ia-card { padding: 22px; border-radius: var(--ia-radius); background: linear-gradient(var(--ia-glass), var(--ia-glass)) padding-box, var(--ia-holo-line) border-box; border: 1px solid transparent; backdrop-filter: blur(10px); box-shadow: var(--ia-shadow); }
+.ia-seapunk .ia-card > h2 { text-decoration: underline wavy #00ffd5; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
+.ia-seapunk .ia-card > p { color: #cdeee9; }
+
+/* tabs: pills in a glass groove */
+.ia-seapunk [role=tablist] { gap: 4px; padding: 4px; width: fit-content; border-radius: 999px; background: #031f2b; box-shadow: inset 0 0 0 1px #1f6a72; }
+.ia-seapunk [role=tab] { height: 32px; padding: 0 16px; border: 0; background: transparent; color: #9fd9d4; font-size: 12.5px; }
+.ia-seapunk [role=tab]:hover { color: #00ffd5; background: rgb(0 255 213 / .08); box-shadow: none; }
+.ia-seapunk [role=tab][aria-selected=true] { background: var(--ia-holo); color: #04232e; }
+
+/* table */
+.ia-seapunk table { font-size: 14px; }
+.ia-seapunk th { padding: 8px 12px; font: 700 11px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; color: #7effd4; border-bottom: 1px solid #2a8a90; }
+.ia-seapunk td { padding: 9px 12px; border-bottom: 1px solid rgb(42 138 144 / .35); color: #e9fffb; }
+.ia-seapunk tbody tr:hover td { background: linear-gradient(90deg, rgb(0 255 213 / .1), rgb(200 162 255 / .1)); }
+
+/* badges: pastel pills */
+.ia-seapunk .ia-badge { height: 22px; padding: 0 10px; border-radius: 999px; font: 700 11.5px var(--ia-font-body); background: #c8a2ff; color: #24124a; }
+.ia-seapunk .ia-badge[data-tone=success] { background: #7effd4; color: #03302a; }
+.ia-seapunk .ia-badge[data-tone=warning] { background: #fff3a8; color: #4a3c00; }
+.ia-seapunk .ia-badge[data-tone=danger] { background: #ffb3de; color: #5c0a33; }
+
+/* alerts */
+.ia-seapunk .ia-alert { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 16px; background: rgb(0 255 213 / .1); color: #e9fffb; box-shadow: inset 0 0 0 1px rgb(0 255 213 / .35); }
+.ia-seapunk .ia-alert::before { content: "\2727"; color: #00ffd5; font-size: 15px; }
+.ia-seapunk .ia-alert[data-tone=danger] { background: rgb(255 127 184 / .14); box-shadow: inset 0 0 0 1px rgb(255 127 184 / .5); color: #ffe3f0; }
+.ia-seapunk .ia-alert[data-tone=danger]::before { content: "\2715"; color: #ff9cc8; }
+
+/* menu */
+.ia-seapunk .ia-menu { padding: 6px; border-radius: 18px; background: linear-gradient(#042633, #042633) padding-box, var(--ia-holo-line) border-box; border: 1px solid transparent; box-shadow: var(--ia-shadow); }
+.ia-seapunk .ia-menu [role=menuitem] { padding: 8px 14px; border-radius: 12px; color: #e9fffb; font-weight: 600; }
+.ia-seapunk .ia-menu [role=menuitem]:hover { background: var(--ia-holo); color: #04232e; }
+.ia-seapunk .ia-menu [aria-disabled=true] { color: #5f8f94; }
+.ia-seapunk .ia-menu [aria-disabled=true]:hover { background: none; color: #5f8f94; }
+.ia-seapunk .ia-menu [role=separator] { height: 10px; margin: 2px 10px; background: var(--ia-wave) repeat-x center / 30px 8px; opacity: .6; }
+.ia-seapunk .ia-menu kbd { border-color: currentColor; color: inherit; }
+
+/* tooltip */
+.ia-seapunk [role=tooltip] { padding: 5px 12px; border-radius: 999px; background: var(--ia-holo); color: #04232e; font-size: 12.5px; font-weight: 700; box-shadow: 0 0 14px rgb(200 162 255 / .45); }
+
+/* disclosure */
+.ia-seapunk details { border-radius: 16px; background: rgb(3 31 43 / .7); box-shadow: inset 0 0 0 1px #1f6a72; }
+.ia-seapunk details + details { margin-top: 8px; }
+.ia-seapunk summary { padding: 10px 16px; display: flex; align-items: center; gap: 10px; list-style: none; font-weight: 700; color: #e9fffb; border-radius: 16px; }
+.ia-seapunk summary::-webkit-details-marker { display: none; }
+.ia-seapunk summary::before { content: "\2727"; color: #00ffd5; transition: rotate .2s; }
+.ia-seapunk details[open] summary::before { rotate: 45deg; color: #ffb3de; }
+.ia-seapunk summary:hover { background: rgb(0 255 213 / .08); }
+.ia-seapunk details p { margin: 0; padding: 0 16px 12px 40px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-seapunk .ia-appbar { padding: 0 8px 0 16px; gap: 8px; }
+  .ia-seapunk button { padding: 0 14px; }
+  .ia-seapunk [role=tablist] { flex-wrap: wrap; width: auto; border-radius: 18px; }
+  .ia-seapunk .ia-card, .ia-seapunk .ia-window__body { padding: 16px; }
+  .ia-seapunk h1 { font-size: 30px; }
+}

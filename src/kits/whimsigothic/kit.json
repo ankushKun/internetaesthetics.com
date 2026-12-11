@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Uncial Antiqua", "weights": "400" },
+    { "family": "Alegreya", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Build surfaces from velvet, not flat fills: midnight blue #24336a to #18224c for bars, plum #33204a to #24152f for windows and menus, forest green #213d2e to #172b21 for cards, each with a soft sheen highlight on the top left.",
+    "Edge every panel in antique gold: a 1px #8a7034 border plus an inner gold hairline (#d4af37 at 38%) 4px inside; add a scalloped gold lace edge (7px circles) only under the app bar and window title bands.",
+    "The one main action is burnt orange #c8642e to #a94d1f with cream #fff4e6 text and a gold rim; everything else is plum velvet with a gold edge that glows on hover.",
+    "Set the brand, h1, h2, legends and window titles in Uncial Antiqua in pale gold #ecd58c; set everything else in Alegreya at 16px on cream #f3e9d4. Labels, tabs and table heads are Alegreya 600 capitals tracked .14em.",
+    "Light is candlelight: focus is a gold glow (3px ring at 28% plus an 18px halo), progress runs ember #8f3f17 through burnt orange to gold #e8c860.",
+    "Celestial marks stay tiny and functional: a crescent for the brand and the chosen radio, a four-point star for alerts and disclosure markers, a sparse gold star dust on the night page. Never draw moons, cats, crystals or tarot cards.",
+    "Radii are a soft 6px on controls and 10px on panels; nothing is square, nothing is a pill except badges and the switch."
+  ]
+}

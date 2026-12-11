@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Syne", "weights": "700;800" },
+    { "family": "Poppins", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Outline every surface and control in solid black #111: 3px on windows, cards and the app bar, 2.5px on controls. No soft shadows and no hard offset shadows; depth comes from colour blocks stacked against each other.",
+    "Clash the palette on purpose: pink #ff6f91, cyan #00b8d9, yellow #ffd23f and purple #6a4c93 as flat fills next to black and white. Text on every pastel fill is black #111.",
+    "Use pattern only in small bands: a black-on-white Bacterio squiggle strip under the app bar, a black dot grid on yellow along card tops, and a black zigzag for rules and separators.",
+    "Make shape the structure: one corner of each window and card rounds to 28px while the others stay square, radios and switch thumbs are circles, checkboxes and badges are squares.",
+    "Set headings in Syne 800 at -0.02em, body text in Poppins 400 at 15px, labels and buttons in Poppins 600.",
+    "The main action is a pink block with black text; hover turns any button yellow, press moves it 1px down. Focus is a 3px purple #6a4c93 outline 2px out.",
+    "The page is cream #fdf6e8 with a sparse terrazzo of small pastel specks; content never sits on a pattern."
+  ]
+}

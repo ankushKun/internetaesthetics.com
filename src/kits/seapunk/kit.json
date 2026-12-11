@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Unbounded", "weights": "500;700;800" },
+    { "family": "Quicksand", "weights": "500;600;700" }
+  ],
+  "notes": [
+    "The ground is deep water: #031f2b falling to #06394a, with soft caustic light (a turbulence texture in aqua at 9%) and a pastel holographic sheen across the top. Content never sits on it bare; it sits on dark teal glass panels, #052e3b at 88% with 10px blur.",
+    "Edges are holographic: a 1px gradient line running aqua #00ffd5, sky #00b7eb, lilac #c8a2ff and pink #ffb3de around panels, fields and the app bar.",
+    "The main action and every on state is the holo gradient (aqua to lilac to pink, 120deg) with deep teal #04232e text, never white on pastel. Other buttons are aqua outlines on glass.",
+    "Type is Unbounded for display and labels (h1 800 with an aqua-to-lilac-to-pink fill and a 2px lilac echo offset), Quicksand 500 to 700 at 15px for reading text #e9fffb.",
+    "Dividers are wavy: hr is an aqua wave line and card headings carry a wavy aqua underline. Headings and window titles keep a slight early-web layering echo.",
+    "Badges and tooltips are pastel pills: seafoam #7effd4, lilac #c8a2ff, pink #ffb3de and pale lemon #fff3a8 with dark ink. Radii are soft: 14px on fields, 22px on panels, pills elsewhere.",
+    "No dolphins, shells, pyramids, palms or drawn water; the ocean is only light, colour and the wave line."
+  ]
+}

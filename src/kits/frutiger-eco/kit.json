@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Nunito", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Set the page in clear daylight: sky #e3f4ff at the top fading to white, with a soft leaf-green wash (#8fd14f at 38%) along the bottom. Never dark, never an aurora.",
+    "The main action is a leaf green gel (#57c063 to #1f7f35) with white text and a gloss line across its middle; ordinary buttons are white gloss pills that turn sky blue on hover.",
+    "Small controls carry water-drop gloss: the chosen radio, the slider thumb and the alert icon are glossy blue drops (#5ec7f2 to #12669f) with a white highlight near the top.",
+    "Panels are white frost with 16px corners and a soft green-tinted shadow; cards wear a 3px leaf green crown, windows a pale sky title band (#e3f5ff to #c6e9f8).",
+    "Type is a rounded humanist sans (VAG Rounded, or Nunito where it is missing): headings 700 in leaf green #17803a, labels 600, text 15px in deep green-grey #1d3a2b.",
+    "Colour is fresh and sunlit: leaf green, lime #8fd14f, teal #13a89e, sky #1b8bd8 and a little sun yellow #f2d94e for warnings; progress runs lime to teal.",
+    "Stay lighter than Frutiger Aero: no dark command bar, no streaked glass frames, no navy; and keep it corporate eco-tech, not a greenhouse or Art Nouveau."
+  ]
+}

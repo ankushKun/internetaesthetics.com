@@ -1,0 +1,179 @@
+/* Frutiger Eco as a working product: the green, sunlit sibling of Frutiger Aero from late 2000s green-energy
+   campaigns. Clear sky and white, leaf green gel for actions, water-drop gloss on the small controls, rounded
+   humanist type. Lighter than Aero: no dark command bar, no aurora, glass kept to a white frost. */
+.ia-frutiger-eco {
+  --ia-bg: #f4fbff;
+  --ia-bg-image: radial-gradient(90% 55% at 85% -10%, rgb(27 139 216 / .22), transparent 70%), radial-gradient(70% 45% at 0% 0%, rgb(19 168 158 / .14), transparent 70%), radial-gradient(120% 45% at 50% 115%, rgb(143 209 79 / .38), transparent 70%), linear-gradient(180deg, #e3f4ff 0%, #f7fcff 45%, #f3fbef 100%);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f1f9f3;
+  --ia-text: #1d3a2b;
+  --ia-text-muted: #4d6a5a;
+  --ia-heading: #17803a;
+  --ia-border: #b8d9c3;
+  --ia-accent: #23933f;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #1b8bd8;
+  --ia-success: #2fa84f;
+  --ia-warning: #b88a00;
+  --ia-danger: #d24a33;
+  --ia-radius: 10px;
+  --ia-shadow: 0 18px 36px -18px rgb(19 92 70 / .35), 0 2px 6px rgb(19 92 70 / .08);
+  --ia-gloss: linear-gradient(180deg, rgb(255 255 255 / .8) 0%, rgb(255 255 255 / .28) 48%, rgb(255 255 255 / 0) 52%);
+  --ia-leaf: linear-gradient(180deg, #57c063 0%, #2ea046 50%, #1f7f35 100%);
+  --ia-drop: radial-gradient(circle at 50% 28%, #ffffff 0 16%, transparent 34%), radial-gradient(circle at 50% 65%, #5ec7f2, #1b8bd8 70%, #12669f);
+  --ia-font-body: "Nunito", "VAG Rounded", "Segoe UI", system-ui, sans-serif;
+  --ia-font-display: "VAG Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --ia-font-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: rounded and friendly, headings in leaf green */
+.ia-frutiger-eco :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); letter-spacing: -.01em; }
+.ia-frutiger-eco h1 { font-size: 34px; font-weight: 700; line-height: 1.15; }
+.ia-frutiger-eco h2 { font-size: 21px; font-weight: 700; line-height: 1.25; }
+.ia-frutiger-eco h3 { font-size: 16px; font-weight: 700; color: var(--ia-text); }
+.ia-frutiger-eco a { color: #126fb3; text-decoration: none; font-weight: 600; }
+.ia-frutiger-eco a:hover { color: #1b8bd8; text-decoration: underline; }
+.ia-frutiger-eco small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-frutiger-eco code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 5px; background: #eef8f1; border: 1px solid #cfe8d7; color: #1f6b34; }
+.ia-frutiger-eco kbd { font: 700 12px var(--ia-font-body); padding: 1px 7px; border-radius: 5px; border: 1px solid #a9cdb7; background: var(--ia-gloss), linear-gradient(180deg, #ffffff, #e4f2e9); box-shadow: 0 1px 0 #8fb9a0; }
+.ia-frutiger-eco blockquote { margin: 0; padding: 10px 16px; border-left: 4px solid #8fd14f; border-radius: 0 10px 10px 0; background: linear-gradient(90deg, #eef9e6, #f7fcf4); color: #2d5a3c; }
+.ia-frutiger-eco hr { border: 0; height: 2px; width: 100%; border-radius: 1px; background: linear-gradient(90deg, transparent, #8fd14f 20%, #13a89e 50%, #1b8bd8 80%, transparent); opacity: .7; }
+.ia-frutiger-eco :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: white gloss for most, leaf green gel for the main action */
+.ia-frutiger-eco button { min-height: 36px; padding: 0 18px; border: 1px solid #a7c9b4; border-radius: 999px; cursor: pointer; color: #1d3a2b; font: 700 14px var(--ia-font-body); background: var(--ia-gloss), linear-gradient(180deg, #ffffff, #e6f3ea); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 2px 4px rgb(19 92 70 / .14); transition: border-color .15s, background-color .15s, box-shadow .15s, filter .15s; }
+.ia-frutiger-eco button:hover { border-color: #5fb3e4; background: var(--ia-gloss), linear-gradient(180deg, #f6fcff, #d6eefb); }
+.ia-frutiger-eco button:active { filter: brightness(.96); box-shadow: inset 0 2px 4px rgb(19 92 70 / .2); }
+.ia-frutiger-eco button.ia-primary { color: #fff; border-color: #1a7330; text-shadow: 0 1px 1px rgb(0 60 20 / .45); background: var(--ia-gloss), var(--ia-leaf); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3), 0 3px 8px rgb(35 147 63 / .35); }
+.ia-frutiger-eco button.ia-primary:hover { filter: brightness(1.07) saturate(1.1); }
+.ia-frutiger-eco button:disabled { cursor: default; color: #8aa396; border-color: #d3e3d9; background: #f2f7f3; box-shadow: none; text-shadow: none; filter: none; }
+
+/* fields: white, softly rounded, sky blue on focus */
+.ia-frutiger-eco label { font-size: 14px; font-weight: 600; color: var(--ia-text); }
+.ia-frutiger-eco :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 12px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background-color: #fff; color: var(--ia-text); font: 400 15px var(--ia-font-body); box-shadow: inset 0 1px 2px rgb(19 92 70 / .08); transition: border-color .15s, box-shadow .15s; }
+.ia-frutiger-eco :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #8fc6a2; }
+.ia-frutiger-eco :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-focus); box-shadow: 0 0 0 3px rgb(27 139 216 / .2); }
+.ia-frutiger-eco ::placeholder { color: #7f9a8b; }
+.ia-frutiger-eco select:not([multiple]) { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E"), radial-gradient(circle closest-side at 50% 30%, rgb(255 255 255 / .85) 0 22%, transparent 48%), radial-gradient(circle closest-side, #4cbc5f, #1f7f35 88%, transparent 96%); background-repeat: no-repeat; background-size: 12px 8px, 22px 22px, 22px 22px; background-position: right 13px center, right 8px center, right 8px center; }
+.ia-frutiger-eco input[type=search] { padding-left: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%2323933f' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='m10.2 10.2 3.6 3.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 13px center; }
+.ia-frutiger-eco [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fff6f4 !important; }
+.ia-frutiger-eco .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 600; }
+.ia-frutiger-eco :is(input, select, textarea):disabled { background-color: #f2f7f3; color: #8aa396; border-color: #dbe8df; box-shadow: none; }
+.ia-frutiger-eco fieldset { padding: 10px 16px 14px; border: 1px solid #cfe5d6; border-radius: 12px; background: linear-gradient(180deg, #f8fdf9, #ffffff); }
+.ia-frutiger-eco legend { padding: 0 6px; color: var(--ia-heading); font-weight: 700; font-size: 14px; }
+
+/* checkbox and radio: a green gel box, a water drop for the chosen radio */
+.ia-frutiger-eco :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1px solid #8fb9a0; background: linear-gradient(180deg, #ffffff, #e6f2ea); box-shadow: inset 0 1px 0 #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-frutiger-eco input[type=checkbox] { border-radius: 5px; }
+.ia-frutiger-eco input[type=radio] { border-radius: 50%; }
+.ia-frutiger-eco :is(input[type=checkbox], input[type=radio]):hover { border-color: #5fb3e4; }
+.ia-frutiger-eco input[type=checkbox]:checked { border-color: #1a7330; background: var(--ia-gloss), var(--ia-leaf); }
+.ia-frutiger-eco input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-frutiger-eco input[type=radio]:checked { border-color: #12669f; }
+.ia-frutiger-eco input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-drop); box-shadow: 0 0 4px rgb(27 139 216 / .5); }
+
+/* switch: a pale groove that fills with leaf gel, a glossy white knob */
+.ia-frutiger-eco input[type=checkbox][role=switch] { width: 42px; height: 24px; border-radius: 12px; padding: 0 2px; place-content: center start; background: linear-gradient(180deg, #d4e2d9, #eef5f0); box-shadow: inset 0 1px 3px rgb(19 92 70 / .25); transition: background .2s; }
+.ia-frutiger-eco input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 1px solid #9fbfac; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle at 50% 30%, #fff 0 40%, #e3eee7 75%); box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: translate .2s; }
+.ia-frutiger-eco input[type=checkbox][role=switch]:checked { border-color: #1a7330; background: var(--ia-gloss), var(--ia-leaf); }
+.ia-frutiger-eco input[type=checkbox][role=switch]:checked::before { translate: 18px 0; border-color: #2a7a3a; }
+
+/* range: a green-to-blue groove and a water drop */
+.ia-frutiger-eco input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-frutiger-eco input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #8fd14f, #13a89e 55%, #9fd0ee); box-shadow: inset 0 1px 2px rgb(19 92 70 / .3); }
+.ia-frutiger-eco input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; border: 1px solid #12669f; background: var(--ia-drop); box-shadow: 0 2px 4px rgb(18 102 159 / .4); }
+.ia-frutiger-eco input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #8fd14f, #13a89e 55%, #9fd0ee); }
+.ia-frutiger-eco input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #12669f; background: var(--ia-drop); }
+
+/* progress: a glossy green energy bar */
+.ia-frutiger-eco progress { appearance: none; height: 14px; border: 1px solid #b8d9c3; border-radius: 7px; background: #eef5f0; overflow: hidden; }
+.ia-frutiger-eco progress::-webkit-progress-bar { background: #eef5f0; }
+.ia-frutiger-eco progress::-webkit-progress-value { border-radius: 7px; background: var(--ia-gloss), linear-gradient(90deg, #8fd14f, #2fa84f 60%, #13a89e); }
+.ia-frutiger-eco progress::-moz-progress-bar { border-radius: 7px; background: var(--ia-gloss), linear-gradient(90deg, #8fd14f, #2fa84f 60%, #13a89e); }
+
+/* app bar: a light glossy capsule with a green-to-blue edge, never dark */
+.ia-frutiger-eco .ia-appbar { min-height: 58px; padding: 0 10px 0 16px; border: 1px solid #cfe5d6; border-radius: 16px; background: var(--ia-gloss), linear-gradient(180deg, #ffffff, #eef8f2); box-shadow: inset 0 -3px 0 transparent, 0 3px 0 -1px #8fd14f, 0 6px 0 -3px #1b8bd8, var(--ia-shadow); }
+.ia-frutiger-eco .ia-brand { display: flex; align-items: center; gap: 9px; color: #17803a; font: 800 19px var(--ia-font-display); text-decoration: none; }
+.ia-frutiger-eco .ia-brand::before { content: ""; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: radial-gradient(circle at 60% 35%, #fff 0 14%, transparent 32%), radial-gradient(circle at 50% 60%, #8fd14f, #2fa84f 60%, #1f7f35); box-shadow: 0 2px 6px rgb(35 147 63 / .4); }
+.ia-frutiger-eco .ia-brand:hover { text-decoration: none; color: #17803a; }
+.ia-frutiger-eco .ia-appbar nav { margin-left: 16px; }
+.ia-frutiger-eco .ia-appbar nav a { padding: 6px 14px; border-radius: 999px; color: #2d5a3c; font-weight: 700; font-size: 14px; text-decoration: none; }
+.ia-frutiger-eco .ia-appbar nav a:hover { background: #eaf6ee; color: #17803a; }
+.ia-frutiger-eco .ia-appbar nav a[aria-current] { color: #0f3d1c; background: var(--ia-gloss), linear-gradient(180deg, #c4ec8f, #8fd14f); box-shadow: inset 0 0 0 1px #6fae3c; }
+.ia-frutiger-eco .ia-appbar input[type=search] { border-radius: 999px; }
+
+/* window: white frost under a sky title band */
+.ia-frutiger-eco .ia-window { border: 1px solid #c7e0d0; border-radius: 16px; background: #fff; box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-frutiger-eco .ia-window__bar { min-height: 44px; padding: 0 12px 0 18px; background: var(--ia-gloss), linear-gradient(180deg, #e3f5ff, #c6e9f8); border-bottom: 1px solid #a9d4ec; }
+.ia-frutiger-eco .ia-window__title { font: 700 15px var(--ia-font-display); color: #0f5a8c; }
+.ia-frutiger-eco .ia-window__controls { gap: 6px; }
+.ia-frutiger-eco .ia-window__controls button { width: 20px; height: 20px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid rgb(0 0 0 / .22); display: grid; place-items: center; box-shadow: 0 1px 2px rgb(0 0 0 / .2); color: #0f3d1c; font: 800 11px/1 var(--ia-font-body); }
+.ia-frutiger-eco .ia-window__controls button:nth-child(1) { background: var(--ia-gloss), radial-gradient(circle, #a7e06a, #57b23c); }
+.ia-frutiger-eco .ia-window__controls button:nth-child(2) { background: var(--ia-gloss), radial-gradient(circle, #ffe887, #f2c94c); }
+.ia-frutiger-eco .ia-window__controls button:last-child { background: var(--ia-gloss), radial-gradient(circle, #8fd3f5, #2c95d6); color: #fff; }
+.ia-frutiger-eco .ia-window__controls button:nth-child(1)::before { content: ""; width: 8px; height: 2px; background: currentColor; }
+.ia-frutiger-eco .ia-window__controls button:nth-child(2)::before { content: ""; width: 7px; height: 7px; border: 2px solid currentColor; border-radius: 1px; }
+.ia-frutiger-eco .ia-window__controls button:last-child::before { content: "\2715"; font-size: 9px; }
+.ia-frutiger-eco .ia-window__controls button:hover { filter: brightness(1.08); }
+.ia-frutiger-eco .ia-window__body { padding: 18px; }
+.ia-frutiger-eco .ia-window__status { padding: 8px 18px; border-top: 1px solid #e1efe6; background: linear-gradient(180deg, #f6fbf8, #edf6f0); color: var(--ia-text-muted); font-size: 13px; }
+
+/* card: a white frosted panel with a fresh green crown */
+.ia-frutiger-eco .ia-card { padding: 20px; border: 1px solid #d3e9da; border-radius: 16px; background: linear-gradient(180deg, rgb(255 255 255 / .96), rgb(250 255 250 / .92)); backdrop-filter: blur(10px); box-shadow: inset 0 3px 0 #8fd14f, var(--ia-shadow); }
+
+/* tabs: a pale track with a leaf gel for the chosen one */
+.ia-frutiger-eco [role=tablist] { gap: 2px; padding: 3px; width: fit-content; border: 1px solid #cfe5d6; border-radius: 999px; background: #eef6f1; }
+.ia-frutiger-eco [role=tab] { min-height: 30px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: #2d5a3c; font-size: 13.5px; }
+.ia-frutiger-eco [role=tab]:hover { background: #ffffff; }
+.ia-frutiger-eco [role=tab][aria-selected=true] { color: #fff; text-shadow: 0 1px 1px rgb(0 60 20 / .4); background: var(--ia-gloss), var(--ia-leaf); box-shadow: 0 1px 3px rgb(35 147 63 / .35); }
+
+/* table */
+.ia-frutiger-eco table { font-size: 14px; border-radius: 12px; overflow: hidden; border: 1px solid #d6eadd; }
+.ia-frutiger-eco th { padding: 9px 12px; font-weight: 700; font-size: 13px; color: #17803a; background: linear-gradient(180deg, #f4fbef, #e7f5e9); border-bottom: 1px solid #cfe5d6; }
+.ia-frutiger-eco td { padding: 8px 12px; border-bottom: 1px solid #edf5f0; background: #fff; }
+.ia-frutiger-eco tbody tr:last-child td { border-bottom: 0; }
+.ia-frutiger-eco tbody tr:hover td { background: linear-gradient(180deg, #f3faff, #e3f3fd); }
+
+/* badges: glossy drops of colour */
+.ia-frutiger-eco .ia-badge { min-height: 22px; padding: 0 10px; border-radius: 11px; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / .3); border: 1px solid #12669f; background: var(--ia-gloss), linear-gradient(180deg, #4fb4ee, #1b7fc4); }
+.ia-frutiger-eco .ia-badge[data-tone=success] { border-color: #1a7330; background: var(--ia-gloss), var(--ia-leaf); }
+.ia-frutiger-eco .ia-badge[data-tone=warning] { color: #4a3a00; text-shadow: none; border-color: #c9a91f; background: var(--ia-gloss), linear-gradient(180deg, #fff0a3, #f2d94e); }
+.ia-frutiger-eco .ia-badge[data-tone=danger] { border-color: #a5321f; background: var(--ia-gloss), linear-gradient(180deg, #ef7a62, #c8402b); }
+
+/* alert: a sky panel with a water drop; red when something failed */
+.ia-frutiger-eco .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #a9d4ec; border-radius: 12px; background: linear-gradient(180deg, #f2faff, #e0f2fc); color: #134b72; }
+.ia-frutiger-eco .ia-alert::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--ia-drop); }
+.ia-frutiger-eco .ia-alert[data-tone=danger] { border-color: #efb3a6; background: linear-gradient(180deg, #fff6f3, #fde4dd); color: #7c2414; }
+.ia-frutiger-eco .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 50% 28%, #fff 0 16%, transparent 34%), radial-gradient(circle at 50% 65%, #f28c76, #c8402b 70%); }
+
+/* menu */
+.ia-frutiger-eco .ia-menu { padding: 6px; border: 1px solid #cfe5d6; border-radius: 12px; background: #fff; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-frutiger-eco .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 8px; }
+.ia-frutiger-eco .ia-menu [role=menuitem]:hover { background: linear-gradient(180deg, #f1fbe9, #e0f3d6); color: #17803a; }
+.ia-frutiger-eco .ia-menu [aria-disabled=true] { color: #93a89b; }
+.ia-frutiger-eco .ia-menu [aria-disabled=true]:hover { background: none; color: #93a89b; }
+.ia-frutiger-eco .ia-menu [role=separator] { height: 1px; margin: 5px 8px; background: #e4efe8; }
+.ia-frutiger-eco .ia-menu kbd { border: 0; background: none; box-shadow: none; color: #6b8577; }
+
+/* tooltip */
+.ia-frutiger-eco [role=tooltip] { padding: 5px 10px; border-radius: 8px; background: linear-gradient(180deg, #17806f, #0f5f59); color: #fff; font-size: 12.5px; font-weight: 600; box-shadow: 0 4px 10px rgb(15 95 89 / .35); }
+
+/* disclosure */
+.ia-frutiger-eco details { border: 1px solid #d6eadd; border-radius: 12px; background: #fff; }
+.ia-frutiger-eco details + details { margin-top: 8px; }
+.ia-frutiger-eco summary { padding: 9px 14px; list-style: none; display: flex; align-items: center; gap: 10px; color: var(--ia-heading); font-weight: 700; }
+.ia-frutiger-eco summary::-webkit-details-marker { display: none; }
+.ia-frutiger-eco summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid #2fa84f; border-bottom: 2px solid #2fa84f; rotate: -45deg; transition: rotate .15s; }
+.ia-frutiger-eco details[open] summary::before { rotate: 45deg; }
+.ia-frutiger-eco summary:hover { background: #f3faf5; border-radius: 12px; }
+.ia-frutiger-eco details p { margin: 0; padding: 0 14px 12px 33px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-frutiger-eco .ia-appbar { padding: 0 8px 0 12px; gap: 8px; }
+  .ia-frutiger-eco button { padding: 0 13px; }
+  .ia-frutiger-eco [role=tablist] { flex-wrap: wrap; border-radius: 16px; }
+  .ia-frutiger-eco .ia-card, .ia-frutiger-eco .ia-window__body { padding: 16px 14px; }
+}

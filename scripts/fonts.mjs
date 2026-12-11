@@ -41,26 +41,27 @@ for (const id of (await readdir(new URL("src/kits/", root), { withFileTypes: tru
   const raw = await readFile(new URL(`src/kits/${id}/kit.json`, root), "utf8").catch(() => null);
   if (!raw) continue; // a kit still being made
   const kit = JSON.parse(raw);
-  for (const f of kit.fonts) families.set(f.family, f.weights);
+  // two kits can share a family with different weights: download the union, so neither loses one
+  for (const f of kit.fonts) families.set(f.family, [...new Set([...(families.get(f.family)?.split(";") ?? []), ...f.weights.split(";")])].sort((x, y) => +x - +y).join(";"));
 }
 for (const [family, weights] of families) {
   const w = weights.split(";").map(Number);
   const range = w.length > 1 ? `${Math.min(...w)}..${Math.max(...w)}` : String(w[0]);
   const name = family.toLowerCase().replace(/ /g, "-");
   const variable = latin(await css(`family=${family.replace(/ /g, "+")}:wght@${range}`));
+  // the old form of a family's files is removed only once the new form is fully saved, so a failed download never
+  // leaves a family with no file at all (a network error leaves what was there)
   if (variable || w.length === 1) {
     const url = variable ?? latin(await css(`family=${family.replace(/ /g, "+")}:wght@${weights}`));
-    if (url) await save(url, `public/fonts/kits/${name}.woff2`);
-    else console.warn("no kit font", family);
-    for (const n of w) await rm(new URL(`public/fonts/kits/${name}-${n}.woff2`, root), { force: true }); // stale per-weight copies
+    if (!url) { console.warn("no kit font", family); continue; }
+    await save(url, `public/fonts/kits/${name}.woff2`);
+    for (const n of w) await rm(new URL(`public/fonts/kits/${name}-${n}.woff2`, root), { force: true });
     continue;
   }
   // a static family with several weights: one file per weight, named <family>-<weight>.woff2 (the kit page reads these)
-  for (const n of w) {
-    const url = latin(await css(`family=${family.replace(/ /g, "+")}:wght@${n}`));
-    if (url) await save(url, `public/fonts/kits/${name}-${n}.woff2`);
-    else console.warn("no kit font", family, n);
-  }
+  const urls = await Promise.all(w.map(async (n) => latin(await css(`family=${family.replace(/ /g, "+")}:wght@${n}`))));
+  if (urls.some((u) => !u)) { console.warn("no kit font", family, weights); continue; }
+  for (const [i, n] of w.entries()) await save(urls[i], `public/fonts/kits/${name}-${n}.woff2`);
   await rm(new URL(`public/fonts/kits/${name}.woff2`, root), { force: true }); // the page would prefer a stale variable copy
 }
 console.log("kit fonts:", families.size);
