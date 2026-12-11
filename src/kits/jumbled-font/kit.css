@@ -1,0 +1,224 @@
+/* Jumbled Font: type pulled in every direction. Headings mix a Cooper-style soft serif, a wide stretched grotesque
+   and a fat geometric first letter in one line, with every few letters in a different flat print colour; stars and
+   squiggles stand in for ornaments. Playful and clean rather than a ransom-note collage: the jumble lives on the
+   headings and the brand only, while body text, labels and controls stay calm, legible and usable. */
+.ia-jumbled-font {
+  --ia-bg: #fff8e6;
+  --ia-surface: #ffffff;
+  --ia-surface-2: #fff1c2;
+  --ia-text: #24123a;
+  --ia-text-muted: #5b4d6b;
+  --ia-border: #24123a;
+  --ia-accent: #7b2cbf;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #e71d36;
+  --ia-success: #2ec4b6;
+  --ia-warning: #ffd400;
+  --ia-danger: #e71d36;
+  --ia-radius: 14px;
+  --ia-shadow: none;
+  --ia-font-body: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+  --ia-font-display: "Caprasimo", "Cooper Black", "Cooper Std", serif;
+  --ia-font-wide: "Syne", "Arial Black", sans-serif;
+  --ia-font-fat: "Unbounded", "Arial Black", sans-serif;
+  --ia-font-mono: "DM Mono", ui-monospace, monospace;
+  --ia-yellow: #ffd400;
+  --ia-purple: #7b2cbf;
+  --ia-teal: #2ec4b6;
+  --ia-orange: #ff6b35;
+  --ia-red: #e71d36;
+  --ia-bands: linear-gradient(90deg, #7b2cbf 0 21%, #e71d36 21% 40%, #24123a 40% 57%, #7b2cbf 57% 78%, #e71d36 78% 100%);
+  --ia-bands-light: linear-gradient(90deg, #ffd400 0 23%, #fff8e6 23% 41%, #7ff0e4 41% 60%, #ffb08f 60% 79%, #fff8e6 79% 100%);
+  --ia-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' opacity='.5'%3E%3Cpath transform='translate(34 44) rotate(14)' d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%23ffd400'/%3E%3Cpath transform='translate(128 34) rotate(-8)' d='M0 0q6-8 12 0t12 0 12 0 12 0' stroke='%232ec4b6' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath transform='translate(206 146) rotate(-22) scale(.75)' d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%23ff6b35'/%3E%3Cpath transform='translate(36 190) rotate(16)' d='M0 0q6-8 12 0t12 0 12 0 12 0' stroke='%237b2cbf' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='156' cy='226' r='4' fill='%23e71d36'/%3E%3Ccircle cx='96' cy='118' r='3' fill='%232ec4b6'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 16px/1.55 var(--ia-font-body);
+  background: var(--ia-paper), var(--ia-bg);
+  background-size: 260px 260px, auto;
+}
+
+/* headings: the only place the jumble lives. Colour bands clipped to the glyphs, a different face for the first
+   letter, and a stretch on every heading so no two sit at the same proportion */
+.ia-jumbled-font :is(h1, h2) { display: inline-block; font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-text); background: var(--ia-bands) 0 0 / 4.6em 100% repeat-x; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transform-origin: left bottom; width: fit-content; max-width: 100%; }
+.ia-jumbled-font h1 { font-size: 58px; line-height: .98; letter-spacing: -.01em; transform: scale(1.03, 1.16) rotate(-1.5deg); margin-top: .22em; }
+.ia-jumbled-font h1::first-line { font-family: var(--ia-font-wide); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; }
+.ia-jumbled-font h1::first-letter { font-family: var(--ia-font-fat); font-weight: 800; font-size: 1.22em; }
+.ia-jumbled-font h2 { font-size: 30px; line-height: 1.05; transform: scale(1, 1.22); margin: .2em 0 .1em; }
+.ia-jumbled-font h2::first-letter { font-family: var(--ia-font-fat); font-weight: 800; font-size: 1.28em; }
+.ia-jumbled-font .ia-card:nth-of-type(2n) > h2 { transform: scale(1.22, .96) rotate(1deg); max-width: 80%; }
+.ia-jumbled-font .ia-card:nth-of-type(2n) > h2::first-letter { font-family: var(--ia-font-wide); }
+.ia-jumbled-font h3 { font: 800 14px/1.3 var(--ia-font-wide); text-transform: uppercase; letter-spacing: .14em; color: var(--ia-purple); }
+.ia-jumbled-font h3::first-letter { font: 400 1.5em var(--ia-font-display); color: var(--ia-red); letter-spacing: .02em; }
+.ia-jumbled-font a { color: var(--ia-purple); text-decoration: underline wavy var(--ia-orange); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.ia-jumbled-font a:hover { color: var(--ia-red); text-decoration-color: var(--ia-teal); }
+.ia-jumbled-font strong { font-weight: 700; }
+.ia-jumbled-font small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-jumbled-font code { font: 13.5px var(--ia-font-mono); padding: 1px 6px; border-radius: 6px; background: #f1e7fb; color: #5a1d91; }
+.ia-jumbled-font kbd { font: 500 12px var(--ia-font-mono); padding: 1px 6px; border: 1.5px solid var(--ia-text); border-bottom-width: 3px; border-radius: 6px; background: #fff; }
+.ia-jumbled-font blockquote { margin: 0; padding: 4px 0 4px 18px; box-shadow: inset 6px 0 0 var(--ia-yellow); font: 400 20px/1.35 var(--ia-font-display); color: var(--ia-purple); }
+.ia-jumbled-font hr { border: 0; height: 12px; width: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6q6-8 12 0t12 0' stroke='%23e71d36' stroke-width='3' fill='none'/%3E%3C/svg%3E") 0 center / 24px 12px repeat-x; }
+.ia-jumbled-font :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: calm, round-cornered and flat; the jumble never reaches a control */
+.ia-jumbled-font button { height: 44px; padding: 0 20px; border: 2px solid var(--ia-text); border-radius: var(--ia-radius); cursor: pointer; color: var(--ia-text); font: 700 15px var(--ia-font-body); background: #fff; transition: background-color .12s, color .12s, transform .1s; }
+.ia-jumbled-font button:hover { background: var(--ia-surface-2); }
+.ia-jumbled-font button:active { transform: translateY(1px); background: var(--ia-yellow); }
+.ia-jumbled-font button.ia-primary { background: var(--ia-purple); border-color: var(--ia-purple); color: #fff; }
+.ia-jumbled-font button.ia-primary:hover { background: var(--ia-red); border-color: var(--ia-red); }
+.ia-jumbled-font button.ia-primary:active { background: #5e1f96; border-color: #5e1f96; }
+.ia-jumbled-font button:disabled, .ia-jumbled-font button:disabled:hover { cursor: default; transform: none; color: #8a8094; background: #efe9e0; border-color: #d6cfc6; }
+
+/* fields: white, a 2px ink rule, a yellow ring on focus */
+.ia-jumbled-font label { font: 600 14px var(--ia-font-body); color: var(--ia-text); }
+.ia-jumbled-font :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea) { min-height: 44px; padding: 9px 14px; border: 2px solid var(--ia-text); border-radius: 12px; background-color: #fff; color: var(--ia-text); font: 400 16px var(--ia-font-body); }
+.ia-jumbled-font :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea)::placeholder { color: #7a6e88; }
+.ia-jumbled-font :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):focus { outline: none; border-color: var(--ia-purple); box-shadow: 0 0 0 4px var(--ia-yellow); }
+.ia-jumbled-font select:not([multiple]) { appearance: none; padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' stroke='%237b2cbf' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; background-size: 14px 9px; }
+.ia-jumbled-font input[type=search] { padding-left: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2324123a' stroke-width='2.2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; }
+.ia-jumbled-font [aria-invalid=true] { border-color: var(--ia-red) !important; background-color: #fff4f5 !important; }
+.ia-jumbled-font .ia-error { color: #c0122b; font: 600 13.5px var(--ia-font-body); }
+.ia-jumbled-font :is(input, select, textarea):disabled { background-color: #f3eee6; color: #857a90; border-color: #cfc6bb; }
+.ia-jumbled-font label:has(> input[type=checkbox], > input[type=radio]) { font-weight: 500; font-size: 15px; }
+.ia-jumbled-font fieldset { padding: 10px 16px 14px; border: 2px solid var(--ia-text); border-radius: 16px; }
+.ia-jumbled-font legend { padding: 0 8px; font: 800 13px var(--ia-font-wide); text-transform: uppercase; letter-spacing: .12em; color: var(--ia-purple); }
+
+/* checkbox, radio, switch: each choice gets its own colour from the set */
+.ia-jumbled-font :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid var(--ia-text); background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-jumbled-font input[type=checkbox] { border-radius: 6px; }
+.ia-jumbled-font input[type=radio] { border-radius: 50%; }
+.ia-jumbled-font :is(input[type=checkbox], input[type=radio]):hover { background: var(--ia-surface-2); }
+.ia-jumbled-font input[type=checkbox]:checked { background: var(--ia-purple); border-color: var(--ia-purple); }
+.ia-jumbled-font input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-jumbled-font input[type=radio]:checked { background: var(--ia-red); box-shadow: inset 0 0 0 3px #fff; }
+.ia-jumbled-font input[type=checkbox][role=switch] { width: 46px; height: 26px; border-radius: 999px; place-content: center start; padding: 0 3px; background: #ebe3f2; border-color: var(--ia-text); }
+.ia-jumbled-font input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 2px solid var(--ia-text); border-radius: 50%; rotate: 0deg; background: #fff; transition: translate .15s; }
+.ia-jumbled-font input[type=checkbox][role=switch]:checked { background: var(--ia-teal); border-color: var(--ia-text); }
+.ia-jumbled-font input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range and progress */
+.ia-jumbled-font input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-jumbled-font input[type=range]::-webkit-slider-runnable-track { height: 10px; border: 2px solid var(--ia-text); border-radius: 999px; background: var(--ia-yellow); }
+.ia-jumbled-font input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border: 2px solid var(--ia-text); border-radius: 50%; background: var(--ia-orange); }
+.ia-jumbled-font input[type=range]::-moz-range-track { height: 6px; border: 2px solid var(--ia-text); border-radius: 999px; background: var(--ia-yellow); }
+.ia-jumbled-font input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid var(--ia-text); border-radius: 50%; background: var(--ia-orange); }
+.ia-jumbled-font progress { appearance: none; height: 14px; border: 2px solid var(--ia-text); border-radius: 999px; background: #fff; overflow: hidden; }
+.ia-jumbled-font progress::-webkit-progress-bar { background: #fff; }
+.ia-jumbled-font progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, #7b2cbf 0 22px, #e71d36 22px 44px, #ff6b35 44px 66px, #ffd400 66px 88px, #2ec4b6 88px 110px); }
+.ia-jumbled-font progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, #7b2cbf 0 22px, #e71d36 22px 44px, #ff6b35 44px 66px, #ffd400 66px 88px, #2ec4b6 88px 110px); }
+
+/* app bar: a white strip; the brand is jumbled, and each nav link is set in a different face */
+.ia-jumbled-font .ia-appbar { min-height: 66px; padding: 0 12px 0 20px; background: #fff; border: 2px solid var(--ia-text); border-radius: 22px; }
+.ia-jumbled-font .ia-brand { display: inline-block; font: 400 28px/1 var(--ia-font-display); text-decoration: none; background: linear-gradient(90deg, #7b2cbf 0 26%, #e71d36 26% 46%, #24123a 46% 64%, #7b2cbf 64% 82%, #e71d36 82%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transform: scale(1.06, 1.18) rotate(-3deg); }
+.ia-jumbled-font .ia-brand::first-letter { font-family: var(--ia-font-fat); font-weight: 800; font-size: 1.15em; }
+.ia-jumbled-font .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-jumbled-font .ia-appbar nav a { padding: 6px 12px; border-radius: 999px; color: var(--ia-text); text-decoration: none; font-size: 15px; }
+.ia-jumbled-font .ia-appbar nav a:nth-child(1) { font: 700 15px var(--ia-font-wide); }
+.ia-jumbled-font .ia-appbar nav a:nth-child(2) { font: 400 16px var(--ia-font-display); }
+.ia-jumbled-font .ia-appbar nav a:nth-child(3) { font: 700 13px var(--ia-font-fat); }
+.ia-jumbled-font .ia-appbar nav a:hover { background: var(--ia-surface-2); }
+.ia-jumbled-font .ia-appbar nav a[aria-current] { background: var(--ia-yellow); }
+.ia-jumbled-font .ia-appbar input[type=search] { border-radius: 999px; }
+
+/* window: white with a yellow title strip and three coloured dots */
+.ia-jumbled-font .ia-window { background: #fff; border: 2px solid var(--ia-text); border-radius: 22px; overflow: hidden; }
+.ia-jumbled-font .ia-window__bar { min-height: 50px; padding: 0 14px 0 20px; background: var(--ia-yellow); border-bottom: 2px solid var(--ia-text); }
+.ia-jumbled-font .ia-window__title { display: block; margin: 0; transform: none; font: 400 19px/1.2 var(--ia-font-display); background: none; -webkit-text-fill-color: currentColor; color: var(--ia-text); }
+.ia-jumbled-font .ia-window__title::first-letter { font: 800 1.1em var(--ia-font-wide); }
+.ia-jumbled-font .ia-window__controls { gap: 6px; }
+.ia-jumbled-font .ia-window__controls button { width: 26px; height: 26px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: var(--ia-text); font: 700 14px/1 var(--ia-font-body); }
+.ia-jumbled-font .ia-window__controls button:nth-child(1) { background: var(--ia-teal); }
+.ia-jumbled-font .ia-window__controls button:nth-child(2) { background: var(--ia-orange); }
+.ia-jumbled-font .ia-window__controls button:nth-child(3) { background: var(--ia-red); color: #fff; }
+.ia-jumbled-font .ia-window__controls button:nth-child(1)::before { content: "\2212"; }
+.ia-jumbled-font .ia-window__controls button:nth-child(2)::before { content: "+"; }
+.ia-jumbled-font .ia-window__controls button:nth-child(3)::before { content: "\00D7"; font-size: 17px; }
+.ia-jumbled-font .ia-window__controls button:hover { background: #fff; color: var(--ia-text); }
+.ia-jumbled-font .ia-window__body { padding: 20px 22px; }
+.ia-jumbled-font .ia-window__status { padding: 9px 22px; border-top: 2px solid var(--ia-text); background: var(--ia-bg); color: var(--ia-text-muted); font: 13px var(--ia-font-mono); }
+
+/* card: white, ink rule, a star pinned to the corner in a different colour each time */
+.ia-jumbled-font .ia-card { position: relative; padding: 24px; background: #fff; border: 2px solid var(--ia-text); border-radius: 24px; }
+.ia-jumbled-font .ia-card::after { content: ""; position: absolute; top: -13px; right: 22px; width: 30px; height: 30px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22' width='24' height='24'%3E%3Cpath d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%23ff6b35'/%3E%3C/svg%3E") center / contain no-repeat; rotate: 12deg; }
+.ia-jumbled-font .ia-card:nth-of-type(3n+2)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22' width='24' height='24'%3E%3Cpath d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%232ec4b6'/%3E%3C/svg%3E"); rotate: -16deg; width: 26px; height: 26px; }
+.ia-jumbled-font .ia-card:nth-of-type(3n)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22' width='24' height='24'%3E%3Cpath d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%237b2cbf'/%3E%3C/svg%3E"); rotate: 30deg; }
+.ia-jumbled-font .ia-card ul:not(.ia-menu) { padding-left: 22px; }
+.ia-jumbled-font .ia-card ul:not(.ia-menu) li::marker { content: "\2605  "; color: var(--ia-orange); font-size: .85em; }
+
+/* hero: flat purple with stars and a yellow squiggle; the headline flips to the light colour set */
+.ia-jumbled-font .ia-hero { position: relative; padding: 44px 40px 48px; border-radius: 28px; color: #fff; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cpath d='M20 250q35-50 70 0t70 0 70 0 70 0 70 0' stroke='%23ffd400' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath transform='translate(330 70) rotate(12) scale(4.2)' d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%23ff6b35'/%3E%3Cpath transform='translate(230 150) rotate(-18) scale(2.2)' d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%232ec4b6'/%3E%3Cpath transform='translate(380 190) rotate(30) scale(1.4)' d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%23ffd400'/%3E%3Ccircle cx='150' cy='60' r='14' fill='%23e71d36'/%3E%3C/svg%3E"), var(--ia-purple); background-repeat: no-repeat; background-position: right 10px bottom -10px, 0 0; background-size: 420px 300px, auto; }
+.ia-jumbled-font .ia-hero h1 { font-size: clamp(38px, 5.6vw, 64px); max-width: 17ch; background-image: var(--ia-bands-light); }
+.ia-jumbled-font .ia-hero p { color: #fff; font-size: 18px; max-width: 34ch; }
+.ia-jumbled-font .ia-hero button { border-color: #fff; }
+.ia-jumbled-font .ia-hero button.ia-primary { background: var(--ia-yellow); border-color: var(--ia-yellow); color: var(--ia-text); }
+.ia-jumbled-font .ia-hero button.ia-primary:hover { background: #fff; border-color: #fff; }
+
+/* tabs: pills; the chosen one is teal */
+.ia-jumbled-font [role=tablist] { gap: 6px; }
+.ia-jumbled-font [role=tab] { height: 36px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--ia-text); background: #fff; color: var(--ia-text); font: 700 14px var(--ia-font-body); }
+.ia-jumbled-font [role=tab]:hover { background: var(--ia-surface-2); }
+.ia-jumbled-font [role=tab][aria-selected=true] { background: var(--ia-teal); }
+
+/* table: every column head is a different colour block */
+.ia-jumbled-font table { font-size: 15px; border-collapse: separate; border-spacing: 0; }
+.ia-jumbled-font th { padding: 8px 10px; font: 800 11.5px var(--ia-font-wide); text-transform: uppercase; letter-spacing: .12em; color: var(--ia-text); }
+.ia-jumbled-font th:nth-child(1) { background: var(--ia-yellow); border-radius: 10px 0 0 10px; }
+.ia-jumbled-font th:nth-child(2) { background: var(--ia-teal); }
+.ia-jumbled-font th:nth-child(3) { background: var(--ia-orange); }
+.ia-jumbled-font th:nth-child(4) { background: var(--ia-purple); color: #fff; border-radius: 0 10px 10px 0; }
+.ia-jumbled-font td { padding: 10px; border-bottom: 2px dotted #ddd0ea; }
+.ia-jumbled-font td:nth-child(3) { font: 14px var(--ia-font-mono); }
+.ia-jumbled-font tbody tr:hover td { background: #fff6cc; }
+
+/* badges: tilted pills */
+.ia-jumbled-font .ia-badge { height: 22px; padding: 0 10px; border-radius: 999px; font: 800 10.5px var(--ia-font-wide); text-transform: uppercase; letter-spacing: .1em; color: #fff; background: var(--ia-purple); rotate: -3deg; }
+.ia-jumbled-font tr:nth-child(even) .ia-badge, .ia-jumbled-font .ia-badge:nth-child(even) { rotate: 2deg; }
+.ia-jumbled-font .ia-badge[data-tone=success] { background: var(--ia-teal); color: var(--ia-text); }
+.ia-jumbled-font .ia-badge[data-tone=warning] { background: var(--ia-yellow); color: var(--ia-text); }
+.ia-jumbled-font .ia-badge[data-tone=danger] { background: var(--ia-red); color: #fff; }
+
+/* alerts: tinted panels led by a star */
+.ia-jumbled-font .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px solid var(--ia-text); border-radius: 16px; background: #e3faf7; color: var(--ia-text); font-weight: 500; }
+.ia-jumbled-font .ia-alert::before { content: ""; flex: none; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22' width='24' height='24'%3E%3Cpath d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%232ec4b6'/%3E%3C/svg%3E") center / contain no-repeat; rotate: -10deg; }
+.ia-jumbled-font .ia-alert[data-tone=danger] { background: #ffe8eb; }
+.ia-jumbled-font .ia-alert[data-tone=danger]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22' width='24' height='24'%3E%3Cpath d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%23e71d36'/%3E%3C/svg%3E"); rotate: 14deg; }
+
+/* menu */
+.ia-jumbled-font .ia-menu { padding: 6px; background: #fff; border: 2px solid var(--ia-text); border-radius: 18px; }
+.ia-jumbled-font .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+.ia-jumbled-font .ia-menu [role=menuitem]:hover { background: var(--ia-yellow); }
+.ia-jumbled-font .ia-menu [aria-disabled=true], .ia-jumbled-font .ia-menu [aria-disabled=true]:hover { color: #958aa1; background: transparent; }
+.ia-jumbled-font .ia-menu [role=separator] { height: 8px; margin: 4px 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4q4-5 8 0t8 0' stroke='%237b2cbf' stroke-width='2' fill='none'/%3E%3C/svg%3E") 0 center / 16px 8px repeat-x; }
+
+/* tooltip */
+.ia-jumbled-font [role=tooltip] { padding: 6px 12px; border-radius: 10px; background: var(--ia-text); color: #fff; font: 600 13.5px var(--ia-font-body); }
+
+/* disclosure: rounded rows with a star that turns when open */
+.ia-jumbled-font details { margin-bottom: 8px; background: #fff; border: 2px solid var(--ia-text); border-radius: 16px; }
+.ia-jumbled-font summary { padding: 12px 16px; font: 700 15px var(--ia-font-body); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; }
+.ia-jumbled-font summary::-webkit-details-marker { display: none; }
+.ia-jumbled-font summary::after { content: ""; flex: none; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22' width='24' height='24'%3E%3Cpath d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%23ff6b35'/%3E%3C/svg%3E") center / contain no-repeat; transition: rotate .2s; }
+.ia-jumbled-font details[open] summary::after { rotate: 36deg; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22' width='24' height='24'%3E%3Cpath d='M0-10L2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z' fill='%237b2cbf'/%3E%3C/svg%3E"); }
+.ia-jumbled-font details p { margin: 0; padding: 0 16px 14px; color: var(--ia-text-muted); }
+
+/* pricing: soft-serif figures with a wide dollar sign in red; the middle plan is yellow */
+.ia-jumbled-font .ia-price { font: 400 58px/1 var(--ia-font-display); color: var(--ia-text); }
+.ia-jumbled-font .ia-price::first-letter { font: 800 .5em var(--ia-font-wide); color: var(--ia-red); vertical-align: .75em; margin-right: 2px; }
+.ia-jumbled-font .ia-price small { margin-left: 4px; font: 600 15px var(--ia-font-body); color: var(--ia-text-muted); }
+.ia-jumbled-font .ia-pricing .ia-card:nth-child(2) { background: var(--ia-yellow); }
+.ia-jumbled-font .ia-pricing .ia-card:nth-child(2) .ia-price small { color: var(--ia-text); }
+
+@media (max-width: 480px) {
+  .ia-jumbled-font .ia-appbar { gap: 8px; padding: 0 8px 0 14px; }
+  .ia-jumbled-font .ia-brand { font-size: 23px; }
+  .ia-jumbled-font .ia-appbar button { padding: 0 12px; }
+  .ia-jumbled-font .ia-hero { padding: 34px 22px 110px; background-size: 300px 214px, auto; background-position: right -40px bottom -20px, 0 0; }
+  .ia-jumbled-font .ia-hero h1 { font-size: clamp(24px, 8vw, 32px); }
+  .ia-jumbled-font h2 { font-size: 26px; }
+  .ia-jumbled-font .ia-card:nth-of-type(2n) > h2 { transform: scale(1.14, .96) rotate(1deg); }
+  .ia-jumbled-font [role=tablist] { flex-wrap: wrap; }
+  .ia-jumbled-font table { font-size: 13.5px; }
+  .ia-jumbled-font td:nth-child(3) { font-size: 12.5px; }
+  .ia-jumbled-font :is(th, td) { padding-left: 5px; padding-right: 5px; }
+  .ia-jumbled-font th { letter-spacing: .02em; font-size: 10px; }
+  .ia-jumbled-font .ia-badge { padding: 0 6px; letter-spacing: .02em; font-size: 9.5px; }
+  .ia-jumbled-font .ia-card { padding: 22px 18px; }
+}

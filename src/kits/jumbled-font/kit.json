@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    { "family": "Caprasimo", "weights": "400" },
+    { "family": "Syne", "weights": "700;800" },
+    { "family": "Unbounded", "weights": "500;700;800" },
+    { "family": "Figtree", "weights": "400;500;600;700" },
+    { "family": "DM Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Jumble the headings and the brand only. Body text, labels, fields and buttons stay in Figtree 16px on white or #fff8e6, ink #24123a, so everything you have to read or press is calm.",
+    "Mix at least two faces in every heading: Caprasimo (a Cooper Black stand-in) for the run of the word, a fat Unbounded 800 first letter at about 1.25em, and on the hero headline a first line switched to wide Syne 800 caps.",
+    "Colour heading letters in bands with background-clip: text, hard stops about every 0.9em in purple #7b2cbf, red #e71d36 and ink. On the purple hero swap to yellow #ffd400, cream, light teal #7ff0e4 and light orange #ffb08f. Small headings and labels that are not band-clipped take a red #e71d36 first letter in the other face, and the $ of a price is red Syne raised half its size.",
+    "Stretch every heading a different way with transform from the bottom left: the hero h1 scale(1.03, 1.16) rotate(-1.5deg), card titles scale(1, 1.22), every second card title scale(1.22, .96) rotate(1deg), the brand scale(1.06, 1.18) rotate(-3deg).",
+    "Keep colour flat print with no gradients, shadows or offsets. Cards and controls take a 2px ink rule and 14 to 24px corners. Stars and squiggles are the only ornaments: a star pinned to each card corner, wavy orange link underlines, a squiggle rule and menu separator.",
+    "Give each choice its own colour: purple checkboxes, red radios, a teal switch, a yellow range rail with an orange thumb, table heads in yellow, teal, orange and purple blocks, and a progress bar striped through all five.",
+    "Do not use one consistent typeface for display, muted palettes or a strict grid, and do not let the jumble reach body copy or controls."
+  ]
+}

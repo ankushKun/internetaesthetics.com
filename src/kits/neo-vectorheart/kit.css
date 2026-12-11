@@ -1,0 +1,224 @@
+/* Neo-Vectorheart: the late-2010s revival of Vectorheart crossed with maximalist gamer grunge, as worn by esports
+   kits and techwear drops. Black and white with one acid accent, every panel cut at 45 degrees, dense HUD labels,
+   crosshairs, barcodes, warning stripes and serial numbers, grunge noise laid over clean vectors, and wide stretched
+   technical type. Never rounded, never pastel, never a serif. */
+.ia-neo-vectorheart {
+  --ia-bg: #0b0b0b;
+  --ia-noise-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  --ia-noise-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");
+  --ia-bg-image: linear-gradient(90deg, rgb(242 242 242 / .045) 1px, transparent 1px), linear-gradient(rgb(242 242 242 / .045) 1px, transparent 1px), linear-gradient(135deg, transparent 49.6%, rgb(198 255 0 / .07) 49.6% 50.4%, transparent 50.4%);
+  --ia-surface: #f2f2f2;
+  --ia-surface-2: #e4e4e4;
+  --ia-text: #0b0b0b;
+  --ia-text-muted: #4f4f4f;
+  --ia-border: #0b0b0b;
+  --ia-accent: #c6ff00;
+  --ia-accent-text: #0b0b0b;
+  --ia-red: #ff2d55;
+  --ia-grey: #5a5a5a;
+  --ia-focus: #ff2d55;
+  --ia-success: #c6ff00;
+  --ia-warning: #f2f2f2;
+  --ia-danger: #ff2d55;
+  --ia-radius: 0px;
+  --ia-shadow: none;
+  --ia-font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "Krona One", "Eurostile Extended", "Arial Black", sans-serif;
+  --ia-font-cond: "Big Shoulders Display", "Druk", "Arial Narrow", sans-serif;
+  --ia-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ia-hazard: repeating-linear-gradient(-45deg, #c6ff00 0 6px, #0b0b0b 6px 12px);
+  --ia-barcode: repeating-linear-gradient(90deg, #0b0b0b 0 2px, transparent 2px 3px, #0b0b0b 3px 4px, transparent 4px 7px, #0b0b0b 7px 10px, transparent 10px 11px, #0b0b0b 11px 12px, transparent 12px 15px);
+  --ia-crosshair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23ff2d55' stroke-width='1.6'%3E%3Ccircle cx='14' cy='14' r='7'/%3E%3Cpath d='M14 0v9M14 19v9M0 14h9M19 14h9'/%3E%3C/svg%3E");
+  --ia-hero-reticle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none'%3E%3Cg stroke='%23c6ff00' stroke-width='2'%3E%3Ccircle cx='110' cy='110' r='64'/%3E%3Cpath d='M110 10v62M110 148v62M10 110h62M148 110h62'/%3E%3C/g%3E%3Cg stroke='%23f2f2f2' stroke-opacity='.4' stroke-width='1'%3E%3Ccircle cx='110' cy='110' r='92' stroke-dasharray='4 6'/%3E%3Cpath d='M30 30h20M30 30v20M190 30h-20M190 30v20M30 190h20M30 190v-20M190 190h-20M190 190v-20'/%3E%3C/g%3E%3Crect x='106' y='106' width='8' height='8' fill='%23ff2d55'/%3E%3C/svg%3E");
+  --ia-cut: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  --ia-cut-sm: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  color: #f2f2f2;
+  font: 15px/1.5 var(--ia-font-body);
+  background: var(--ia-noise-light), var(--ia-bg-image), var(--ia-bg);
+  background-size: 180px 180px, 32px 32px, 32px 32px, 100% 100%, auto;
+}
+
+/* type: wide stretched technical caps for display, Druk-style condensed for figures, mono for every label */
+.ia-neo-vectorheart :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-text); text-transform: uppercase; }
+.ia-neo-vectorheart h1 { font-size: 38px; line-height: 1.02; letter-spacing: -.02em; }
+.ia-neo-vectorheart h2 { font-size: 21px; line-height: 1.1; letter-spacing: -.01em; }
+.ia-neo-vectorheart h3 { font: 600 13px/1.2 var(--ia-font-mono); letter-spacing: .1em; }
+.ia-neo-vectorheart a { color: #0b0b0b; text-decoration: underline; text-decoration-color: var(--ia-red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-neo-vectorheart a:hover { background: var(--ia-accent); text-decoration-color: #0b0b0b; }
+.ia-neo-vectorheart strong { font-weight: 800; }
+.ia-neo-vectorheart small { color: var(--ia-text-muted); font: 12px var(--ia-font-mono); }
+.ia-neo-vectorheart code { font: 13px var(--ia-font-mono); padding: 0 5px; background: #0b0b0b; color: var(--ia-accent); }
+.ia-neo-vectorheart kbd { font: 600 11.5px var(--ia-font-mono); padding: 0 5px; border: 1.5px solid currentColor; }
+.ia-neo-vectorheart blockquote { margin: 0; padding: 10px 14px; border-left: 6px solid var(--ia-red); background: #0b0b0b; color: #f2f2f2; font: 500 14px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .04em; }
+.ia-neo-vectorheart hr { border: 0; height: 8px; width: 100%; background: var(--ia-hazard); }
+.ia-neo-vectorheart :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: black slabs cut at 45 degrees in mono caps; the main action is acid with black type */
+.ia-neo-vectorheart button { height: 42px; padding: 0 18px; border: 0; border-radius: 0; cursor: pointer; color: #f2f2f2; font: 600 13px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .1em; background: #0b0b0b; clip-path: var(--ia-cut-sm); transition: background-color .12s, color .12s, transform .1s; }
+.ia-neo-vectorheart button:hover { background: var(--ia-grey); }
+.ia-neo-vectorheart button:active { transform: translateY(1px); background: var(--ia-red); color: #0b0b0b; }
+.ia-neo-vectorheart button.ia-primary { background: var(--ia-accent); color: #0b0b0b; font-weight: 600; }
+.ia-neo-vectorheart button.ia-primary::after { content: " //"; color: rgb(11 11 11 / .5); }
+.ia-neo-vectorheart button.ia-primary:hover { background: #dbff5c; }
+.ia-neo-vectorheart button:disabled { cursor: default; color: #8f8f8f; background: #c9c9c9; }
+.ia-neo-vectorheart button:disabled::after { content: none; }
+
+/* fields: white wells with a 2px black rule and one cut corner; labels are mono caps */
+.ia-neo-vectorheart label { font: 600 11.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ia-text-muted); }
+.ia-neo-vectorheart :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea) { min-height: 42px; padding: 8px 12px; border: 2px solid #0b0b0b; border-radius: 0; background-color: #fff; color: var(--ia-text); font: 500 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; }
+.ia-neo-vectorheart :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea)::placeholder { color: #6e6e6e; }
+.ia-neo-vectorheart :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):focus { outline: none; box-shadow: 0 0 0 3px var(--ia-accent), 0 0 0 5px #0b0b0b; }
+.ia-neo-vectorheart select:not([multiple]) { appearance: none; padding-right: 52px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23c6ff00'/%3E%3C/svg%3E"), linear-gradient(#0b0b0b, #0b0b0b); background-repeat: no-repeat; background-size: 12px 8px, 38px 100%; background-position: right 13px center, right 0 center; }
+.ia-neo-vectorheart input[type=search] { padding-left: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230b0b0b' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='5'/%3E%3Cpath d='M8 0v4M8 12v4M0 8h4M12 8h4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 11px center; }
+.ia-neo-vectorheart [aria-invalid=true] { border-color: var(--ia-red) !important; box-shadow: inset 6px 0 0 var(--ia-red) !important; }
+.ia-neo-vectorheart .ia-error { color: #c8002b; font: 600 12px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .06em; }
+.ia-neo-vectorheart .ia-error::before { content: "ERR_0x17 // "; }
+.ia-neo-vectorheart :is(input, select, textarea):disabled { background-color: #dcdcdc; color: #6e6e6e; border-color: #9a9a9a; }
+.ia-neo-vectorheart label:has(> input[type=checkbox], > input[type=radio]) { font: 500 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; color: var(--ia-text); }
+.ia-neo-vectorheart fieldset { padding: 12px 14px 14px; border: 2px solid #0b0b0b; }
+.ia-neo-vectorheart legend { padding: 2px 8px; font: 600 11.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ia-accent); background: #0b0b0b; }
+
+/* checkbox and radio: a black square that fills, a diamond for the radio; never a round friendly shape */
+.ia-neo-vectorheart :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 2px solid #0b0b0b; background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-neo-vectorheart input[type=checkbox] { border-radius: 0; }
+.ia-neo-vectorheart input[type=radio] { border-radius: 0; rotate: 45deg; width: 15px; height: 15px; margin: 2px; }
+.ia-neo-vectorheart :is(input[type=checkbox], input[type=radio]):hover { background: #e9ffa3; }
+.ia-neo-vectorheart input[type=checkbox]:checked { background: #0b0b0b; }
+.ia-neo-vectorheart input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: 2.5px solid var(--ia-accent); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-neo-vectorheart input[type=radio]:checked { background: #0b0b0b; box-shadow: inset 0 0 0 3px #0b0b0b, inset 0 0 0 8px var(--ia-accent); }
+
+/* switch: a cut black track; on, it floods acid and the square knob slides */
+.ia-neo-vectorheart input[type=checkbox][role=switch] { width: 46px; height: 22px; place-content: center start; padding: 0 2px; background: #0b0b0b; clip-path: var(--ia-cut-sm); }
+.ia-neo-vectorheart input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 14px; margin: 0; border: 0; rotate: 0deg; background: #f2f2f2; transition: translate .15s; }
+.ia-neo-vectorheart input[type=checkbox][role=switch]:checked { background: var(--ia-accent); }
+.ia-neo-vectorheart input[type=checkbox][role=switch]:checked::before { translate: 24px 0; background: #0b0b0b; }
+
+/* range: a HUD rail with tick marks and an acid crosshair block */
+.ia-neo-vectorheart input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-neo-vectorheart input[type=range]::-webkit-slider-runnable-track { height: 6px; background: repeating-linear-gradient(90deg, #0b0b0b 0 2px, transparent 2px 5%), linear-gradient(#0b0b0b, #0b0b0b) 0 100% / 100% 2px no-repeat; }
+.ia-neo-vectorheart input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 22px; margin-top: -9px; border-radius: 0; background: var(--ia-accent); border: 2px solid #0b0b0b; clip-path: var(--ia-cut-sm); }
+.ia-neo-vectorheart input[type=range]::-moz-range-track { height: 2px; background: #0b0b0b; }
+.ia-neo-vectorheart input[type=range]::-moz-range-thumb { width: 14px; height: 20px; border-radius: 0; background: var(--ia-accent); border: 2px solid #0b0b0b; }
+
+/* progress: a segmented HUD meter */
+.ia-neo-vectorheart progress { appearance: none; height: 14px; border: 2px solid #0b0b0b; border-radius: 0; background: #fff; overflow: hidden; }
+.ia-neo-vectorheart progress::-webkit-progress-bar { background: #fff; }
+.ia-neo-vectorheart progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, #0b0b0b 0 8px, transparent 8px 10px); }
+.ia-neo-vectorheart progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, #0b0b0b 0 8px, transparent 8px 10px); }
+
+/* app bar: a black HUD strip over a warning stripe, the brand behind a crosshair */
+.ia-neo-vectorheart .ia-appbar { min-height: 62px; padding: 0 12px 0 16px; background: #0b0b0b; border: 1px solid #3a3a3a; box-shadow: 0 8px 0 -2px #0b0b0b, 0 8px 0 0 transparent; position: relative; }
+.ia-neo-vectorheart .ia-appbar::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -8px; height: 6px; background: var(--ia-hazard); }
+.ia-neo-vectorheart .ia-brand { display: flex; align-items: center; gap: 10px; color: #f2f2f2; font: 400 20px/1 var(--ia-font-display); text-transform: uppercase; letter-spacing: -.02em; text-decoration: none; }
+.ia-neo-vectorheart .ia-brand::before { content: ""; width: 26px; height: 26px; background: var(--ia-crosshair) center / contain no-repeat; filter: hue-rotate(0deg); }
+.ia-neo-vectorheart .ia-brand::after { content: "SN-0X07"; font: 600 10px var(--ia-font-mono); letter-spacing: .08em; color: var(--ia-red); align-self: flex-start; }
+.ia-neo-vectorheart .ia-brand:hover { background: none; color: #f2f2f2; }
+.ia-neo-vectorheart .ia-appbar nav { margin-left: 20px; gap: 4px; }
+.ia-neo-vectorheart .ia-appbar nav a { padding: 6px 10px; color: #c9c9c9; font: 600 12.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .1em; text-decoration: none; }
+.ia-neo-vectorheart .ia-appbar nav a:hover { background: #2a2a2a; color: #f2f2f2; }
+.ia-neo-vectorheart .ia-appbar nav a[aria-current] { background: var(--ia-accent); color: #0b0b0b; clip-path: var(--ia-cut-sm); }
+.ia-neo-vectorheart .ia-appbar nav a[aria-current]::before { content: "> "; }
+.ia-neo-vectorheart .ia-appbar input[type=search] { border-color: #f2f2f2; background-color: #0b0b0b; color: #f2f2f2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23c6ff00' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='5'/%3E%3Cpath d='M8 0v4M8 12v4M0 8h4M12 8h4'/%3E%3C/svg%3E"); }
+.ia-neo-vectorheart .ia-appbar input[type=search]::placeholder { color: #9a9a9a; }
+
+/* window: a white slab cut at 45 degrees under a black HUD title bar; barcode and serial on the status line */
+.ia-neo-vectorheart .ia-window { background: var(--ia-noise-dark), var(--ia-surface); background-size: 180px 180px, auto; color: var(--ia-text); clip-path: var(--ia-cut); }
+.ia-neo-vectorheart .ia-window__bar { min-height: 44px; padding: 0 22px 0 14px; background: #0b0b0b; border-bottom: 4px solid var(--ia-accent); }
+.ia-neo-vectorheart .ia-window__title { display: flex; align-items: center; gap: 8px; font: 400 14px var(--ia-font-display); text-transform: uppercase; color: #f2f2f2; letter-spacing: -.01em; }
+.ia-neo-vectorheart .ia-window__title::before { content: "[01]"; font: 600 11px var(--ia-font-mono); color: var(--ia-accent); letter-spacing: .06em; }
+.ia-neo-vectorheart .ia-window__controls { gap: 4px; }
+.ia-neo-vectorheart .ia-window__controls button { width: 22px; height: 22px; padding: 0; border: 1.5px solid #f2f2f2; background: transparent; color: #f2f2f2; clip-path: none; display: grid; place-items: center; }
+.ia-neo-vectorheart .ia-window__controls button::before { font: 600 12px/1 var(--ia-font-mono); }
+.ia-neo-vectorheart .ia-window__controls button:nth-child(1)::before { content: "_"; margin-top: -6px; }
+.ia-neo-vectorheart .ia-window__controls button:nth-child(2)::before { content: "\25A1"; }
+.ia-neo-vectorheart .ia-window__controls button:nth-child(3) { border-color: var(--ia-red); background: var(--ia-red); color: #0b0b0b; }
+.ia-neo-vectorheart .ia-window__controls button:nth-child(3)::before { content: "X"; }
+.ia-neo-vectorheart .ia-window__controls button:hover { background: var(--ia-accent); border-color: var(--ia-accent); color: #0b0b0b; }
+.ia-neo-vectorheart .ia-window__body { padding: 18px 20px; }
+.ia-neo-vectorheart .ia-window__status { padding: 8px 20px 8px 14px; background: #0b0b0b; color: #c9c9c9; font: 600 11px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .08em; }
+.ia-neo-vectorheart .ia-window__status span:last-child::before { content: ""; display: inline-block; width: 54px; height: 12px; margin-right: 10px; vertical-align: -2px; background: repeating-linear-gradient(90deg, #f2f2f2 0 2px, transparent 2px 3px, #f2f2f2 3px 4px, transparent 4px 7px, #f2f2f2 7px 10px, transparent 10px 11px); }
+
+/* card: a white slab cut at 45 degrees, a crosshair in one corner and a serial number in the other */
+.ia-neo-vectorheart .ia-stack { counter-reset: unit; }
+.ia-neo-vectorheart .ia-card { counter-increment: unit; position: relative; padding: 22px 22px 22px; background: var(--ia-noise-dark), var(--ia-surface); background-size: 180px 180px, auto; color: var(--ia-text); clip-path: var(--ia-cut); }
+.ia-neo-vectorheart .ia-card::before { content: ""; position: absolute; top: 14px; right: 24px; width: 28px; height: 28px; background: var(--ia-crosshair) center / contain no-repeat; }
+.ia-neo-vectorheart .ia-card::after { content: "UNIT // " counter(unit, decimal-leading-zero) "-NVH"; position: absolute; left: 22px; bottom: 6px; font: 600 9.5px var(--ia-font-mono); letter-spacing: .12em; color: var(--ia-grey); }
+.ia-neo-vectorheart .ia-card > h2 { padding-right: 40px; }
+.ia-neo-vectorheart .ia-card > h2::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 8px; background: var(--ia-accent); box-shadow: 70px 0 0 -1px #0b0b0b; }
+.ia-neo-vectorheart .ia-pricing .ia-card::after { content: none; }
+.ia-neo-vectorheart .ia-pricing .ia-card:nth-child(2) { background: var(--ia-noise-light), #0b0b0b; background-size: 180px 180px, auto; color: #f2f2f2; box-shadow: inset 0 0 0 3px var(--ia-accent); }
+.ia-neo-vectorheart .ia-pricing .ia-card:nth-child(2) :is(h3, li) { color: #f2f2f2; }
+
+/* hero: black field under grunge, a stretched headline, a big crosshair and a barcode with a serial */
+.ia-neo-vectorheart .ia-hero { position: relative; overflow: hidden; padding: 34px 30px 40px; background: var(--ia-noise-light), var(--ia-hero-reticle), linear-gradient(135deg, transparent 62%, rgb(198 255 0 / .14) 62% 63%, transparent 63%), linear-gradient(90deg, rgb(242 242 242 / .05) 1px, transparent 1px), #111; background-size: 180px 180px, 220px 220px, 100% 100%, 24px 24px, auto; background-position: 0 0, right 64px center, 0 0, 0 0, 0 0; background-repeat: repeat, no-repeat, no-repeat, repeat, no-repeat; color: #f2f2f2; clip-path: var(--ia-cut); border-radius: 0; }
+.ia-neo-vectorheart .ia-hero::before { content: "SN-2081-0X7F // DROP 04"; position: absolute; top: 14px; right: 30px; font: 600 10.5px var(--ia-font-mono); letter-spacing: .12em; color: var(--ia-red); }
+.ia-neo-vectorheart .ia-hero::after { content: ""; position: absolute; right: 30px; bottom: 22px; width: 132px; height: 34px; background: repeating-linear-gradient(90deg, #f2f2f2 0 2px, transparent 2px 3px, #f2f2f2 3px 4px, transparent 4px 7px, #f2f2f2 7px 10px, transparent 10px 11px, #f2f2f2 11px 12px, transparent 12px 15px); opacity: .85; }
+.ia-neo-vectorheart .ia-hero h1 { color: #f2f2f2; font-size: clamp(30px, 4.6vw, 50px); max-width: 15ch; text-shadow: 3px 3px 0 var(--ia-red); }
+.ia-neo-vectorheart .ia-hero p { color: #c9c9c9; font-size: 16px; max-width: 38ch; }
+.ia-neo-vectorheart .ia-hero button:not(.ia-primary) { background: #f2f2f2; color: #0b0b0b; }
+.ia-neo-vectorheart .ia-hero button:not(.ia-primary):hover { background: #c9c9c9; }
+
+/* tabs: cut mono tabs; the chosen one is acid */
+.ia-neo-vectorheart [role=tablist] { gap: 4px; border-bottom: 2px solid #0b0b0b; }
+.ia-neo-vectorheart [role=tab] { height: 34px; padding: 0 14px; background: #d6d6d6; color: #2a2a2a; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+.ia-neo-vectorheart [role=tab]:hover { background: #bcbcbc; }
+.ia-neo-vectorheart [role=tab][aria-selected=true] { background: #0b0b0b; color: var(--ia-accent); }
+
+/* table: a spec sheet under a black head band */
+.ia-neo-vectorheart table { font-size: 14px; }
+.ia-neo-vectorheart th { padding: 9px 10px; font: 600 11px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--ia-accent); background: #0b0b0b; }
+.ia-neo-vectorheart td { padding: 10px; border-bottom: 1px solid rgb(11 11 11 / .2); }
+.ia-neo-vectorheart td:nth-child(3) { font: 500 13px var(--ia-font-mono); }
+.ia-neo-vectorheart tbody tr:hover td { background: #eefcc4; }
+
+/* badges: cut mono tags */
+.ia-neo-vectorheart .ia-badge { height: 20px; padding: 0 8px; font: 600 10.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .1em; color: #f2f2f2; background: #0b0b0b; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%); }
+.ia-neo-vectorheart .ia-badge[data-tone=success] { background: var(--ia-accent); color: #0b0b0b; }
+.ia-neo-vectorheart .ia-badge[data-tone=warning] { padding-left: 14px; color: #0b0b0b; background: repeating-linear-gradient(-45deg, #c6ff00 0 3px, #0b0b0b 3px 6px) 0 0 / 8px 100% no-repeat, #f2f2f2; box-shadow: inset 0 0 0 1.5px #0b0b0b; }
+.ia-neo-vectorheart .ia-badge[data-tone=danger] { background: var(--ia-red); color: #0b0b0b; }
+
+/* alerts: black bars with a cut mono tag */
+.ia-neo-vectorheart .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #0b0b0b; color: #f2f2f2; font: 500 14px var(--ia-font-body); clip-path: var(--ia-cut-sm); }
+.ia-neo-vectorheart .ia-alert::before { content: "SYS"; flex: none; padding: 2px 7px; font: 600 11px var(--ia-font-mono); letter-spacing: .1em; color: #0b0b0b; background: var(--ia-accent); }
+.ia-neo-vectorheart .ia-alert[data-tone=danger]::before { content: "ERR"; background: var(--ia-red); }
+.ia-neo-vectorheart .ia-alert[data-tone=danger] { box-shadow: inset 4px 0 0 var(--ia-red); }
+
+/* menu: a black HUD list; hover floods acid; the separator is a warning stripe */
+.ia-neo-vectorheart .ia-menu { padding: 4px 0; background: #0b0b0b; color: #f2f2f2; clip-path: var(--ia-cut-sm); }
+.ia-neo-vectorheart .ia-menu [role=menuitem] { padding: 8px 14px; font: 600 12.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .08em; }
+.ia-neo-vectorheart .ia-menu [role=menuitem]:hover { background: var(--ia-accent); color: #0b0b0b; }
+.ia-neo-vectorheart .ia-menu [aria-disabled=true] { color: #7a7a7a; }
+.ia-neo-vectorheart .ia-menu [aria-disabled=true]:hover { background: transparent; color: #7a7a7a; }
+.ia-neo-vectorheart .ia-menu [role=separator] { height: 6px; margin: 4px 0; background: var(--ia-hazard); }
+
+/* tooltip: an acid tag in mono */
+.ia-neo-vectorheart [role=tooltip] { padding: 5px 10px; background: var(--ia-accent); color: #0b0b0b; font: 600 11.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .08em; clip-path: var(--ia-cut-sm); }
+
+/* disclosure: ruled mono rows with a bracketed toggle */
+.ia-neo-vectorheart details { border-top: 2px solid #0b0b0b; }
+.ia-neo-vectorheart details:last-of-type { border-bottom: 2px solid #0b0b0b; }
+.ia-neo-vectorheart summary { padding: 11px 0; font: 600 13px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .06em; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.ia-neo-vectorheart summary::-webkit-details-marker { display: none; }
+.ia-neo-vectorheart summary::after { content: "[+]"; color: var(--ia-grey); }
+.ia-neo-vectorheart details[open] summary::after { content: "[-]"; color: #0b0b0b; }
+.ia-neo-vectorheart details p { margin: 0; padding: 0 0 12px; color: var(--ia-text-muted); }
+
+/* pricing: Druk-style condensed figures */
+.ia-neo-vectorheart .ia-price { font: 800 58px/.9 var(--ia-font-cond); letter-spacing: -.01em; }
+.ia-neo-vectorheart .ia-price small { margin-left: 6px; font: 600 11px var(--ia-font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.ia-neo-vectorheart .ia-pricing .ia-card:nth-child(2) .ia-price { color: var(--ia-accent); }
+.ia-neo-vectorheart .ia-pricing .ia-card:nth-child(2) .ia-price small { color: #c9c9c9; }
+
+@media (max-width: 480px) {
+  .ia-neo-vectorheart .ia-appbar { gap: 8px; padding: 0 8px 0 10px; }
+  .ia-neo-vectorheart .ia-brand { font-size: 16px; gap: 6px; }
+  .ia-neo-vectorheart .ia-brand::after { display: none; }
+  .ia-neo-vectorheart .ia-appbar button { padding: 0 10px; }
+  .ia-neo-vectorheart .ia-hero { padding: 40px 18px 64px; }
+  .ia-neo-vectorheart .ia-hero::before { left: 18px; right: auto; }
+  .ia-neo-vectorheart .ia-hero::after { left: 18px; right: auto; bottom: 16px; width: 96px; height: 26px; }
+  .ia-neo-vectorheart .ia-hero { background-size: 180px 180px, 96px 96px, 100% 100%, 24px 24px, auto; background-position: 0 0, right -22px bottom -26px, 0 0, 0 0, 0 0; }
+  .ia-neo-vectorheart .ia-hero h1 { font-size: 26px; }
+  .ia-neo-vectorheart [role=tablist] { flex-wrap: wrap; }
+  .ia-neo-vectorheart .ia-card { padding: 20px 16px 24px; }
+}

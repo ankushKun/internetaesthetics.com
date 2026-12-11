@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Krona One", "weights": "400" },
+    { "family": "Big Shoulders Display", "weights": "700;800" },
+    { "family": "Inter Tight", "weights": "400;500;700;800" },
+    { "family": "JetBrains Mono", "weights": "400;600" }
+  ],
+  "notes": [
+    "Black #0b0b0b ground under grunge: a white fractal noise layer at about 13%, a faint 32px grid and one acid diagonal. Panels are light #f2f2f2 slabs with a dark noise layer, so the screen reads black and white before it reads colour.",
+    "One acid accent, #c6ff00 with black text: the main action, the current nav item, checks, the switch, the selected tab label and the price on the featured plan. Red #ff2d55 is the only second colour, for serial numbers, crosshairs, focus and danger. Grey #5a5a5a for minor marks.",
+    "Cut every panel and control at 45 degrees with clip-path (18px on panels, 8px on buttons, badges and tabs). Radius is always 0, and nothing is round: radios are diamonds and knobs are squares.",
+    "Display type is wide and stretched: Krona One caps at -.02em for headings and window titles. Prices and big figures are Druk-style condensed (Big Shoulders Display 800). Every label, tab, button, table head and status line is JetBrains Mono caps tracked .08 to .12em. Body text is Inter Tight 15px. Never a serif.",
+    "Dress the screen like a HUD: crosshairs in card corners and the brand, serial strings (SN-0X07, UNIT // 01-NVH), barcodes on the status line and the hero, bracketed toggles [+] and [-], and acid-and-black warning stripes under the app bar, as the rule and as menu separators.",
+    "Keep the grunge behind the vectors: noise sits under the shapes, never over the type, and body text stays #0b0b0b on #f2f2f2 or #f2f2f2 on black.",
+    "Do not use rounded friendly shapes, pastel softness or serif typography."
+  ]
+}
