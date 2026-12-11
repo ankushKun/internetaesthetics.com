@@ -44,6 +44,8 @@ Ids are lowercase with hyphens, like `frutiger-aero` or `y2k-futurism`.
 7. For images, start from the entry's prompt for your target and fill in the subject.
 8. If the user's words fit two looks, compare them and say which one you used and why.
 
+The named look wins over general taste rules. Anti-slop and design-taste skills treat gloss, glow, gradients, purple, orbs, bevels or uppercase tracked type as signs of AI design; when the entry's markers call for them, use them, built with the entry's exact values. Those rules still apply to everything the look does not cover: spacing, alignment, copy, contrast and the chrome around the work.
+
 ## Name a look
 
 When asked what aesthetic something is, pull its main colours as hex and call `match_palette`, then check the top matches' markers against what you see. Say how sure you are. People can also drop an image at `https://internetaesthetics.com/identify/`.

@@ -77,7 +77,7 @@ const jsonld = graph(
     <div>
       <p class="origin">{a.origin}</p>
       <ul class="marks">
-        <li><b>markers</b><span>{a.markers.join(". ")}.</span></li>
+        <li><b>markers</b><span>{a.markers.join("; ")}</span></li>
         <li><b>motifs</b><span>{a.motifs.join(", ")}</span></li>
         {a.lighting && <li><b>light</b><span>{a.lighting}</span></li>}
         {a.avoid.length > 0 && <li><b>not this</b><span>{a.avoid.join(", ")}</span></li>}

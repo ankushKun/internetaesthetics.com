@@ -212,7 +212,8 @@ const jsonld = graph(
 .hit:hover b{color:var(--blue)}
 .hit .p{font:500 13px var(--mono);color:var(--sub)}
 .meter{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:5px}
-.meter i{display:block;height:100%;background:var(--blue)}
+.meter i{display:block;height:100%;background:var(--line3)}
+.hit:first-child .meter i{background:var(--blue)}
 .fine{margin-top:16px;max-width:44ch}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.drop img{height:260px}}
 @media(max-width:520px){.samples{gap:8px}.samples button{width:46px;height:46px}}
