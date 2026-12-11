@@ -32,6 +32,40 @@ test("an unknown protocol version gets the newest one the server speaks", async 
   assert.notEqual(result.protocolVersion, "1999-01-01");
 });
 
+const meta = (client = "test") => ({ "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": { name: client, version: "1" }, "io.modelcontextprotocol/clientCapabilities": {} });
+
+test("server/discover names the versions, capabilities and server", async () => {
+  const { result } = await rpc("server/discover", { _meta: meta() });
+  assert.ok(result.supportedVersions.includes("2026-07-28") && result.supportedVersions.includes("2025-11-25"));
+  assert.ok(result.capabilities.tools && result.capabilities.resources);
+  assert.equal(result.resultType, "complete");
+  assert.equal(result._meta["io.modelcontextprotocol/serverInfo"].name, "internet-aesthetics");
+  assert.equal(typeof result.ttlMs, "number");
+});
+
+test("2026-07-28 requests work without initialize and read the client from _meta", async () => {
+  const r = (await rpc("tools/call", { name: "get_references", arguments: { id: "vaporwave", limit: 2 }, _meta: meta("opencode") })).result;
+  assert.equal(r.resultType, "complete");
+  assert.ok(r.content.every((c: any) => c.type === "text"), "a text-only client named in _meta gets no pictures");
+  const list = (await rpc("tools/list", { _meta: meta() })).result;
+  assert.equal(list.cacheScope, "public");
+  const bad = await rpc("tools/list", { _meta: { ...meta(), "io.modelcontextprotocol/protocolVersion": "1900-01-01" } });
+  assert.equal(bad.error!.code, -32022);
+});
+
+test("resources: each look's DESIGN.md and each kit's stylesheet can be attached", async () => {
+  const t = (await rpc("resources/templates/list")).result;
+  assert.ok(t.resourceTemplates.some((x: any) => x.uriTemplate === "aesthetic://{id}/DESIGN.md"));
+  const list = (await rpc("resources/list")).result.resources;
+  assert.ok(list.some((x: any) => x.uri === "aesthetic://frutiger-aero/DESIGN.md") && list.some((x: any) => x.uri === "kit://frutiger-aero.css"));
+  const d = (await rpc("resources/read", { uri: "aesthetic://vaporwave/DESIGN.md" })).result.contents[0];
+  assert.match(d.text, /^---\nversion: alpha/);
+  const k = (await rpc("resources/read", { uri: "kit://frutiger-aero.css" })).result.contents[0];
+  assert.equal(k.mimeType, "text/css");
+  assert.match(k.text, /\.ia-frutiger-aero/);
+  assert.equal((await rpc("resources/read", { uri: "aesthetic://nope/DESIGN.md" })).error!.code, -32602);
+});
+
 test("lists ten read-only tools with object schemas", async () => {
   const { result } = await rpc("tools/list");
   assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_kit", "get_moodboard", "get_prompt", "get_references", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);
@@ -151,7 +185,7 @@ test("transport: notifications get 202, GET gets 405, bad JSON and unknown metho
   assert.equal((await handle(new Request("https://internetaesthetics.com/mcp"), assets)).status, 405);
   const bad = await handle(new Request("https://internetaesthetics.com/mcp", { method: "POST", body: "{nope" }), assets);
   assert.equal(((await bad.json()) as any).error.code, -32700);
-  assert.equal((await rpc("resources/list")).error!.code, -32601);
+  assert.equal((await rpc("prompts/get")).error!.code, -32601);
 });
 
 // analytics: what the server reports about each message, through the track function the Worker passes in
@@ -183,7 +217,7 @@ test("initialize hands out a session id that carries the client into every later
 test("tool errors, protocol errors and refused requests are reported", async () => {
   const s = spy();
   await send({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_aesthetic", arguments: { id: "nope-nope" } } }, s.track);
-  await send({ jsonrpc: "2.0", id: 2, method: "resources/list" }, s.track);
+  await send({ jsonrpc: "2.0", id: 2, method: "prompts/get" }, s.track);
   await handle(new Request("https://internetaesthetics.com/mcp"), assets, s.track);
   assert.equal(s.seen[0].props.is_error, true);
   assert.match(String(s.seen[0].props.error), /No aesthetic/);

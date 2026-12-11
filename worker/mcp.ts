@@ -8,7 +8,12 @@ type Json = Record<string, any>;
 type Rpc = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Json };
 
 const ORIGIN = "https://internetaesthetics.com";
-const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+// 2026-07-28 drops initialize: each request carries its version and client in _meta, and server/discover says what we speak
+const STATELESS = "2026-07-28";
+const LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const VERSIONS = [STATELESS, ...LEGACY];
+const META = { version: "io.modelcontextprotocol/protocolVersion", client: "io.modelcontextprotocol/clientInfo", server: "io.modelcontextprotocol/serverInfo" };
+const CAPS = { tools: { listChanged: false }, resources: {} };
 const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
 const INSTRUCTIONS =
   "A field guide to internet aesthetics (Frutiger Aero, vaporwave, liminal space and 160 more). To design in a look, start with get_moodboard and a plain brief: " +
@@ -346,6 +351,20 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
 };
 
 const ok = (id: Rpc["id"], result: Json) => ({ jsonrpc: "2.0", id, result });
+
+// resources: an entry's DESIGN.md or Markdown, and a kit's stylesheet, so clients can attach them (@ in Claude Code)
+const TEMPLATES = [
+  { uriTemplate: "aesthetic://{id}/DESIGN.md", name: "design-md", title: "An aesthetic as a DESIGN.md", description: "Tokens in YAML plus do's and don'ts, the format design agents read", mimeType: "text/markdown" },
+  { uriTemplate: "aesthetic://{id}/entry.md", name: "entry", title: "An aesthetic's full entry", description: "What it is, markers, palette, type, references and prompts", mimeType: "text/markdown" },
+  { uriTemplate: "kit://{id}.css", name: "kit-css", title: "A UI kit's stylesheet", description: "Tokens, fonts and styled components under .ia-{id}", mimeType: "text/css" },
+];
+const resolve = (uri: unknown) => {
+  const s = typeof uri === "string" ? uri : "";
+  const a = s.match(/^aesthetic:\/\/([a-z0-9-]+)\/(DESIGN|entry)\.md$/);
+  if (a) return { path: a[2] === "DESIGN" ? `/aesthetics/${a[1]}/DESIGN.md` : `/aesthetics/${a[1]}.md`, mimeType: "text/markdown" };
+  const k = s.match(/^kit:\/\/([a-z0-9-]+)\.css$/);
+  return k ? { path: `/kits/${k[1]}.css`, mimeType: "text/css" } : null;
+};
 const fail = (id: Rpc["id"], code: number, message: string) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 // a session id that carries the client's name and version, so every later call can say who made it without the
@@ -373,33 +392,73 @@ const summary = (data?: Json): Json => {
 };
 const flat = (args: Json) => Object.fromEntries(Object.entries(args).map(([k, v]) => [`arg_${k}`, v !== null && typeof v === "object" ? JSON.stringify(v) : v]));
 
-const answer = async (m: Rpc, assets: Assets, track: Track, session: { id?: string }, ctx: Ctx) => {
+const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: string }, who: Json, header: string | null) => {
   if (m === null || typeof m !== "object" || m.jsonrpc !== "2.0" || typeof m.method !== "string") {
-    track("mcp_error", { code: -32600, message: "invalid request" });
+    track0("mcp_error", { code: -32600, message: "invalid request" });
     return fail(m?.id, -32600, "invalid request");
   }
   if (m.id === undefined) {
-    track("mcp_notification", { mcp_method: m.method });
+    track0("mcp_notification", { mcp_method: m.method });
     return null; // a notification: nothing to say back
   }
   const p = m.params ?? {};
-  const failed = (code: number, message: string) => {
+  const meta: Json = p._meta ?? {};
+  const client: Json | undefined = meta[META.client];
+  const track: Track = client ? (event, props = {}) => track0(event, { mcp_client_name: String(client.name ?? "").slice(0, 80) || null, mcp_client_version: String(client.version ?? "").slice(0, 40) || null, ...props }) : track0;
+  const ctx: Ctx = { images: !TEXT_ONLY.test(String(client?.name ?? who.mcp_client_name ?? "")) };
+  const failed = (code: number, message: string, data?: Json) => {
     track("mcp_error", { code, message, mcp_method: m.method });
-    return fail(m.id, code, message);
+    return data ? { ...fail(m.id, code, message), error: { code, message, data } } : fail(m.id, code, message);
   };
+  const version: string | undefined = meta[META.version] ?? header ?? undefined;
+  if (meta[META.version] && !VERSIONS.includes(meta[META.version])) return failed(-32022, "Unsupported protocol version", { supported: VERSIONS, requested: meta[META.version] });
+  // on 2026-07-28 every result says it is complete and who answered; lists and reads say how long they keep
+  const done = (result: Json, cache = false) =>
+    ok(m.id, version === STATELESS ? { ...result, resultType: "complete", ...(cache ? { ttlMs: 3_600_000, cacheScope: "public" } : {}), _meta: { [META.server]: INFO } } : result);
   switch (m.method) {
+    case "server/discover":
+      track("mcp_discover", { protocol_requested: meta[META.version] ?? null });
+      return ok(m.id, { resultType: "complete", supportedVersions: VERSIONS, capabilities: CAPS, instructions: INSTRUCTIONS, ttlMs: 3_600_000, cacheScope: "public", _meta: { [META.server]: INFO } });
     case "initialize": {
-      const version = VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : VERSIONS[0];
+      const version = LEGACY.includes(p.protocolVersion) ? p.protocolVersion : LEGACY[0];
       session.id = newSession(p.clientInfo);
       track("mcp_initialize", { ...readSession(session.id), client_name: p.clientInfo?.name ?? null, client_version: p.clientInfo?.version ?? null, client_title: p.clientInfo?.title ?? null, protocol_requested: p.protocolVersion ?? null, protocol_version: version, client_capabilities: Object.keys(p.capabilities ?? {}) });
-      return ok(m.id, { protocolVersion: version, capabilities: { tools: { listChanged: false } }, serverInfo: INFO, instructions: INSTRUCTIONS });
+      return ok(m.id, { protocolVersion: version, capabilities: CAPS, serverInfo: INFO, instructions: INSTRUCTIONS });
     }
     case "ping":
       track("mcp_ping");
       return ok(m.id, {});
     case "tools/list":
       track("mcp_tools_listed", { tool_count: TOOLS.length });
-      return ok(m.id, { tools: TOOLS });
+      return done({ tools: TOOLS }, true);
+    case "resources/templates/list":
+      track("mcp_resources_listed", { kind: "templates" });
+      return done({ resourceTemplates: TEMPLATES }, true);
+    case "resources/list": {
+      const list = await looks(assets);
+      track("mcp_resources_listed", { kind: "resources" });
+      return done(
+        {
+          resources: [
+            ...list.map((x) => ({ uri: `aesthetic://${x.id}/DESIGN.md`, name: `${x.id}-design`, title: `${x.name} DESIGN.md`, mimeType: "text/markdown" })),
+            ...list.filter((x) => x.kit).map((x) => ({ uri: `kit://${x.id}.css`, name: `${x.id}-kit`, title: `${x.name} UI kit`, mimeType: "text/css" })),
+          ],
+        },
+        true,
+      );
+    }
+    case "resources/read": {
+      const r = resolve(p.uri);
+      if (!r) return failed(-32602, `unknown resource ${JSON.stringify(p.uri)}; resources/templates/list shows the forms`);
+      try {
+        const text = await file(assets, r.path, "text");
+        track("mcp_resource_read", { uri: p.uri });
+        return done({ contents: [{ uri: p.uri, mimeType: r.mimeType, text }] }, true);
+      } catch (e) {
+        if (e instanceof Missing) return failed(-32602, `no resource at ${p.uri}; search_aesthetics finds ids`);
+        return failed(-32603, "the collection could not be read; try again");
+      }
+    }
     case "tools/call": {
       const tool = run[p.name];
       if (!tool) return failed(-32602, `unknown tool: ${p.name}`);
@@ -417,11 +476,11 @@ const answer = async (m: Rpc, assets: Assets, track: Track, session: { id?: stri
           if (p.caption) content.push({ type: "text", text: p.caption });
           content.push({ type: "image", data, mimeType: "image/jpeg" });
         }
-        return ok(m.id, { content, ...(out.data ? { structuredContent: out.data } : {}) });
+        return done({ content, ...(out.data ? { structuredContent: out.data } : {}) });
       } catch (e) {
         const known = e instanceof ToolError;
         track("mcp_tool_called", { ...asked, is_error: true, error: known ? e.message : "internal", duration_ms: Date.now() - t0 });
-        if (known) return ok(m.id, { content: [{ type: "text", text: e.message }], isError: true });
+        if (known) return done({ content: [{ type: "text", text: e.message }], isError: true });
         return failed(-32603, "the collection could not be read; try again");
       }
     }
@@ -451,8 +510,8 @@ export const handle = async (req: Request, assets: Assets, track: Track = () => 
   }
   const many = Array.isArray(msg);
   const session: { id?: string } = {};
-  const ctx: Ctx = { images: !TEXT_ONLY.test(who.mcp_client_name ?? "") };
-  const out = (await Promise.all((many ? (msg as Rpc[]) : [msg as Rpc]).map((m) => answer(m, assets, t, session, ctx)))).filter(Boolean);
+  const header = req.headers.get("mcp-protocol-version");
+  const out = (await Promise.all((many ? (msg as Rpc[]) : [msg as Rpc]).map((m) => answer(m, assets, t, session, who, header)))).filter(Boolean);
   const extra: Record<string, string> = session.id ? { "mcp-session-id": session.id } : {};
   if (!out.length) return new Response(null, { status: 202, headers: { ...CORS, ...extra } });
   return json(many ? out : out[0], extra);
