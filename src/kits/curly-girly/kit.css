@@ -1,0 +1,198 @@
+/* Curly girly: the frilly, sparkly tween look of early-2000s diaries, gel pens and stationery shops. Pink and
+   purple only, curled swash type, glitter as fine dust, two-tone frills along every edge, tiny stars for sparkle and
+   a single tiny heart in the brand. Readable serif body text; no strict sans. No tiaras, butterflies or drawings. */
+.ia-curly-girly {
+  --ia-bg: #fff2f9;
+  --ia-bg-image: radial-gradient(circle at 20% 30%, rgb(255 105 180 / .55) 0 1.2px, transparent 1.8px) 0 0 / 23px 23px, radial-gradient(circle at 60% 70%, rgb(186 85 211 / .5) 0 1px, transparent 1.6px) 0 0 / 31px 31px, radial-gradient(circle at 40% 50%, #fff 0 1.4px, transparent 2px) 0 0 / 17px 17px, radial-gradient(60% 40% at 0% 0%, rgb(224 176 255 / .55), transparent 70%), radial-gradient(60% 45% at 100% 10%, rgb(255 192 203 / .7), transparent 70%), radial-gradient(80% 50% at 50% 110%, rgb(224 176 255 / .45), transparent 70%);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #fff0f8;
+  --ia-text: #3d1548;
+  --ia-text-muted: #6f4a7a;
+  --ia-border: #e0b0ff;
+  --ia-accent: #ff69b4;
+  --ia-accent-text: #3d1548;
+  --ia-focus: #ba55d3;
+  --ia-success: #217a4c;
+  --ia-warning: #8a5a00;
+  --ia-danger: #c2185b;
+  --ia-radius: 22px;
+  --ia-shadow: 0 10px 26px -12px rgb(186 85 211 / .45), 0 2px 0 rgb(255 105 180 / .15);
+  --ia-font-body: "Lora", Georgia, "Times New Roman", serif;
+  --ia-font-display: "Cherry Swash", "Lora", Georgia, serif;
+  --ia-font-curl: "Emilys Candy", "Cherry Swash", cursive;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-pink: #ff69b4;
+  --ia-pink-soft: #ffc0cb;
+  --ia-purple: #ba55d3;
+  --ia-purple-deep: #7b2a9a;
+  --ia-lilac: #e0b0ff;
+  --ia-blush: #ffe3f1;
+  /* a two-tone frill: lilac scallops behind smaller pink ones, hanging down from an edge */
+  --ia-frill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Ccircle cx='8' cy='0' r='8.5' fill='%23e0b0ff'/%3E%3Ccircle cx='8' cy='0' r='5' fill='%23ffc0cb'/%3E%3C/svg%3E");
+  /* the same frill pointing up, for the crown of a panel */
+  /* a four-point sparkle, the one recurring motif */
+  --ia-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C8.6 5 11 7.4 16 8 11 8.6 8.6 11 8 16 7.4 11 5 8.6 0 8 5 7.4 7.4 5 8 0Z' fill='%23ff69b4'/%3E%3C/svg%3E");
+  /* glitter dust for small filled shapes */
+  --ia-glitter: radial-gradient(circle at 30% 40%, rgb(255 255 255 / .55) 0 .6px, transparent 1px) 0 0 / 9px 9px, radial-gradient(circle at 70% 70%, rgb(255 255 255 / .4) 0 .5px, transparent .9px) 0 0 / 13px 13px;
+  color: var(--ia-text);
+  font: 400 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: curled display, a soft serif to read */
+.ia-curly-girly :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 700; color: var(--ia-purple-deep); letter-spacing: .005em; }
+.ia-curly-girly h1 { font: 400 50px/1.05 var(--ia-font-curl); color: var(--ia-purple-deep); text-shadow: 2px 2px 0 #fff, 4px 4px 0 var(--ia-pink-soft); }
+.ia-curly-girly h2 { font-size: 27px; line-height: 1.15; }
+.ia-curly-girly h3 { font-size: 20px; line-height: 1.25; color: #9b2f8a; }
+.ia-curly-girly a { color: #b0127a; text-decoration: underline wavy var(--ia-pink); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.ia-curly-girly a:hover { color: var(--ia-purple-deep); text-decoration-color: var(--ia-purple); }
+.ia-curly-girly small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-curly-girly strong { font-weight: 600; color: var(--ia-purple-deep); }
+.ia-curly-girly code { font: 13px var(--ia-font-mono); padding: 2px 8px; border-radius: 999px; background: var(--ia-blush); color: #8a1560; }
+.ia-curly-girly kbd { font: 600 12px var(--ia-font-body); padding: 1px 9px; border-radius: 999px; border: 1.5px solid var(--ia-lilac); background: #fff; box-shadow: 0 2px 0 var(--ia-lilac); }
+.ia-curly-girly blockquote { margin: 0; padding: 12px 18px 12px 44px; border-radius: 18px; background: var(--ia-sparkle) no-repeat 16px 16px / 16px 16px, #f7e8ff; color: var(--ia-purple-deep); font-style: italic; }
+.ia-curly-girly hr { border: 0; height: 9px; width: 100%; background: var(--ia-frill) repeat-x top / 16px 9px; }
+.ia-curly-girly ul { padding-left: 1.3em; }
+.ia-curly-girly ul:not(.ia-menu) li::marker { content: "\2726  "; color: var(--ia-pink); }
+.ia-curly-girly :focus-visible { outline: 3px dotted var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: candy pills; the main one is hot pink with a purple lip and glitter */
+.ia-curly-girly button { min-height: 42px; padding: 0 22px; border: 2px solid var(--ia-lilac); border-radius: 999px; cursor: pointer; font: 700 14.5px var(--ia-font-display); color: var(--ia-purple-deep); background: #fff; box-shadow: 0 3px 0 var(--ia-lilac); transition: background-color .15s, transform .1s, box-shadow .1s; }
+.ia-curly-girly button:hover { background: var(--ia-blush); border-color: var(--ia-pink-soft); }
+.ia-curly-girly button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ia-lilac); }
+.ia-curly-girly button.ia-primary { border-color: #e0509c; color: #3d1548; background: var(--ia-glitter), linear-gradient(180deg, #ff8ac4, var(--ia-pink)); box-shadow: 0 4px 0 var(--ia-purple); }
+.ia-curly-girly button.ia-primary:hover { background: var(--ia-glitter), linear-gradient(180deg, #ffa0d0, #ff7cbd); }
+.ia-curly-girly button.ia-primary:active { box-shadow: 0 0 0 var(--ia-purple); }
+.ia-curly-girly button:disabled { cursor: default; color: #a58cae; border-color: #eedcf6; background: #fbf5fd; box-shadow: none; transform: none; }
+
+/* fields: white, rounded, a lilac edge and a pink focus glow */
+.ia-curly-girly label { font-size: 14px; font-weight: 600; color: var(--ia-purple-deep); }
+.ia-curly-girly :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 16px; border: 2px solid var(--ia-lilac); border-radius: 16px; background-color: #fff; color: var(--ia-text); font: 400 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-curly-girly :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-pink); }
+.ia-curly-girly :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-purple); box-shadow: 0 0 0 4px rgb(255 105 180 / .25); }
+.ia-curly-girly select:not([multiple]) { appearance: none; padding-right: 46px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='13' fill='%23ffc0cb'/%3E%3Cpath d='M9 12l5 5 5-5' fill='none' stroke='%237b2a9a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 28px 28px; }
+.ia-curly-girly input[type=search] { padding-left: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237b2a9a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l3.5 3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 16px center; }
+.ia-curly-girly [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fff0f5 !important; }
+.ia-curly-girly .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 600; }
+.ia-curly-girly :is(input, select, textarea):disabled { background-color: #fbf5fd; color: #8f7a97; border-color: #f0e2f6; }
+.ia-curly-girly fieldset { padding: 12px 18px 16px; border: 2px dotted var(--ia-pink); border-radius: 20px; background: #fffafd; }
+.ia-curly-girly legend { padding: 2px 14px; border-radius: 999px; background: var(--ia-purple-deep); color: #fff; font: 700 15px var(--ia-font-display); }
+
+/* checkbox, radio, switch: candy shapes, purple when chosen */
+.ia-curly-girly :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: 2px solid var(--ia-purple); background: #fff; cursor: pointer; display: grid; place-content: center; transition: background-color .15s; }
+.ia-curly-girly input[type=checkbox] { border-radius: 7px; }
+.ia-curly-girly input[type=radio] { border-radius: 50%; }
+.ia-curly-girly :is(input[type=checkbox], input[type=radio]):hover { background: var(--ia-blush); }
+.ia-curly-girly input[type=checkbox]:checked { background: var(--ia-purple-deep); border-color: var(--ia-purple-deep); }
+.ia-curly-girly input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -3px; border: 2.6px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-curly-girly input[type=radio]:checked { border-color: var(--ia-pink); background: var(--ia-blush); }
+.ia-curly-girly input[type=radio]:checked::before { content: ""; width: 12px; height: 12px; background: var(--ia-sparkle) center / contain no-repeat; filter: saturate(1.4); }
+.ia-curly-girly input[type=checkbox][role=switch] { width: 50px; height: 28px; border-radius: 999px; border-color: var(--ia-lilac); background: #f6eafc; place-content: center start; padding: 0 3px; }
+.ia-curly-girly input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #fff; box-shadow: 0 1px 3px rgb(123 42 154 / .45); transition: translate .2s; }
+.ia-curly-girly input[type=checkbox][role=switch]:checked { border-color: var(--ia-purple); background: var(--ia-glitter), linear-gradient(90deg, var(--ia-pink), var(--ia-purple)); }
+.ia-curly-girly input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a glittery purple ribbon and a pink bead */
+.ia-curly-girly input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-curly-girly input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; border: 0; background: var(--ia-glitter), linear-gradient(90deg, var(--ia-pink), var(--ia-purple)); }
+.ia-curly-girly input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; border: 3px solid var(--ia-pink); background: #fff; box-shadow: 0 2px 4px rgb(123 42 154 / .35); }
+.ia-curly-girly input[type=range]::-moz-range-track { height: 8px; border-radius: 999px; border: 0; background: linear-gradient(90deg, var(--ia-pink), var(--ia-purple)); }
+.ia-curly-girly input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--ia-pink); background: #fff; }
+
+/* progress: candy stripes in pink and lilac with glitter */
+.ia-curly-girly progress { appearance: none; height: 14px; border: 2px solid var(--ia-lilac); border-radius: 999px; background: #fff; overflow: hidden; }
+.ia-curly-girly progress::-webkit-progress-bar { background: #fff; }
+.ia-curly-girly progress::-webkit-progress-value { background: var(--ia-glitter), repeating-linear-gradient(-45deg, var(--ia-pink) 0 8px, var(--ia-lilac) 8px 16px); }
+.ia-curly-girly progress::-moz-progress-bar { background: repeating-linear-gradient(-45deg, var(--ia-pink) 0 8px, var(--ia-lilac) 8px 16px); }
+
+/* app bar: a white pill with a frill hanging below, a curly brand with one tiny heart */
+.ia-curly-girly .ia-appbar { min-height: 62px; padding: 0 12px 0 20px; border: 2px solid var(--ia-lilac); border-radius: 999px; background: #fff; box-shadow: var(--ia-shadow); position: relative; }
+.ia-curly-girly .ia-appbar::after { content: ""; position: absolute; left: 44px; right: 44px; bottom: -10px; height: 9px; background: var(--ia-frill) repeat-x top / 16px 9px; }
+.ia-curly-girly .ia-brand { display: flex; align-items: center; gap: 6px; color: #d4167f; font: 400 28px/1 var(--ia-font-curl); text-decoration: none; text-shadow: 1px 1px 0 var(--ia-lilac); }
+.ia-curly-girly .ia-brand::after { content: "\2665"; font: 400 13px/1 var(--ia-font-body); color: var(--ia-purple); translate: 0 -8px; }
+.ia-curly-girly .ia-brand:hover { color: #d4167f; text-decoration: none; }
+.ia-curly-girly .ia-appbar nav { margin-left: 14px; }
+.ia-curly-girly .ia-appbar nav a { padding: 6px 14px; border-radius: 999px; color: var(--ia-purple-deep); font: 700 15px var(--ia-font-display); text-decoration: none; }
+.ia-curly-girly .ia-appbar nav a:hover { background: var(--ia-blush); }
+.ia-curly-girly .ia-appbar nav a[aria-current] { background: var(--ia-purple-deep); color: #fff; }
+.ia-curly-girly .ia-appbar input[type=search] { border-radius: 999px; background-color: var(--ia-surface-2); border-color: transparent; }
+
+/* window: a blush-to-lilac title band with a frill hem, a white body */
+.ia-curly-girly .ia-window { border: 2px solid var(--ia-lilac); border-radius: var(--ia-radius); background: #fff; box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-curly-girly .ia-window__bar { min-height: 52px; padding: 0 16px 0 20px; background: var(--ia-glitter), linear-gradient(90deg, #ffd3e6, #ead0ff); position: relative; }
+.ia-curly-girly .ia-window__bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 9px; background: var(--ia-frill) repeat-x top / 16px 9px; }
+.ia-curly-girly .ia-window__title { font: 700 20px var(--ia-font-display); color: var(--ia-purple-deep); text-shadow: 1px 1px 0 #fff; }
+.ia-curly-girly .ia-window__controls { gap: 7px; }
+.ia-curly-girly .ia-window__controls button { width: 18px; height: 18px; min-height: 0; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--ia-pink); box-shadow: 0 0 0 1px var(--ia-lilac); }
+.ia-curly-girly .ia-window__controls button:nth-child(2) { background: var(--ia-purple); }
+.ia-curly-girly .ia-window__controls button:last-child { background: #fff; border-color: #fff; background-image: var(--ia-sparkle); background-size: 10px 10px; background-repeat: no-repeat; background-position: center; }
+.ia-curly-girly .ia-window__controls button:hover { transform: scale(1.12); }
+.ia-curly-girly .ia-window__body { padding: 28px 22px 20px; }
+.ia-curly-girly .ia-window__status { padding: 10px 22px; border-top: 2px dotted var(--ia-pink); background: var(--ia-surface-2); color: var(--ia-text-muted); font-size: 13px; font-style: italic; }
+
+/* card: white with a dotted pink inner frame and a tiny sparkle after the heading */
+.ia-curly-girly .ia-card { padding: 26px 24px 24px; border: 2px solid var(--ia-lilac); border-radius: var(--ia-radius); background: #fff; box-shadow: var(--ia-shadow); outline: 2px dotted var(--ia-pink-soft); outline-offset: -9px; }
+.ia-curly-girly .ia-card > h2::after { content: ""; display: inline-block; width: 15px; height: 15px; margin-left: 8px; background: var(--ia-sparkle) center / contain no-repeat; vertical-align: 2px; }
+
+/* hero: blush to lilac with glitter, a frill along its foot */
+.ia-curly-girly .ia-hero { border: 2px solid var(--ia-lilac); border-radius: 30px; background: var(--ia-glitter), radial-gradient(40% 60% at 90% 20%, rgb(255 255 255 / .8), transparent 70%), linear-gradient(135deg, #ffe0f0, #f3dcff); box-shadow: var(--ia-shadow); position: relative; }
+.ia-curly-girly .ia-hero::after { content: ""; position: absolute; left: 30px; right: 30px; bottom: -10px; height: 9px; background: var(--ia-frill) repeat-x top / 16px 9px; }
+.ia-curly-girly .ia-hero p { color: #4f2160; font-size: 16px; }
+.ia-curly-girly .ia-price { font: 400 38px/1 var(--ia-font-curl); color: #d4167f; }
+.ia-curly-girly .ia-price small { color: var(--ia-text-muted); font: 400 13px var(--ia-font-body); }
+
+/* tabs: candy pills, deep purple when chosen */
+.ia-curly-girly [role=tablist] { gap: 6px; flex-wrap: wrap; }
+.ia-curly-girly [role=tab] { min-height: 36px; padding: 0 18px; border: 2px solid var(--ia-lilac); border-radius: 999px; background: #fff; box-shadow: none; font-size: 14px; }
+.ia-curly-girly [role=tab]:hover { background: var(--ia-blush); }
+.ia-curly-girly [role=tab][aria-selected=true] { border-color: var(--ia-purple-deep); background: var(--ia-purple-deep); color: #fff; }
+.ia-curly-girly [role=tab]:active { transform: none; }
+
+/* table: a lilac head in curly type, dotted pink rows, a blush hover */
+.ia-curly-girly table { font-size: 14px; border-collapse: separate; border-spacing: 0; }
+.ia-curly-girly th { padding: 9px 12px; font: 700 15px var(--ia-font-display); color: var(--ia-purple-deep); background: var(--ia-lilac); }
+.ia-curly-girly th:first-child { border-radius: 14px 0 0 14px; }
+.ia-curly-girly th:last-child { border-radius: 0 14px 14px 0; }
+.ia-curly-girly td { padding: 10px 12px; border-bottom: 2px dotted var(--ia-pink-soft); }
+.ia-curly-girly tbody tr:hover td { background: var(--ia-blush); }
+
+/* badges: little pills with a dotted inner edge */
+.ia-curly-girly .ia-badge { height: 24px; padding: 0 11px; border-radius: 999px; border: 1.5px dotted var(--ia-purple); font: 700 12px var(--ia-font-display); color: var(--ia-purple-deep); background: #f6e6ff; }
+.ia-curly-girly .ia-badge[data-tone=success] { border-color: var(--ia-success); color: #1c5e3b; background: #e2f6ea; }
+.ia-curly-girly .ia-badge[data-tone=warning] { border-color: #c98a00; color: #6b4600; background: #fff1c9; }
+.ia-curly-girly .ia-badge[data-tone=danger] { border-color: var(--ia-danger); color: #8a0f43; background: #ffe0ec; }
+
+/* alert: a soft rounded note with a sparkle */
+.ia-curly-girly .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border: 2px solid var(--ia-lilac); border-radius: 20px; background: #f8ecff; color: var(--ia-purple-deep); font-weight: 600; }
+.ia-curly-girly .ia-alert::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--ia-sparkle) center / contain no-repeat; }
+.ia-curly-girly .ia-alert[data-tone=danger] { border-color: #ff9ac8; background: #ffe6f1; color: #8a0f43; }
+
+/* menu: a white card with a frill crown, blush hover pills */
+.ia-curly-girly .ia-menu { padding: 8px; border: 2px solid var(--ia-lilac); border-radius: 20px; background: #fff; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-curly-girly .ia-menu [role=menuitem] { padding: 8px 14px; border-radius: 12px; font-weight: 600; color: var(--ia-purple-deep); }
+.ia-curly-girly .ia-menu [role=menuitem]:hover { background: var(--ia-blush); }
+.ia-curly-girly .ia-menu [aria-disabled=true] { color: #a58cae; }
+.ia-curly-girly .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-curly-girly .ia-menu [role=separator] { height: 0; margin: 6px 10px; border-top: 2px dotted var(--ia-pink); }
+.ia-curly-girly .ia-menu kbd { box-shadow: none; border-color: transparent; background: var(--ia-surface-2); }
+
+/* tooltip */
+.ia-curly-girly [role=tooltip] { padding: 6px 12px; border-radius: 12px; background: var(--ia-purple-deep); color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 3px 0 var(--ia-pink); }
+
+/* disclosure: pill rows that open into a dotted card */
+.ia-curly-girly details { border: 2px solid var(--ia-lilac); border-radius: 18px; background: #fff; overflow: hidden; }
+.ia-curly-girly details + details { margin-top: 10px; }
+.ia-curly-girly summary { padding: 11px 18px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 700 15px var(--ia-font-display); color: var(--ia-purple-deep); background: var(--ia-surface-2); }
+.ia-curly-girly summary::-webkit-details-marker { display: none; }
+.ia-curly-girly summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ia-pink); color: #3d1548; font: 700 16px/1 var(--ia-font-body); }
+.ia-curly-girly details[open] summary::after { content: "\2212"; background: var(--ia-lilac); }
+.ia-curly-girly details[open] summary { background: var(--ia-blush); }
+.ia-curly-girly details p { margin: 0; padding: 12px 18px 14px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-curly-girly h1 { font-size: 38px; }
+  .ia-curly-girly .ia-appbar { padding-left: 14px; gap: 10px; }
+  .ia-curly-girly .ia-brand { font-size: 23px; }
+  .ia-curly-girly button { padding: 0 14px; }
+  .ia-curly-girly [role=tab] { padding: 0 14px; }
+}

@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Kaushan Script", "weights": "400" },
+    { "family": "Oswald", "weights": "500;600" },
+    { "family": "Libre Caslon Text", "weights": "400;700" }
+  ],
+  "notes": [
+    "Keep to the entry's farmhouse neutrals: cream #f5f0e8, charcoal #3b3b3b, sage #a3b18a, dusty rose #d4a5a5 and wood brown #8b6f47, with a darker stain #6e5536 for labels and the main button.",
+    "Set headings like a word-art wall sign: Kaushan Script (a chunky brush script) for h1, h2, the brand, legends and prices only. Labels, buttons, tabs and table heads are Oswald 500 capitals tracked .1 to .12em; read in Libre Caslon Text.",
+    "The page is whitewashed shiplap: cream with a 1px seam every 48px and a faint long grain. Never put body text straight on dark wood or chalkboard except in the hero and title band, where it is chalk white.",
+    "Wood is a material, not a picture: the app bar and the main button are stained boards (#8b6f47 to #7a5f3b with a long turbulence grain) with cream text at 4.5:1 or better.",
+    "Use chalkboard for signs: the window title band, the hero and the tooltip are charcoal with chalk dust and smudges, framed in wood, lettered in chalk-white script.",
+    "Cards are framed whitewashed signs: a 3px wood border, a 6px cream mat and a hairline inset. Badges are kraft tags with a punched hole; the rule is a farmhouse arrow.",
+    "No mason jars, wine glasses, real slogans, neon or grunge: the warmth comes from wood, chalk, cream and the lettering."
+  ]
+}

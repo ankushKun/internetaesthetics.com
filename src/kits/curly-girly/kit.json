@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Emilys Candy", "weights": "400" },
+    { "family": "Cherry Swash", "weights": "400;700" },
+    { "family": "Lora", "weights": "400;600" }
+  ],
+  "notes": [
+    "Use only the entry's pinks and purples: hot pink #ff69b4, orchid #ba55d3, pink #ffc0cb, lilac #e0b0ff and white, with deep purple #7b2a9a and plum #3d1548 for text so it stays readable.",
+    "Set display in curled type: Emilys Candy (the free Curlz MT stand-in) for the hero heading, brand and prices, Cherry Swash 700 for other headings, buttons and labels. Read in Lora; never use a strict sans.",
+    "Edge panels and bars with a two-tone frill: lilac scallops behind smaller pink scallops, 16 by 9px, hanging only from the app bar, the window title band and the hero, with a dotted pink inner frame on cards.",
+    "Make glitter a fine dust, not a texture: tiny pink, orchid and white dots on the page, and white specks inside filled shapes (the main button, switch, slider and progress).",
+    "The main action is a hot pink candy pill with plum #3d1548 text and a 4px orchid lip that disappears on press. Other buttons are white pills with a lilac edge. Chosen tabs and nav items are deep purple with white text.",
+    "Sparkle is the recurring motif: a small four-point pink star after card headings, in alerts and as the chosen radio. One tiny heart beside the brand is the only heart. No tiaras, butterflies or drawings.",
+    "Keep everything rounded and bright: 16 to 22px corners on fields and panels, pills elsewhere, dotted pink rules, and no dark or grungy tones anywhere."
+  ]
+}
