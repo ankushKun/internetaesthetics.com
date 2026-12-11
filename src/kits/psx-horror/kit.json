@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "VT323", "weights": "400" },
+    { "family": "Spectral", "weights": "400;600" }
+  ],
+  "notes": [
+    "The ground is fog: a dim green-grey #6b6f5e haze at the top falling through #2a2b2e to black #0d0f0d, with a 2px dither and faint scanlines over everything. Never a clean gradient.",
+    "Panels are low-res slabs: #1a1c1a with a 1px black edge, a 2px bevel (white 8% top-left, black 45% bottom-right) and a hard 4px black drop. Corners are square.",
+    "Menus speak in a jaggy bitmap face (VT323, uppercase, tracked .06 to .1em); anything you read for meaning stays in a serif (Spectral 15px #e2ddcc).",
+    "Selection is a pale parchment frame with a soft glow (#c9b98a), as on an item or save slot. The main action is the parchment option itself with near-black text #121310.",
+    "Tables read as an inventory grid: every cell boxed in #2e3129 on #121411, the head in bitmap capitals. Progress fills block by block in sickly green #8fae6e, like a memory card.",
+    "Keep it calm, like a save room: rust #c55a45 only for danger and the close control. No monsters, faces, blood or weapons."
+  ]
+}

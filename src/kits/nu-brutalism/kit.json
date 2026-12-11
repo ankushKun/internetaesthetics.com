@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Oswald", "weights": "500;600" },
+    { "family": "Inter Tight", "weights": "400;500;700;800" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Black #000, white #fff and one loud colour, orange #ff3b00. Grey #545454 only for secondary text, blue #0047ff only for focus. No other colours, no gradients, no shadows, no radius.",
+    "Draw the grid on the page: 12 columns of 1px black lines at 7% behind everything, and let structure show as raw rules: 3px under the app bar, table heads and fieldsets, 1px between rows, an 8px rule across the top of every card.",
+    "Set display type in a condensed grotesque (Oswald 600, standing in for Neue Haas Grotesk Condensed), uppercase, with leading at .86 to .9: the hero heading runs 44 to 104px and wraps hard to 12 characters.",
+    "Number things: cards carry a giant orange index (01, 02) in the corner, nav links read (01) Library, prices are set in the display face at 64px.",
+    "Arrows are the only ornament: on the main action, before errors and in alerts.",
+    "Buttons are 2px black boxes in tracked caps that invert to black on hover; the main action is the orange box. Tabs are words with a 5px orange underline on the chosen one.",
+    "Body text is a plain grotesk (Inter Tight standing in for Helvetica Neue) at 15px; figures and status lines use a mono."
+  ]
+}

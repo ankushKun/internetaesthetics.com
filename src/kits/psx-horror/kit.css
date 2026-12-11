@@ -1,0 +1,175 @@
+/* PSX horror: the menu screens of late-90s PlayStation survival horror. Murky green-grey fog over black, bevelled
+   low-res panels, a jaggy bitmap menu font beside a serif for reading, an inventory grid, a pulsing selection frame
+   and dithered gradients. Calm like a save room; no monsters, faces, blood or weapons. */
+.ia-psx-horror {
+  --ia-bg: #0d0f0d;
+  --ia-surface: #1a1c1a;
+  --ia-surface-2: #23261f;
+  --ia-text: #e2ddcc;
+  --ia-text-muted: #aaa792;
+  --ia-border: #4c5144;
+  --ia-accent: #c9b98a;
+  --ia-accent-text: #121310;
+  --ia-focus: #d8c98c;
+  --ia-success: #8fae6e;
+  --ia-warning: #c9a14a;
+  --ia-danger: #c55a45;
+  --ia-radius: 0px;
+  --ia-shadow: 4px 4px 0 #050605;
+  --ia-font-body: "Spectral", "Libre Caslon Text", Georgia, serif;
+  --ia-font-display: "VT323", "Share Tech Mono", ui-monospace, monospace;
+  --ia-font-mono: "VT323", ui-monospace, monospace;
+  --ia-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='2' height='2' fill='%23000' fill-opacity='.22'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23000' fill-opacity='.22'/%3E%3C/svg%3E");
+  --ia-bevel: inset 2px 2px 0 rgb(255 255 255 / .08), inset -2px -2px 0 rgb(0 0 0 / .45);
+  --ia-sel: 0 0 0 2px var(--ia-accent), 0 0 12px rgb(201 185 138 / .35);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  /* dither and scanlines sit in the backdrop, never over text */
+  background: var(--ia-dither) 0 0 / 4px 4px, repeating-linear-gradient(0deg, rgb(0 0 0 / .18) 0 1px, transparent 1px 3px), radial-gradient(90% 600px at 50% 0, rgb(107 111 94 / .55), transparent 72%), radial-gradient(70% 500px at 50% 100%, rgb(62 74 97 / .3), transparent 75%), linear-gradient(180deg, #2a2b2e 0%, #1a1c1a 45%, #0d0f0d 100%);
+}
+
+/* type: a bitmap face for the game menu, a serif for reading */
+.ia-psx-horror :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: #efe8d2; text-shadow: 2px 2px 0 #000; }
+.ia-psx-horror h1 { font-size: 52px; }
+.ia-psx-horror h2 { font-size: 34px; }
+.ia-psx-horror h3 { font-size: 26px; color: var(--ia-accent); }
+.ia-psx-horror a { color: #d8c98c; text-decoration: underline; text-underline-offset: 3px; }
+.ia-psx-horror a:hover { color: #fff3c9; }
+.ia-psx-horror small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-psx-horror code { font: 17px var(--ia-font-mono); padding: 0 5px; background: #0a0b09; color: #b9d39a; border: 1px solid #333629; }
+.ia-psx-horror kbd { font: 16px var(--ia-font-mono); padding: 0 6px; background: #2d3027; color: #efe8d2; box-shadow: var(--ia-bevel), 0 2px 0 #050605; }
+.ia-psx-horror blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--ia-accent); background: #121411; color: var(--ia-text); font-style: italic; }
+.ia-psx-horror hr { height: 6px; width: 100%; border: 0; background: var(--ia-dither) 0 0 / 4px 4px, linear-gradient(90deg, transparent, #4c5144 15%, #6b6f5e 50%, #4c5144 85%, transparent); }
+.ia-psx-horror :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: bevelled menu slabs; the main action is the parchment option */
+.ia-psx-horror button { min-height: 38px; padding: 0 18px; border: 1px solid #000; background: linear-gradient(180deg, #34372e, #23261f); color: #e2ddcc; font: 22px/1 var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; box-shadow: var(--ia-bevel); cursor: pointer; }
+.ia-psx-horror button:hover { box-shadow: var(--ia-bevel), var(--ia-sel); color: #fff3c9; }
+.ia-psx-horror button:active { box-shadow: inset -2px -2px 0 rgb(255 255 255 / .06), inset 2px 2px 0 rgb(0 0 0 / .5); translate: 0 1px; }
+.ia-psx-horror button.ia-primary { background: linear-gradient(180deg, #d6c799, #b3a272); color: #121310; text-shadow: none; }
+.ia-psx-horror button.ia-primary:hover { color: #000; background: linear-gradient(180deg, #e2d4a8, #bfae7c); }
+.ia-psx-horror button:disabled { cursor: default; color: #6c6c5f; background: #1a1c1a; box-shadow: none; translate: none; }
+
+/* fields: sunken black wells */
+.ia-psx-horror label { font: 20px/1.1 var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-psx-horror :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 8px 12px; border: 1px solid #000; background-color: #0a0b09; color: var(--ia-text); font: 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; box-shadow: inset 2px 2px 0 rgb(0 0 0 / .7), inset -1px -1px 0 rgb(255 255 255 / .06); }
+.ia-psx-horror :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #4c5144; }
+.ia-psx-horror :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-accent); box-shadow: inset 2px 2px 0 rgb(0 0 0 / .7), 0 0 0 1px var(--ia-accent); }
+.ia-psx-horror input::placeholder { color: #6f6e60; }
+.ia-psx-horror select:not([multiple]) { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h10v2H8v2H6v2H4V4H2V2H0z' fill='%23c9b98a'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 10px 6px; }
+.ia-psx-horror input[type=search] { padding-left: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23aaa792' stroke-width='2' shape-rendering='crispEdges'%3E%3Crect x='1' y='1' width='8' height='8'/%3E%3Cpath d='M9 9l4 4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.ia-psx-horror [aria-invalid=true] { border-color: var(--ia-danger) !important; }
+.ia-psx-horror .ia-error { color: #e28a74; font: 18px var(--ia-font-display); letter-spacing: .05em; text-transform: uppercase; }
+.ia-psx-horror .ia-error::before { content: "! "; }
+.ia-psx-horror :is(input, select, textarea):disabled { color: #6c6c5f; background-color: #121310; }
+.ia-psx-horror fieldset { padding: 10px 14px 12px; border: 1px solid #000; box-shadow: var(--ia-bevel); background: #151714; }
+.ia-psx-horror legend { padding: 0 6px; font: 22px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-accent); }
+.ia-psx-horror fieldset label, .ia-psx-horror label:has(> input[type=checkbox]) { font: 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; color: var(--ia-text); }
+
+/* checkbox and radio: chunky low-res boxes and a square cursor dot */
+.ia-psx-horror :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 2px solid #000; background: #0a0b09; box-shadow: 0 0 0 1px #4c5144; cursor: pointer; display: grid; place-content: center; }
+.ia-psx-horror :is(input[type=checkbox], input[type=radio]):hover { box-shadow: 0 0 0 1px var(--ia-accent); }
+.ia-psx-horror input[type=checkbox]:checked::before { content: ""; width: 10px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5' shape-rendering='crispEdges'%3E%3Cpath d='M0 2h1v1h1v1h1V3h1V2h1V0H4v2H3v1H2V2H1V1H0z' fill='%23b9d39a'/%3E%3C/svg%3E") 0 0 / 10px 10px no-repeat; image-rendering: pixelated; }
+.ia-psx-horror input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; background: var(--ia-accent); }
+
+/* switch: a two-state lever */
+.ia-psx-horror input[type=checkbox][role=switch] { width: 44px; height: 22px; place-content: center start; padding: 0 2px; }
+.ia-psx-horror input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 14px; background: linear-gradient(180deg, #5c6052, #3a3d33); box-shadow: var(--ia-bevel); transition: translate .15s steps(2); }
+.ia-psx-horror input[type=checkbox][role=switch]:checked { background: #3b4a2c; }
+.ia-psx-horror input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: linear-gradient(180deg, #d6c799, #b3a272); }
+
+/* range: a segmented meter and a block */
+.ia-psx-horror input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-psx-horror input[type=range]::-webkit-slider-runnable-track { height: 8px; border: 1px solid #000; background: repeating-linear-gradient(90deg, #34372e 0 6px, #0a0b09 6px 8px); }
+.ia-psx-horror input[type=range]::-webkit-slider-thumb { appearance: none; width: 12px; height: 20px; margin-top: -7px; border: 1px solid #000; background: linear-gradient(180deg, #d6c799, #b3a272); box-shadow: var(--ia-bevel); }
+.ia-psx-horror input[type=range]::-moz-range-track { height: 8px; border: 1px solid #000; background: repeating-linear-gradient(90deg, #34372e 0 6px, #0a0b09 6px 8px); }
+.ia-psx-horror input[type=range]::-moz-range-thumb { width: 12px; height: 20px; border: 1px solid #000; border-radius: 0; background: #c9b98a; }
+
+/* progress: the memory card bar, block by block */
+.ia-psx-horror progress { appearance: none; height: 14px; border: 1px solid #000; background: #0a0b09; box-shadow: 0 0 0 1px #4c5144; }
+.ia-psx-horror progress::-webkit-progress-bar { background: #0a0b09; }
+.ia-psx-horror progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, #8fae6e 0 8px, transparent 8px 10px); }
+.ia-psx-horror progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, #8fae6e 0 8px, transparent 8px 10px); }
+
+/* app bar: a bevelled menu strip */
+.ia-psx-horror .ia-appbar { min-height: 58px; padding: 0 10px 0 16px; border: 1px solid #000; background: var(--ia-dither) 0 0 / 4px 4px, linear-gradient(180deg, #2b2e27, #1a1c1a); box-shadow: var(--ia-bevel), var(--ia-shadow); }
+.ia-psx-horror .ia-brand { display: flex; align-items: center; gap: 10px; color: #efe8d2; font: 30px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; text-shadow: 2px 2px 0 #000; }
+.ia-psx-horror .ia-brand::before { content: ""; width: 14px; height: 14px; background: var(--ia-accent); box-shadow: 2px 2px 0 #000; }
+.ia-psx-horror .ia-brand:hover { color: #fff3c9; text-decoration: none; }
+.ia-psx-horror .ia-appbar nav { margin-left: 16px; gap: 4px; }
+.ia-psx-horror .ia-appbar nav a { padding: 4px 12px; color: var(--ia-text-muted); font: 22px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.ia-psx-horror .ia-appbar nav a:hover { color: #efe8d2; }
+.ia-psx-horror .ia-appbar nav a[aria-current] { color: #efe8d2; box-shadow: var(--ia-sel); }
+
+/* window: an inventory screen with a title plate */
+.ia-psx-horror .ia-window { border: 1px solid #000; background: var(--ia-surface); box-shadow: var(--ia-bevel), var(--ia-shadow); }
+.ia-psx-horror .ia-window__bar { min-height: 42px; padding: 0 8px 0 14px; background: var(--ia-dither) 0 0 / 4px 4px, linear-gradient(90deg, #3e4a61, #2a2b2e); border-bottom: 1px solid #000; }
+.ia-psx-horror .ia-window__title { font: 26px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; color: #efe8d2; text-shadow: 2px 2px 0 #000; }
+.ia-psx-horror .ia-window__controls { gap: 4px; }
+.ia-psx-horror .ia-window__controls button { width: 22px; height: 22px; min-height: 0; padding: 0; display: grid; place-items: center; }
+.ia-psx-horror .ia-window__controls button::before { content: ""; background: #e2ddcc; }
+.ia-psx-horror .ia-window__controls button:nth-child(1)::before { width: 10px; height: 2px; margin-top: 8px; }
+.ia-psx-horror .ia-window__controls button:nth-child(2)::before { width: 10px; height: 8px; background: none; border: 2px solid #e2ddcc; }
+.ia-psx-horror .ia-window__controls button:last-child::before { width: 10px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h1v1h1V1h1V0h1v1H4v1H3v1h1v1h1v1H4V4H3V3H2v1H1v1H0V4h1V3h1V2H1V1H0z' fill='%23e28a74'/%3E%3C/svg%3E") 0 0 / 10px 10px no-repeat; image-rendering: pixelated; }
+.ia-psx-horror .ia-window__body { padding: 16px; }
+.ia-psx-horror .ia-window__status { padding: 6px 14px; border-top: 1px solid #000; background: #0a0b09; color: #b9d39a; font: 19px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* card: a bevelled panel; the table below reads as an inventory grid */
+.ia-psx-horror .ia-card { padding: 18px; border: 1px solid #000; background: var(--ia-surface); box-shadow: var(--ia-bevel), var(--ia-shadow); }
+.ia-psx-horror .ia-card > p { color: var(--ia-text-muted); }
+.ia-psx-horror .ia-hero { padding: 34px 28px; border: 1px solid #000; background: radial-gradient(80% 90% at 80% 20%, rgb(107 111 94 / .35), transparent 70%), var(--ia-surface); box-shadow: var(--ia-bevel), var(--ia-shadow); }
+.ia-psx-horror .ia-hero h1 { font-size: clamp(38px, 7vw, 64px); }
+.ia-psx-horror .ia-price, .ia-psx-horror .ia-card > .ia-price { font: 46px/1 var(--ia-font-display); color: #efe8d2; }
+.ia-psx-horror .ia-price small { font: 18px var(--ia-font-display); text-transform: uppercase; }
+
+/* tabs: menu options, the chosen one framed by the selection cursor */
+.ia-psx-horror [role=tablist] { gap: 6px; }
+.ia-psx-horror [role=tab] { min-height: 32px; padding: 0 14px; font-size: 20px; background: #1a1c1a; }
+.ia-psx-horror [role=tab][aria-selected=true] { color: #fff3c9; box-shadow: var(--ia-bevel), var(--ia-sel); background: linear-gradient(180deg, #34372e, #23261f); }
+
+/* table: an item grid */
+.ia-psx-horror table { font-size: 14.5px; border: 1px solid #000; background: #121411; }
+.ia-psx-horror th { padding: 6px 10px; font: 19px var(--ia-font-display); font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--ia-accent); background: #0a0b09; border: 1px solid #2e3129; }
+.ia-psx-horror td { padding: 7px 10px; border: 1px solid #2e3129; }
+.ia-psx-horror tbody tr:hover td { background: #23261f; box-shadow: inset 0 1px 0 var(--ia-accent), inset 0 -1px 0 var(--ia-accent); }
+
+/* badges: status plates */
+.ia-psx-horror .ia-badge { height: 22px; padding: 0 8px; border: 1px solid #000; font: 18px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; color: #121310; background: #9a9b86; }
+.ia-psx-horror .ia-badge[data-tone=success] { background: #8fae6e; }
+.ia-psx-horror .ia-badge[data-tone=warning] { background: #c9a14a; }
+.ia-psx-horror .ia-badge[data-tone=danger] { background: #c55a45; }
+
+/* alerts: message boxes, as when you examine something */
+.ia-psx-horror .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #000; background: #0a0b09; color: var(--ia-text); box-shadow: inset 0 0 0 2px #3e4a61; }
+.ia-psx-horror .ia-alert::before { content: "\25B6"; color: var(--ia-accent); font-size: 12px; }
+.ia-psx-horror .ia-alert[data-tone=danger] { box-shadow: inset 0 0 0 2px #7a2e22; }
+.ia-psx-horror .ia-alert[data-tone=danger]::before { color: var(--ia-danger); }
+
+/* menu: the pause menu */
+.ia-psx-horror .ia-menu { padding: 6px; border: 1px solid #000; background: #121411; box-shadow: var(--ia-bevel), var(--ia-shadow); }
+.ia-psx-horror .ia-menu [role=menuitem] { padding: 4px 10px; font: 20px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; }
+.ia-psx-horror .ia-menu [role=menuitem]:hover { color: #fff3c9; box-shadow: var(--ia-sel); }
+.ia-psx-horror .ia-menu [aria-disabled=true] { color: #6c6c5f; }
+.ia-psx-horror .ia-menu [aria-disabled=true]:hover { box-shadow: none; color: #6c6c5f; }
+.ia-psx-horror .ia-menu [role=separator] { height: 2px; margin: 4px 6px; background: #2e3129; }
+.ia-psx-horror .ia-menu kbd { box-shadow: none; background: none; color: var(--ia-text-muted); }
+
+/* tooltip */
+.ia-psx-horror [role=tooltip] { padding: 2px 8px; border: 1px solid #000; background: #d6c799; color: #121310; font: 18px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; }
+
+/* disclosure: file entries */
+.ia-psx-horror details { border: 1px solid #000; background: #151714; box-shadow: var(--ia-bevel); }
+.ia-psx-horror details + details { margin-top: 6px; }
+.ia-psx-horror summary { padding: 8px 12px; display: flex; align-items: center; gap: 10px; list-style: none; font: 20px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; }
+.ia-psx-horror summary::-webkit-details-marker { display: none; }
+.ia-psx-horror summary::before { content: "\25B6"; font-size: 11px; color: var(--ia-accent); transition: rotate .15s steps(2); }
+.ia-psx-horror details[open] summary::before { rotate: 90deg; }
+.ia-psx-horror summary:hover { color: #fff3c9; }
+.ia-psx-horror details p { margin: 0; padding: 0 12px 10px 33px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-psx-horror .ia-appbar { gap: 8px; padding-left: 10px; }
+  .ia-psx-horror .ia-brand { font-size: 24px; }
+  .ia-psx-horror .ia-appbar button { padding: 0 10px; }
+  .ia-psx-horror [role=tablist] { flex-wrap: wrap; }
+}

@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Pirata One", "weights": "400" },
+    { "family": "Quicksand", "weights": "500;700" },
+    { "family": "Space Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set everything on black #111111 with a faint glitter dust of pink, lavender and mint dots. Panels are plum-black #1b1820 with a 1.5px lavender-grey #5a4a6a edge and 14 to 22px corners.",
+    "The pastel trio does all the colour work: pink #f7c5e0 for the main action and display headings, lavender #c5b4e3 for structure and selection, mint #a8e6cf for checked states and focus. Text on any pastel fill is dark ink #1a1220.",
+    "Display type is a blackletter (Pirata One) in pastel, never in black or blood red; reading text is a rounded sans (Quicksand 500, 15px) in #f4eef8.",
+    "Goth hardware stays small: a row of lavender spikes under the app bar, pink spikes crowning cards, studs along the window bar and one pink slime drip across the hero top. No skulls, bats, crosses or bunnies.",
+    "Buttons are candy pills; the main action is pink with a 3px darker pink lip that presses down. Other buttons are lavender outlines that fill on hover.",
+    "Fields are dark wells #120f16 that turn mint on focus; errors are pink #ff8fb1 with a small sparkle."
+  ]
+}

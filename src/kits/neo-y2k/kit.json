@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Unbounded", "weights": "500;700;800" },
+    { "family": "Manrope", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Set the page on a bright pastel studio ground: #f2efff with soft baby blue #a0cdff and lilac #d6baff glows and a few tiny white four-point sparkles. Never beige, never film grain.",
+    "Rim every panel, pill and control in liquid chrome: a 2 to 3px border-box gradient from #ffffff through #9aa3b5 to #f7f9fc with a hard break at the middle, around white surfaces.",
+    "The main action is an electric blue candy gel (#6f86ff to #1c3bff to #1430d8) with a white gloss over its top half and white text. Hot pink #ff4fcb marks focus, sparkles and the radio; acid lime #3bff9a marks the current item and the on switch, always with dark text.",
+    "Headings are a wide extended sans (Unbounded 700 to 800); the hero heading is filled with liquid chrome over a thin dark stroke so it still reads on white. Body is a clean grotesk (Manrope) at 15px in ink #16142a.",
+    "Go blobby: 22 to 32px corners on panels, pills on buttons, tabs, badges and the app bar.",
+    "Badges are sticker pills with a 2px white outline, tilted -2 to 2 degrees. Sparkles stay tiny (12 to 16px) and only mark headings and alerts.",
+    "No butterflies, hearts or 3D blobs as decoration; the chrome and candy materials carry the look."
+  ]
+}
