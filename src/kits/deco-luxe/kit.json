@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Limelight", "weights": "400" },
+    { "family": "Poppins", "weights": "400;500;600" },
+    { "family": "DM Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Build on glossy black lacquer, not flat black: page #0c0b0a with a soft vertical reflection, panels #15130f with a lacquer sheen on their top half. The room is lit low, with gold reflections.",
+    "Gold #d4af37 is the metal of the whole kit: a 1px gold frame on every panel with a second gold hairline 5px inside, metallic gold (#f3dd8a to #d4af37 to #9c7a1c) on the main action and the window title band, always with black #111111 text on it.",
+    "Repeat geometric arches and fans as structure: arched tops on tabs and window controls, a fan for the brand mark, gold sunburst rays fanning up behind the hero. Draw no flamingos, palms or florals; arches carry the period.",
+    "Pastels are the 1980s accent on the black: blush #f2c6c2 for focus rings and the tooltip, teal #5fa8a0 for success and the on switch. Ivory #f5f5f5 for reading text, muted #b9b1a3.",
+    "Headings are a Broadway-style Art Deco display face (Limelight, or Broadway and Parisian); the h1 is filled with gold. Labels, buttons and table heads are a geometric sans in capitals tracked .18em (Poppins 600); reading text Poppins 400 at 15px.",
+    "Chrome trim is the second metal: a thin chrome line under the app bar and on the secondary buttons' edges. Corners stay small (4px) except where an arch is meant.",
+    "Hover warms a surface toward gold; press drops 1px. Never use rustic wood, grunge or flat minimal panels."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Baloo 2", "weights": "500;600;700;800" },
+    { "family": "Work Sans", "weights": "400;500;600" },
+    { "family": "DM Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Paint the room, not the panels: a bright white room #fff7ea carries the wall graphics, giant rainbow arcs and stripes in orange #f25c05, yellow #f2b705, red #d92b04 and purple #6b2e8c, always in that order and always in solid bands, never blended.",
+    "Panels are moulded plastic and fibreglass: white #ffffff with a 2px #ead9c2 edge, 18 to 32px corners, a lit top edge (inset 0 2px 0 white) and a soft warm shadow. Buttons, fields, tabs and badges are full pills.",
+    "Use the stripe band as the signature edge: 10 to 12px of the four colours under the app bar and window title bar, as rules, progress fills, the range rail and the on switch. A small rainbow arc sits in each card's top right corner.",
+    "The main action is red-orange #d92b04 with white text (4.9:1); purple #6b2e8c carries selection, checked boxes, legends and the window title bar with white text; yellow #f2b705 marks the current nav item with dark text.",
+    "Headings are a rounded geometric display face (Baloo 2 700 to 800, or ITC Avant Garde); everything else is a clean grotesk (Work Sans, or Helvetica) in warm brown ink #2a1f1a, muted #5e4c42.",
+    "Keep iconography flat and round: pod-shaped knobs, round window controls in yellow, orange and red, a plus that turns to a minus. No pod chairs, inflatables or shag carpet drawn; the curves carry them.",
+    "Focus is a 3px blue #2e86c1 ring offset 2px; blue is otherwise used only for info badges and alerts."
+  ]
+}
