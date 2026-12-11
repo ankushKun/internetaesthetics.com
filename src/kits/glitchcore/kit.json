@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Comic Neue", "weights": "700" },
+    { "family": "M PLUS Rounded 1c", "weights": "400;700;800" },
+    { "family": "Silkscreen", "weights": "400" },
+    { "family": "VT323", "weights": "400" }
+  ],
+  "notes": [
+    "Put everything on a black screen (#050507) with faint pixel-sorted rainbow streaks, 1px scanlines every 3px and two horizontal tear lines; keep the noise in the backdrop and away from reading text.",
+    "Split every raised edge into RGB: box-shadow -3px 0 #ff0080 and 3px 0 #00ffff on panels, buttons, focused fields and open details.",
+    "Corrupt the h1 only: white Comic Neue 700 with text-shadow -3px 0 #ff0080, 3px 0 #00ffff, 0 2px #8000ff, and one offset colour slice across it with mix-blend-mode difference.",
+    "Fill with saturated rainbow (#ff0080, #ff8a00, #ffff00, #00ff66, #00ffff, #4d7bff, #8000ff) only where something fills: window title bars, table heads, the on switch, the range track and progress cut into 6px blocks.",
+    "Use a black-and-white checkerboard as a functional band only: under the app bar, across card tops, as the hr and as menu separators.",
+    "Set labels, tabs, buttons, badges and tags in Silkscreen capitals at 9 to 11px, status lines in VT323, and reading text in M PLUS Rounded 1c at 15px #f4f1ff.",
+    "The main action is hot pink #ff0080 with black text; the current nav item is cyan, the chosen tab yellow, and focus a cyan outline with a pink ring."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    { "family": "Special Elite", "weights": "400" },
+    { "family": "Archivo", "weights": "900" },
+    { "family": "Tinos", "weights": "700" },
+    { "family": "Permanent Marker", "weights": "400" },
+    { "family": "IBM Plex Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Tape white paper (#f7f5ef with black toner speckle) onto a black copier ground (#111111 with white speckle); every panel is a sheet, cut a little crooked (rotate between -0.6 and 0.5deg) with a strip of masking tape over its top edge.",
+    "Set reading text on a typewriter (Special Elite or Courier) at 15px #111111; nothing in body copy is bold, italic or coloured.",
+    "Cut headlines like a ransom note from three faces: Archivo 900 capitals, the first letter in italic Times on a black block, h2s as white capitals on a black strip with a yellow first letter, h3s in Permanent Marker.",
+    "Use one fluorescent spot colour, yellow #f2f200, only for the main action, the current item, highlighter marks and hover; red #e10600 means trouble or close.",
+    "Draw edges as 2px solid black frames or 2px dashed rules; tear the bottom edge of the app bar and the hero with a jagged mask. No radius, no gradients on surfaces.",
+    "Make badges, tooltips and alert tags Dymo label tape: white mono capitals tracked .16em on black, green, yellow or red tape.",
+    "Mark choices by hand: an inked X in a framed box, a smudged dot in a circle; progress is black hatching over yellow."
+  ]
+}
