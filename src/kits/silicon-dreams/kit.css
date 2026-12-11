@@ -1,0 +1,200 @@
+/* Silicon dreams: the uncanny calm of early ray-traced 3D (1990 to 1995 computer animation reels, CD-ROM worlds,
+   screensavers) as a working interface. A spotlit navy void, smooth rendered gradients with a hard horizon in every
+   chrome surface, chrome spheres as the only knobs, checkerboards as small floor tiles, wide Eurostile caps with an
+   extruded edge. No faces, dolphins or pyramids: the material, not the scene. */
+.ia-silicon-dreams {
+  --ia-bg: #141f57;
+  --ia-bg-image: radial-gradient(ellipse 60% 50% at 18% -8%, rgb(150 180 255 / .30), transparent 70%), radial-gradient(ellipse 40% 40% at 92% 6%, rgb(255 110 199 / .14), transparent 70%), linear-gradient(180deg, #1b2a6b 0%, #141f57 60%, #0d1645 100%);
+  --ia-surface: #1f2f78;
+  --ia-surface-2: #17235f;
+  --ia-text: #f2f5ff;
+  --ia-text-muted: #aab4da;
+  --ia-border: #4657a8;
+  --ia-accent: #00b3b3;
+  --ia-accent-text: #04102f;
+  --ia-focus: #f2e85c;
+  --ia-success: #5fe3a1;
+  --ia-warning: #f2e85c;
+  --ia-danger: #ff6f8e;
+  --ia-radius: 10px;
+  --ia-shadow: 0 18px 40px rgb(3 8 30 / .55);
+  --ia-font-body: "Arimo", Arial, Helvetica, sans-serif;
+  --ia-font-display: "Michroma", "Eurostile", "Microgramma", Arial, sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-teal: #00b3b3;
+  --ia-pink: #ff6ec7;
+  --ia-yellow: #f2e85c;
+  --ia-silver: #c0c0c0;
+  --ia-well: #0b1442;
+  --ia-panel: linear-gradient(180deg, #2a3c8e 0%, #1f2f78 38%, #1a2868 100%);
+  --ia-gel: linear-gradient(180deg, #a6fbf8 0%, #2fd3d1 22%, #00b3b3 50%, #00a2a8 51%, #00b8bb 100%);
+  --ia-chrome-cap: linear-gradient(180deg, #ffffff 0%, #e8edf7 36%, #c5cde2 70%, #7d8bbb 72%, #a9b3d3 86%, #e4e7ef 100%);
+  --ia-sphere: radial-gradient(circle at 34% 28%, #fff 0 9%, rgb(255 255 255 / 0) 26%), linear-gradient(180deg, #f6f9ff 0%, #b9c4de 42%, #1f2f78 50%, #6b7bb2 72%, #e2e4ea 100%);
+  --ia-checker: conic-gradient(#00b3b3 25%, #0b1442 0 50%, #00b3b3 0 75%, #0b1442 0);
+  --ia-checker-dim: conic-gradient(#22357f 25%, #0b1442 0 50%, #22357f 0 75%, #0b1442 0);
+  color: var(--ia-text);
+  font: 400 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: wide Eurostile caps for display, a plain early TrueType sans for reading */
+.ia-silicon-dreams :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-text); }
+.ia-silicon-dreams h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.01em; }
+.ia-silicon-dreams h2 { font-size: 20px; line-height: 1.25; letter-spacing: .01em; }
+.ia-silicon-dreams h3 { font-size: 15px; letter-spacing: .02em; }
+.ia-silicon-dreams a { color: #6ff2ef; text-decoration: underline 1px; text-underline-offset: 4px; }
+.ia-silicon-dreams a:hover { color: var(--ia-yellow); }
+.ia-silicon-dreams small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-silicon-dreams strong { font-weight: 700; color: #fff; }
+.ia-silicon-dreams code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 4px; background: var(--ia-well); color: #6ff2ef; }
+.ia-silicon-dreams kbd { font: 700 11px var(--ia-font-body); padding: 1px 7px; border-radius: 5px; color: #0d1640; background: var(--ia-chrome-cap); box-shadow: 0 2px 0 #0b1442; }
+.ia-silicon-dreams blockquote { margin: 0; padding: 12px 18px; border-left: 3px solid var(--ia-teal); border-radius: 0 8px 8px 0; background: var(--ia-surface-2); color: #dfe5ff; }
+.ia-silicon-dreams hr { border: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--ia-silver) 20%, #fff 50%, var(--ia-silver) 80%, transparent); }
+.ia-silicon-dreams :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: rendered capsules, chrome by default, a teal gel for the primary */
+.ia-silicon-dreams button { height: 40px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer; color: #0d1640; background: var(--ia-chrome-cap); font: 700 14px var(--ia-font-body); letter-spacing: .01em; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgb(13 22 64 / .35), 0 6px 14px rgb(3 8 30 / .45); transition: filter .15s, translate .1s; }
+.ia-silicon-dreams button:hover { filter: brightness(1.08); }
+.ia-silicon-dreams button:active { translate: 0 1px; filter: brightness(.94); box-shadow: inset 0 2px 4px rgb(13 22 64 / .4), 0 2px 6px rgb(3 8 30 / .4); }
+.ia-silicon-dreams button.ia-primary { color: var(--ia-accent-text); background: var(--ia-gel); }
+.ia-silicon-dreams button:disabled { cursor: default; filter: none; translate: none; color: #7e88b4; background: #1a2665; box-shadow: inset 0 0 0 1px #34458f; }
+
+/* fields: dark recessed wells with a teal rim light on focus */
+.ia-silicon-dreams label { font: 700 13px var(--ia-font-body); color: #dfe5ff; }
+.ia-silicon-dreams :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 8px 12px; border: 1px solid #3a4b9a; border-radius: 8px; background-color: var(--ia-well); color: var(--ia-text); font: 400 15px var(--ia-font-body); box-shadow: inset 0 2px 6px rgb(0 0 0 / .45); transition: border-color .15s, box-shadow .15s; }
+.ia-silicon-dreams :is(input, textarea)::placeholder { color: #8692c2; }
+.ia-silicon-dreams :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #5a6cc0; }
+.ia-silicon-dreams :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { border-color: var(--ia-teal); box-shadow: inset 0 2px 6px rgb(0 0 0 / .45), 0 0 0 3px rgb(0 179 179 / .3); }
+.ia-silicon-dreams select:not([multiple]) { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2300b3b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 5l4.5 4.5L11.5 5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.ia-silicon-dreams input[type=search] { border-radius: 999px; padding-left: 38px; background: var(--ia-well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23aab4da' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l3.5 3.5'/%3E%3C/svg%3E") no-repeat 14px center; }
+.ia-silicon-dreams [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: inset 0 2px 6px rgb(0 0 0 / .45), 0 0 0 3px rgb(255 111 142 / .25) !important; }
+.ia-silicon-dreams .ia-error { font: 700 13px var(--ia-font-body); color: var(--ia-danger); }
+.ia-silicon-dreams :is(input, select, textarea):disabled { color: #7e88b4; border-color: #2a3a80; background-color: #17225e; box-shadow: none; }
+.ia-silicon-dreams fieldset { padding: 12px 16px 16px; border: 1px solid #3a4b9a; border-radius: 10px; background: var(--ia-surface-2); }
+.ia-silicon-dreams legend { padding: 0 8px; font: 400 11px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-silver); }
+.ia-silicon-dreams label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15px var(--ia-font-body); color: var(--ia-text); }
+
+/* checkbox and radio: wells that fill with gel or hold a chrome sphere */
+.ia-silicon-dreams :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1px solid #4657a8; background: var(--ia-well); box-shadow: inset 0 2px 4px rgb(0 0 0 / .5); cursor: pointer; display: grid; place-content: center; }
+.ia-silicon-dreams input[type=checkbox] { border-radius: 5px; }
+.ia-silicon-dreams input[type=radio] { border-radius: 50%; }
+.ia-silicon-dreams :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-teal); }
+.ia-silicon-dreams input[type=checkbox]:checked { border-color: #008e95; background: var(--ia-gel); box-shadow: none; }
+.ia-silicon-dreams input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: 2.5px solid #04102f; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-silicon-dreams input[type=radio]:checked::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ia-sphere); }
+
+/* switch: a recessed slot, a chrome sphere that rolls onto a teal glow */
+.ia-silicon-dreams input[type=checkbox][role=switch] { width: 46px; height: 26px; border-radius: 999px; place-content: center start; padding: 0 2px; transition: background-color .2s; }
+.ia-silicon-dreams input[type=checkbox][role=switch]::before { content: ""; width: 20px; height: 20px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-sphere); box-shadow: 0 2px 4px rgb(0 0 0 / .5); transition: translate .2s; }
+.ia-silicon-dreams input[type=checkbox][role=switch]:checked { background: linear-gradient(180deg, #006e74, #00b3b3); border-color: #00b3b3; box-shadow: inset 0 2px 4px rgb(0 0 0 / .35); }
+.ia-silicon-dreams input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a checkerboard track under a chrome sphere */
+.ia-silicon-dreams input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-silicon-dreams input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 999px; background: var(--ia-checker-dim) 0 0 / 10px 10px; box-shadow: inset 0 0 0 1px #4657a8; }
+.ia-silicon-dreams input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -6px; border-radius: 50%; background: var(--ia-sphere); box-shadow: 0 4px 8px rgb(0 0 0 / .55); }
+.ia-silicon-dreams input[type=range]::-moz-range-track { height: 10px; border-radius: 999px; background: var(--ia-checker-dim) 0 0 / 10px 10px; }
+.ia-silicon-dreams input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--ia-sphere); }
+
+/* progress: a teal gel bar over a dim checker floor */
+.ia-silicon-dreams progress { appearance: none; height: 12px; border: 0; border-radius: 999px; background: var(--ia-checker-dim) 0 0 / 12px 12px; overflow: hidden; box-shadow: inset 0 0 0 1px #4657a8; }
+.ia-silicon-dreams progress::-webkit-progress-bar { background: var(--ia-checker-dim) 0 0 / 12px 12px; }
+.ia-silicon-dreams progress::-webkit-progress-value { border-radius: 999px; background: var(--ia-gel); }
+.ia-silicon-dreams progress::-moz-progress-bar { border-radius: 999px; background: var(--ia-gel); }
+
+/* app bar: a rendered slab lit from above */
+.ia-silicon-dreams .ia-appbar { min-height: 62px; padding: 0 12px 0 18px; border: 1px solid #4657a8; border-radius: 14px; background: var(--ia-panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), var(--ia-shadow); }
+.ia-silicon-dreams .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-text); font: 400 18px var(--ia-font-display); letter-spacing: .04em; text-decoration: none; }
+.ia-silicon-dreams .ia-brand::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--ia-sphere); box-shadow: 0 4px 8px rgb(0 0 0 / .5); }
+.ia-silicon-dreams .ia-brand:hover { color: #fff; }
+.ia-silicon-dreams .ia-appbar nav { margin-left: 14px; gap: 2px; }
+.ia-silicon-dreams .ia-appbar nav a { padding: 6px 12px; border-radius: 999px; color: var(--ia-text-muted); font: 700 14px var(--ia-font-body); text-decoration: none; }
+.ia-silicon-dreams .ia-appbar nav a:hover { color: var(--ia-text); background: rgb(255 255 255 / .08); }
+.ia-silicon-dreams .ia-appbar nav a[aria-current] { color: var(--ia-text); background: rgb(0 179 179 / .2); box-shadow: inset 0 0 0 1px rgb(0 179 179 / .6); }
+
+/* window: a lit slab with a chrome title bar and coloured sphere controls */
+.ia-silicon-dreams .ia-window { border: 1px solid #4657a8; border-radius: 14px; background: var(--ia-panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), var(--ia-shadow); overflow: hidden; }
+.ia-silicon-dreams .ia-window__bar { min-height: 46px; padding: 0 12px 0 18px; border-bottom: 1px solid #0b1442; background: linear-gradient(180deg, #34489e 0%, #23348a 49%, #1b2a6b 51%, #22327e 100%); }
+.ia-silicon-dreams .ia-window__title { font: 400 12px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; color: #dfe5ff; }
+.ia-silicon-dreams .ia-window__controls { gap: 7px; }
+.ia-silicon-dreams .ia-window__controls button { width: 15px; height: 15px; padding: 0; border-radius: 50%; box-shadow: 0 2px 3px rgb(0 0 0 / .5); }
+.ia-silicon-dreams .ia-window__controls button:nth-child(1) { background: radial-gradient(circle at 34% 28%, #fff 0 12%, transparent 32%), radial-gradient(circle at 50% 60%, #f2e85c, #8e8410); }
+.ia-silicon-dreams .ia-window__controls button:nth-child(2) { background: radial-gradient(circle at 34% 28%, #fff 0 12%, transparent 32%), radial-gradient(circle at 50% 60%, #2fd3d1, #005a60); }
+.ia-silicon-dreams .ia-window__controls button:nth-child(3) { background: radial-gradient(circle at 34% 28%, #fff 0 12%, transparent 32%), radial-gradient(circle at 50% 60%, #ff6ec7, #7a1658); }
+.ia-silicon-dreams .ia-window__body { padding: 20px; }
+.ia-silicon-dreams .ia-window__status { padding: 8px 18px 8px 44px; border-top: 1px solid #0b1442; background: var(--ia-checker) 18px center / 8px 8px no-repeat, var(--ia-surface-2); color: var(--ia-text-muted); font: 400 10.5px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; }
+
+/* card: a lit slab, a small chrome sphere beside the heading */
+.ia-silicon-dreams .ia-card { padding: 22px; border: 1px solid #4657a8; border-radius: var(--ia-radius); background: var(--ia-panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), var(--ia-shadow); }
+.ia-silicon-dreams .ia-card > h2 { display: flex; align-items: center; gap: 10px; }
+.ia-silicon-dreams .ia-card > h2::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--ia-sphere); box-shadow: 0 3px 6px rgb(0 0 0 / .5); }
+
+/* tabs */
+.ia-silicon-dreams [role=tablist] { gap: 6px; flex-wrap: wrap; }
+.ia-silicon-dreams [role=tab] { height: 34px; padding: 0 16px; font-size: 13px; color: var(--ia-text-muted); background: transparent; box-shadow: inset 0 0 0 1px #4657a8; }
+.ia-silicon-dreams [role=tab]:hover { color: var(--ia-text); background: rgb(255 255 255 / .06); filter: none; }
+.ia-silicon-dreams [role=tab][aria-selected=true] { color: var(--ia-accent-text); background: var(--ia-gel); box-shadow: inset 0 1px 0 #fff, 0 4px 10px rgb(0 179 179 / .3); }
+
+/* table */
+.ia-silicon-dreams table { font-size: 14px; border-collapse: collapse; }
+.ia-silicon-dreams th { padding: 8px 12px; border-bottom: 1px solid #6f7fb4; font: 400 10.5px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-silver); text-align: left; }
+.ia-silicon-dreams td { padding: 9px 12px; border-bottom: 1px solid rgb(70 87 168 / .5); }
+.ia-silicon-dreams tbody tr:hover td { background: rgb(0 179 179 / .1); }
+
+/* badges: small glossy capsules */
+.ia-silicon-dreams .ia-badge { height: 22px; padding: 0 10px; border-radius: 999px; color: #0d1640; background: var(--ia-chrome-cap); font: 700 11.5px var(--ia-font-body); box-shadow: inset 0 1px 0 rgb(255 255 255 / .8); }
+.ia-silicon-dreams .ia-badge[data-tone=success] { background: linear-gradient(180deg, #c8ffe3 0%, #5fe3a1 50%, #3cc884 51%, #5fe3a1 100%); }
+.ia-silicon-dreams .ia-badge[data-tone=warning] { background: linear-gradient(180deg, #fffbd0 0%, #f2e85c 50%, #d8cd36 51%, #f2e85c 100%); }
+.ia-silicon-dreams .ia-badge[data-tone=danger] { background: linear-gradient(180deg, #ffd6e2 0%, #ff8fa8 50%, #ff6f8e 51%, #ff8fa8 100%); }
+
+/* alerts: a panel with a glossy sphere marker */
+.ia-silicon-dreams .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid rgb(0 179 179 / .55); border-radius: 10px; background: linear-gradient(180deg, rgb(0 179 179 / .16), rgb(0 179 179 / .06)), var(--ia-surface-2); color: var(--ia-text); }
+.ia-silicon-dreams .ia-alert::before { content: "i"; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #04102f; background: radial-gradient(circle at 34% 28%, #fff 0 10%, transparent 34%), radial-gradient(circle at 50% 60%, #5ff0ee, #00888e); font: 700 13px var(--ia-font-body); }
+.ia-silicon-dreams .ia-alert[data-tone=danger] { border-color: rgb(255 111 142 / .6); background: linear-gradient(180deg, rgb(255 111 142 / .16), rgb(255 111 142 / .06)), var(--ia-surface-2); }
+.ia-silicon-dreams .ia-alert[data-tone=danger]::before { content: "!"; background: radial-gradient(circle at 34% 28%, #fff 0 10%, transparent 34%), radial-gradient(circle at 50% 60%, #ff9ab0, #c22f56); }
+
+/* menu */
+.ia-silicon-dreams .ia-menu { padding: 6px; border: 1px solid #4657a8; border-radius: 10px; background: var(--ia-panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), var(--ia-shadow); font-size: 14px; }
+.ia-silicon-dreams .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 6px; }
+.ia-silicon-dreams .ia-menu [role=menuitem]:hover { color: var(--ia-accent-text); background: var(--ia-gel); }
+.ia-silicon-dreams .ia-menu [aria-disabled=true] { color: #8692c2; }
+.ia-silicon-dreams .ia-menu [aria-disabled=true]:hover { color: #8692c2; background: none; }
+.ia-silicon-dreams .ia-menu [role=separator] { height: 1px; margin: 5px 8px; background: #4657a8; }
+
+/* tooltip: a chrome chip */
+.ia-silicon-dreams [role=tooltip] { padding: 6px 12px; border-radius: 8px; color: #0d1640; background: var(--ia-chrome-cap); font: 700 12.5px var(--ia-font-body); box-shadow: 0 8px 18px rgb(3 8 30 / .5); }
+
+/* disclosure */
+.ia-silicon-dreams details { border: 1px solid #4657a8; border-radius: 10px; background: var(--ia-surface-2); }
+.ia-silicon-dreams details + details { margin-top: 8px; }
+.ia-silicon-dreams summary { padding: 12px 16px; list-style: none; display: flex; align-items: center; gap: 12px; font: 700 15px var(--ia-font-body); cursor: pointer; }
+.ia-silicon-dreams summary::-webkit-details-marker { display: none; }
+.ia-silicon-dreams summary::before { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--ia-teal); border-bottom: 2px solid var(--ia-teal); rotate: -45deg; transition: rotate .15s; }
+.ia-silicon-dreams details[open] summary::before { rotate: 45deg; }
+.ia-silicon-dreams details p { margin: 0; padding: 0 18px 14px 40px; color: var(--ia-text-muted); }
+
+/* hero: a spotlit render void with a hard horizon, a lens glint and a small checker tile strip */
+.ia-silicon-dreams .ia-hero { position: relative; overflow: hidden; padding: 48px 40px 64px; border: 1px solid #4657a8; border-radius: 16px; background: radial-gradient(ellipse 34% 70% at 76% -10%, rgb(200 220 255 / .34), transparent 70%), radial-gradient(circle at 84% 22%, #fff 0 2px, rgb(255 255 255 / .5) 3px, transparent 14px), linear-gradient(90deg, transparent 60%, rgb(255 255 255 / .35) 84%, transparent 99%) 0 22% / 100% 1px no-repeat, linear-gradient(180deg, #070d33 0%, #15226a 58%, #2f6fa8 84%, #0f1a52 84.5%, #0a1240 100%); box-shadow: var(--ia-shadow); }
+.ia-silicon-dreams .ia-hero::after { content: ""; position: absolute; left: 40px; bottom: 14px; width: 96px; height: 16px; background: var(--ia-checker) 0 0 / 16px 16px; opacity: .9; }
+.ia-silicon-dreams .ia-hero h1 { max-width: 16ch; font-size: clamp(28px, 4.2vw, 46px); color: transparent; background: linear-gradient(180deg, #ffffff 0%, #dfe6f4 30%, #9aa6c4 52%, #3a4a9a 54%, #9fb0dc 74%, #f0f2f8 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(1px 1px 0 #00888e) drop-shadow(1px 1px 0 #00737a) drop-shadow(1px 1px 0 #005e66) drop-shadow(0 10px 18px rgb(0 0 0 / .5)); }
+.ia-silicon-dreams .ia-hero p { max-width: 40ch; font-size: 17px; color: #dfe5ff; }
+
+/* pricing: lit slabs, the featured plan rim-lit in teal */
+.ia-silicon-dreams .ia-pricing .ia-card:nth-child(2) { border-color: var(--ia-teal); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 0 0 1px var(--ia-teal), 0 0 32px rgb(0 179 179 / .25), var(--ia-shadow); }
+.ia-silicon-dreams .ia-pricing h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--ia-silver); }
+.ia-silicon-dreams .ia-price { font: 400 38px/1 var(--ia-font-display); color: #fff; }
+.ia-silicon-dreams .ia-price small { margin-left: 4px; font: 400 13px var(--ia-font-body); }
+.ia-silicon-dreams .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; color: #dfe5ff; }
+.ia-silicon-dreams .ia-pricing li { padding-left: 20px; background: var(--ia-checker) 0 .5em / 8px 8px no-repeat; }
+
+@media (max-width: 480px) {
+  .ia-silicon-dreams h1 { font-size: 26px; }
+  .ia-silicon-dreams h2 { font-size: 17px; }
+  .ia-silicon-dreams .ia-appbar { gap: 8px; padding-left: 14px; }
+  .ia-silicon-dreams .ia-brand { font-size: 15px; }
+  .ia-silicon-dreams .ia-appbar button { padding-inline: 14px; }
+  .ia-silicon-dreams .ia-window__body { padding: 16px; }
+  .ia-silicon-dreams .ia-hero { padding: 40px 20px 60px; background: radial-gradient(ellipse 50% 60% at 80% -10%, rgb(200 220 255 / .3), transparent 70%), linear-gradient(180deg, #070d33 0%, #15226a 58%, #2f6fa8 84%, #0f1a52 84.5%, #0a1240 100%); }
+  .ia-silicon-dreams .ia-hero h1 { font-size: 24px; }
+  .ia-silicon-dreams .ia-hero::after { left: 20px; }
+}

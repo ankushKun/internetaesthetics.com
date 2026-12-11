@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Sniglet", "weights": "400;800" },
+    { "family": "Varela Round", "weights": "400" }
+  ],
+  "notes": [
+    "Keep colour clean and flat: red #e63946, amber #ffb703, cyan #219ebc, pink #fb6f92 and purple #8338ec at full strength on white #ffffff panels over a #fffdf8 page, with ink #1d1b33 instead of black. No outlines, gradients, gloss or soft shadows.",
+    "Scatter the page, never the panels, with small flat confetti on a 240px tile: triangles, circles, rings, a star, a tilted square and short squiggles, each 8 to 18px in a palette colour.",
+    "Put a polka-dot slab behind every panel in place of a shadow: a copy of the panel offset 12px 12px with 3px dots on a 12px grid, pink by default and cyan, purple or amber on neighbouring panels. Buttons, tabs and menus take a hard 3 to 6px flat offset in a second palette colour instead.",
+    "Use Sniglet 800 for h1 and h2 (the hero headline gets a 4px 4px white offset), Sniglet 400 for labels, buttons, table heads and badges, and Varela Round 400 at 15px for body copy and fields.",
+    "Make the controls geometric primitives: pill buttons, a square checkbox, a circle radio, a pill switch whose track fills with purple dots, a circle range thumb, a triangle select arrow, and window controls as an amber circle, a white square and a red triangle. Info alerts lead with a circle, danger alerts with a triangle.",
+    "Purple #8338ec carries white text on primary actions and selected tabs; amber, cyan and pink fills always carry ink text, because white on them fails contrast. Links and rules are purple squiggles, row rules 3px pink dots.",
+    "Do not use black outlines or Bacterio patterns (that is Memphis Milano), tilted panels, dark tones, realistic imagery or muted colour."
+  ]
+}

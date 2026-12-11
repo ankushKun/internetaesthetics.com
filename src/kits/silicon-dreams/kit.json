@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Michroma", "weights": "400" },
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Light the page like an empty ray-traced void: navy #141f57 to #0d1645 with a cool spotlight pool (rgb(150 180 255 / .3)) from the top left and a faint pink one top right. Panels are lit slabs, #2a3c8e at the top falling to #1a2868, with a 1px white inset highlight.",
+    "Render every chrome surface with a hard horizon: a vertical gradient from white through #9aa6c4 that snaps to navy #2a3a86 at 50% and climbs back to #d6d9e2. Default buttons, kbd, badges and tooltips are this chrome with #0d1640 text.",
+    "Make chrome spheres the only knobs: the brand mark, radio dot, switch knob and range thumb are circles with a white specular at 34% 28% over the horizon gradient. Window controls are glossy yellow #f2e85c, teal #00b3b3 and pink #ff6ec7 spheres.",
+    "Primary actions are a teal gel capsule (#a6fbf8 to #00b3b3 with a hard step at 50%) with navy #04102f text; white text fails on teal.",
+    "Use checkerboards only as small tiles: range and progress tracks (#22357f and #0b1442 at 10 to 12px), list bullets, the status bar mark and a short strip in the hero. Never a full perspective floor.",
+    "Set display type in Michroma, the Eurostile stand-in, with no fake bold; give the hero headline a chrome fill and a 3px teal extrusion from stacked 1px drop-shadows. Read in Arimo 15px on #f2f5ff, muted #aab4da.",
+    "Show focus as a 2px #f2e85c ring offset 3px; fields are dark wells #0b1442 that take a teal rim on focus."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Baloo 2", "weights": "700;800" },
+    { "family": "Lexend", "weights": "400;500;600" },
+    { "family": "Comic Neue", "weights": "700" }
+  ],
+  "notes": [
+    "Work on bright classroom paper: page #fbf8f1 with a faint paper tooth, white #ffffff sheets with a 2px #ddd5c3 edge, 8px corners and a hard 4px 4px #ddd5c3 side. Ink is graphite #262a33, muted #545a68.",
+    "Lay the primaries on like crayon: red #e53935, blue #1e88e5, yellow #fdd835 and green #43a047 fills always carry a streaky white feTurbulence grain on top, so the app bar, window title band, checked boxes, progress and legends read as wax on paper. Never use a smooth gradient or gloss.",
+    "Build every button like a wooden alphabet block: a 3px frame in the darker side colour, a 3px inset white ring for the framed face, and a 4px 4px hard side that sinks to 1px when pressed. Default blocks are yellow with ink text; the main action is blue #1565c0 with white text, because #1e88e5 fails contrast under white type.",
+    "Set headings and buttons in Baloo 2 800 like block letters, body in Lexend 400 at 15px, and labels, legends, table heads, badges and tooltips in Comic Neue 700 as Kidprint-style handwriting. Never set body copy in the handwriting face.",
+    "Use primary ruled writing paper for the big moment: the hero sits on a 56px tile of a solid #90bdee head line, a dashed midline and a solid base line, with a 2px #f28b86 margin rule down the left. Table rows take 2px #cfe1f6 rules under a 3px red head line.",
+    "The brand mark is a single yellow A block tilted -6deg; no other letters or glyphs as ornament. Selected tabs are a white block with a blue frame and side, unselected tabs flat beige.",
+    "Do not draw crayons, pencils, stick figures, houses or suns, and avoid neon, dark grounds and ironic or glitchy treatments."
+  ]
+}

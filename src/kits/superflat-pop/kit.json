@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Fredoka", "weights": "500;600;700" },
+    { "family": "M PLUS Rounded 1c", "weights": "400;700" }
+  ],
+  "notes": [
+    "Keep it flat: no gradients for shading, no shadows, no bevels. Depth is banned; separation comes from a 3px #1b1b1f outline and a change of fill.",
+    "Build on pure white #ffffff and fill with the five flat pop colours exactly: pink #ff3e8a, yellow #ffd400, green #7ed957, blue #38b6ff, purple #9b5de5.",
+    "Set every label on a colour fill in ink #1b1b1f, never white: white fails 4.5:1 on all five pop colours. Links are #c8105f on white.",
+    "Use Fredoka 600 to 700 for headings, buttons and labels and M PLUS Rounded 1c 400 for text; buttons are 42px pills that swap fill on hover (white to #ffd400) and scale to .97 on press.",
+    "Use the rainbow only as hard-stop bands (20% each, pink, yellow, green, blue, purple) on thin strips: the app bar edge, range tracks, progress fills, rules.",
+    "Keep the petal mark tiny and abstract: six outlined circles in the five colours around a plain white centre, 14 to 30px, as a brand mark, list bullet or heading accent. Never give it a face and never draw characters.",
+    "Show focus as a 3px #9b5de5 ring offset 3px, and disabled controls as a dashed #c4c1cc outline on #f6f5f8."
+  ]
+}
