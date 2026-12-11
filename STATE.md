@@ -12,7 +12,7 @@ A static Astro site that implements the approved prototype (early-2000s desktop,
 ## Scope
 - Pages: `/`, `/aesthetics/`, `/aesthetics/timeline/`, `/aesthetics/[slug]/` (168), `/families/[slug]/` (12), `/compare/`, `/compare/[a]-vs-[b]/` (8 curated), `/identify/`, `/developers/`, `/about/`, `404`.
 - Agent files: `/llms.txt`, `/llms-full.txt`, `/aesthetics/[slug].md`, `/api/v1/aesthetics.json`, `/api/v1/aesthetics/[slug].json`, `/api/v1/families.json`, `/search.json`, `/sitemap.xml`, `/robots.txt`.
-- Not in this step: live MCP server, keys, identify by embeddings, deploy.
+- Not in this step: keys, identify by embeddings. (Deploy and the MCP server shipped in phase 6.)
 
 ## Locked decisions
 - Astro 7.4.14 (7.5.0 is one day old). Only dependency: astro (sharp for images). pnpm with `minimumReleaseAge` 7 days.
@@ -91,3 +91,15 @@ Results (2026-12-11, dev server, slow network, cache off):
 - `search.json` gains `a` (aliases) and `y` (start year); existing fields unchanged. 84 KB, 28 KB gzipped.
 - Dialog: recent (localStorage `ia:recent`, this browser only), popular and pages when empty; families and pages as results; loading row after 150 ms, error row with retry, no results row with browse and suggest; esc clears then closes; arrows wrap; cmd or ctrl enter opens a new tab; "/" opens; page scroll locked; closes on pagehide; result count for screen readers.
 - Motion: keyboard opens are instant, pointer opens fade in 150 ms (panel and dimmer together), close fades in 100 ms, results never animate.
+
+## Phase 6: deploy and remote MCP (2026-12-11)
+- GitHub: https://github.com/ankushKun/internetaesthetics.com (public, main). Description, homepage and topics set. Installed agent skills are not committed; skills-lock.json reinstalls them.
+- Cloudflare: Worker `internetaesthetics` on Ankush4singh@gmail.com's Account (c19bfc6b0c700c267321ea7affb78bbd), custom domain internetaesthetics.com. Wrangler profile `ankush` is bound to this folder; the `personal` profile (construct.computer account) is untouched.
+- Worker: static assets from dist/ (auto trailing slash, 404 page, public/_headers for caching and CORS); only /mcp runs code.
+- MCP: https://internetaesthetics.com/mcp, stateless Streamable HTTP, JSON replies, no key, read only. Tools: search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_prompt, match_palette, compare_aesthetics. New agent file /api/v1/pairs.json. Docs on /developers/#mcp, llms.txt, README.
+- Checked: pnpm test 24 of 24 (13 ranking, 11 MCP against dist), pnpm check ok (195 pages, 599 files), local wrangler dev, live pages and MCP calls.
+
+Open:
+- Workers Builds (deploy on push): connect the GitHub repo in the Cloudflare dashboard; build `pnpm build`, deploy `npx wrangler deploy`, NODE_VERSION 24.
+- www.internetaesthetics.com: no DNS yet; needs a proxied record plus a www to apex redirect rule (the wrangler login cannot write DNS or rules).
+- MCP: no rate limit or analytics beyond Workers observability; identify by image embeddings not started.
