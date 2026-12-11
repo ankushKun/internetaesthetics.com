@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Michroma", "weights": "400" },
+    { "family": "Barlow", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Shoot everything on a cool studio backdrop: #eef0f3 to #d7dbe0 with a white hotspot top left. No warm tones anywhere; ink is #121417, muted text #4f565f.",
+    "Chrome is the control material: a vertical gradient #ffffff, #e4e7eb, #aeb3ba, then a hard break to #f7f8f9 at 53%, down to #9aa0a8, with a 1px #6b717a hairline and a white top highlight. Use it for the app bar, buttons, table heads, tabs and knobs.",
+    "Panels are silver plastic, not chrome: bead-blast (#e9ecef to #c9cdd3 with fine noise) for window shells, brushed aluminium (1px light lines every 3px) for cards, fieldsets and alerts.",
+    "Depth comes from gunmetal (#6b727c to #1d2025 with the same mid break) for switch slots, the current nav item and tooltips; fields are sunken bead-blast wells with an inner shadow.",
+    "The main action and every on state are anodised blue: #7aa7dc to #2f5f96 with a break at 50% and white text. Success, warning and danger badges are anodised green, gold and red in the same construction.",
+    "Type is wide and engineered: Michroma (a Eurostile stand-in) uppercase with .04 to .12em tracking for headings, labels and table heads; Barlow 15px for text, 600 uppercase tracked .06em on buttons.",
+    "Corners follow moulded plastic: 12px panels, 16 to 18px shells, full pills for buttons, tabs and the app bar. No blobs, discs or devices drawn in; the finish carries the look."
+  ]
+}

@@ -1,0 +1,188 @@
+/* Heisei retro, as a working interface: Japanese consumer web and gadgets of the late 1990s and 2000s, the i-mode
+   portal and the electronics box. Dense and bright: pink and sky blue together, gradient banner bars, boxed labels,
+   dotted rules, small bevelled buttons, rounded gothic type with Japanese accents. No stickers, phones or mascots. */
+.ia-heisei-retro {
+  --ia-bg: #fff3f9;
+  --ia-bg-image: radial-gradient(circle at 6px 6px, rgb(255 111 181 / .16) 0 1.5px, transparent 2px), linear-gradient(135deg, rgb(143 211 255 / .18), transparent 40%, rgb(255 228 92 / .12) 70%, transparent);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #eef8ff;
+  --ia-text: #2a2450;
+  --ia-text-muted: #645b8c;
+  --ia-border: #8fd3ff;
+  --ia-accent: #d81b7a;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #1d8fe0;
+  --ia-success: #2f8f1f;
+  --ia-warning: #b07800;
+  --ia-danger: #d4202f;
+  --ia-radius: 6px;
+  --ia-shadow: 3px 3px 0 rgb(42 36 80 / .14);
+  --ia-font-body: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Meiryo", system-ui, sans-serif;
+  --ia-font-display: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --ia-font-mono: "DotGothic16", "MS Gothic", ui-monospace, monospace;
+  --ia-pink: #ff6fb5;
+  --ia-pink-soft: #ffd3ea;
+  --ia-sky: #8fd3ff;
+  --ia-sky-deep: #3aa6e8;
+  --ia-lemon: #ffe45c;
+  --ia-lime: #9be15d;
+  --ia-banner: linear-gradient(90deg, #ff6fb5, #ff9ed2 45%, #8fd3ff);
+  --ia-bevel: inset 1px 1px 0 #fff, inset -1px -1px 0 rgb(42 36 80 / .22);
+  --ia-dots: radial-gradient(circle, currentColor 0 1px, transparent 1.2px) 0 50% / 5px 3px repeat-x;
+  color: var(--ia-text);
+  font: 400 14px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+  background-size: 12px 12px, auto, auto;
+}
+
+/* type */
+.ia-heisei-retro :is(h1, h2, h3) { font-family: var(--ia-font-display); line-height: 1.2; letter-spacing: 0; }
+.ia-heisei-retro h1 { font-size: 30px; font-weight: 800; color: #e0177f; text-shadow: 2px 2px 0 #fff, 4px 4px 0 var(--ia-sky); }
+.ia-heisei-retro h2 { font-size: 18px; font-weight: 800; color: var(--ia-text); }
+.ia-heisei-retro h3 { font-size: 15px; font-weight: 700; color: #1d6fb0; }
+.ia-heisei-retro a { color: #0a5bd1; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.ia-heisei-retro a:hover { color: #d81b7a; }
+.ia-heisei-retro small { color: var(--ia-text-muted); font-size: 12px; }
+.ia-heisei-retro strong { font-weight: 800; }
+.ia-heisei-retro code { font: 13px var(--ia-font-mono); padding: 0 4px; color: #1d6fb0; background: var(--ia-surface-2); border: 1px solid var(--ia-sky); }
+.ia-heisei-retro kbd { font: 700 11px var(--ia-font-body); padding: 0 6px; border: 1px solid #9b94bd; border-radius: 3px; background: linear-gradient(#fff, #e9e6f5); box-shadow: 0 1px 0 #9b94bd; }
+.ia-heisei-retro blockquote { margin: 0; padding: 8px 12px; border: 1px dashed var(--ia-pink); border-left: 6px solid var(--ia-pink); background: #fff7fb; }
+.ia-heisei-retro hr { border: 0; height: 4px; width: 100%; color: var(--ia-pink); background: var(--ia-dots); }
+.ia-heisei-retro :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: small bevelled keys; the main action is a pink gradient key */
+.ia-heisei-retro button { height: 30px; padding: 0 14px; border: 1px solid #8a83b0; border-radius: 4px; cursor: pointer; color: var(--ia-text); font: 700 13px var(--ia-font-body); background: linear-gradient(180deg, #ffffff, #e8f4fd); box-shadow: var(--ia-bevel), 0 2px 0 rgb(42 36 80 / .18); transition: background-color .12s, transform .08s; }
+.ia-heisei-retro button:hover { border-color: var(--ia-sky-deep); background: linear-gradient(180deg, #ffffff, #cdeafe); }
+.ia-heisei-retro button:active { transform: translateY(1px); box-shadow: inset 1px 1px 2px rgb(42 36 80 / .25); }
+.ia-heisei-retro button.ia-primary { color: #fff; border-color: #a8115d; text-shadow: 0 1px 0 rgb(120 0 60 / .45); background: linear-gradient(180deg, #ff7cc0, #e0288a 55%, #c8156f); box-shadow: inset 1px 1px 0 rgb(255 255 255 / .55), 0 2px 0 #8c0d4e; }
+.ia-heisei-retro button.ia-primary:hover { background: linear-gradient(180deg, #ff95cc, #ea3594 55%, #d01d78); }
+.ia-heisei-retro button:disabled { cursor: default; color: #a29cbd; border-color: #d4d0e6; background: #f4f2fa; box-shadow: none; text-shadow: none; transform: none; }
+
+/* fields: white boxes with a sky edge, pink when focused */
+.ia-heisei-retro label { font-size: 13px; font-weight: 700; color: var(--ia-text); }
+.ia-heisei-retro :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 32px; padding: 4px 9px; border: 2px solid var(--ia-sky); border-radius: 4px; background-color: #fff; color: var(--ia-text); font: 400 14px var(--ia-font-body); transition: border-color .12s, box-shadow .12s; }
+.ia-heisei-retro :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-sky-deep); }
+.ia-heisei-retro :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-pink); box-shadow: 0 0 0 3px rgb(255 111 181 / .25); }
+.ia-heisei-retro select { appearance: none; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E"), linear-gradient(180deg, var(--ia-sky), var(--ia-sky-deep)); background-repeat: no-repeat; background-size: 10px 6px, 24px 100%; background-position: right 7px center, right 0 center; }
+.ia-heisei-retro input[type=search] { padding-left: 30px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23d81b7a' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 9px center; }
+.ia-heisei-retro [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fff2f3 !important; }
+.ia-heisei-retro .ia-error { color: var(--ia-danger); font-size: 12px; font-weight: 700; }
+.ia-heisei-retro .ia-error::before { content: "\203B  "; }
+.ia-heisei-retro :is(input, select, textarea):disabled { color: #a29cbd; background-color: #f4f2fa; border-color: #dcd8ec; }
+.ia-heisei-retro fieldset { padding: 12px 14px; border: 1px dashed var(--ia-sky-deep); border-radius: 6px; background: #f6fbff; }
+.ia-heisei-retro legend { padding: 1px 8px; border: 1px solid var(--ia-text); background: var(--ia-lemon); color: var(--ia-text); font-size: 12px; font-weight: 800; }
+
+/* checkbox and radio */
+.ia-heisei-retro :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 17px; height: 17px; border: 2px solid var(--ia-sky-deep); background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-heisei-retro input[type=checkbox] { border-radius: 4px; }
+.ia-heisei-retro input[type=radio] { border-radius: 50%; }
+.ia-heisei-retro :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-pink); }
+.ia-heisei-retro input[type=checkbox]:checked { border-color: #e0288a; background: #e0288a; }
+.ia-heisei-retro input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-heisei-retro input[type=radio]:checked { border-color: #e0288a; }
+.ia-heisei-retro input[type=radio]:checked::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0288a; }
+
+/* switch: a sky track that turns pink, a white bevelled knob */
+.ia-heisei-retro input[type=checkbox][role=switch] { width: 40px; height: 22px; border-radius: 11px; border-color: #9b94bd; background: #e4e1f2; place-content: center start; padding: 0 2px; transition: background-color .15s; }
+.ia-heisei-retro input[type=checkbox][role=switch]::before { content: ""; width: 14px; height: 14px; margin: 0; border: 1px solid #8a83b0; border-radius: 50%; rotate: 0deg; background: linear-gradient(#fff, #eeeaf8); transition: translate .15s; }
+.ia-heisei-retro input[type=checkbox][role=switch]:checked { border-color: #c8156f; background: linear-gradient(90deg, #ff7cc0, #e0288a); }
+.ia-heisei-retro input[type=checkbox][role=switch]:checked::before { translate: 18px 0; border-color: #a8115d; }
+
+/* range: a striped sky track, a pink knob */
+.ia-heisei-retro input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-heisei-retro input[type=range]::-webkit-slider-runnable-track { height: 8px; border: 1px solid var(--ia-sky-deep); border-radius: 4px; background: repeating-linear-gradient(90deg, #cdeafe 0 6px, #e8f6ff 6px 12px); }
+.ia-heisei-retro input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -6px; border: 2px solid #fff; border-radius: 50%; background: #e0288a; box-shadow: 0 0 0 1px #a8115d, 0 2px 0 rgb(42 36 80 / .25); }
+.ia-heisei-retro input[type=range]::-moz-range-track { height: 8px; border: 1px solid var(--ia-sky-deep); border-radius: 4px; background: repeating-linear-gradient(90deg, #cdeafe 0 6px, #e8f6ff 6px 12px); }
+.ia-heisei-retro input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: #e0288a; box-shadow: 0 0 0 1px #a8115d; }
+
+/* progress: a candy-striped loading bar */
+.ia-heisei-retro progress { appearance: none; height: 14px; border: 1px solid #8a83b0; border-radius: 7px; background: #fff; overflow: hidden; }
+.ia-heisei-retro progress::-webkit-progress-bar { background: #fff; }
+.ia-heisei-retro progress::-webkit-progress-value { background: repeating-linear-gradient(135deg, #ff6fb5 0 7px, #ff9ed2 7px 14px); }
+.ia-heisei-retro progress::-moz-progress-bar { background: repeating-linear-gradient(135deg, #ff6fb5 0 7px, #ff9ed2 7px 14px); }
+
+/* app bar: the portal banner bar */
+.ia-heisei-retro .ia-appbar { position: relative; min-height: 52px; padding: 6px 10px 6px 14px; border: 2px solid var(--ia-text); border-radius: 6px; background: var(--ia-banner); box-shadow: var(--ia-shadow); }
+.ia-heisei-retro .ia-brand { display: flex; align-items: baseline; gap: 8px; color: #fff; font: 800 20px var(--ia-font-display); text-decoration: none; text-shadow: 2px 2px 0 #c8156f, -1px -1px 0 #c8156f, 1px -1px 0 #c8156f, -1px 1px 0 #c8156f; }
+.ia-heisei-retro .ia-brand::after { content: "\30AA\30FC\30D3\30C3\30C8"; padding: 1px 5px; border: 1px solid var(--ia-text); background: var(--ia-lemon); color: var(--ia-text); font: 400 11px var(--ia-font-mono); text-shadow: none; }
+.ia-heisei-retro .ia-brand:hover { color: #fff; }
+.ia-heisei-retro .ia-appbar nav { margin-left: 10px; gap: 6px; }
+.ia-heisei-retro .ia-appbar nav a { padding: 4px 12px; border: 1px solid var(--ia-text); border-radius: 4px; background: #fff; color: var(--ia-text); font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: var(--ia-bevel); }
+.ia-heisei-retro .ia-appbar nav a:hover { background: #fff6c2; color: var(--ia-text); }
+.ia-heisei-retro .ia-appbar nav a[aria-current] { background: var(--ia-lemon); box-shadow: inset 1px 1px 2px rgb(42 36 80 / .25); }
+.ia-heisei-retro .ia-appbar nav a[aria-current]::before { content: "\25B6 "; color: #e0288a; font-size: 10px; }
+.ia-heisei-retro .ia-appbar input[type=search] { border-color: var(--ia-text); }
+
+/* window: a boxed panel under a gradient title bar */
+.ia-heisei-retro .ia-window { border: 2px solid var(--ia-text); border-radius: 6px; background: #fff; box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-heisei-retro .ia-window__bar { min-height: 32px; padding: 0 6px 0 10px; background: linear-gradient(90deg, #3aa6e8, #8fd3ff 60%, #ffd3ea); border-bottom: 2px solid var(--ia-text); }
+.ia-heisei-retro .ia-window__title { display: flex; align-items: center; gap: 6px; color: #fff; font: 800 14px var(--ia-font-display); text-shadow: 1px 1px 0 #1d5f9a; }
+.ia-heisei-retro .ia-window__title::before { content: ""; width: 9px; height: 9px; background: var(--ia-lemon); border: 1px solid var(--ia-text); }
+.ia-heisei-retro .ia-window__controls { gap: 3px; }
+.ia-heisei-retro .ia-window__controls button { width: 20px; height: 18px; padding: 0; border: 1px solid var(--ia-text); border-radius: 3px; display: grid; place-items: center; background: linear-gradient(#fff, #e8f4fd); box-shadow: var(--ia-bevel); }
+.ia-heisei-retro .ia-window__controls button::before { content: ""; }
+.ia-heisei-retro .ia-window__controls button:nth-child(1)::before { width: 8px; height: 2px; margin-top: 5px; background: var(--ia-text); }
+.ia-heisei-retro .ia-window__controls button:nth-child(2)::before { width: 8px; height: 7px; border: 1px solid var(--ia-text); border-top-width: 2px; }
+.ia-heisei-retro .ia-window__controls button:last-child { background: linear-gradient(#ff9ed2, #e0288a); }
+.ia-heisei-retro .ia-window__controls button:last-child::before { content: "\00D7"; color: #fff; font: 800 13px/1 var(--ia-font-body); }
+.ia-heisei-retro .ia-window__body { padding: 14px; }
+.ia-heisei-retro .ia-window__status { padding: 4px 10px; border-top: 1px dashed var(--ia-sky-deep); background: #f6fbff; color: var(--ia-text-muted); font: 400 12px var(--ia-font-mono); }
+
+/* card: a white box with a sky edge and a pink header tab */
+.ia-heisei-retro .ia-card { padding: 14px; border: 2px solid var(--ia-sky-deep); border-radius: 6px; background: #fff; box-shadow: var(--ia-shadow); }
+.ia-heisei-retro .ia-card > h2 { display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-left: 6px solid #e0288a; background: linear-gradient(90deg, #ffd3ea, #fff0f7 55%, transparent); font-size: 16px; }
+.ia-heisei-retro .ia-card > h2::after { content: ""; flex: 1; height: 4px; color: var(--ia-pink); background: var(--ia-dots); }
+
+/* tabs: folder tabs, one colour each */
+.ia-heisei-retro [role=tablist] { gap: 3px; border-bottom: 2px solid var(--ia-text); }
+.ia-heisei-retro [role=tab] { height: 28px; margin-bottom: -2px; padding: 0 14px; border: 2px solid var(--ia-text); border-bottom: 0; border-radius: 6px 6px 0 0; font-size: 12.5px; background: linear-gradient(#ffffff, #e2f3ff); box-shadow: none; }
+.ia-heisei-retro [role=tab]:nth-child(2) { background: linear-gradient(#ffffff, #fff4b8); }
+.ia-heisei-retro [role=tab]:nth-child(3) { background: linear-gradient(#ffffff, #e5f8d4); }
+.ia-heisei-retro [role=tab][aria-selected=true] { height: 31px; margin-top: -3px; color: #fff; border-color: var(--ia-text); background: linear-gradient(#ff7cc0, #e0288a); text-shadow: 0 1px 0 rgb(120 0 60 / .45); }
+
+/* table: dense rows with dotted rules and a boxed head */
+.ia-heisei-retro table { font-size: 13px; border: 1px solid var(--ia-text); }
+.ia-heisei-retro th { padding: 5px 8px; font-weight: 800; color: var(--ia-text); background: var(--ia-lemon); border-bottom: 1px solid var(--ia-text); border-right: 1px solid rgb(42 36 80 / .3); }
+.ia-heisei-retro td { padding: 5px 8px; border-bottom: 1px dotted #b9b2d6; }
+.ia-heisei-retro tbody tr:nth-child(even) td { background: #f6fbff; }
+.ia-heisei-retro tbody tr:hover td { background: #ffe6f2; }
+
+/* badges: boxed stamps in the full set of brights */
+.ia-heisei-retro .ia-badge { height: 19px; padding: 0 7px; border: 1px solid var(--ia-text); border-radius: 3px; font-size: 11px; font-weight: 800; color: var(--ia-text); background: var(--ia-sky); }
+.ia-heisei-retro .ia-badge[data-tone=success] { background: var(--ia-lime); }
+.ia-heisei-retro .ia-badge[data-tone=warning] { background: var(--ia-lemon); }
+.ia-heisei-retro .ia-badge[data-tone=danger] { color: #fff; background: var(--ia-danger); }
+
+/* alert: a notice box with a boxed tag */
+.ia-heisei-retro .ia-alert { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 2px solid var(--ia-sky-deep); border-radius: 6px; background: #eef8ff; color: var(--ia-text); font-weight: 700; }
+.ia-heisei-retro .ia-alert::before { content: "NEWS"; padding: 0 6px; border: 1px solid var(--ia-text); background: var(--ia-lemon); font: 400 11px var(--ia-font-mono); }
+.ia-heisei-retro .ia-alert[data-tone=danger] { border-color: var(--ia-danger); background: #fff1f3; color: #8a0f1c; }
+.ia-heisei-retro .ia-alert[data-tone=danger]::before { content: "ERROR"; color: #fff; border-color: #8a0f1c; background: var(--ia-danger); }
+
+/* menu: a white popup with a sky header line and dotted separators */
+.ia-heisei-retro .ia-menu { padding: 4px; border: 2px solid var(--ia-text); border-top-width: 6px; border-top-color: var(--ia-sky-deep); border-radius: 4px; background: #fff; box-shadow: var(--ia-shadow); font-size: 13px; }
+.ia-heisei-retro .ia-menu [role=menuitem] { padding: 4px 10px; border-radius: 3px; }
+.ia-heisei-retro .ia-menu [role=menuitem]::before { content: "\30FB"; color: #e0288a; margin-right: 2px; }
+.ia-heisei-retro .ia-menu [role=menuitem] { justify-content: flex-start; gap: 4px; }
+.ia-heisei-retro .ia-menu [role=menuitem] kbd { margin-left: auto; }
+.ia-heisei-retro .ia-menu [role=menuitem]:hover { background: #e0288a; color: #fff; }
+.ia-heisei-retro .ia-menu [aria-disabled=true] { color: #a29cbd; }
+.ia-heisei-retro .ia-menu [aria-disabled=true]:hover { background: none; color: #a29cbd; }
+.ia-heisei-retro .ia-menu [role=separator] { height: 4px; margin: 3px 6px; color: var(--ia-sky-deep); background: var(--ia-dots); }
+
+/* tooltip: a lemon note box */
+.ia-heisei-retro [role=tooltip] { padding: 3px 8px; border: 1px solid var(--ia-text); border-radius: 3px; background: #fff8c4; color: var(--ia-text); font-size: 12px; font-weight: 700; box-shadow: 2px 2px 0 rgb(42 36 80 / .2); }
+
+/* disclosure: Q and A rows with boxed markers */
+.ia-heisei-retro details { border: 1px solid var(--ia-sky-deep); border-radius: 4px; background: #fff; }
+.ia-heisei-retro details + details { margin-top: 6px; }
+.ia-heisei-retro summary { display: flex; align-items: center; gap: 8px; padding: 6px 10px; list-style: none; font-weight: 800; }
+.ia-heisei-retro summary::-webkit-details-marker { display: none; }
+.ia-heisei-retro summary::before { content: "Q"; flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; background: #e0288a; color: #fff; font: 800 11px var(--ia-font-body); }
+.ia-heisei-retro summary:hover { background: #fff3f9; }
+.ia-heisei-retro details p { margin: 0; padding: 0 10px 8px 36px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-heisei-retro .ia-brand::after { display: none; }
+  .ia-heisei-retro [role=tab] { padding: 0 10px; }
+}

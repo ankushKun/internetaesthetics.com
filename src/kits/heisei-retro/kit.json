@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "M PLUS Rounded 1c", "weights": "400;700;800" },
+    { "family": "DotGothic16", "weights": "400" }
+  ],
+  "notes": [
+    "Pair the brights instead of choosing one: pink #ff6fb5 and sky blue #8fd3ff carry every frame, lemon #ffe45c marks labels and the current item, lime #9be15d means done. Ink is navy #2a2450, never black.",
+    "Put a gradient banner bar on top of every panel: the app bar runs #ff6fb5 to #8fd3ff, window title bars #3aa6e8 to #ffd3ea, each with a 2px navy edge and a 3px flat navy drop shadow at 14%.",
+    "Box every label: legends, table heads, badges and notice tags sit in 1px navy boxes on lemon or a bright fill, like product box call-outs.",
+    "Separate with dotted rules, not lines: 2px dotted pink under card titles, 1px dotted lavender between table rows, dashed sky borders on groups.",
+    "Buttons are small bevelled keys (30px tall, 4px corners, white-to-sky with a white top-left bevel); the main action is a pink key #ff7cc0 to #c8156f with white text. Loading bars are candy-striped pink.",
+    "Type is rounded gothic: M PLUS Rounded 1c 800 for headings and labels, 400 at 14px for text, DotGothic16 for small readouts. Add Japanese accents (katakana tags, the middle dot, the reference mark) where a label needs flavour.",
+    "Keep it dense and sincere: 12 to 14px padding, small type, everything framed. No stickers, phones or mascots drawn in; the brightness and the boxes carry the era."
+  ]
+}
