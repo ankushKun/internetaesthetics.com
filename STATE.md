@@ -156,3 +156,5 @@ Next:
 Next:
 - More kits: y2k-futurism (peer is fetching Wayback refs), synthwave, webcore/old-web, 8-bit, cyberpunk, cottagecore.
 - MCP: resource templates (aesthetic://{id}/DESIGN.md), Skills-over-MCP, protocol 2026-07-28.
+- Later on 2026-12-12: kits synthwave, 8-bit, webcore, cyberpunk shipped (9 total); home page ui kits band. MCP speaks 2026-07-28 (server/discover, _meta version and client, resultType, ttlMs/cacheScope) plus every legacy version via initialize; resources aesthetic://{id}/DESIGN.md, aesthetic://{id}/entry.md, kit://{id}.css. Kit font faces declare only listed weights; static multi-weight families download per weight (<family>-<w>.woff2). 44 tests.
+- In progress: kits cottagecore, y2k-futurism, bauhaus, city-pop.
