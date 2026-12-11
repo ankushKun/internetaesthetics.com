@@ -34,6 +34,12 @@ export type Inspiration = {
 export const SITE = "https://internetaesthetics.com";
 export const NAME = "Internet Aesthetics";
 export const REPO = "https://github.com/ankushKun/internetaesthetics.com";
+/** Ways to support the guide, in the order shown. The same accounts are in .github/FUNDING.yml. */
+export const SUPPORT = [
+  { id: "github_sponsors", name: "github sponsors", href: "https://github.com/sponsors/ankushKun" },
+  { id: "ko_fi", name: "ko-fi", href: "https://ko-fi.com/ankushKun" },
+  { id: "buy_me_a_coffee", name: "buy me a coffee", href: "https://buymeacoffee.com/ankushKun" },
+] as const;
 export const UPDATED = "2026-12-11";
 export const UPDATED_LABEL = "11 december 2026";
 

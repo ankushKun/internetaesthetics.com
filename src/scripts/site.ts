@@ -268,7 +268,9 @@ document.addEventListener("click", (e) => {
 const outbound = (e: MouseEvent) => {
   const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
   if (!a) return;
-  if (a.protocol === "mailto:") return track("email_link_clicked", { address: a.href.slice(7), place: a.closest("footer") ? "footer" : "page" });
+  const place = a.closest(".mb") ? "menu_bar" : a.closest("footer") ? "footer" : "page";
+  if (a.dataset.support) return track("support_link_clicked", { platform: a.dataset.support, place, page: location.pathname, new_tab: e.metaKey || e.ctrlKey || e.button === 1 });
+  if (a.protocol === "mailto:") return track("email_link_clicked", { address: a.href.slice(7), place });
   if (!/^https?:$/.test(a.protocol) || a.host === location.host) return;
   const host = a.hostname.replace(/^www\./, "");
   const kind = host === "github.com" ? "github" : host === "web.archive.org" ? "wayback" : host.endsWith("wikimedia.org") ? "wikimedia" : a.closest(".drefs") ? "design_reference" : "other";

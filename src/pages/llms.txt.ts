@@ -25,6 +25,7 @@ ${fams}
 ## Optional
 
 - [About and image rights](${SITE}/about/): how entries are written and where images come from
+- [Support the guide](${SITE}/about/#support): GitHub Sponsors, Ko-fi or Buy Me a Coffee keep the site, API and MCP server free
 - [Compare](${SITE}/compare/): pairs of aesthetics that get confused, and how to tell them apart
 `;
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });

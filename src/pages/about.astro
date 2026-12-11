@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
-import { all, allRefs, UPDATED_LABEL } from "../lib/data";
+import { all, allRefs, SUPPORT, UPDATED_LABEL } from "../lib/data";
 import { graph, page } from "../lib/seo";
 
 const title = "About Internet Aesthetics, and where its images come from";
@@ -30,6 +30,11 @@ const jsonld = graph(page("AboutPage", "/about/", title, description));
     <section class="blk">
       <h2>how entries are kept</h2>
       <p>entries are written in our own words from the products, software, print and media of each period, plus public domain collections. the whole collection was last reviewed on {UPDATED_LABEL}.</p>
+    </section>
+    <section class="blk" id="support">
+      <h2>support</h2>
+      <p>the guide, the api and the mcp server are free, with no key and no ads. support pays for hosting and the research behind each entry, and keeps all three free.</p>
+      <div class="actions">{SUPPORT.map((s, i) => <a class:list={["gel sm", { blue: i === 0 }]} href={s.href} data-support={s.id}>{s.name}</a>)}</div>
     </section>
     <section class="blk" id="analytics">
       <h2>analytics</h2>

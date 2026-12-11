@@ -12,7 +12,8 @@ const ALLOWED = new Set(["internetaesthetics.com", "commons.wikimedia.org", "cre
 const inspiration = JSON.parse(await readFile(new URL("../src/data/inspiration.json", import.meta.url), "utf8"));
 for (const r of inspiration) ALLOWED.add(new URL(r.url).hostname);
 ALLOWED.add("web.archive.org");
-ALLOWED.add("github.com"); // the site's own repository, linked from the menu bar
+ALLOWED.add("github.com"); // the site's own repository and its sponsors page
+for (const h of ["ko-fi.com", "buymeacoffee.com"]) ALLOWED.add(h); // support links on the about page
 // the analytics proxy and dashboard named in the PostHog loader: endpoints, not links to anyone's content
 const { POSTHOG_HOST, POSTHOG_UI } = await import("../src/lib/analytics.ts");
 for (const u of [POSTHOG_HOST, POSTHOG_UI]) ALLOWED.add(new URL(u).hostname);
