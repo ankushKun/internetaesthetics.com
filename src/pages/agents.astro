@@ -27,9 +27,9 @@ Use its palette and type, include its markers and motifs,
 and stay away from everything under "Not this".`;
 const title = "Internet aesthetics API and MCP server for agents";
 const description = `Every internet aesthetic as JSON, Markdown and a remote MCP server: ${all.length} entries with palettes, type, public domain references and prompt templates. Free to read, no key.`;
-const jsonld = graph(page("TechArticle", "/developers/", title, description, { headline: title }));
+const jsonld = graph(page("TechArticle", "/agents/", title, description, { headline: title }));
 ---
-<Base title={title} description={description} path="/developers/" nav="/developers/" jsonld={jsonld}>
+<Base title={title} description={description} path="/agents/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
     <div class="head"><h1>api and agent files</h1><p class="lede">every entry, palette, typeface and prompt as json, markdown and mcp. free to read, no key.</p></div>
     <div class="col">

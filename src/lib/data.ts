@@ -33,6 +33,7 @@ export type Inspiration = {
 
 export const SITE = "https://internetaesthetics.com";
 export const NAME = "Internet Aesthetics";
+export const REPO = "https://github.com/ankushKun/internetaesthetics.com";
 export const UPDATED = "2026-12-11";
 export const UPDATED_LABEL = "11 december 2026";
 

@@ -308,7 +308,7 @@ export const handle = async (req: Request, assets: Assets, track: Track = () => 
   // no server-sent stream to open: every answer comes back on the POST that asked
   if (req.method !== "POST") {
     t("mcp_request_rejected", { http_method: req.method });
-    return new Response("POST JSON-RPC messages to this endpoint. See https://internetaesthetics.com/developers/#mcp\n", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
+    return new Response("POST JSON-RPC messages to this endpoint. See https://internetaesthetics.com/agents/#mcp\n", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
   }
   let msg: Rpc | Rpc[];
   try {

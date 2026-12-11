@@ -16,7 +16,7 @@ ${fams}
 
 ## API
 
-- [MCP server](${SITE}/developers/#mcp): remote MCP at ${SITE}/mcp (Streamable HTTP, no key, read only). Tools: search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_prompt, match_palette, compare_aesthetics
+- [MCP server](${SITE}/agents/#mcp): remote MCP at ${SITE}/mcp (Streamable HTTP, no key, read only). Tools: search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_prompt, match_palette, compare_aesthetics
 - [All entries as JSON](${SITE}/api/v1/aesthetics.json): short form of every entry
 - [Families as JSON](${SITE}/api/v1/families.json): the families and the entries in each
 - [Pairs as JSON](${SITE}/api/v1/pairs.json): pairs of aesthetics people confuse, with notes on telling them apart

@@ -1,14 +1,7 @@
-// Shared by every page: clock, spotlight search, copy buttons. The search index loads when the search field is
+// Shared by every page: spotlight search, copy buttons, link analytics. The search index loads when the search field is
 // hovered or focused, or on first open, whichever comes first.
 import { index, marks, norm, rank, type Hit, type Item } from "./find.ts";
 import { entryId, settle, track } from "./track.ts";
-
-const clock = document.getElementById("clock");
-const tick = () => {
-  if (clock) clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).toLowerCase();
-};
-tick();
-setInterval(tick, 20000);
 
 // the search hint names the shortcut this keyboard has
 if (!/mac|iphone|ipad/i.test(navigator.platform)) document.querySelectorAll(".mb kbd").forEach((k) => (k.textContent = "ctrl k"));
@@ -21,7 +14,7 @@ const PAGES: [string, string, string][] = [
   ["timeline", "/aesthetics/timeline/", "history years decades dates chart"],
   ["identify an image", "/identify/", "photo picture upload screenshot what aesthetic is this"],
   ["compare", "/compare/", "versus vs difference pairs mixed up"],
-  ["api and agent files", "/developers/", "json markdown llms txt agents developers"],
+  ["api and agent files", "/agents/", "json markdown llms txt agents developers"],
   ["about and image rights", "/about/", "contact suggest rights licence takedown email"],
 ];
 const sd = document.getElementById("sd") as HTMLDialogElement;
@@ -278,8 +271,8 @@ const outbound = (e: MouseEvent) => {
   if (a.protocol === "mailto:") return track("email_link_clicked", { address: a.href.slice(7), place: a.closest("footer") ? "footer" : "page" });
   if (!/^https?:$/.test(a.protocol) || a.host === location.host) return;
   const host = a.hostname.replace(/^www\./, "");
-  const kind = host === "web.archive.org" ? "wayback" : host.endsWith("wikimedia.org") ? "wikimedia" : a.closest(".drefs") ? "design_reference" : "other";
-  track("outbound_link_clicked", { url: a.href, host, kind, text: (a.textContent ?? "").trim().slice(0, 120), aesthetic_id: entryId(), button: e.button, new_tab: e.metaKey || e.ctrlKey || e.button === 1 || a.target === "_blank" });
+  const kind = host === "github.com" ? "github" : host === "web.archive.org" ? "wayback" : host.endsWith("wikimedia.org") ? "wikimedia" : a.closest(".drefs") ? "design_reference" : "other";
+  track("outbound_link_clicked", { url: a.href, host, kind, place: a.closest(".mb") ? "menu_bar" : a.closest("footer") ? "footer" : "page", text: (a.textContent ?? "").trim().slice(0, 120), aesthetic_id: entryId(), button: e.button, new_tab: e.metaKey || e.ctrlKey || e.button === 1 || a.target === "_blank" });
 };
 document.addEventListener("click", outbound, true);
 document.addEventListener("auxclick", outbound, true);
