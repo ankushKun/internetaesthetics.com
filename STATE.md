@@ -158,3 +158,9 @@ Next:
 - MCP: resource templates (aesthetic://{id}/DESIGN.md), Skills-over-MCP, protocol 2026-07-28.
 - Later on 2026-12-12: kits synthwave, 8-bit, webcore, cyberpunk shipped (9 total); home page ui kits band. MCP speaks 2026-07-28 (server/discover, _meta version and client, resultType, ttlMs/cacheScope) plus every legacy version via initialize; resources aesthetic://{id}/DESIGN.md, aesthetic://{id}/entry.md, kit://{id}.css. Kit font faces declare only listed weights; static multi-weight families download per weight (<family>-<w>.woff2). 44 tests.
 - In progress: kits cottagecore, y2k-futurism, bauhaus, city-pop.
+
+## Phase 12: kits v2 (2026-12-12)
+- User verdict on v1 kits: "AI generated slop": illustrated posters, not kits. v2 = one shared specimen (src/kits/specimen.html): an app screen (app bar, settings window, library card with tabs and table, storage card) plus a component sheet (type, buttons, fields, choices, alerts, badges, progress, menu, tooltip, accordion). Components are cut at <!-- COMPONENT: name --> markers.
+- Kits style plain HTML plus ia-appbar, ia-window(__bar/__title/__controls/__body/__status), ia-card, ia-badge[data-tone], ia-alert[data-tone], ia-menu, ia-tip, button.ia-primary. src/kits/base.css carries structure only, at zero specificity. kit.json is now {fonts, notes}.
+- Token contract (CONTRACT in src/lib/kits.ts) is enforced at build: --ia-bg, surface, surface-2, text, text-muted, border, accent, accent-text, focus, success, warning, danger, radius, shadow, font-body, font-display, font-mono.
+- Rules: no scenery or props; the look lives in materials and type; 4.5:1 body text; focus rings; real states. All 13 kits converted and reviewed; DESIGN.md lint clean; previews from scratchpad tools/kitshot2.mjs (app screen element, sizes read from the JPEG header by previewSize()).
