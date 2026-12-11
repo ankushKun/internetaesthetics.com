@@ -191,3 +191,4 @@ Next candidates: kits for light-academia, atompunk, cassette-futurism, miami-vic
 - 2026-12-12 later: kits wacky-pomo, neon-ooze, utopian-scholastic, paperback-chic, urban-grunge, pixelscape (110 total, counted; all 320/390 clean live). 58 entries without kits.
 - 2026-12-12 later: kits sportsbrut, disco-deco, pastel-southwestern, millennium-disco, industrial-gothic, genericana (116 total, counted; all 320/390 clean live). Peer's final batch live: 377 design references across 86 entries. 31 Wayback captures parked by the peer (rate limit); a top-up batch may follow.
 - 2026-12-12 later: kits zen-x, eco-beige, austurbane, gen-x-home, groovival, nouveau-organic (122 total, counted; all 320/390 clean live). 46 entries without kits.
+- 2026-12-12 later: kits decoplex, factory-pomo, festival-marketplace, gay-nineties-revival, mid-century-medieval, pacific-punk-wave (128 total, counted; all 320/390 clean live). 40 entries without kits.
