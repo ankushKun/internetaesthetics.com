@@ -33,6 +33,13 @@ Tools: `search_aesthetics`, `get_aesthetic`, `list_aesthetics`, `list_families`,
 claude mcp add --transport http internet-aesthetics https://internetaesthetics.com/mcp
 ```
 
+## Analytics
+
+PostHog (EU), through the `p1.ankush.one` proxy; settings in `src/lib/analytics.ts`. Only the live domain reports.
+
+- Browser: a queueing stub in `src/layouts/Base.astro` loads the library once the page is idle. Pageviews, autocapture, heatmaps, web vitals, exceptions and replay (when enabled in PostHog), plus product events from `src/scripts/track.ts`: `search_*`, `copied`, `prompt_*`, `browse_*`, `identify_*`, `outbound_link_clicked`, `page_not_found`. Every event carries `site`, `page_type`, the aesthetic, family or pair, and `build`.
+- Worker (`worker/analytics.ts`): `server_request` for agent files, the API, MCP, and any request from a client that is not a browser, with the agent named and Cloudflare's location data. MCP adds `mcp_initialize`, `mcp_tool_called`, `mcp_tools_listed`, `mcp_error` and more; its session id carries the client's name so every call can be attributed without server state. A browser's PostHog cookie ties its server requests to the same person.
+
 ## Deploys
 
 Cloudflare Workers Builds deploys every push to `main`: build command `pnpm build`, deploy command `npx wrangler deploy`. Config is in `wrangler.jsonc`; caching and CORS for agent files are in `public/_headers`.

@@ -1,6 +1,7 @@
 // Shared by every page: clock, spotlight search, copy buttons. The search index loads when the search field is
 // hovered or focused, or on first open, whichever comes first.
 import { index, marks, norm, rank, type Hit, type Item } from "./find.ts";
+import { entryId, settle, track } from "./track.ts";
 
 const clock = document.getElementById("clock");
 const tick = () => {
@@ -41,18 +42,21 @@ let sel = 0;
 let say = 0;
 
 // one request at a time; a failed one is forgotten so the next open or "try again" starts afresh
-const load = () => {
+const load = (trigger: string) => {
   if (loading) return loading;
   failed = false;
+  const t0 = performance.now();
   return (loading = fetch("/search.json")
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d: Look[]) => {
       looks = d.map((x) => ({ kind: "look", id: x.i, name: x.n, href: `/aesthetics/${x.i}/`, sub: x.y ? `${Math.floor(x.y / 10) * 10}s` : x.e, aliases: x.a ?? [], words: x.t, p: x.p }));
       all = index([...looks, ...families, ...pages]);
+      track("search_index_loaded", { trigger, duration_ms: Math.round(performance.now() - t0), dialog_open: sd.open });
     })
-    .catch(() => {
+    .catch((status) => {
       loading = null;
       failed = true;
+      track("search_index_failed", { trigger, status: typeof status === "number" ? status : String(status), duration_ms: Math.round(performance.now() - t0) });
     })
     .finally(() => sd.open && draw()));
 };
@@ -117,7 +121,7 @@ const draw = () => {
   sr.innerHTML =
     groups(q, hits)
       .filter(([, rows]) => rows.length)
-      .map(([label, rows], g) => `<div role="group" aria-labelledby="sg${g}"><div class="gh" id="sg${g}" role="presentation">${label}</div>${rows.map(({ item, alias }) => `<a class="opt" role="option" id="so${k++}" href="${item.href}" tabindex="-1" aria-selected="false">${icon(item)}<span class="nm">${mark(item.name, alias ? "" : q)}</span><span class="sub">${esc(alias ? `also called ${alias}` : item.sub)}</span><kbd class="ret" aria-hidden="true">↵</kbd></a>`).join("")}</div>`)
+      .map(([label, rows], g) => `<div role="group" aria-labelledby="sg${g}"><div class="gh" id="sg${g}" role="presentation">${label}</div>${rows.map(({ item, alias }) => `<a class="opt" role="option" id="so${k++}" href="${item.href}" tabindex="-1" aria-selected="false" data-kind="${item.kind}" data-id="${esc(item.id)}" data-g="${label}"${alias ? ` data-alias="${esc(alias)}"` : ""}>${icon(item)}<span class="nm">${mark(item.name, alias ? "" : q)}</span><span class="sub">${esc(alias ? `also called ${alias}` : item.sub)}</span><kbd class="ret" aria-hidden="true">↵</kbd></a>`).join("")}</div>`)
       .join("") || `<div class="state">nothing for “${esc(q.trim())}” yet. <a href="/aesthetics/">browse all</a> or <a href="/about/#contact">suggest it</a></div>`;
   opts = [...sr.querySelectorAll<HTMLAnchorElement>(".opt")];
   select(Math.min(sel, opts.length - 1));
@@ -125,25 +129,50 @@ const draw = () => {
   cnt.textContent = norm(q) ? (n ? `${n} ${n === 1 ? "match" : "matches"}` : "") : `${looks.length} looks`;
   clearTimeout(say);
   say = window.setTimeout(() => (sst.textContent = norm(q) ? (n ? `${n} ${n === 1 ? "result" : "results"}` : "no results") : ""), 400);
+  visit.results = n;
+  if (norm(q))
+    pause(() => {
+      visit.queries++;
+      track("search_query", { query: q.trim(), query_length: q.trim().length, results: n, has_results: n > 0, top_id: hits[0]?.item.id ?? null, top_kind: hits[0]?.item.kind ?? null, top_alias: hits[0]?.alias ?? null, groups: [...new Set(hits.slice(0, 13).map((h) => h.item.kind))] });
+    });
+};
+
+// one visit to the dialog, for analytics: how it opened, what was typed, how it ended
+const pause = settle(700);
+let visit = { via: "", at: 0, queries: 0, results: 0, chose: false };
+const opened = (o: HTMLAnchorElement, via: string) => {
+  visit.chose = true;
+  track("search_result_opened", { via, query: sq.value.trim() || null, position: opts.indexOf(o), kind: o.dataset.kind, id: o.dataset.id, group: o.dataset.g, alias: o.dataset.alias ?? null, href: o.getAttribute("href") });
 };
 
 // keyboard opens appear at once; pointer opens get a short fade
-const open = (instant: boolean) => {
+const open = (via: string) => {
   if (sd.open) return;
-  sd.dataset.motion = instant ? "none" : "soft";
+  sd.dataset.motion = via === "click" ? "soft" : "none";
   sq.value = "";
   sel = 0;
+  visit = { via, at: performance.now(), queries: 0, results: 0, chose: false };
   sd.showModal();
-  load();
+  load("open");
   draw();
+  track("search_opened", { via, index_ready: !!all });
 };
-const shut = (instant: boolean) => {
+// every close reports once, whatever closed it; anything without a reason was the browser's own esc handling
+let reason = "escape";
+const shut = (instant: boolean, why: string) => {
+  if (!sd.open) return;
   sd.dataset.motion = instant ? "none" : "soft";
+  reason = why;
   sd.close();
 };
+sd.addEventListener("close", () => {
+  track("search_closed", { reason, opened_via: visit.via, open_ms: Math.round(performance.now() - visit.at), last_query: sq.value.trim() || null, queries: visit.queries, results: visit.results, chose_result: visit.chose });
+  reason = "escape";
+});
 const go = (o: HTMLAnchorElement, tab: boolean) => {
+  opened(o, tab ? "new_tab" : "enter");
   if (tab) return void window.open(o.href, "_blank", "noopener");
-  shut(true);
+  shut(true, "opened_result");
   location.href = o.href;
 };
 const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -151,22 +180,28 @@ const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isConte
 const trigger = document.getElementById("sopen");
 trigger?.addEventListener("click", (e) => {
   e.preventDefault();
-  open(e.detail === 0);
+  open(e.detail === 0 ? "keyboard_link" : "click");
 });
-for (const t of ["pointerenter", "focus", "touchstart"]) trigger?.addEventListener(t, () => void load(), { passive: true });
-sd.querySelector(".sx")!.addEventListener("click", () => shut(false));
+for (const t of ["pointerenter", "focus", "touchstart"]) trigger?.addEventListener(t, () => void load(t), { passive: true });
+sd.querySelector(".sx")!.addEventListener("click", () => shut(false, "close_button"));
 sd.addEventListener("click", (e) => {
   const t = e.target as Element;
-  if (t === sd) return shut(false);
+  if (t === sd) return shut(false, "backdrop");
   if (t.closest(".retry")) {
-    load();
+    track("search_retry");
+    load("retry");
     draw();
     sq.focus();
   }
 });
 // a plain click on a result closes search at once, so back never returns to an open dialog
 sr.addEventListener("click", (e) => {
-  if ((e.target as Element).closest("a") && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) shut(true);
+  const a = (e.target as Element).closest("a");
+  if (!a) return;
+  const plain = !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0;
+  if (a.classList.contains("opt")) opened(a as HTMLAnchorElement, plain ? "click" : "new_tab_click");
+  else track("search_empty_link", { href: a.getAttribute("href"), query: sq.value.trim() });
+  if (plain) shut(true, "opened_result");
 });
 // the pointer moves the selection too, so hover and the arrow keys never disagree
 sr.addEventListener("pointermove", (e) => {
@@ -181,6 +216,7 @@ sq.addEventListener("input", () => {
 sd.addEventListener("cancel", (e) => {
   if (sq.value) {
     e.preventDefault();
+    track("search_cleared", { query: sq.value.trim() });
     sq.value = "";
     sel = 0;
     draw();
@@ -191,10 +227,10 @@ document.addEventListener("keydown", (e) => {
   const k = e.key;
   if ((e.metaKey || e.ctrlKey) && k.toLowerCase() === "k") {
     e.preventDefault();
-    sd.open ? shut(true) : open(true);
+    sd.open ? shut(true, "shortcut") : open("shortcut");
   } else if (k === "/" && !sd.open && !typing(e.target) && !e.metaKey && !e.ctrlKey && !e.altKey) {
     e.preventDefault();
-    open(true);
+    open("slash");
   } else if (sd.open && (k === "ArrowDown" || k === "ArrowUp")) {
     e.preventDefault();
     select(sel + (k === "ArrowDown" ? 1 : -1));
@@ -203,7 +239,7 @@ document.addEventListener("keydown", (e) => {
     go(opts[sel], e.metaKey || e.ctrlKey);
   }
 });
-addEventListener("pagehide", () => sd.open && shut(true));
+addEventListener("pagehide", () => sd.open && shut(true, "left_page"));
 
 // .copy[data-copy-from] copies that element's text; .copy[data-copy] copies the attribute.
 // The button keeps its width while it says "copied", and a second click never makes "copied" the resting label.
@@ -225,5 +261,25 @@ document.addEventListener("click", (e) => {
       timers.delete(b);
     }, 1300));
   };
-  navigator.clipboard.writeText(text).then(() => show("copied"), () => show("select and copy"));
+  // what was copied: a palette hex, a prompt in one format, a curl line, the mcp setup, the agent instructions
+  const what = b.closest(".pal") ? "palette_hex" : b.dataset.copyFrom?.startsWith("p-") ? "prompt" : (b.dataset.copyFrom ?? "command");
+  const report = (ok: boolean) => track("copied", { what, ok, aesthetic_id: entryId(), prompt_format: what === "prompt" ? b.dataset.copyFrom!.slice(2) : null, value: what === "palette_hex" ? text : null, text: text.slice(0, 2000), text_length: text.length });
+  // no clipboard outside secure pages or in some embedded views: say so instead of failing silently
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject(new Error("no clipboard"))).then(
+    () => (show("copied"), report(true)),
+    () => (show("select and copy"), report(false)),
+  );
 });
+
+// links that leave the site: design references, wayback captures, wikimedia commons; and the contact address
+const outbound = (e: MouseEvent) => {
+  const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+  if (!a) return;
+  if (a.protocol === "mailto:") return track("email_link_clicked", { address: a.href.slice(7), place: a.closest("footer") ? "footer" : "page" });
+  if (!/^https?:$/.test(a.protocol) || a.host === location.host) return;
+  const host = a.hostname.replace(/^www\./, "");
+  const kind = host === "web.archive.org" ? "wayback" : host.endsWith("wikimedia.org") ? "wikimedia" : a.closest(".drefs") ? "design_reference" : "other";
+  track("outbound_link_clicked", { url: a.href, host, kind, text: (a.textContent ?? "").trim().slice(0, 120), aesthetic_id: entryId(), button: e.button, new_tab: e.metaKey || e.ctrlKey || e.button === 1 || a.target === "_blank" });
+};
+document.addEventListener("click", outbound, true);
+document.addEventListener("auxclick", outbound, true);

@@ -150,10 +150,12 @@ curl https://internetaesthetics.com/aesthetics/{a.id}.md</pre>
 </Base>
 
 <script>
+  import { entryId, settle, track } from "../../scripts/track.ts";
   const win = document.getElementById("pwin")!;
   const copy = win.querySelector<HTMLButtonElement>(".ptools .copy")!;
   const tabs = [...win.querySelectorAll<HTMLButtonElement>("[data-t]")];
-  const show = (t: HTMLButtonElement) => {
+  const show = (t: HTMLButtonElement, via?: string) => {
+    if (via && t.getAttribute("aria-selected") !== "true") track("prompt_format_changed", { aesthetic_id: entryId(), format: t.dataset.t, via });
     for (const b of tabs) {
       const on = b === t;
       b.setAttribute("aria-selected", String(on));
@@ -164,21 +166,23 @@ curl https://internetaesthetics.com/aesthetics/{a.id}.md</pre>
   };
   win.querySelector(".tabs")!.addEventListener("click", (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>("[data-t]");
-    if (b) show(b);
+    if (b) show(b, "click");
   });
   win.querySelector(".tabs")!.addEventListener("keydown", (e) => {
     const k = (e as KeyboardEvent).key;
     if (k !== "ArrowRight" && k !== "ArrowLeft") return;
     const i = tabs.findIndex((b) => b.getAttribute("aria-selected") === "true");
     const next = tabs[(i + (k === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-    show(next);
+    show(next, "arrow_key");
     next.focus();
   });
   tabs.forEach((b, i) => (b.tabIndex = i === 0 ? 0 : -1));
   const input = document.getElementById("subject") as HTMLInputElement;
+  const pause = settle(900);
   input.addEventListener("input", () => {
     const v = input.value.trim() || input.defaultValue;
     document.querySelectorAll("[data-subject]").forEach((s) => (s.textContent = v));
+    pause(() => track("prompt_subject_edited", { aesthetic_id: entryId(), subject: input.value.trim(), is_default: !input.value.trim() || input.value.trim() === input.defaultValue, format: tabs.find((b) => b.getAttribute("aria-selected") === "true")?.dataset.t }));
   });
 </script>
 

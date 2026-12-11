@@ -1,6 +1,7 @@
 // The remote MCP server: stateless Streamable HTTP, JSON replies, read-only tools over the site's own built JSON.
 // No keys and no sessions; every request stands alone, like the API it reads.
 import { index, rank } from "../src/scripts/find.ts";
+import type { Track } from "./analytics.ts";
 
 export type Assets = { fetch(input: Request | string): Promise<Response> };
 type Json = Record<string, any>;
@@ -222,48 +223,104 @@ const run: Record<string, (a: Json, assets: Assets) => Promise<Out>> = {
 const ok = (id: Rpc["id"], result: Json) => ({ jsonrpc: "2.0", id, result });
 const fail = (id: Rpc["id"], code: number, message: string) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
-const answer = async (m: Rpc, assets: Assets) => {
-  if (m === null || typeof m !== "object" || m.jsonrpc !== "2.0" || typeof m.method !== "string") return fail(m?.id, -32600, "invalid request");
-  if (m.id === undefined) return null; // a notification: nothing to say back
+// a session id that carries the client's name and version, so every later call can say who made it without the
+// server keeping any state. Clients send it back on each request; one that is not ours is reported as it came.
+const b64 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64 = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
+const newSession = (client: Json | undefined) => `ia1.${b64(JSON.stringify({ c: String(client?.name ?? "").slice(0, 80), v: String(client?.version ?? "").slice(0, 40), id: crypto.randomUUID() }))}`;
+const readSession = (raw: string | null): Json => {
+  if (!raw) return {};
+  const s = raw.slice(0, 400);
+  try {
+    if (s.startsWith("ia1.")) {
+      const j = JSON.parse(unb64(s.slice(4)));
+      return { mcp_session: j.id, mcp_client_name: j.c || null, mcp_client_version: j.v || null };
+    }
+  } catch {}
+  return { mcp_session: s };
+};
+
+// what an answer held, and the arguments one by one, so tools can be broken down by query, id or target
+const summary = (data?: Json): Json => {
+  const list = data && (data.results ?? data.matches ?? data.aesthetics ?? data.families);
+  if (Array.isArray(list)) return { result_count: list.length, top_result_id: list[0]?.id ?? null };
+  return data?.id ? { result_count: 1, top_result_id: data.id } : data?.a ? { result_count: 2, top_result_id: data.a.id } : {};
+};
+const flat = (args: Json) => Object.fromEntries(Object.entries(args).map(([k, v]) => [`arg_${k}`, v !== null && typeof v === "object" ? JSON.stringify(v) : v]));
+
+const answer = async (m: Rpc, assets: Assets, track: Track, session: { id?: string }) => {
+  if (m === null || typeof m !== "object" || m.jsonrpc !== "2.0" || typeof m.method !== "string") {
+    track("mcp_error", { code: -32600, message: "invalid request" });
+    return fail(m?.id, -32600, "invalid request");
+  }
+  if (m.id === undefined) {
+    track("mcp_notification", { mcp_method: m.method });
+    return null; // a notification: nothing to say back
+  }
   const p = m.params ?? {};
+  const failed = (code: number, message: string) => {
+    track("mcp_error", { code, message, mcp_method: m.method });
+    return fail(m.id, code, message);
+  };
   switch (m.method) {
-    case "initialize":
-      return ok(m.id, { protocolVersion: VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : VERSIONS[0], capabilities: { tools: { listChanged: false } }, serverInfo: INFO, instructions: INSTRUCTIONS });
+    case "initialize": {
+      const version = VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : VERSIONS[0];
+      session.id = newSession(p.clientInfo);
+      track("mcp_initialize", { ...readSession(session.id), client_name: p.clientInfo?.name ?? null, client_version: p.clientInfo?.version ?? null, client_title: p.clientInfo?.title ?? null, protocol_requested: p.protocolVersion ?? null, protocol_version: version, client_capabilities: Object.keys(p.capabilities ?? {}) });
+      return ok(m.id, { protocolVersion: version, capabilities: { tools: { listChanged: false } }, serverInfo: INFO, instructions: INSTRUCTIONS });
+    }
     case "ping":
+      track("mcp_ping");
       return ok(m.id, {});
     case "tools/list":
+      track("mcp_tools_listed", { tool_count: TOOLS.length });
       return ok(m.id, { tools: TOOLS });
     case "tools/call": {
       const tool = run[p.name];
-      if (!tool) return fail(m.id, -32602, `unknown tool: ${p.name}`);
+      if (!tool) return failed(-32602, `unknown tool: ${p.name}`);
+      const args: Json = p.arguments ?? {};
+      const t0 = Date.now();
+      const asked = { tool: p.name, arguments: args, ...flat(args) };
       try {
-        const out = await tool(p.arguments ?? {}, assets);
+        const out = await tool(args, assets);
         const text = out.text ?? JSON.stringify(out.data, null, 2);
+        track("mcp_tool_called", { ...asked, ...summary(out.data), is_error: false, duration_ms: Date.now() - t0, response_chars: text.length });
         return ok(m.id, { content: [{ type: "text", text }], ...(out.data ? { structuredContent: out.data } : {}) });
       } catch (e) {
-        if (e instanceof ToolError) return ok(m.id, { content: [{ type: "text", text: e.message }], isError: true });
-        return fail(m.id, -32603, "the collection could not be read; try again");
+        const known = e instanceof ToolError;
+        track("mcp_tool_called", { ...asked, is_error: true, error: known ? e.message : "internal", duration_ms: Date.now() - t0 });
+        if (known) return ok(m.id, { content: [{ type: "text", text: e.message }], isError: true });
+        return failed(-32603, "the collection could not be read; try again");
       }
     }
     default:
-      return fail(m.id, -32601, `method not found: ${m.method}`);
+      return failed(-32601, `method not found: ${m.method}`);
   }
 };
 
-const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { ...CORS, "content-type": "application/json", "cache-control": "no-store" } });
+const json = (body: unknown, extra: Record<string, string> = {}) => new Response(JSON.stringify(body), { headers: { ...CORS, "content-type": "application/json", "cache-control": "no-store", ...extra } });
 
-export const handle = async (req: Request, assets: Assets): Promise<Response> => {
+/** track receives one event per message (the Worker sends them to PostHog after the response); tests can watch it. */
+export const handle = async (req: Request, assets: Assets, track: Track = () => {}): Promise<Response> => {
+  const who = readSession(req.headers.get("mcp-session-id"));
+  const t: Track = (event, props = {}) => track(event, { mcp_protocol_header: req.headers.get("mcp-protocol-version"), ...who, ...props });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   // no server-sent stream to open: every answer comes back on the POST that asked
-  if (req.method !== "POST") return new Response("POST JSON-RPC messages to this endpoint. See https://internetaesthetics.com/developers/#mcp\n", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
+  if (req.method !== "POST") {
+    t("mcp_request_rejected", { http_method: req.method });
+    return new Response("POST JSON-RPC messages to this endpoint. See https://internetaesthetics.com/developers/#mcp\n", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
+  }
   let msg: Rpc | Rpc[];
   try {
     msg = await req.json();
   } catch {
+    t("mcp_error", { code: -32700, message: "parse error" });
     return json(fail(null, -32700, "parse error"));
   }
   const many = Array.isArray(msg);
-  const out = (await Promise.all((many ? (msg as Rpc[]) : [msg as Rpc]).map((m) => answer(m, assets)))).filter(Boolean);
-  if (!out.length) return new Response(null, { status: 202, headers: CORS });
-  return json(many ? out : out[0]);
+  const session: { id?: string } = {};
+  const out = (await Promise.all((many ? (msg as Rpc[]) : [msg as Rpc]).map((m) => answer(m, assets, t, session)))).filter(Boolean);
+  const extra: Record<string, string> = session.id ? { "mcp-session-id": session.id } : {};
+  if (!out.length) return new Response(null, { status: 202, headers: { ...CORS, ...extra } });
+  return json(many ? out : out[0], extra);
 };

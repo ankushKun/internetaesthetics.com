@@ -42,6 +42,7 @@ const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").to
 </Win>
 
 <script>
+  import { settle, track } from "../scripts/track.ts";
   const grid = document.querySelector<HTMLElement>(".browser .files.grid");
   if (grid) {
     const tiles = [...grid.querySelectorAll<HTMLElement>(".file")];
@@ -51,7 +52,9 @@ const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").to
     const st: { d: string | null; c: string | null } = { d: null, c: null };
     const total = tiles.length;
     const initial = status.textContent;
-    const apply = () => {
+    const pause = settle(800);
+    const state = () => ({ decade: st.d, colour: st.c, query: q.value.trim() || null });
+    const apply = (changed?: string) => {
       const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
       let n = 0;
       for (const t of tiles) {
@@ -63,24 +66,34 @@ const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").to
       status.textContent = n === total ? initial : `${n} of ${total} shown`;
       document.querySelectorAll<HTMLElement>(".browser [data-d]:not(.file)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === st.d)));
       document.querySelectorAll<HTMLElement>(".browser [data-c]:not(.file)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === st.c)));
+      if (changed) {
+        const report = () => track("browse_filtered", { changed, ...state(), results: n, total, no_results: n === 0 });
+        changed === "query" ? pause(report) : report();
+      }
     };
     document.querySelector(".browser .side")!.addEventListener("click", (e) => {
       const b = (e.target as Element).closest<HTMLButtonElement>("button");
       if (!b) return;
       if (b.dataset.d) st.d = st.d === b.dataset.d ? null : b.dataset.d;
       if (b.dataset.c) st.c = st.c === b.dataset.c ? null : b.dataset.c;
-      apply();
+      apply(b.dataset.d ? "decade" : b.dataset.c ? "colour" : "other");
     });
-    q.addEventListener("input", apply);
+    q.addEventListener("input", () => apply("query"));
     document.getElementById("clear")!.addEventListener("click", () => {
+      track("browse_filters_cleared", state());
       st.d = st.c = null;
       q.value = "";
       apply();
     });
+    // which tile was opened, where it sat among what was showing, and under which filters
+    grid.addEventListener("click", (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>(".file");
+      if (a) track("browse_result_opened", { id: a.getAttribute("href")!.split("/")[2], position: tiles.filter((t) => !t.hidden).indexOf(a), ...state() });
+    });
     const fromUrl = new URLSearchParams(location.search).get("q");
     if (fromUrl) {
       q.value = fromUrl;
-      apply();
+      apply("url");
     }
   }
 </script>

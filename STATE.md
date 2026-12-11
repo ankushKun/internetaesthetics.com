@@ -103,3 +103,15 @@ Open:
 - Workers Builds (deploy on push): connect the GitHub repo in the Cloudflare dashboard; build `pnpm build`, deploy `npx wrangler deploy`, NODE_VERSION 24.
 - www.internetaesthetics.com: no DNS yet; needs a proxied record plus a www to apex redirect rule (the wrangler login cannot write DNS or rules).
 - MCP: no rate limit or analytics beyond Workers observability; identify by image embeddings not started.
+
+## Phase 7: PostHog analytics (2026-12-11)
+- Project token phc_nBvIM... (EU cloud, shared with ankush.one, so every event has `site`), proxy https://p1.ankush.one.
+- Browser: stub plus deferred library (loads after page load and idle, about 137 KB compressed). person_profiles always, autocapture with copied text, rage and dead clicks, heatmaps, web vitals and network timing, exceptions, console logs and replay with inputs unmasked. Product events for search, copy, prompts, browse, identify, outbound links and 404s.
+- Worker: every non-build request passes through it (run_worker_first all but /_astro and /fonts). server_request for agent files, API, MCP and non-browser clients; MCP events per message with a stateless session id naming the client.
+- Checked: 32 tests (5 analytics, 14 MCP, 13 ranking); end-to-end browser run with every event intercepted (none sent); proxy /batch accepts the Worker format (one labeled analytics_setup_check event sent); phone TBT 0 to about 60 ms, LCP unchanged.
+
+Open (PostHog project settings, needs a login):
+- Session replay is off for the project; turn it on to get recordings.
+- Heatmaps and toolbar allow only https://ankush.one/; add https://internetaesthetics.com/.
+- Exception autocapture is off in the project; the client enables it, error tracking settings may still need it on.
+- No consent banner: EU visitors get cookies and replay without a prompt. Decide whether to add one.

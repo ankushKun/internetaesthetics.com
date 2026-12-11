@@ -4,6 +4,8 @@ import MenuBar from "../components/MenuBar.astro";
 import Footer from "../components/Footer.astro";
 import { NAME, allFamilies, fontOf, inFamily, type Aesthetic } from "../lib/data";
 import { abs } from "../lib/seo";
+import { POSTHOG_HOST, POSTHOG_KEY, POSTHOG_UI, SITE_HOST, pageType } from "../lib/analytics";
+import { BUILD } from "../lib/build";
 
 interface Props {
   title: string;
@@ -25,6 +27,21 @@ const faces = [...new Map([...(hero ? [hero] : []), ...fonts].filter((a) => font
 const faceCss = faces.map((a) => `@font-face{font-family:"${fontOf(a)}";src:url(/fonts/display/${a.id}.woff2) format("woff2");font-display:swap}`).join("");
 const SPECULATION = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
 const heroFont = hero && fontOf(hero) ? `/fonts/display/${hero.id}.woff2` : null;
+// analytics: what this page is, on every event it sends
+const ph = {
+  key: POSTHOG_KEY,
+  host: POSTHOG_HOST,
+  ui: POSTHOG_UI,
+  site: SITE_HOST,
+  page: {
+    site: SITE_HOST,
+    page_type: pageType(path),
+    aesthetic_id: hero?.id ?? null,
+    family_id: path.match(/^\/families\/([^/]+)\//)?.[1] ?? null,
+    compare_pair: path.match(/^\/compare\/([^/]+)\//)?.[1] ?? null,
+    build: BUILD,
+  },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -55,6 +72,77 @@ const heroFont = hero && fontOf(hero) ? `/fonts/display/${hero.id}.woff2` : null
     {faceCss && <style is:inline set:html={faceCss} />}
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <script is:inline type="speculationrules" set:html={SPECULATION} />
+    <script is:inline define:vars={{ ph }}>
+      // PostHog, live site only. A stub queues every call from the first moment; the library itself (about 137 KB)
+      // loads through the proxy once the page has loaded and the browser is idle, so it never competes with the page.
+      if (location.hostname === ph.site) {
+        var q = (window.posthog = window.posthog || []);
+        if (!q.__SV) {
+          q._i = [];
+          q.people = q.people || [];
+          q.init = function (token, config, name) {
+            "capture register register_once register_for_session unregister unregister_for_session identify alias set_config reset get_distinct_id get_session_id get_property getFeatureFlag isFeatureEnabled onFeatureFlags reloadFeatureFlags group setPersonProperties captureException startSessionRecording stopSessionRecording opt_in_capturing opt_out_capturing has_opted_out_capturing"
+              .split(" ")
+              .forEach(function (m) {
+                q[m] = function () {
+                  q.push([m].concat([].slice.call(arguments)));
+                };
+              });
+            q._i.push([token, config, name]);
+          };
+          q.__SV = 1;
+        }
+        var mq = function (m) {
+          return window.matchMedia && matchMedia(m).matches;
+        };
+        var net = navigator.connection || {};
+        posthog.init(ph.key, {
+          api_host: ph.host,
+          ui_host: ph.ui,
+          defaults: "2025-05-24",
+          person_profiles: "always",
+          autocapture: { capture_copied_text: true },
+          rageclick: true,
+          capture_dead_clicks: true,
+          capture_pageleave: true,
+          enable_heatmaps: true,
+          capture_exceptions: true,
+          capture_performance: { web_vitals: true, network_timing: true },
+          enable_recording_console_log: true,
+          session_recording: { maskAllInputs: false },
+        });
+        posthog.register(
+          Object.assign({}, ph.page, {
+            color_scheme: mq("(prefers-color-scheme: dark)") ? "dark" : "light",
+            reduced_motion: mq("(prefers-reduced-motion: reduce)"),
+            pointer: mq("(pointer: coarse)") ? "coarse" : "fine",
+            hover: mq("(hover: hover)"),
+            standalone: mq("(display-mode: standalone)"),
+            languages: (navigator.languages || []).join(","),
+            connection: net.effectiveType || null,
+            save_data: !!net.saveData,
+            device_memory_gb: navigator.deviceMemory || null,
+            cpu_cores: navigator.hardwareConcurrency || null,
+            arrived_by_view_transition: false,
+          }),
+        );
+        addEventListener("pagereveal", function (e) {
+          if (e.viewTransition) posthog.register({ arrived_by_view_transition: true });
+        });
+        if (ph.page.page_type === "not_found") posthog.capture("page_not_found", { path: location.pathname + location.search, referrer: document.referrer || null });
+        var load = function () {
+          var s = document.createElement("script");
+          s.async = true;
+          s.crossOrigin = "anonymous";
+          s.src = ph.host + "/static/array.js";
+          document.head.appendChild(s);
+        };
+        var idle = function () {
+          "requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 2500 }) : setTimeout(load, 1);
+        };
+        document.readyState === "complete" ? idle() : addEventListener("load", idle, { once: true });
+      }
+    </script>
   </head>
   <body data-entry={hero?.id}>
     <a class="skip" href="#main">skip to content</a>

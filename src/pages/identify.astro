@@ -63,6 +63,7 @@ const jsonld = graph(
 </Base>
 
 <script>
+  import { track } from "../scripts/track.ts";
   type Entry = { i: string; n: string; e: string; p: string[]; t: string };
   type RGB = [number, number, number];
   const $ = (id: string) => document.getElementById(id)!;
@@ -110,7 +111,11 @@ const jsonld = graph(
     return out.map((o) => ({ c: o.c, w: o.n / tot, hex: hex(o.c) }));
   };
   let data: Entry[] | null = null;
+  // what put the current image here: the page's own first sample, a sample someone chose, or their own image
+  let source: { kind: "initial" | "sample" | "upload"; sample?: string; file_type?: string } = { kind: "initial" };
+  let started = 0;
   const run = async (known: string[]) => {
+    started = performance.now();
     data ??= await fetch("/search.json").then((r) => r.json());
     const cols = colours(img);
     const ranked = data!
@@ -127,8 +132,23 @@ const jsonld = graph(
       .slice(0, 5);
     found.innerHTML = cols.map((o) => `<i style="flex:${o.w.toFixed(3)};background:${o.hex}" title="${o.hex}"></i>`).join("");
     answer.textContent = `${ranked[0].a.n.toLowerCase()}. ${ranked[0].score.toFixed(0)}% sure.`;
+    if (source.kind !== "initial")
+      track("identify_matched", {
+        source: source.kind,
+        sample: source.sample ?? null,
+        file_type: source.file_type ?? null,
+        image_width: img.naturalWidth,
+        image_height: img.naturalHeight,
+        top_id: ranked[0].a.i,
+        top_score: Math.round(ranked[0].score),
+        matches: ranked.map(({ a, score }) => ({ id: a.i, score: Math.round(score) })),
+        colours: cols.map((o) => o.hex),
+        colour_weights: cols.map((o) => +o.w.toFixed(3)),
+        known_reference: known.filter(Boolean).length > 0,
+        duration_ms: Math.round(performance.now() - started),
+      });
     hits.innerHTML = ranked
-      .map(({ a, score }) => `<a class="hit" href="/aesthetics/${a.i}/"><span class="sw" style="background:linear-gradient(135deg,${a.p.join(",")})"></span><span><b>${esc(a.n)}</b><span class="meter"><i style="width:${score.toFixed(0)}%"></i></span></span><span class="p">${score.toFixed(0)}%</span></a>`)
+      .map(({ a, score }, i) => `<a class="hit" href="/aesthetics/${a.i}/" data-id="${a.i}" data-pos="${i}" data-score="${score.toFixed(0)}"><span class="sw" style="background:linear-gradient(135deg,${a.p.join(",")})"></span><span><b>${esc(a.n)}</b><span class="meter"><i style="width:${score.toFixed(0)}%"></i></span></span><span class="p">${score.toFixed(0)}%</span></a>`)
       .join("");
   };
   let known: string[] = (samples[0]?.dataset.a ?? "").split(" ");
@@ -140,23 +160,34 @@ const jsonld = graph(
     img.src = src;
   };
   img.addEventListener("load", () => run(known));
-  img.addEventListener("error", () => (answer.textContent = "that file isn't an image i can read."));
+  img.addEventListener("error", () => {
+    answer.textContent = "that file isn't an image i can read.";
+    track("identify_image_failed", { source: source.kind, file_type: source.file_type ?? null });
+  });
+  hits.addEventListener("click", (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>(".hit");
+    if (a) track("identify_match_opened", { id: a.dataset.id, position: Number(a.dataset.pos), score: Number(a.dataset.score), source: source.kind });
+  });
   if (img.complete && img.naturalWidth) run(known);
   for (const b of samples)
     b.addEventListener("click", () => {
       samples.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      source = { kind: "sample", sample: b.dataset.title };
+      track("identify_sample_chosen", { sample: b.dataset.title, position: samples.indexOf(b), expected: b.dataset.a });
       load(b.dataset.src!, b.dataset.title!, b.dataset.a!.split(" "));
     });
-  const pick = (f?: File) => {
+  const pick = (f: File | undefined, via: string) => {
     if (!f) return;
+    source = { kind: "upload", file_type: f.type || "unknown" };
+    track("identify_image_added", { via, file_type: f.type || "unknown", file_ext: f.name.includes(".") ? f.name.split(".").pop()!.toLowerCase() : null, size_kb: Math.round(f.size / 1024) });
     samples.forEach((x) => x.setAttribute("aria-pressed", "false"));
     load(URL.createObjectURL(f), f.name, []);
   };
-  ($("file") as HTMLInputElement).addEventListener("change", (e) => pick((e.target as HTMLInputElement).files?.[0]));
+  ($("file") as HTMLInputElement).addEventListener("change", (e) => pick((e.target as HTMLInputElement).files?.[0], "picker"));
   const drop = $("drop");
   for (const t of ["dragenter", "dragover"]) drop.addEventListener(t, (e) => (e.preventDefault(), drop.classList.add("over")));
   for (const t of ["dragleave", "drop"]) drop.addEventListener(t, (e) => (e.preventDefault(), drop.classList.remove("over")));
-  drop.addEventListener("drop", (e) => pick((e as DragEvent).dataTransfer?.files[0]));
+  drop.addEventListener("drop", (e) => pick((e as DragEvent).dataTransfer?.files[0], "drop"));
 </script>
 
 <style is:global>

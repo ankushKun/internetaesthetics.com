@@ -1,12 +1,27 @@
-// The Worker: the static site from dist/, and the MCP server at /mcp. Only /mcp runs code (run_worker_first in
-// wrangler.jsonc); every other request is answered straight from the static assets.
+// The Worker: the static site from dist/, the MCP server at /mcp, and server-side analytics. Build files and fonts are
+// served straight from the assets (run_worker_first in wrangler.jsonc); everything else passes through here so agent
+// files, API calls, MCP calls and visits from crawlers and tools can be counted. Events go to PostHog after the
+// response, only from the live domain.
 import { handle, type Assets } from "./mcp.ts";
+import { context, kindOf, reported, sender } from "./analytics.ts";
+import { SITE_HOST } from "../src/lib/analytics.ts";
 
 type Env = { ASSETS: Assets };
+type Ctx = { waitUntil(p: Promise<unknown>): void };
 
 export default {
-  fetch(req: Request, env: Env) {
-    const { pathname } = new URL(req.url);
-    return pathname === "/mcp" || pathname === "/mcp/" ? handle(req, env.ASSETS) : env.ASSETS.fetch(req);
+  async fetch(req: Request, env: Env, ctx: Ctx) {
+    const t0 = Date.now();
+    const url = new URL(req.url);
+    const { agent, distinctId, props } = await context(req);
+    const out = sender(distinctId, props);
+    const mcp = url.pathname === "/mcp" || url.pathname === "/mcp/";
+    const res = mcp ? await handle(req, env.ASSETS, out.track) : await env.ASSETS.fetch(req);
+    const type = res.headers.get("content-type");
+    const kind = kindOf(url.pathname, type);
+    if (reported(kind, agent.kind))
+      out.track("server_request", { kind, http_method: req.method, status: res.status, duration_ms: Date.now() - t0, content_type: type, content_length: Number(res.headers.get("content-length")) || null, redirected_to: res.headers.get("location") });
+    if (url.hostname === SITE_HOST && out.size) ctx.waitUntil(out.flush());
+    return res;
   },
 };

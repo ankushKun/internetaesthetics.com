@@ -1,4 +1,5 @@
-// Cloudflare Worker: the built site in dist/ as static assets, plus the MCP server at /mcp.
+// Cloudflare Worker: the built site in dist/ as static assets, the MCP server at /mcp, and server-side analytics.
+// Hashed build files and fonts skip the Worker; every other request passes through it so it can be counted.
 // Build with `pnpm build`, then `wrangler deploy` (Workers Builds runs the same two steps on every push to main).
 {
   "name": "internetaesthetics",
@@ -10,7 +11,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/mcp", "/mcp/"]
+    "run_worker_first": ["/*", "!/_astro/*", "!/fonts/*"]
   },
   "routes": [{ "pattern": "internetaesthetics.com", "custom_domain": true }],
   "observability": { "enabled": true }

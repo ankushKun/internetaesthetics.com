@@ -90,3 +90,47 @@ test("transport: notifications get 202, GET gets 405, bad JSON and unknown metho
   assert.equal(((await bad.json()) as any).error.code, -32700);
   assert.equal((await rpc("resources/list")).error!.code, -32601);
 });
+
+// analytics: what the server reports about each message, through the track function the Worker passes in
+const spy = () => {
+  const seen: { event: string; props: Record<string, any> }[] = [];
+  return { seen, track: (event: string, props: Record<string, unknown> = {}) => void seen.push({ event, props }) };
+};
+const send = (body: unknown, track: (e: string, p?: Record<string, unknown>) => void, session?: string) =>
+  handle(new Request("https://internetaesthetics.com/mcp", { method: "POST", headers: { "content-type": "application/json", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) }), assets, track);
+
+test("initialize hands out a session id that carries the client into every later event", async () => {
+  const s = spy();
+  const init = await send({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test-client", version: "9.1" } } }, s.track);
+  const session = init.headers.get("mcp-session-id")!;
+  assert.match(session, /^[\x21-\x7e]+$/);
+  assert.equal(s.seen[0].event, "mcp_initialize");
+  assert.equal(s.seen[0].props.client_name, "test-client");
+  await send({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "search_aesthetics", arguments: { query: "aero" } } }, s.track, session);
+  const call = s.seen.find((x) => x.event === "mcp_tool_called")!;
+  assert.equal(call.props.tool, "search_aesthetics");
+  assert.equal(call.props.arg_query, "aero");
+  assert.equal(call.props.mcp_client_name, "test-client");
+  assert.equal(call.props.mcp_client_version, "9.1");
+  assert.equal(call.props.top_result_id, "frutiger-aero");
+  assert.ok(call.props.result_count > 0);
+  assert.equal(call.props.is_error, false);
+});
+
+test("tool errors, protocol errors and refused requests are reported", async () => {
+  const s = spy();
+  await send({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_aesthetic", arguments: { id: "nope-nope" } } }, s.track);
+  await send({ jsonrpc: "2.0", id: 2, method: "resources/list" }, s.track);
+  await handle(new Request("https://internetaesthetics.com/mcp"), assets, s.track);
+  assert.equal(s.seen[0].props.is_error, true);
+  assert.match(String(s.seen[0].props.error), /No aesthetic/);
+  assert.deepEqual([s.seen[1].event, s.seen[1].props.code], ["mcp_error", -32601]);
+  assert.deepEqual([s.seen[2].event, s.seen[2].props.http_method], ["mcp_request_rejected", "GET"]);
+});
+
+test("a session id that is not ours is kept as is and never breaks a call", async () => {
+  const s = spy();
+  const r = await send({ jsonrpc: "2.0", id: 1, method: "ping" }, s.track, "someone-elses-session");
+  assert.equal(r.status, 200);
+  assert.equal(s.seen[0].props.mcp_session, "someone-elses-session");
+});
