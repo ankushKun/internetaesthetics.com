@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Anton", "weights": "400" },
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Inter Tight", "weights": "400;500;700;800" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Black #0a0a0a under hard stadium light: a white glow from the top, a coarse 64px grid of white lines at 6% and a grit layer over everything. No pastel, no softness, no airy whitespace.",
+    "Two loud colours only: acid #d4ff00 (with black text) for the main action, the current item, checks and progress, and signal red #e10600 for danger, the window title band, the app bar base stripe and the torn stripe at the hero foot. Grey #8a8a8a and white do the rest.",
+    "Display type is a huge condensed grotesque (Anton standing in for Druk and Tungsten) in caps, line-height .86 to .9, slanted with skewX(-8deg) for speed. Labels, buttons, tabs and table heads are Barlow Semi Condensed 700 caps tracked .08em. Never a serif.",
+    "Number things like jerseys: each card carries a giant outlined number (92px, 2px acid stroke, transparent fill) in its corner, and the brand wears a 07 tag.",
+    "Grit and halftone are the textures: fractal grain on panels, 6 to 8px halftone dots on the window title band and the hero. Tape strips cross card corners.",
+    "Shapes are hard: square corners, 2px white frames, slanted badges and switch, a red speed edge on the main action. Pressing a button flashes it red.",
+    "Body text stays plain and readable: Inter Tight 15px in #f2f2f2 on #121212; figures in IBM Plex Mono."
+  ]
+}

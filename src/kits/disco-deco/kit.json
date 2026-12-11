@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Righteous", "weights": "400" },
+    { "family": "Jost", "weights": "400;500;600;700" }
+  ],
+  "notes": [
+    "Set it in a night club: a #161216 ground lit by gold and crimson spotlights from above and a purple glow from below, with fine mirror-ball sparkle dots across the page. Never muted neutrals or flat minimal UI.",
+    "The running ornament is a four-colour rainbow stripe in equal bands, gold #ffc300, orange #ff5733, crimson #c70039 and purple #5e2ca5: under the app bar and window title, across card tops, as the rule, the switch, the slider rail and the progress fill.",
+    "Sunrays and stars are the only marks: a sunray fan rising behind the hero heading and in the brand, a four-point star before window titles, after card titles, in alerts and as the disclosure marker.",
+    "Mirror and chrome are materials: chrome rims on buttons, chrome knobs, and the chosen radio as a tiny faceted mirror ball. Panels carry a faint 12px mirror-tile diamond.",
+    "Gold #ffc300 with #1f1f1f text is the main action, the chosen tab, checks and prices; purple #5e2ca5 with white text marks the current nav item and hover; crimson #c70039 is danger.",
+    "Type is a rounded Bauhaus-Deco display (Righteous standing in for ITC Bauhaus and Busorama) in gold, with the hero heading offset in crimson and purple; body and labels are Jost (a Futura stand-in), labels and buttons in caps tracked .12em.",
+    "Shapes are capsules and soft 6 to 14px corners, never sharp boxes; body text is #f7f1e8 on #221c24."
+  ]
+}
