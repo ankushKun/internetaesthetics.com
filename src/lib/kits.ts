@@ -116,7 +116,7 @@ export const kitJson = (k: Kit) => ({
   page: `${SITE_URL}/kits/${k.id}/`,
   stylesheet: `${SITE_URL}/kits/${k.id}.css`,
   preview: hasPreview(k) ? `${SITE_URL}/kits/${k.id}.jpg` : null,
-  use: `Link the stylesheet (or copy it) and put class="ia-${k.id}" on <body> or a wrapper. Inside it, plain HTML is styled: buttons (add ia-primary for the main action), inputs, selects, textareas, checkboxes, radios, switches (role="switch"), ranges, fieldsets, tables, details, progress. Use the component markup below for the app bar, window, card, badge, alert, menu and tooltip.`,
+  use: `Link the stylesheet (or copy it) and put class="ia-${k.id}" on <body> or a wrapper. Inside it, plain HTML is styled: buttons (add ia-primary for the main action), inputs, selects, textareas, checkboxes, radios, switches (role="switch"), ranges, fieldsets, tables, details, progress. Use the component markup below for the app bar, hero, window, card, pricing, badge, alert, menu and tooltip. The page background is a backdrop: put text on a surface (ia-hero, ia-card or ia-window), never straight on it.`,
   root_class: `ia-${k.id}`,
   fonts: k.fonts.map((f) => f.family),
   notes: k.notes,

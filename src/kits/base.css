@@ -30,7 +30,7 @@
 :where(.ia-ROOT) :where(.ia-tip [role=tooltip]) { position: absolute; left: 0; bottom: calc(100% + 8px); white-space: nowrap; pointer-events: none; }
 :where(.ia-ROOT) :where(.ia-tip:not(:hover, :focus-within) [role=tooltip]) { visibility: hidden; }
 :where(.ia-ROOT) :where(details > summary) { cursor: pointer; }
-:where(.ia-ROOT) :where(.ia-hero) { display: grid; gap: 16px; justify-items: start; }
+:where(.ia-ROOT) :where(.ia-hero) { display: grid; gap: 16px; justify-items: start; padding: clamp(20px, 4vw, 40px); background: var(--ia-surface); color: var(--ia-text); border-radius: var(--ia-radius); }
 :where(.ia-ROOT) :where(.ia-hero > :is(h1, p)) { margin: 0; max-width: 34ch; }
 :where(.ia-ROOT) :where(.ia-pricing) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px; align-items: stretch; }
 :where(.ia-ROOT) :where(.ia-pricing .ia-card) { display: flex; flex-direction: column; gap: 12px; }
