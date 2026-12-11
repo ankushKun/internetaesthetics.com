@@ -37,7 +37,7 @@ await writeFile(new URL("src/data/display-fonts.json", root), JSON.stringify(don
 await mkdir(new URL("public/fonts/kits/", root), { recursive: true });
 const { readdir, rm } = await import("node:fs/promises");
 const families = new Map();
-for (const id of await readdir(new URL("src/kits/", root)).catch(() => [])) {
+for (const id of (await readdir(new URL("src/kits/", root), { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name)) {
   const kit = JSON.parse(await readFile(new URL(`src/kits/${id}/kit.json`, root), "utf8"));
   for (const f of kit.fonts) families.set(f.family, f.weights);
 }

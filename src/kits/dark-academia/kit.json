@@ -1,58 +1,15 @@
 {
   "fonts": [
-    {
-      "family": "Cormorant Garamond",
-      "weights": "300;400;500;600"
-    },
-    {
-      "family": "EB Garamond",
-      "weights": "400;500;600"
-    }
+    { "family": "Cormorant Garamond", "weights": "400;500;600" },
+    { "family": "EB Garamond", "weights": "400;500;600" }
   ],
-  "copy": {
-    "brand": "Ashgrove",
-    "nav": [
-      "Catalogue",
-      "Reading Room",
-      "Letters"
-    ],
-    "cta": "Enter",
-    "h1": "Knowledge, kept by candlelight.",
-    "lede": "Rare editions, marginalia and letters from the old reading rooms, catalogued by hand.",
-    "primary": "Browse the catalogue",
-    "secondary": "Our history",
-    "window": "Reader's Admission",
-    "label": "Name in the register",
-    "value": "E. Halloway",
-    "check": "Notify me of new acquisitions",
-    "badges": [
-      "Folio",
-      "First edition",
-      "Annotated"
-    ],
-    "action": "Sign the register",
-    "list": [
-      [
-        "Collected Elegies",
-        "Calf binding, 1847"
-      ],
-      [
-        "Letters from Arcadia",
-        "Annotated in ink, 1902"
-      ],
-      [
-        "On Melancholy",
-        "Third printing, 1921"
-      ]
-    ]
-  },
   "notes": [
-    "Set the ground in walnut brown (#1a130d to #241a12) with fine paper grain and one warm candle glow (rgb(214 158 78 / .22)) near a top corner; the rest falls off into shadow.",
-    "Pages are parchment (#e9dcbf browning to #d8c49c at the edges) with ink text #2a1d14 and a 1px hairline frame inset 8px from the edge; bindings are bottle green (#1f3328 to #2a4334) tooled with gilt (#b39058, #d9b97a) frames.",
-    "Headlines are Cormorant Garamond Light (300) in parchment #f1e6cd, sentence case, never bold; body and controls are EB Garamond with old-style figures (font-variant-numeric: oldstyle-nums).",
-    "Labels, buttons, titles and badges are roman capitals tracked at .18em to .32em, 10.5 to 13px. Never track lowercase, and never use a sans serif.",
-    "The main action is an oxblood seal (#8a2f28 to #6e2420) with a gilt hairline set 3px inside it; other buttons are a 1px gilt outline on the dark ground. Corners are square everywhere.",
-    "Separate with rules, not boxes: hairlines, 3px double rules in #8c6f4a or gilt, and a lozenge ornament under the headline. Number lists in upper roman (I., II., III.) in gilt.",
-    "Inputs are a single ink ledger line to write on, in Cormorant at 22px; checkboxes are a 15px ink square filled with an oxblood block. No rounded corners, no pastels, no neon, no glossy plastic."
+    "Build on three materials: a walnut ground (#1c140e with fine grain), parchment leaves (#ede2c7, ink #2a1d14) and bottle green cloth (#1f3328, text #ebe0c5).",
+    "Tool every binding with gilt hairlines (#b39058): a 1px inset frame 6px in from the edge on leaves and cloth, a double rule under the app bar and under table heads.",
+    "The main action is an oxblood seal (#6e2420) with a gilt hairline 3px inside it; every other button is a 1px ruled label with no fill.",
+    "Set display type in Cormorant Garamond 400 to 500, reading text in EB Garamond at 16px with old-style figures. Labels, tabs, buttons and table heads are uppercase small capitals tracked .14em to .26em.",
+    "Corners are square everywhere; radius is 0. Depth comes from frames and rules, with one soft dark shadow under each leaf.",
+    "Badges are library stamps: a 1px border with a second ring 3px inside, in parchment, bottle green, ochre or oxblood.",
+    "Keep ornament typographic: a gilt lozenge in rules, the brand and disclosure markers, never pictures of candles, books or busts."
   ]
 }

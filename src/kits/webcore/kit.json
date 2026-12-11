@@ -1,62 +1,16 @@
 {
   "fonts": [
-    {
-      "family": "Tinos",
-      "weights": "400"
-    },
-    {
-      "family": "Comic Neue",
-      "weights": "400"
-    },
-    {
-      "family": "Arimo",
-      "weights": "400;700"
-    }
+    { "family": "Tinos", "weights": "400;700" },
+    { "family": "Comic Neue", "weights": "700" },
+    { "family": "Arimo", "weights": "400;700" }
   ],
-  "copy": {
-    "brand": "Starlight's Corner",
-    "nav": [
-      "Home",
-      "About Me",
-      "Links"
-    ],
-    "cta": "Guestbook",
-    "h1": "Welcome to My Homepage!",
-    "lede": "Est. 1999. Best viewed at 800 x 600 in 256 colours. Thanks for stopping by!",
-    "primary": "Enter",
-    "secondary": "Skip intro",
-    "window": "Sign My Guestbook",
-    "label": "Your name or nickname",
-    "value": "skater_grrl99",
-    "check": "Add me to the web ring",
-    "badges": [
-      "Made by hand",
-      "Y2K ready",
-      "HTML 3.2"
-    ],
-    "action": "Sign it!",
-    "list": [
-      [
-        "My Pets",
-        "Pictures of Biscuit and Pepper"
-      ],
-      [
-        "Pixel Art",
-        "All 256 colours, drawn by hand"
-      ],
-      [
-        "Cool Links",
-        "The best sites on the whole web"
-      ]
-    ]
-  },
   "notes": [
-    "Tile the page with a small repeating pattern you can see repeat: a 96px starfield of white dots and four-point sparkles on #00000c. Never a smooth gradient or a photo.",
-    "Set the content in Times (Tinos) at 15 to 17px, with Comic Sans (Comic Neue) for the brand, the welcome line and the friendly bits. Headlines are WordArt: Arial (Arimo) bold italic, filled with a rainbow (#ff0000, #ff8000, #ffff00, #00ff00, #00ffff, #0000ff) and extruded with stacked 1px #000080 offsets.",
-    "Links are underlined and keep the browser colours: #0000ee unvisited and #551a8b visited on light boxes; on the dark page use #00ffff and #ff00ff on hover.",
-    "Build forms and dialogs from Windows 98 chrome: face #c0c0c0, raised bevel (inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf), navy title bar from #000080 to #1084d0. The default button gets a 1px black outer frame.",
-    "Frame content in visible tables: a 3px outset #c0c0c0 border around a #ffffcc box, centred headers like ~*~ My Links ~*~, glossy ball bullets and a web ring footer.",
-    "Badges are 88x31 buttons: exactly 88 by 31px, a 1px black border, two flat colour blocks and tiny bold caps at 9px. Separate sections with a 4px rainbow rule.",
-    "Fill the margins with the era's props: an under construction sign in #ffd200 and black stripes, a hit counter of green #00ff00 digits in black boxes. Keep everything centred, dense and sincere; no soft shadows, no rounded cards."
+    "Tile the page with a starfield (a 160px tile on #00000c, dimmed by 40%) and put every piece of content in a box on top of it, never straight on the stars.",
+    "Bevel every control the Windows 98 way: face #c0c0c0, raised inset -1px -1px #000, 1px 1px #fff, -2px -2px #808080, 2px 2px #dfdfdf; fields and wells use the same four lines reversed. No radius anywhere.",
+    "Read in Times (Tinos) 16px, shout in Comic (Comic Neue bold, #cc00cc or #cc0066 for headings), and run the system parts (buttons, fields, menus, dialogs) in Arial (Arimo) 13px.",
+    "Links stay underlined: #0000ee, visited #551a8b, red on hover; on dark banners use #00ffff with #ffff00 for the current page.",
+    "Tables show their borders: 2px outset on the table, 1px inset on each cell, 2px cell spacing, navy #000080 header cells with white Arial.",
+    "Colour comes in flat saturated blocks: yellow #ffffcc boxes, #0000ff, #00ff00, #ffff00 and #cc0000 badges with a 1px black edge, a green-on-black status strip.",
+    "The main action is the default button: the same grey bevel with bold text and a 1px black frame; progress is navy blocks in a sunken box."
   ]
 }

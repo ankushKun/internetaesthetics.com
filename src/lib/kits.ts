@@ -43,7 +43,7 @@ export const kits = new Map<string, Kit>(
       if (!meta) throw new Error(`kit ${id} has no kit.json`);
       const tokens = tokensOf(id, css);
       const missing = CONTRACT.filter((t) => !tokens.some(([k]) => k === t));
-      if (missing.length) console.warn(`kit ${id} is missing contract tokens: ${missing.join(", ")}`); // MIGRATION: make this throw once every kit is v2
+      if (missing.length) throw new Error(`kit ${id} is missing contract tokens: ${missing.join(", ")}`);
       return { id, css, tokens, fonts: meta.fonts, notes: meta.notes };
     })
     .sort((a, b) => a.id.localeCompare(b.id))

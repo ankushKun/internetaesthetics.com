@@ -1,152 +1,175 @@
-/* Vaporwave, after the early 2010s net-art and album-cover look: Windows 95 chrome recoloured in pink and cyan,
-   a pastel sky over a pink and black checkerboard floor, wide-tracked italic Arial, katakana, scanlines and
-   palm silhouettes. Hard bevels, no rounded corners, no soft modern shadows. */
+/* Vaporwave, as a working interface: Windows 95 chrome recoloured in lavender, pink and cyan over a pastel
+   gradient, hard two-pixel bevels, gradient title bars, bold italic Arial with a pink and cyan offset. No rounded
+   corners, no blur, no soft modern shadows; the bevel is the material. */
 .ia-vaporwave {
-  --ia-bg: #b8a6ff;
-  --ia-sky: linear-gradient(180deg, #6fe6ff 0%, #a9b8ff 30%, #d58cff 55%, #ff8fd8 78%, #ffc6e8 100%);
-  --ia-scanlines: repeating-linear-gradient(180deg, rgb(255 255 255 / .07) 0 1px, transparent 1px 3px);
-  --ia-floor-a: #ff71ce;
-  --ia-floor-b: #140a24;
-  --ia-face: #c0c0c0;
-  --ia-face-light: #dfdfdf;
-  --ia-highlight: #ffffff;
-  --ia-shadow-mid: #808080;
-  --ia-shadow-dark: #0a0a0a;
-  --ia-surface: #ffffff;
+  --ia-bg: #c4b5ff;
+  --ia-bg-image: repeating-linear-gradient(180deg, rgb(255 255 255 / .08) 0 1px, transparent 1px 3px), linear-gradient(160deg, #7ff0ff 0%, #b3b8ff 32%, #d79bff 60%, #ff9ad9 84%, #ffc8ea 100%);
+  --ia-surface: #e3dcf8;
+  --ia-surface-2: #ffffff;
   --ia-text: #1a1a2e;
   --ia-text-muted: #4b3a6b;
+  --ia-border: #8a7fb8;
+  --ia-accent: #ff71ce;
+  --ia-accent-text: #2a0f3d;
+  --ia-focus: #1a1a2e;
+  --ia-success: #0c8a5c;
+  --ia-warning: #9a6a00;
+  --ia-danger: #c8146c;
+  --ia-radius: 0px;
+  --ia-shadow: 6px 6px 0 rgb(42 15 61 / .28);
+  --ia-font-body: "Arimo", "Microsoft Sans Serif", Arial, sans-serif;
+  --ia-font-display: "Arimo", Arial, Helvetica, sans-serif;
+  --ia-font-mono: "Courier New", ui-monospace, monospace;
   --ia-pink: #ff71ce;
   --ia-cyan: #01cdfe;
   --ia-mint: #05ffa1;
   --ia-violet: #b967ff;
   --ia-lemon: #fffb96;
-  --ia-title: linear-gradient(90deg, #ff71ce 0%, #b967ff 50%, #01cdfe 100%);
-  --ia-raised: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
-  --ia-sunken: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
-  --ia-radius: 0px;
-  --ia-font-display: "Arimo", Arial, Helvetica, sans-serif;
-  --ia-font-body: "Arimo", "Microsoft Sans Serif", Arial, sans-serif;
-  --ia-font-jp: "MS Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
-  position: relative; isolation: isolate; overflow-x: clip;
+  --ia-select: #6b2fb5;
+  --ia-hi: #ffffff;
+  --ia-lo: #8a7fb8;
+  --ia-dark: #2a1d4e;
+  --ia-face-2: #f1edfd;
+  --ia-title: linear-gradient(90deg, #ff71ce 0%, #b967ff 52%, #01cdfe 100%);
+  --ia-raised: inset -1px -1px var(--ia-dark), inset 1px 1px var(--ia-hi), inset -2px -2px var(--ia-lo), inset 2px 2px var(--ia-face-2);
+  --ia-sunken: inset -1px -1px var(--ia-hi), inset 1px 1px var(--ia-lo), inset -2px -2px var(--ia-face-2), inset 2px 2px var(--ia-dark);
   color: var(--ia-text);
-  font: 13px/1.4 var(--ia-font-body);
-  background: var(--ia-scanlines), var(--ia-sky), var(--ia-bg);
+  font: 14px/1.45 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
 }
 
-/* the floor: a pink and black checkerboard running back to the horizon */
-.ia-vaporwave::before {
-  content: ""; position: absolute; z-index: -1; left: -150%; right: -150%; bottom: 0; height: 1500px;
-  background: repeating-conic-gradient(var(--ia-floor-b) 0 25%, var(--ia-floor-a) 0 50%) 50% 100% / 120px 120px;
-  transform: perspective(500px) rotateX(55deg); transform-origin: 50% 100%;
-}
-/* the horizon glow where the floor meets the sky */
-.ia-vaporwave::after {
-  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 320px;
-  background: linear-gradient(180deg, transparent 0, rgb(255 210 238 / .0) 10%, rgb(255 210 238 / .95) 22%, rgb(255 113 206 / .45) 30%, transparent 52%), var(--ia-scanlines);
-  pointer-events: none;
-}
+/* type: bold italic Arial, tracked wide, with the pink and cyan misregistration */
+.ia-vaporwave :is(h1, h2, h3) { font-family: var(--ia-font-display); font-style: italic; font-weight: 700; color: var(--ia-text); }
+.ia-vaporwave h1 { font-size: 30px; line-height: 1.1; letter-spacing: .14em; text-transform: uppercase; text-shadow: 2px 2px 0 var(--ia-pink), -2px -1px 0 var(--ia-cyan); }
+.ia-vaporwave h2 { font-size: 19px; line-height: 1.2; letter-spacing: .04em; }
+.ia-vaporwave h3 { font-size: 15px; letter-spacing: .02em; }
+.ia-vaporwave a { color: #6b2fb5; text-decoration: underline; text-underline-offset: 2px; }
+.ia-vaporwave a:hover { color: #c8146c; }
+.ia-vaporwave small { color: var(--ia-text-muted); font-size: 12px; }
+.ia-vaporwave code { font: 13px var(--ia-font-mono); padding: 0 4px; background: var(--ia-hi); border: 1px solid var(--ia-lo); }
+.ia-vaporwave kbd { font: 700 11px var(--ia-font-body); padding: 1px 6px; background: var(--ia-surface); box-shadow: var(--ia-raised); }
+.ia-vaporwave blockquote { margin: 0; padding: 8px 12px; background: var(--ia-hi); border-left: 4px solid var(--ia-pink); font-style: italic; }
+.ia-vaporwave hr { width: 100%; border: 0; height: 2px; background: linear-gradient(var(--ia-lo) 0 1px, var(--ia-hi) 1px); }
+.ia-vaporwave :focus-visible { outline: 1px dotted var(--ia-focus); outline-offset: -5px; }
+.ia-vaporwave :is(input, select, textarea):focus-visible { outline: 2px solid var(--ia-violet); outline-offset: 1px; }
 
-/* buttons: Windows 95 bevels; the primary one is hot pink */
-.ia-vaporwave .ia-btn {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 75px; height: 26px; padding: 0 14px;
-  border: 0; border-radius: 0; cursor: pointer; font: 13px var(--ia-font-body); color: #000;
-  background: var(--ia-face); box-shadow: var(--ia-raised);
-}
-.ia-vaporwave .ia-btn--primary {
-  color: #fff; font-weight: 700; text-shadow: 1px 1px 0 #7a1f6a;
-  background: linear-gradient(180deg, #ff9ad9, #ff71ce 60%, #e94fb8);
-  box-shadow: inset -1px -1px #3d0a33, inset 1px 1px #ffe3f5, inset -2px -2px #b03a8f, inset 2px 2px #ffb8e6;
-}
-.ia-vaporwave .ia-btn:active { box-shadow: var(--ia-sunken); padding-top: 2px; }
-.ia-vaporwave .ia-btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+/* buttons: raised Win95 buttons; the main action is a pink one */
+.ia-vaporwave button { min-height: 30px; padding: 0 16px; border: 0; border-radius: 0; cursor: pointer; font-weight: 700; font-style: italic; color: var(--ia-text); background: var(--ia-surface); box-shadow: var(--ia-raised); }
+.ia-vaporwave button:hover { background: var(--ia-face-2); }
+.ia-vaporwave button:active { box-shadow: var(--ia-sunken); padding-top: 2px; padding-left: 18px; padding-right: 14px; }
+.ia-vaporwave button.ia-primary { color: var(--ia-accent-text); background: linear-gradient(180deg, #ff9ade, #ff71ce); box-shadow: inset 0 0 0 1px var(--ia-dark), inset -2px -2px #c74a9c, inset 2px 2px #ffd0ef; }
+.ia-vaporwave button.ia-primary:hover { background: linear-gradient(180deg, #ffb0e6, #ff85d6); }
+.ia-vaporwave button.ia-primary:active { box-shadow: inset 0 0 0 1px var(--ia-dark), inset 2px 2px #c74a9c, inset -2px -2px #ffd0ef; }
+.ia-vaporwave button:disabled { cursor: default; color: var(--ia-lo); text-shadow: 1px 1px 0 var(--ia-hi); background: var(--ia-surface); box-shadow: var(--ia-raised); padding: 0 16px; }
 
-/* the taskbar: grey, raised, a gradient start button */
-.ia-vaporwave .ia-nav {
-  display: flex; align-items: center; gap: 4px; height: 38px; padding: 0 5px;
-  background: var(--ia-face); box-shadow: var(--ia-raised), 0 0 0 1px #000;
-}
-.ia-vaporwave .ia-brand {
-  display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px 0 6px; margin-right: auto;
-  font: italic 700 14px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: #000; box-shadow: var(--ia-raised);
-}
-.ia-vaporwave .ia-brand::before {
-  content: ""; width: 18px; height: 16px;
-  background: conic-gradient(from 45deg, var(--ia-pink) 0 25%, var(--ia-cyan) 0 50%, var(--ia-mint) 0 75%, var(--ia-lemon) 0);
-  transform: skewX(-12deg); box-shadow: 1px 1px 0 #000;
-}
-.ia-vaporwave .ia-nav a { height: 28px; display: inline-flex; align-items: center; padding: 0 12px; color: #000; text-decoration: none; }
-.ia-vaporwave .ia-nav a:first-of-type { box-shadow: var(--ia-sunken); background: repeating-conic-gradient(#fff 0 25%, var(--ia-face-light) 0 50%) 0 0 / 2px 2px; font-weight: 700; }
-.ia-vaporwave .ia-nav a:hover { box-shadow: var(--ia-raised); }
-.ia-vaporwave .ia-nav .ia-btn { margin-left: 6px; }
+/* fields: white, sunken */
+.ia-vaporwave label { font-size: 13px; }
+.ia-vaporwave :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 30px; padding: 5px 8px; border: 0; border-radius: 0; background-color: var(--ia-hi); color: var(--ia-text); box-shadow: var(--ia-sunken); }
+.ia-vaporwave select { appearance: none; padding-right: 26px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22'%3E%3Crect width='18' height='22' fill='%23e3dcf8'/%3E%3Cpath d='M0 0h17v1H1v20H0z' fill='%23fff'/%3E%3Cpath d='M17 0h1v22H0v-1h17z' fill='%232a1d4e'/%3E%3Cpath d='M16 1h1v20H1v-1h15z' fill='%238a7fb8'/%3E%3Cpath d='M5 9h8l-4 4z' fill='%231a1a2e'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; }
+.ia-vaporwave input[type=search] { padding-left: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%236b2fb5' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 9px center; }
+.ia-vaporwave [aria-invalid=true] { background-color: #ffe6f4 !important; box-shadow: var(--ia-sunken), inset 0 0 0 3px #ff71ce !important; }
+.ia-vaporwave .ia-error { color: var(--ia-danger); font-size: 12px; font-weight: 700; font-style: italic; }
+.ia-vaporwave :is(input, select, textarea):disabled { background-color: var(--ia-surface); color: var(--ia-lo); }
+.ia-vaporwave fieldset { padding: 10px 12px 12px; border: 0; box-shadow: inset 1px 1px var(--ia-lo), inset -1px -1px var(--ia-hi), inset 2px 2px var(--ia-hi), inset -2px -2px var(--ia-lo); }
+.ia-vaporwave legend { padding: 0 4px; font-weight: 700; font-style: italic; }
 
-/* the hero: wide-tracked italic caps with a cyan and pink misprint, katakana under it, palms to the side */
-.ia-vaporwave .ia-hero { position: relative; padding: 18px 0 6px; }
-.ia-vaporwave .ia-hero h1 {
-  margin: 0; font: italic 700 56px/1 var(--ia-font-display); letter-spacing: .3em; color: #fff;
-  text-shadow: 4px 4px 0 var(--ia-cyan), -3px -2px 0 var(--ia-pink), 8px 8px 0 rgb(26 26 46 / .35);
-}
-.ia-vaporwave .ia-hero p { margin: 16px 0 0; font: 16px var(--ia-font-body); color: var(--ia-text); }
-.ia-vaporwave .ia-hero p::first-line { font-family: var(--ia-font-jp); }
-.ia-vaporwave .ia-hero::after {
-  --palm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Cg fill='%232d1b4e'%3E%3Cpath d='M98 300C102 220 94 150 110 92l8 2c-12 56-4 126-8 206z'/%3E%3Cpath d='M114 92Q72 66 18 112Q70 84 114 98z'/%3E%3Cpath d='M114 92Q84 38 38 28Q88 54 114 96z'/%3E%3Cpath d='M114 92Q152 28 194 40Q150 52 114 96z'/%3E%3Cpath d='M114 92Q164 76 198 132Q152 94 114 98z'/%3E%3Cpath d='M114 92Q112 40 130 8Q124 50 116 96z'/%3E%3C/g%3E%3C/svg%3E");
-  content: ""; position: absolute; right: 0; top: -14px; width: 330px; height: 330px; z-index: -1; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Cg fill='%232d1b4e'%3E%3Cpath d='M98 300C102 220 94 150 110 92l8 2c-12 56-4 126-8 206z'/%3E%3Cpath d='M114 92Q72 66 18 112Q70 84 114 98z'/%3E%3Cpath d='M114 92Q84 38 38 28Q88 54 114 96z'/%3E%3Cpath d='M114 92Q152 28 194 40Q150 52 114 96z'/%3E%3Cpath d='M114 92Q164 76 198 132Q152 94 114 98z'/%3E%3Cpath d='M114 92Q112 40 130 8Q124 50 116 96z'/%3E%3C/g%3E%3C/svg%3E") no-repeat 100% 0 / 220px 330px, var(--palm) no-repeat 0 100% / 130px 196px;
-}
-.ia-vaporwave .ia-hero::before {
-  content: "ヴェイパーウェイヴ"; position: absolute; right: 350px; top: 4px; writing-mode: vertical-rl; white-space: nowrap; pointer-events: none;
-  font: 700 19px/1 var(--ia-font-jp); letter-spacing: .04em; color: transparent; -webkit-text-stroke: 1.5px var(--ia-cyan); opacity: .9;
-}
+/* checkbox and radio: sunken white boxes and wells */
+.ia-vaporwave :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 16px; height: 16px; background: var(--ia-hi); box-shadow: var(--ia-sunken); display: grid; place-content: center; cursor: pointer; }
+.ia-vaporwave input[type=radio] { border-radius: 50%; border: 2px solid; border-color: var(--ia-dark) var(--ia-hi) var(--ia-hi) var(--ia-dark); box-shadow: 0 0 0 1px var(--ia-lo); }
+.ia-vaporwave input[type=checkbox]:checked::before { content: ""; width: 8px; height: 4px; translate: 1px -1px; border: 2.5px solid var(--ia-select); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-vaporwave input[type=radio]:checked::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ia-text); }
 
-/* windows: grey Windows 95 frames with a pink to cyan title bar */
-.ia-vaporwave .ia-window { padding: 3px; background: var(--ia-face); box-shadow: var(--ia-raised), 6px 6px 0 rgb(26 26 46 / .45); }
-.ia-vaporwave .ia-window__bar { display: flex; align-items: center; height: 22px; padding: 0 3px 0 6px; background: var(--ia-title); }
-.ia-vaporwave .ia-window__title { margin-right: auto; font: 700 13px var(--ia-font-body); color: #fff; text-shadow: 1px 1px 0 rgb(60 10 60 / .6); letter-spacing: .02em; }
-.ia-vaporwave .ia-window__controls { display: flex; gap: 2px; }
-.ia-vaporwave .ia-window__controls i { display: grid; place-items: center; width: 16px; height: 14px; background: var(--ia-face); box-shadow: var(--ia-raised); }
-.ia-vaporwave .ia-window__controls i:last-child { margin-left: 2px; }
-.ia-vaporwave .ia-window__controls i::before { content: ""; box-sizing: border-box; }
-.ia-vaporwave .ia-window__controls i:nth-child(1)::before { width: 6px; height: 2px; margin-top: 6px; background: #000; }
-.ia-vaporwave .ia-window__controls i:nth-child(2)::before { width: 9px; height: 8px; border: 1px solid #000; border-top-width: 2px; }
-.ia-vaporwave .ia-window__controls i:nth-child(3)::before { content: "\2715"; font: 700 9px/1 Arial, sans-serif; color: #000; }
-.ia-vaporwave .ia-window__body { display: grid; gap: 11px; justify-items: start; padding: 14px 12px 12px; }
-.ia-vaporwave .ia-window__body > .ia-field { justify-self: stretch; }
+/* switch: a sunken slot with a raised block that slides onto pink */
+.ia-vaporwave input[type=checkbox][role=switch] { width: 44px; height: 22px; border: 0; border-radius: 0; place-content: center start; padding: 0 3px; background: var(--ia-hi); box-shadow: var(--ia-sunken); }
+.ia-vaporwave input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 14px; margin: 0; border: 0; rotate: 0deg; background: var(--ia-surface); box-shadow: var(--ia-raised); transition: translate .15s steps(3); }
+.ia-vaporwave input[type=checkbox][role=switch]:checked { background: linear-gradient(90deg, var(--ia-pink), var(--ia-cyan)); }
+.ia-vaporwave input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
 
-.ia-vaporwave .ia-field { display: grid; gap: 4px; }
-.ia-vaporwave .ia-input { height: 24px; padding: 0 5px; border: 0; border-radius: 0; font: 13px var(--ia-font-body); color: #000; background: #fff; box-shadow: var(--ia-sunken); outline: none; }
-.ia-vaporwave .ia-input:focus { background: #fff8fd; }
-.ia-vaporwave .ia-check { display: flex; align-items: center; gap: 6px; }
-.ia-vaporwave .ia-check input {
-  appearance: none; -webkit-appearance: none; margin: 0; width: 13px; height: 13px; background: #fff; box-shadow: var(--ia-sunken);
-}
-.ia-vaporwave .ia-check input:checked {
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M0 2h1v1h1v1h1v-1h1v-1h1v-1h1v-1h1v3h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") no-repeat 3px 3px / 7px 7px;
-}
-.ia-vaporwave .ia-badge {
-  display: inline-flex; align-items: center; height: 20px; padding: 0 8px; font: italic 700 11px var(--ia-font-body); letter-spacing: .14em; text-transform: uppercase;
-  color: #1a1a2e; background: var(--ia-mint); box-shadow: inset -1px -1px #0a6b48, inset 1px 1px #c8ffe9;
-}
-.ia-vaporwave .ia-badge:nth-child(2) { background: var(--ia-cyan); box-shadow: inset -1px -1px #00607a, inset 1px 1px #c4f3ff; }
-.ia-vaporwave .ia-badge:nth-child(3) { background: var(--ia-lemon); box-shadow: inset -1px -1px #8a8530, inset 1px 1px #ffffe0; }
+/* range: a sunken groove and a raised Win95 slider thumb */
+.ia-vaporwave input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-vaporwave input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--ia-hi); box-shadow: inset 1px 1px var(--ia-lo), inset -1px -1px var(--ia-hi), inset 2px 2px var(--ia-dark); }
+.ia-vaporwave input[type=range]::-webkit-slider-thumb { appearance: none; width: 12px; height: 22px; margin-top: -9px; background: var(--ia-surface); box-shadow: var(--ia-raised); }
+.ia-vaporwave input[type=range]::-moz-range-track { height: 4px; background: var(--ia-hi); box-shadow: inset 1px 1px var(--ia-lo), inset 2px 2px var(--ia-dark); }
+.ia-vaporwave input[type=range]::-moz-range-thumb { width: 12px; height: 22px; border: 0; border-radius: 0; background: var(--ia-surface); box-shadow: var(--ia-raised); }
 
-/* the panel: a raised frame around a sunken white list, with pixel icons */
-.ia-vaporwave .ia-panel { padding: 4px; background: var(--ia-face); box-shadow: var(--ia-raised), 6px 6px 0 rgb(26 26 46 / .45); }
-.ia-vaporwave .ia-list { list-style: none; margin: 0; padding: 4px; background: #fff; box-shadow: var(--ia-sunken); }
-.ia-vaporwave .ia-list li { display: grid; grid-template-columns: 32px 1fr; column-gap: 10px; align-items: center; padding: 7px 8px; }
-.ia-vaporwave .ia-list li::before {
-  content: ""; grid-row: span 2; width: 32px; height: 32px; box-shadow: 1px 1px 0 #000, inset 0 0 0 1px rgb(0 0 0 / .35);
-  background: linear-gradient(180deg, #6fe6ff, #ff8fd8 60%, transparent 60%), repeating-conic-gradient(#140a24 0 25%, #ff71ce 0 50%) 0 100% / 8px 8px;
-}
-.ia-vaporwave .ia-list li:nth-child(2)::before { background: radial-gradient(circle at 50% 40%, #fffb96 0 22%, transparent 24%), linear-gradient(180deg, #b967ff, #01cdfe); }
-.ia-vaporwave .ia-list li:nth-child(3)::before { background: linear-gradient(transparent 50%, rgb(1 205 254 / .9) 50% 52%, transparent 52% 64%, rgb(1 205 254 / .9) 64% 66%, transparent 66% 80%, rgb(1 205 254 / .9) 80% 82%, transparent 82%), radial-gradient(circle at 50% 50%, #ff71ce 0 30%, transparent 31%), linear-gradient(180deg, #2b0f54, #7b2cbf); }
-.ia-vaporwave .ia-list li:hover, .ia-vaporwave .ia-list li:first-child { background: var(--ia-title); }
-.ia-vaporwave .ia-list li:hover b, .ia-vaporwave .ia-list li:first-child b, .ia-vaporwave .ia-list li:hover span, .ia-vaporwave .ia-list li:first-child span { color: #fff; }
-.ia-vaporwave .ia-list b { font: 700 13px var(--ia-font-body); color: #000; }
-.ia-vaporwave .ia-list span { font-size: 12px; color: var(--ia-text-muted); font-family: "Courier New", monospace; }
-.ia-vaporwave .ia-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+/* progress: Win95 blocks in a pink to cyan gradient */
+.ia-vaporwave progress { appearance: none; height: 20px; border: 0; padding: 3px; background: var(--ia-hi); box-shadow: var(--ia-sunken); }
+.ia-vaporwave progress::-webkit-progress-bar { background: transparent; }
+.ia-vaporwave progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, transparent 0 2px, var(--ia-hi) 2px 3px, transparent 3px 11px) , linear-gradient(90deg, var(--ia-pink), var(--ia-violet), var(--ia-cyan)); background-size: 11px 100%, 100% 100%; }
+.ia-vaporwave progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, transparent 0 8px, var(--ia-hi) 8px 10px), linear-gradient(90deg, var(--ia-pink), var(--ia-violet), var(--ia-cyan)); }
 
-@media (max-width: 760px) {
-  .ia-vaporwave .ia-nav a { display: none; }
-  .ia-vaporwave .ia-hero h1 { font-size: 36px; letter-spacing: .16em; text-shadow: 3px 3px 0 var(--ia-cyan), -2px -1px 0 var(--ia-pink); }
-  .ia-vaporwave .ia-hero::before { display: none; }
-  .ia-vaporwave .ia-hero::after { width: 200px; height: 200px; top: auto; bottom: -40px; opacity: .55; background-size: 134px 200px, 80px 120px; }
-}
+/* app bar: a raised taskbar with a start button for a brand */
+.ia-vaporwave .ia-appbar { min-height: 48px; padding: 6px 8px; background: var(--ia-surface); box-shadow: var(--ia-raised), var(--ia-shadow); }
+.ia-vaporwave .ia-brand { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 8px; color: var(--ia-text); font: italic 700 15px var(--ia-font-display); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; box-shadow: var(--ia-raised); }
+.ia-vaporwave .ia-brand::before { content: ""; width: 18px; height: 16px; background: conic-gradient(var(--ia-pink) 0 25%, var(--ia-cyan) 0 50%, var(--ia-mint) 0 75%, var(--ia-lemon) 0); box-shadow: 0 0 0 1px var(--ia-dark); transform: skewX(-12deg); }
+.ia-vaporwave .ia-brand:hover { color: var(--ia-text); }
+.ia-vaporwave .ia-appbar nav { margin-left: 6px; }
+.ia-vaporwave .ia-appbar nav a { display: grid; place-items: center; height: 34px; padding: 0 14px; color: var(--ia-text); text-decoration: none; font-weight: 700; font-style: italic; }
+.ia-vaporwave .ia-appbar nav a:hover { box-shadow: var(--ia-raised); }
+.ia-vaporwave .ia-appbar nav a[aria-current] { box-shadow: var(--ia-sunken); background: repeating-conic-gradient(var(--ia-face-2) 0 25%, var(--ia-hi) 0 50%) 0 0 / 2px 2px; }
+
+/* window: raised chrome with a pink, violet and cyan title bar */
+.ia-vaporwave .ia-window { padding: 4px; background: var(--ia-surface); box-shadow: var(--ia-raised), var(--ia-shadow); }
+.ia-vaporwave .ia-window__bar { min-height: 26px; padding: 2px 3px 2px 8px; background: var(--ia-title); }
+.ia-vaporwave .ia-window__title { font: italic 700 14px var(--ia-font-display); letter-spacing: .06em; color: #fff; text-shadow: 1px 1px 0 var(--ia-dark); }
+.ia-vaporwave .ia-window__controls button { width: 18px; min-height: 16px; height: 16px; padding: 0; display: grid; place-items: center; }
+.ia-vaporwave .ia-window__controls button:last-child { margin-left: 2px; }
+.ia-vaporwave .ia-window__controls button:active { padding: 0; }
+.ia-vaporwave .ia-window__controls button::before { content: ""; background: var(--ia-text); }
+.ia-vaporwave .ia-window__controls button:nth-child(1)::before { width: 7px; height: 2px; margin-top: 7px; }
+.ia-vaporwave .ia-window__controls button:nth-child(2)::before { width: 9px; height: 8px; background: none; border: 1px solid var(--ia-text); border-top-width: 2px; }
+.ia-vaporwave .ia-window__controls button:nth-child(3)::before { content: "\2715"; background: none; font: 700 10px/1 var(--ia-font-body); font-style: normal; }
+.ia-vaporwave .ia-window__body { padding: 14px 12px; }
+.ia-vaporwave .ia-window__status { gap: 2px; padding: 0; font-size: 12px; }
+.ia-vaporwave .ia-window__status span { flex: 1; padding: 3px 8px; box-shadow: inset 1px 1px var(--ia-lo), inset -1px -1px var(--ia-hi); }
+.ia-vaporwave .ia-window__status span:last-child { flex: 0 0 auto; }
+
+/* card: a raised panel with a gradient rule under its heading */
+.ia-vaporwave .ia-card { padding: 14px; background: var(--ia-surface); box-shadow: var(--ia-raised), var(--ia-shadow); }
+.ia-vaporwave .ia-card > h2 { padding-bottom: 6px; border-bottom: 3px solid; border-image: var(--ia-title) 1; }
+
+/* tabs: Win95 property tabs */
+.ia-vaporwave [role=tablist] { gap: 0; padding-left: 2px; box-shadow: inset 0 -1px var(--ia-hi); }
+.ia-vaporwave [role=tab] { min-height: 26px; padding: 0 14px; margin-top: 3px; font-weight: 400; box-shadow: inset 1px 1px var(--ia-hi), inset -1px 0 var(--ia-dark), inset -2px 0 var(--ia-lo); }
+.ia-vaporwave [role=tab]:active { padding-top: 0; padding-left: 14px; padding-right: 14px; box-shadow: inset 1px 1px var(--ia-hi), inset -1px 0 var(--ia-dark); }
+.ia-vaporwave [role=tab][aria-selected=true] { margin-top: 0; min-height: 29px; font-weight: 700; position: relative; z-index: 1; }
+
+/* table: a sunken white list view with raised header buttons */
+.ia-vaporwave table { background: var(--ia-hi); box-shadow: var(--ia-sunken); font-size: 13px; }
+.ia-vaporwave th { padding: 4px 8px; font-weight: 400; background: var(--ia-surface); box-shadow: var(--ia-raised); }
+.ia-vaporwave td { padding: 4px 8px; }
+.ia-vaporwave tbody tr:hover td { background: var(--ia-select); color: #fff; }
+.ia-vaporwave tbody tr:hover .ia-badge { box-shadow: inset 0 0 0 1px #fff; }
+
+/* badges: flat colour blocks with a one-pixel bevel */
+.ia-vaporwave .ia-badge { height: 20px; padding: 0 8px; font: italic 700 11px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-text); background: var(--ia-cyan); box-shadow: inset 1px 1px rgb(255 255 255 / .7), inset -1px -1px rgb(0 0 0 / .35); }
+.ia-vaporwave .ia-badge[data-tone=success] { background: var(--ia-mint); }
+.ia-vaporwave .ia-badge[data-tone=warning] { background: var(--ia-lemon); }
+.ia-vaporwave .ia-badge[data-tone=danger] { background: var(--ia-pink); }
+
+/* alert: a sunken message line with an info square */
+.ia-vaporwave .ia-alert { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--ia-hi); box-shadow: var(--ia-sunken); }
+.ia-vaporwave .ia-alert::before { content: "i"; flex: none; display: grid; place-items: center; width: 18px; height: 18px; color: #fff; font: italic 700 13px/1 Georgia, serif; background: var(--ia-select); box-shadow: inset 1px 1px rgb(255 255 255 / .5), 1px 1px 0 var(--ia-dark); }
+.ia-vaporwave .ia-alert[data-tone=danger] { background: #ffe6f4; }
+.ia-vaporwave .ia-alert[data-tone=danger]::before { content: "!"; font-style: normal; font-family: var(--ia-font-body); background: var(--ia-danger); }
+
+/* menu: Win95 menu, highlight in violet */
+.ia-vaporwave .ia-menu { padding: 3px; background: var(--ia-surface); box-shadow: var(--ia-raised), var(--ia-shadow); font-size: 13px; }
+.ia-vaporwave .ia-menu [role=menuitem] { padding: 4px 10px 4px 22px; }
+.ia-vaporwave .ia-menu [role=menuitem]:hover { background: var(--ia-select); color: #fff; }
+.ia-vaporwave .ia-menu [role=menuitem]:hover kbd { color: #fff; }
+.ia-vaporwave .ia-menu [aria-disabled=true], .ia-vaporwave .ia-menu [aria-disabled=true]:hover { color: var(--ia-lo); background: none; text-shadow: 1px 1px 0 var(--ia-hi); }
+.ia-vaporwave .ia-menu [role=separator] { height: 2px; margin: 3px 2px; background: linear-gradient(var(--ia-lo) 0 1px, var(--ia-hi) 1px); }
+.ia-vaporwave .ia-menu kbd { padding: 0; background: none; box-shadow: none; font-weight: 400; }
+
+/* tooltip: the lemon tooltip */
+.ia-vaporwave [role=tooltip] { padding: 3px 7px; background: var(--ia-lemon); border: 1px solid var(--ia-text); font-size: 12px; box-shadow: 2px 2px 0 rgb(42 15 61 / .3); }
+
+/* disclosure: raised headers that press in when open */
+.ia-vaporwave details { background: var(--ia-surface); box-shadow: var(--ia-raised); }
+.ia-vaporwave details + details { margin-top: 4px; }
+.ia-vaporwave summary { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-weight: 700; font-style: italic; list-style: none; }
+.ia-vaporwave summary::-webkit-details-marker { display: none; }
+.ia-vaporwave summary::before { content: "+"; display: grid; place-items: center; width: 13px; height: 13px; font: 700 11px/1 var(--ia-font-mono); font-style: normal; background: var(--ia-hi); box-shadow: inset 0 0 0 1px var(--ia-lo); }
+.ia-vaporwave details[open] summary::before { content: "\2212"; }
+.ia-vaporwave details p { margin: 0; padding: 8px 10px 10px 31px; background: var(--ia-hi); box-shadow: inset 1px 1px var(--ia-lo); }

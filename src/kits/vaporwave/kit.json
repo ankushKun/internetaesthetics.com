@@ -1,53 +1,12 @@
 {
-  "fonts": [
-    {
-      "family": "Arimo",
-      "weights": "400;700"
-    }
-  ],
-  "copy": {
-    "brand": "plaza 95",
-    "nav": [
-      "Lobby",
-      "Music",
-      "Gallery"
-    ],
-    "cta": "Log on",
-    "h1": "ENDLESS SUMMER",
-    "lede": "エンドレス・サマー  Muzak for a food court at the end of time.",
-    "primary": "Enter the plaza",
-    "secondary": "Read me.txt",
-    "window": "Dream_Shop.exe",
-    "label": "Choose a username",
-    "value": "dolphin_98",
-    "check": "Loop forever",
-    "badges": [
-      "slowed",
-      "+ reverb",
-      "1995"
-    ],
-    "action": "OK",
-    "list": [
-      [
-        "floral_shop.mp3",
-        "04:42  side a"
-      ],
-      [
-        "mall_fountain.wav",
-        "06:12  ambient"
-      ],
-      [
-        "sunset_grid.bmp",
-        "640 x 480  256 colours"
-      ]
-    ]
-  },
+  "fonts": [{ "family": "Arimo", "weights": "400;700" }],
   "notes": [
-    "Build every control from Windows 95 bevels with zero radius: face #c0c0c0, raised = inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; reverse it for sunken inputs, lists and pressed buttons.",
-    "Recolour the chrome, not the structure: title bars run #ff71ce to #b967ff to #01cdfe left to right, and the main action is a hot pink (#ff71ce) bevelled button with bold white text.",
-    "Set the scene as a pastel sky (#6fe6ff at the top through #d58cff to #ff8fd8 at the horizon) over a pink (#ff71ce) and near black (#140a24) checkerboard floor in steep perspective.",
-    "Headlines are Arial or Arimo, bold italic caps, tracked to .3em, white with a hard cyan offset (4px 4px #01cdfe) and a pink one (-3px -2px #ff71ce). Pair them with a line of katakana.",
-    "Use the accent set only in flat blocks: mint #05ffa1, cyan #01cdfe, lemon #fffb96, violet #b967ff. Shadows are hard offsets (6px 6px 0 at 45% navy), never blurred.",
-    "Add the era's props as flat silhouettes and textures: palm trees in #2d1b4e, faint 1px scanlines, outlined katakana, file names like .exe, .mp3 and .bmp. Keep copy dreamy and a little ironic, never earnest corporate."
+    "Build every surface from Windows 95 chrome recoloured: lavender face #e3dcf8, a 2px bevel of white and #f1edfd on the top left and #8a7fb8 and #2a1d4e on the bottom right. Raised for controls, sunken for fields, lists and wells.",
+    "Title bars run #ff71ce to #b967ff to #01cdfe with bold italic white text and a 1px #2a1d4e drop.",
+    "Set type in Arial (Arimo): bold italic for headings, buttons and labels; big headings in caps tracked .14em with a 2px #ff71ce and #01cdfe misregistration.",
+    "Corners are square everywhere (radius 0). Shadows are hard 6px offsets in #2a0f3d at 28%, never blurred.",
+    "The main action is a pink bevelled button (#ff9ade to #ff71ce) with #2a0f3d text; selection and menu highlights are violet #6b2fb5 with white text.",
+    "Use the full pastel palette only in small flat blocks: badges in cyan #01cdfe, mint #05ffa1, lemon #fffb96 and pink #ff71ce, the progress bar as pink to cyan blocks.",
+    "The page is a soft pastel gradient (#7ff0ff to #d79bff to #ffc8ea) with faint 3px scanlines. No palms, busts, grids or checker floors in the interface."
   ]
 }

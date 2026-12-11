@@ -1,58 +1,15 @@
 {
   "fonts": [
-    {
-      "family": "Archivo",
-      "weights": "800;900"
-    },
-    {
-      "family": "Space Grotesk",
-      "weights": "400;500;700"
-    }
+    { "family": "Archivo", "weights": "800;900" },
+    { "family": "Space Grotesk", "weights": "400;500;700" }
   ],
-  "copy": {
-    "brand": "blocky",
-    "nav": [
-      "Product",
-      "Pricing",
-      "Changelog"
-    ],
-    "cta": "Sign up",
-    "h1": "Ship loud. Ship weird.",
-    "lede": "The project tool for small teams who would rather be remembered than blend in.",
-    "primary": "Start for free",
-    "secondary": "Watch a demo",
-    "window": "New project",
-    "label": "Project name",
-    "value": "summer-launch",
-    "check": "Invite my whole team",
-    "badges": [
-      "Beta",
-      "Free",
-      "v2.0"
-    ],
-    "action": "Create project",
-    "list": [
-      [
-        "Boards",
-        "Drag it, drop it, done"
-      ],
-      [
-        "Docs",
-        "Write it down, loudly"
-      ],
-      [
-        "Inbox",
-        "3 new messages"
-      ]
-    ]
-  },
   "notes": [
-    "Outline everything that is a shape (buttons, inputs, cards, badges, icon tiles) in solid black, 3px (2.5px on small parts). Never use hairlines or grey borders.",
-    "Shadows are hard offsets with zero blur in pure black: 3px 3px 0 on small parts, 5px 5px 0 on buttons and the nav, 8px 8px 0 on cards and windows.",
-    "Buttons press into their shadow: hover moves them -2px -2px with a 7px shadow, active moves them 5px 5px with no shadow. Animate only transform and box-shadow, about 120ms.",
-    "Fill with flat saturated colour, no gradients or blur: yellow #ffe45e page on a 48px grid of 2px lines at 7.5% black, coral #ff6b6b for the main action, mint #7ae7c7, violet #a388ee and blue #69a3ff for accents, white cards, black text.",
-    "Set headings in a heavy grotesk (Archivo 900, letter-spacing -0.045em, line-height 0.95) and everything else in Space Grotesk 500 to 700. Text is black on every fill.",
-    "Stick shapes on like stickers: outlined starbursts, four-point sparkles and pills, tilted 2 to 10 degrees with the same hard shadow, plus a hand-drawn arrow pointing at the main action.",
-    "Keep corners slightly round (8px on controls, 12px on cards, full pills for badges) and spacing chunky; use icons as black 2.6px strokes inside flat colour tiles."
+    "Outline every surface and control in solid black: 3px on cards, windows and the app bar, 2.5px on controls, 2px on badges and code.",
+    "Shadows are hard black offsets with zero blur: 2px 2px on small parts, 4px 4px on controls, 6px 6px on cards. Never a soft or coloured blur.",
+    "Controls move, not glow: hover lifts a button -2px -2px onto a 6px shadow, press drops it 4px 4px with no shadow, 120ms ease-out on translate and box-shadow only.",
+    "Fill flat and saturated: page #ffe45e with a 48px grid of 2px lines at 7% black, surfaces white, main action coral #ff6b6b, accents mint #7ae7c7, violet #a388ee and blue #69a3ff. No gradients.",
+    "Text is black on every fill, including the coral button; muted text is #3d3d3d. Contrast stays above 7:1.",
+    "Set headings in Archivo 800 to 900 at -0.03em tracking and line-height 1, everything else in Space Grotesk 500 and 700. Sentence case.",
+    "Radii are small and even: 6px on controls, 8px on fields and tables, 10px on cards; badges, switches and radios are fully round."
   ]
 }

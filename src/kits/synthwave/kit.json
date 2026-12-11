@@ -1,32 +1,17 @@
 {
   "fonts": [
-    { "family": "Orbitron", "weights": "500;900" },
+    { "family": "Orbitron", "weights": "500;700;900" },
     { "family": "Exo 2", "weights": "400;700" },
+    { "family": "Share Tech Mono", "weights": "400" },
     { "family": "Mr Dafoe", "weights": "400" }
   ],
-  "copy": {
-    "brand": "Nightdrive",
-    "nav": ["Tracks", "Tour", "Tapes"],
-    "cta": "Play",
-    "h1": "MIDNIGHT RUN",
-    "lede": "A new tape for the coast road after dark. Eleven tracks, one sunset, no brakes.",
-    "primary": "Press play",
-    "secondary": "Watch the video",
-    "window": "Player 1",
-    "label": "Enter your initials",
-    "value": "AXL",
-    "check": "Save to cassette",
-    "badges": ["Hi-Fi", "Stereo", "1986"],
-    "action": "Start",
-    "list": [["Neon Coastline", "04:31  side a"], ["Chrome Horizon", "05:12  side a"], ["Last Arcade", "03:58  side b"]]
-  },
   "notes": [
-    "Set the scene at dusk: a sky from #0d0221 at the top through #2b0f54 to a hot band of #ff2e97 at the horizon, over a near black floor (#0d0221) ruled with a magenta (#ff2e97) perspective grid that glows.",
-    "Put a striped sun on the horizon: a disc from #ffe66d through #ff9e00 to #ff2e97 and #ab20fd, solid on top and cut by horizontal gaps that widen toward the bottom, with a soft #ff2e97 halo behind it.",
-    "Set headlines in wide chrome caps (Orbitron 900, or Eurostile and Microgramma): text filled with a sky-to-horizon gradient that breaks hard at the middle (#e8f7ff to #ffffff, then #2b0f54 to #ff2e97), a thin white edge and a magenta glow. Pair them with a neon brush script (Mr Dafoe) for the logo.",
-    "Everything that lights up is neon tube: a 1 to 2px line in #00e5ff or #ff2e97 with two glows, 0 0 6px and 0 0 18px of the same colour. Never a soft grey shadow.",
-    "Buttons lean forward like speed italics: skewX(-12deg), Orbitron caps tracked .16em. The main one is a #ff2e97 to #ab20fd fill with a magenta glow; the second is a cyan outline tube.",
-    "Panels are dark glass (#0d0221 at 80%) behind a cyan or magenta tube border, with 1px scanlines (2px off, 1px dark) across them like a CRT, and labels in small tracked caps.",
-    "Use the era's props as flat icons: striped suns, cassettes with two reels, wireframe mountains, palms and wedge sports cars. Keep copy about night, roads, tapes and arcades; never daylight, earth tones or flat modern UI."
+    "Set everything on deep violet night: #0d0221 to #2b0f54, faint 3px scanlines, a flat 40px magenta grid at 5% and a magenta glow along the bottom edge. Panels are dark glass #150533 at 92%.",
+    "Draw edges as neon tubes: a 1px line in #00e5ff or #ff2e97 with 0 0 4px and 0 0 14px glows of the same colour. Cyan frames working surfaces, magenta frames content.",
+    "Set the big heading in Orbitron 900 italic caps filled with chrome: #e8f7ff to white, a hard break at 50% to #3a1470, then #ff2e97. Smaller headings, labels, tabs and buttons are Orbitron caps tracked .14em; body text is Exo 2.",
+    "Buttons and badges lean forward with skewX(-10deg). The main action is a #e0157d to #8a16d6 fill with white text; other buttons are cyan tubes that fill cyan on hover.",
+    "Use the sunset (#ff2e97 to #ff9e00) only for things that fill: progress, the switch, a meter. Never as a page background.",
+    "The brand is neon script (Mr Dafoe) in pink with a triple magenta glow, rotated -4deg.",
+    "No suns, mountains, palms or perspective grids in the interface; the glow and the chrome carry the look."
   ]
 }

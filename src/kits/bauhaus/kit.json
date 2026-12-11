@@ -1,54 +1,14 @@
 {
   "fonts": [
-    {
-      "family": "Jost",
-      "weights": "400;500;700"
-    }
+    { "family": "Jost", "weights": "400;500;700" }
   ],
-  "copy": {
-    "brand": "werkraum",
-    "nav": [
-      "courses",
-      "workshops",
-      "exhibition"
-    ],
-    "cta": "enrol",
-    "h1": "make it plain. make it work.",
-    "lede": "a workshop school for type, metal, weaving and light. spring term opens 4 april.",
-    "primary": "enrol now",
-    "secondary": "see the courses",
-    "window": "application",
-    "label": "your name",
-    "value": "k. lindner",
-    "check": "send me the course book",
-    "badges": [
-      "type",
-      "metal",
-      "weaving"
-    ],
-    "action": "submit",
-    "list": [
-      [
-        "typography",
-        "8 weeks, lowercase only"
-      ],
-      [
-        "metal workshop",
-        "lamps, tubes and joints"
-      ],
-      [
-        "colour theory",
-        "the three primaries"
-      ]
-    ]
-  },
   "notes": [
-    "Use only red #e53935, yellow #fdd835, blue #1e50a2 and black #111111 on off-white paper #f5f1e8. Flat fills, no gradients, no shadows, no blur.",
-    "Build with the three primary forms in Kandinsky's 1923 pairing: a yellow triangle, a red square and a blue circle. Use them as marks, icons, controls and the hero composition.",
-    "Set everything in one geometric sans (Futura, or Jost as the free stand-in), lowercase only, after Herbert Bayer's universal alphabet: 400 for text, 500 for headlines, 700 only for small labels.",
-    "Divide space with heavy black rules: 6px under the nav and above panels, 3px between rows and around fields. Corners are square everywhere (radius 0).",
-    "Compose asymmetrically: weight the hero to one side, run one line of type vertically up a coloured bar, and let shapes overlap edges instead of centring them.",
-    "Buttons are plain rectangles: the main one a red field with black text and a black arrow block, the second a 3px black outline. Hover inverts to black with off-white text.",
-    "Leave out ornament, script type, pastels and rounded softness; arrows and numbers are the only extra signs."
+    "Use four colours on off-white paper and nothing else: black #111111, red #d0302a, yellow #f4c41f, blue #1e50a2 on #f2eee3. Flat fills only: no gradients, shadows or blur.",
+    "Corners are square everywhere (radius 0). Structure comes from rules: 2px black around controls and blocks, 6px under the app bar and on top of cards, 4px under table heads.",
+    "Set everything in one geometric sans (Jost, after Futura), 400 for text and 500 to 700 for emphasis. Headings, labels, buttons, tabs, table heads and badges are lowercase, after Bayer's universal alphabet; reading text keeps its capitals.",
+    "The main action is a red field with white text inside a 2px black rule. Every other button is a ruled word that inverts to black on hover.",
+    "Give each primary form a job: checkboxes are squares that fill blue, radios are circles with a red dot, disclosure markers are red triangles that turn, the slider thumb is a blue circle.",
+    "Semantic tones use the primaries: blue for done, yellow with black text for in progress, red for errors.",
+    "The brand mark is the three forms in a row (yellow triangle, red square, blue circle). Never add other shapes for decoration."
   ]
 }

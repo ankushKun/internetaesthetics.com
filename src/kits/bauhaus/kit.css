@@ -1,143 +1,160 @@
-/* Bauhaus, after Herbert Bayer's 1923 exhibition poster and universal alphabet, Joost Schmidt's posters and the
-   Dessau printed matter: red, yellow and blue with black on off-white paper, the three primary forms as structure,
-   heavy black rules, asymmetric composition, one geometric sans in lowercase. No ornament, no shadows, no curves
-   on corners. */
+/* Bauhaus as a working product: black, red, yellow and blue on off-white paper, square corners, heavy rules that
+   carry the structure, a geometric sans (Jost, after Futura and Bayer's universal alphabet) set in lowercase for
+   every label, and the three primary forms used only where a form means something: a square box, a round option,
+   a triangle that turns. Form follows function; nothing decorates. */
 .ia-bauhaus {
-  --ia-bg: #f5f1e8;
+  --ia-bg: #f2eee3;
   --ia-surface: #fbf9f3;
-  --ia-ink: #111111;
+  --ia-surface-2: #ece7da;
   --ia-text: #111111;
   --ia-text-muted: #4a4741;
-  --ia-red: #e53935;
-  --ia-yellow: #fdd835;
+  --ia-border: #111111;
+  --ia-accent: #d0302a;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #1e50a2;
+  --ia-success: #1e50a2;
+  --ia-warning: #f4c41f;
+  --ia-danger: #d0302a;
+  --ia-radius: 0px;
+  --ia-shadow: none;
+  --ia-font-body: "Jost", "Futura", "Century Gothic", "Avenir", sans-serif;
+  --ia-font-display: "Jost", "Futura", "Century Gothic", sans-serif;
+  --ia-font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
+  --ia-red: #d0302a;
+  --ia-yellow: #f4c41f;
   --ia-blue: #1e50a2;
   --ia-rule: 6px;
-  --ia-rule-thin: 3px;
-  --ia-radius: 0px;
-  --ia-font-display: "Jost", "Futura", "Century Gothic", "Avenir", sans-serif;
-  --ia-font-body: "Jost", "Futura", "Century Gothic", "Avenir", sans-serif;
+  --ia-rule-thin: 2px;
   color: var(--ia-text);
-  font: 400 16px/1.45 var(--ia-font-body);
+  font: 15px/1.5 var(--ia-font-body);
   background: var(--ia-bg);
-  text-transform: lowercase;
 }
 
-/* buttons: plain rectangles; the main one a red field with a black arrow block, hover inverts to black */
-.ia-bauhaus .ia-btn {
-  display: inline-flex; align-items: stretch; height: 48px; padding: 0; border: var(--ia-rule-thin) solid var(--ia-ink); border-radius: 0;
-  font: 500 17px/1 var(--ia-font-body); text-transform: lowercase; letter-spacing: .01em; color: var(--ia-ink); background: transparent; cursor: pointer;
-  transition: background-color .12s, color .12s;
-}
-.ia-bauhaus .ia-btn { align-items: center; padding: 0 20px; }
-.ia-bauhaus .ia-btn--primary { padding: 0 0 0 20px; gap: 20px; background: var(--ia-red); }
-.ia-bauhaus .ia-btn--primary::after {
-  content: ""; align-self: stretch; width: 44px; background: var(--ia-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23f5f1e8' stroke-width='2.5'%3E%3Cpath d='M2 10h15M11 4l6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat;
-}
-.ia-bauhaus .ia-btn:hover { background-color: var(--ia-ink); color: var(--ia-bg); }
-.ia-bauhaus .ia-btn--primary:hover::after { background-color: var(--ia-red); }
-.ia-bauhaus .ia-btn:active { background-color: var(--ia-blue); color: #fff; }
-.ia-bauhaus .ia-btn:focus-visible { outline: var(--ia-rule-thin) solid var(--ia-blue); outline-offset: 3px; }
+/* type: one geometric family; hierarchy from size and weight; labels in lowercase */
+.ia-bauhaus :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-text); text-transform: lowercase; letter-spacing: -.015em; }
+.ia-bauhaus h1 { font-size: 46px; line-height: 1; font-weight: 500; letter-spacing: -.03em; }
+.ia-bauhaus h2 { font-size: 26px; line-height: 1.1; font-weight: 500; }
+.ia-bauhaus h3 { font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+.ia-bauhaus a { color: var(--ia-blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-bauhaus a:hover { color: var(--ia-text); text-decoration-color: var(--ia-red); }
+.ia-bauhaus small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-bauhaus code { font: 13px var(--ia-font-mono); padding: 1px 5px; background: var(--ia-surface-2); }
+.ia-bauhaus kbd { font: 700 11.5px var(--ia-font-body); padding: 0 6px; border: 2px solid var(--ia-text); text-transform: lowercase; }
+.ia-bauhaus blockquote { margin: 0; padding: 2px 0 2px 18px; border-left: var(--ia-rule) solid var(--ia-red); font-size: 21px; line-height: 1.3; }
+.ia-bauhaus hr { width: 100%; border: 0; height: var(--ia-rule); background: var(--ia-text); }
+.ia-bauhaus :focus-visible { outline: 3px solid var(--ia-blue); outline-offset: 2px; }
 
-/* the nav: a heavy black rule under a lowercase line; the mark is the three forms */
-.ia-bauhaus .ia-nav { display: flex; align-items: center; gap: 30px; height: 54px; border-bottom: var(--ia-rule) solid var(--ia-ink); }
-.ia-bauhaus .ia-brand { display: flex; align-items: center; gap: 14px; margin-right: auto; font: 700 26px/1 var(--ia-font-display); letter-spacing: -.01em; }
-.ia-bauhaus .ia-brand::before {
-  content: ""; width: 70px; height: 24px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 24'%3E%3Cpolygon points='0,24 12,0 24,24' fill='%23fdd835'/%3E%3Crect x='23' y='0' width='24' height='24' fill='%23e53935'/%3E%3Ccircle cx='58' cy='12' r='12' fill='%231e50a2'/%3E%3C/svg%3E") left center / contain no-repeat;
-}
-.ia-bauhaus .ia-nav a { position: relative; padding: 8px 0; font-size: 17px; color: var(--ia-ink); text-decoration: none; }
-.ia-bauhaus .ia-nav a::before { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 4px; background: var(--ia-ink); transform: scaleX(0); transform-origin: left; transition: transform .15s; }
-.ia-bauhaus .ia-nav a:hover::before, .ia-bauhaus .ia-nav a:first-of-type::before { transform: none; }
-.ia-bauhaus .ia-nav a:first-of-type::before { background: var(--ia-red); }
-.ia-bauhaus .ia-nav .ia-btn { height: 40px; margin-left: 6px; font-size: 16px; }
-.ia-bauhaus .ia-nav .ia-btn::after { width: 36px; background-size: 16px; }
+/* buttons: a black rule around a word; hover inverts; the main action is a red field */
+.ia-bauhaus button { height: 40px; padding: 0 18px; border: var(--ia-rule-thin) solid var(--ia-text); border-radius: 0; cursor: pointer; color: var(--ia-text); background: var(--ia-surface); font: 500 15px var(--ia-font-body); text-transform: lowercase; transition: background-color .12s, color .12s; }
+.ia-bauhaus button:hover { color: #fff; background: var(--ia-text); }
+.ia-bauhaus button:active { background: var(--ia-blue); border-color: var(--ia-blue); color: #fff; }
+.ia-bauhaus button.ia-primary { color: var(--ia-accent-text); background: var(--ia-red); }
+.ia-bauhaus button.ia-primary:hover { background: var(--ia-text); }
+.ia-bauhaus button:disabled { cursor: default; color: #8f8a80; background: transparent; border-color: #b9b3a6; border-style: dashed; }
 
-/* the hero: weighted left, a poster composition right, one line running up a blue bar */
-.ia-bauhaus .ia-hero { position: relative; padding: 0 440px 0 0; min-height: 222px; }
-.ia-bauhaus .ia-hero h1 { margin: 0; max-width: 7.6em; font: 500 60px/.95 var(--ia-font-display); letter-spacing: -.025em; }
-.ia-bauhaus .ia-hero p { max-width: 44em; margin: 16px 0 0; padding-left: 16px; border-left: var(--ia-rule) solid var(--ia-yellow); font-size: 17px; line-height: 1.4; color: var(--ia-text-muted); }
-.ia-bauhaus .ia-hero::before, .ia-bauhaus .ia-hero::after { content: ""; position: absolute; pointer-events: none; }
-.ia-bauhaus .ia-hero::before {
-  right: 58px; top: 0; width: 370px; height: 222px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 370 222'%3E%3Cline x1='0' y1='40' x2='370' y2='40' stroke='%23111111' stroke-width='3'/%3E%3Crect x='300' y='0' width='10' height='208' fill='%23111111'/%3E%3Ccircle cx='118' cy='106' r='96' fill='%23fdd835'/%3E%3Crect x='170' y='62' width='110' height='110' fill='%23e53935'/%3E%3Crect x='170' y='62' width='34' height='34' fill='%23111111'/%3E%3Cpolygon points='226,208 274,124 322,208' fill='%231e50a2'/%3E%3Crect x='0' y='208' width='370' height='14' fill='%23111111'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.ia-bauhaus .ia-hero::after {
-  content: "dessau 1926"; right: 0; top: 0; width: 44px; height: 222px; display: flex; align-items: center; justify-content: center;
-  writing-mode: vertical-rl; transform: rotate(180deg); background: var(--ia-blue); color: var(--ia-bg);
-  font: 500 17px/1 var(--ia-font-display); letter-spacing: .32em;
-}
-.ia-bauhaus .ia-hero .ia-row { gap: 16px; }
+/* fields: a ruled box; the label above in lowercase */
+.ia-bauhaus label { font-size: 14px; font-weight: 500; text-transform: lowercase; }
+.ia-bauhaus :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: var(--ia-rule-thin) solid var(--ia-text); border-radius: 0; background-color: #fff; color: var(--ia-text); font: 400 15px var(--ia-font-body); text-transform: none; }
+.ia-bauhaus :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea)::placeholder { color: #85807a; text-transform: lowercase; }
+.ia-bauhaus :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: inset 0 0 0 1px var(--ia-text), 0 0 0 3px var(--ia-blue); }
+.ia-bauhaus select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M0 0h12L6 10z' fill='%23111111'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.ia-bauhaus [aria-invalid=true] { border-color: var(--ia-red) !important; box-shadow: inset 6px 0 0 var(--ia-red); }
+.ia-bauhaus .ia-error { color: var(--ia-red); font-size: 13px; font-weight: 500; text-transform: lowercase; }
+.ia-bauhaus :is(input, select, textarea):disabled { background-color: transparent; color: #8f8a80; border-color: #b9b3a6; border-style: dashed; }
+.ia-bauhaus fieldset { padding: 12px 16px 14px; border: var(--ia-rule-thin) solid var(--ia-text); }
+.ia-bauhaus legend { padding: 0 6px; font-weight: 700; font-size: 14px; text-transform: lowercase; }
 
-/* the window: a yellow poster field under a black band; the controls are the three forms */
-.ia-bauhaus .ia-window { border: var(--ia-rule-thin) solid var(--ia-ink); background: var(--ia-yellow); }
-.ia-bauhaus .ia-window__bar { display: flex; align-items: center; height: 40px; padding: 0 14px 0 18px; background: var(--ia-ink); color: var(--ia-bg); }
-.ia-bauhaus .ia-window__title { margin-right: auto; font: 500 17px var(--ia-font-display); letter-spacing: .04em; }
-.ia-bauhaus .ia-window__title::before { content: "01"; margin-right: 14px; font-weight: 700; color: var(--ia-yellow); }
-.ia-bauhaus .ia-window__controls { display: flex; gap: 10px; align-items: center; }
-.ia-bauhaus .ia-window__controls i { width: 16px; height: 16px; }
-.ia-bauhaus .ia-window__controls i:nth-child(1) { background: var(--ia-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.ia-bauhaus .ia-window__controls i:nth-child(2) { background: var(--ia-red); }
-.ia-bauhaus .ia-window__controls i:nth-child(3) { border-radius: 50%; background: var(--ia-blue); box-shadow: 0 0 0 2px var(--ia-bg); }
-.ia-bauhaus .ia-window__body { display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center; justify-items: start; padding: 14px 20px 16px; }
-.ia-bauhaus .ia-window__body > .ia-field { grid-column: 1 / -1; justify-self: stretch; }
-.ia-bauhaus .ia-window__body > .ia-btn { grid-column: 1 / -1; height: 42px; }
+/* checkbox square, radio circle */
+.ia-bauhaus :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: var(--ia-rule-thin) solid var(--ia-text); background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-bauhaus input[type=radio] { border-radius: 50%; }
+.ia-bauhaus :is(input[type=checkbox], input[type=radio]):hover { background: #fdf2c4; }
+.ia-bauhaus input[type=checkbox]:checked { background: var(--ia-blue); border-color: var(--ia-blue); }
+.ia-bauhaus input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-bauhaus input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-red); }
 
-/* fields: a label with a small red square, the value written on a heavy rule */
-.ia-bauhaus .ia-field { display: grid; gap: 4px; font-size: 14px; font-weight: 500; letter-spacing: .04em; }
-.ia-bauhaus .ia-field > span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; background: var(--ia-red); }
-.ia-bauhaus .ia-input {
-  height: 38px; padding: 0 2px; border: 0; border-bottom: var(--ia-rule-thin) solid var(--ia-ink); border-radius: 0; outline: none;
-  font: 400 22px var(--ia-font-body); color: var(--ia-ink); background: transparent;
-}
-.ia-bauhaus .ia-input:focus { border-bottom-color: var(--ia-blue); background: rgb(255 255 255 / .35); }
-.ia-bauhaus .ia-check { display: flex; align-items: center; gap: 12px; font-size: 16px; cursor: pointer; }
-.ia-bauhaus .ia-check input {
-  appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: var(--ia-rule-thin) solid var(--ia-ink); border-radius: 0; background: var(--ia-surface); cursor: pointer;
-}
-.ia-bauhaus .ia-check input:checked { background: var(--ia-blue); box-shadow: inset 0 0 0 3px var(--ia-surface); }
+/* switch: a ruled slot, a black square that moves onto yellow */
+.ia-bauhaus input[type=checkbox][role=switch] { width: 44px; height: 24px; border-radius: 0; padding: 0 2px; place-content: center start; background: #fff; }
+.ia-bauhaus input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; rotate: 0deg; background: var(--ia-text); transition: translate .15s; }
+.ia-bauhaus input[type=checkbox][role=switch]:checked { background: var(--ia-yellow); border-color: var(--ia-text); }
+.ia-bauhaus input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
 
-/* badges: flat colour blocks, each led by its form */
-.ia-bauhaus .ia-badge { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 10px; font: 500 14px/1 var(--ia-font-body); letter-spacing: .06em; color: var(--ia-bg); background: var(--ia-ink); }
-.ia-bauhaus .ia-badge::before { content: ""; width: 11px; height: 11px; background: var(--ia-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.ia-bauhaus .ia-badge:nth-child(2) { background: var(--ia-red); color: var(--ia-ink); }
-.ia-bauhaus .ia-badge:nth-child(2)::before { background: var(--ia-ink); clip-path: none; }
-.ia-bauhaus .ia-badge:nth-child(3) { background: var(--ia-blue); }
-.ia-bauhaus .ia-badge:nth-child(3)::before { background: var(--ia-bg); clip-path: none; border-radius: 50%; }
+/* range: a black line and a blue circle */
+.ia-bauhaus input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-bauhaus input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--ia-text); }
+.ia-bauhaus input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -9px; border-radius: 50%; border: 0; background: var(--ia-blue); }
+.ia-bauhaus input[type=range]::-moz-range-track { height: 2px; background: var(--ia-text); }
+.ia-bauhaus input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 0; background: var(--ia-blue); }
 
-/* the panel: rows stacked under heavy rules, a numbered form for each, an arrow to the right */
-.ia-bauhaus .ia-panel { border-top: var(--ia-rule) solid var(--ia-ink); border-bottom: var(--ia-rule-thin) solid var(--ia-ink); background: var(--ia-surface); }
-.ia-bauhaus .ia-list { list-style: none; margin: 0; padding: 0; counter-reset: row; }
-.ia-bauhaus .ia-list li {
-  position: relative; display: grid; grid-template-columns: 44px 54px 1fr; column-gap: 0; align-items: center; padding: 11px 52px 11px 16px; cursor: pointer;
-  counter-increment: row; transition: background-color .12s;
-}
-.ia-bauhaus .ia-list li + li { border-top: var(--ia-rule-thin) solid var(--ia-ink); }
-.ia-bauhaus .ia-list li::before { content: counter(row, decimal-leading-zero); grid-row: span 2; font: 700 15px var(--ia-font-display); letter-spacing: .04em; }
-.ia-bauhaus .ia-list li > b { grid-column: 3; }
-.ia-bauhaus .ia-list li > span { grid-column: 3; }
-.ia-bauhaus .ia-list li > b::before { content: ""; position: absolute; left: 60px; top: 50%; width: 32px; height: 32px; margin-top: -16px; background: var(--form-c); clip-path: var(--form); border-radius: var(--form-r, 0); }
-.ia-bauhaus .ia-list li:nth-child(1) { --form-c: var(--ia-yellow); --form: polygon(50% 0, 100% 100%, 0 100%); }
-.ia-bauhaus .ia-list li:nth-child(2) { --form-c: var(--ia-red); --form: none; }
-.ia-bauhaus .ia-list li:nth-child(3) { --form-c: var(--ia-blue); --form: none; --form-r: 50%; }
-.ia-bauhaus .ia-list li::after {
-  content: ""; position: absolute; right: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; transition: transform .15s;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23111111' stroke-width='2.5'%3E%3Cpath d='M2 10h15M11 4l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.ia-bauhaus .ia-list li:hover { background: var(--ia-yellow); }
-.ia-bauhaus .ia-list li:hover::after { transform: translateX(4px); }
-.ia-bauhaus .ia-list b { font: 500 21px/1.1 var(--ia-font-display); letter-spacing: -.01em; }
-.ia-bauhaus .ia-list span { font-size: 15px; color: var(--ia-text-muted); }
-.ia-bauhaus .ia-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* progress: a ruled bar filled with blue */
+.ia-bauhaus progress { appearance: none; height: 16px; border: var(--ia-rule-thin) solid var(--ia-text); border-radius: 0; background: #fff; overflow: hidden; }
+.ia-bauhaus progress::-webkit-progress-bar { background: #fff; }
+.ia-bauhaus progress::-webkit-progress-value { background: var(--ia-blue); }
+.ia-bauhaus progress::-moz-progress-bar { background: var(--ia-blue); }
 
-@media (max-width: 760px) {
-  .ia-bauhaus .ia-nav { gap: 14px; height: 56px; }
-  .ia-bauhaus .ia-nav a { display: none; }
-  .ia-bauhaus .ia-hero { padding: 150px 0 0; min-height: 0; }
-  .ia-bauhaus .ia-window__body { grid-template-columns: 1fr; }
-  .ia-bauhaus .ia-hero h1 { font-size: 46px; }
-  .ia-bauhaus .ia-hero::before { left: 0; right: 52px; width: auto; height: 130px; top: 0; background-position: left center; }
-  .ia-bauhaus .ia-hero::after { top: 0; height: 130px; font-size: 12px; letter-spacing: .2em; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ia-bauhaus .ia-btn, .ia-bauhaus .ia-nav a::before, .ia-bauhaus .ia-list li, .ia-bauhaus .ia-list li::after { transition: none; }
-}
+/* app bar: a white band on a heavy black rule; the mark is the three primary forms */
+.ia-bauhaus .ia-appbar { height: 64px; padding: 0 0 0 4px; background: transparent; border-bottom: var(--ia-rule) solid var(--ia-text); }
+.ia-bauhaus .ia-brand { display: flex; align-items: center; gap: 12px; color: var(--ia-text); font: 700 22px var(--ia-font-display); letter-spacing: -.02em; text-transform: lowercase; text-decoration: none; }
+.ia-bauhaus .ia-brand::before { content: ""; width: 54px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='18'%3E%3Cpath d='M9 0l9 18H0z' fill='%23f4c41f'/%3E%3Cpath d='M18 0h18v18H18z' fill='%23d0302a'/%3E%3Ccircle cx='45' cy='9' r='9' fill='%231e50a2'/%3E%3C/svg%3E") no-repeat; }
+.ia-bauhaus .ia-brand:hover { color: var(--ia-text); }
+.ia-bauhaus .ia-appbar nav { margin-left: 28px; gap: 24px; }
+.ia-bauhaus .ia-appbar nav a { padding: 8px 0 6px; color: var(--ia-text); text-decoration: none; font-size: 16px; font-weight: 400; text-transform: lowercase; border-bottom: 4px solid transparent; }
+.ia-bauhaus .ia-appbar nav a:hover { border-bottom-color: var(--ia-yellow); }
+.ia-bauhaus .ia-appbar nav a[aria-current] { font-weight: 500; border-bottom-color: var(--ia-red); }
+.ia-bauhaus .ia-appbar input[type=search] { padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111111' stroke-width='2.2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 15 15'/%3E%3C/svg%3E") no-repeat right 12px center; }
+
+/* window: a block under a black band */
+.ia-bauhaus .ia-window { background: var(--ia-surface); border: var(--ia-rule-thin) solid var(--ia-text); }
+.ia-bauhaus .ia-window__bar { min-height: 48px; padding: 0 18px; background: var(--ia-text); }
+.ia-bauhaus .ia-window__title { font: 500 17px var(--ia-font-display); color: #fff; text-transform: lowercase; letter-spacing: 0; }
+.ia-bauhaus .ia-window__controls { display: none; }
+.ia-bauhaus .ia-window__body { padding: 20px 18px; }
+.ia-bauhaus .ia-window__status { padding: 8px 18px; border-top: var(--ia-rule-thin) solid var(--ia-text); font-size: 13px; color: var(--ia-text-muted); text-transform: lowercase; }
+
+/* card: a ruled block; its heading carries a red square */
+.ia-bauhaus .ia-card { padding: 20px 20px 22px; background: var(--ia-surface); border: var(--ia-rule-thin) solid var(--ia-text); border-top-width: var(--ia-rule); }
+.ia-bauhaus .ia-card > h2 { display: flex; align-items: center; gap: 12px; }
+.ia-bauhaus .ia-card > h2::before { content: ""; width: 14px; height: 14px; background: var(--ia-red); }
+
+/* tabs: ruled segments; the current one is black */
+.ia-bauhaus [role=tablist] { border: var(--ia-rule-thin) solid var(--ia-text); width: fit-content; }
+.ia-bauhaus [role=tab] { height: 36px; padding: 0 18px; border: 0; border-right: var(--ia-rule-thin) solid var(--ia-text); background: transparent; font-weight: 500; }
+.ia-bauhaus [role=tab]:last-child { border-right: 0; }
+.ia-bauhaus [role=tab]:hover { background: var(--ia-yellow); color: var(--ia-text); }
+.ia-bauhaus [role=tab][aria-selected=true] { background: var(--ia-text); color: #fff; }
+
+/* table: heavy head rule, thin row rules */
+.ia-bauhaus table { font-size: 15px; }
+.ia-bauhaus th { padding: 8px 10px; font-weight: 700; font-size: 13.5px; text-transform: lowercase; border-bottom: 4px solid var(--ia-text); }
+.ia-bauhaus td { padding: 9px 10px; border-bottom: 1px solid var(--ia-text); }
+.ia-bauhaus tbody tr:hover td { background: #fdf2c4; }
+
+/* badges: flat fields of a primary */
+.ia-bauhaus .ia-badge { height: 22px; padding: 0 8px; font: 500 12px var(--ia-font-body); text-transform: lowercase; color: var(--ia-text); background: #fff; border: var(--ia-rule-thin) solid var(--ia-text); }
+.ia-bauhaus .ia-badge[data-tone=success] { color: #fff; background: var(--ia-blue); border-color: var(--ia-blue); }
+.ia-bauhaus .ia-badge[data-tone=warning] { color: var(--ia-text); background: var(--ia-yellow); border-color: var(--ia-yellow); }
+.ia-bauhaus .ia-badge[data-tone=danger] { color: #fff; background: var(--ia-red); border-color: var(--ia-red); }
+
+/* alert: a ruled block with a coloured field at its edge */
+.ia-bauhaus .ia-alert { display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 0; background: #fff; border: var(--ia-rule-thin) solid var(--ia-text); font-weight: 500; }
+.ia-bauhaus .ia-alert::before { content: ""; flex: none; align-self: stretch; width: 14px; margin: -10px 0; background: var(--ia-blue); }
+.ia-bauhaus .ia-alert[data-tone=danger]::before { background: var(--ia-red); }
+
+/* menu */
+.ia-bauhaus .ia-menu { padding: 0; background: #fff; border: var(--ia-rule-thin) solid var(--ia-text); }
+.ia-bauhaus .ia-menu [role=menuitem] { padding: 8px 14px; }
+.ia-bauhaus .ia-menu [role=menuitem]:hover { background: var(--ia-text); color: #fff; }
+.ia-bauhaus .ia-menu [role=menuitem]:hover kbd { border-color: #fff; }
+.ia-bauhaus .ia-menu [aria-disabled=true], .ia-bauhaus .ia-menu [aria-disabled=true]:hover { color: #8f8a80; background: none; }
+.ia-bauhaus .ia-menu [role=separator] { height: 1px; margin: 4px 0; background: var(--ia-text); }
+
+/* tooltip */
+.ia-bauhaus [role=tooltip] { padding: 5px 10px; background: var(--ia-text); color: #fff; font-size: 13px; font-weight: 500; text-transform: lowercase; }
+
+/* disclosure: ruled rows; a triangle that turns */
+.ia-bauhaus details { border-bottom: var(--ia-rule-thin) solid var(--ia-text); }
+.ia-bauhaus details:first-of-type { border-top: var(--ia-rule-thin) solid var(--ia-text); }
+.ia-bauhaus summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 500; font-size: 16px; text-transform: lowercase; }
+.ia-bauhaus summary::-webkit-details-marker { display: none; }
+.ia-bauhaus summary::before { content: ""; width: 12px; height: 12px; background: var(--ia-red); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: rotate .15s; }
+.ia-bauhaus details[open] summary::before { rotate: 90deg; }
+.ia-bauhaus details p { margin: 0; padding: 0 0 12px 24px; color: var(--ia-text-muted); }
