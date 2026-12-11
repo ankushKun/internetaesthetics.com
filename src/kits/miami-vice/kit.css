@@ -1,0 +1,179 @@
+/* Miami Vice: 1980s Miami Beach Deco by day. White stucco and glass block, flamingo pink, seafoam and peach pastels,
+   navy ink, triple racing pinstripes, stepped Deco corners and chevrons as edge details, a Deco display face. */
+.ia-miami-vice {
+  --ia-bg: #e3f5f2;
+  --ia-surface: #fffdf8;
+  --ia-surface-2: #f2fbf9;
+  --ia-text: #1b1b3a;
+  --ia-text-muted: #55566f;
+  --ia-border: #9fd8d0;
+  --ia-accent: #f28aa8;
+  --ia-accent-text: #1b1b3a;
+  --ia-focus: #e0457b;
+  --ia-success: #1d8f86;
+  --ia-warning: #b86a10;
+  --ia-danger: #c2304f;
+  --ia-radius: 0px;
+  --ia-shadow: 0 12px 28px -16px rgb(27 27 58 / .35);
+  --ia-font-body: "Lexend", "Futura", system-ui, sans-serif;
+  --ia-font-display: "Poiret One", "Futura", serif;
+  --ia-font-mono: "DM Mono", ui-monospace, monospace;
+  --ia-pink: #f7a8b8;
+  --ia-flamingo: #f28aa8;
+  --ia-seafoam: #7fd6cb;
+  --ia-teal: #1d8f86;
+  --ia-peach: #ffc8a2;
+  --ia-lemon: #f9e79f;
+  --ia-sky: #55cdfc;
+  --ia-pinstripe: linear-gradient(180deg, var(--ia-flamingo) 0 2px, transparent 2px 4px, var(--ia-peach) 4px 6px, transparent 6px 8px, var(--ia-seafoam) 8px 10px);
+  --ia-step: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background-color: var(--ia-bg);
+  /* glass block: a soft square tile with a bright centre and white mortar */
+  background-image: radial-gradient(circle at 50% 50%, rgb(255 255 255 / .55) 0 30%, transparent 70%), linear-gradient(90deg, rgb(255 255 255 / .9) 0 3px, transparent 3px), linear-gradient(180deg, rgb(255 255 255 / .9) 0 3px, transparent 3px);
+  background-size: 56px 56px;
+}
+
+/* type */
+.ia-miami-vice :is(h1, h2, h3) { color: var(--ia-text); }
+.ia-miami-vice h1 { font: 400 44px/1.05 var(--ia-font-display); letter-spacing: .04em; }
+.ia-miami-vice h2 { font: 400 26px/1.15 var(--ia-font-display); letter-spacing: .05em; }
+.ia-miami-vice h3 { font: italic 600 13px/1.3 var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-teal); }
+.ia-miami-vice a { color: #b8336a; text-decoration: underline; text-decoration-color: var(--ia-pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-miami-vice a:hover { color: var(--ia-teal); text-decoration-color: var(--ia-seafoam); }
+.ia-miami-vice small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-miami-vice code { font: 13px var(--ia-font-mono); padding: 1px 6px; background: var(--ia-surface-2); border-bottom: 2px solid var(--ia-seafoam); }
+.ia-miami-vice kbd { font: 500 12px var(--ia-font-mono); padding: 1px 7px; background: #fff; border: 1px solid var(--ia-text); box-shadow: 0 2px 0 var(--ia-pink); }
+.ia-miami-vice blockquote { margin: 0; padding: 6px 0 6px 22px; font: 400 21px/1.35 var(--ia-font-display); letter-spacing: .03em; background: linear-gradient(90deg, var(--ia-flamingo) 0 2px, transparent 2px 4px, var(--ia-peach) 4px 6px, transparent 6px 8px, var(--ia-seafoam) 8px 10px) no-repeat 0 0 / 10px 100%; }
+.ia-miami-vice hr { border: 0; height: 10px; width: 100%; background: var(--ia-pinstripe); }
+.ia-miami-vice :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: stepped Deco slabs; the main action is flamingo pink */
+.ia-miami-vice button { height: 40px; padding: 0 20px; border: 0; border-radius: 0; cursor: pointer; clip-path: var(--ia-step); color: var(--ia-text); font: italic 600 13px var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; background: linear-gradient(180deg, #d9f4f0, #b6e9e2); transition: background .15s, transform .1s; }
+.ia-miami-vice button:hover { background: linear-gradient(180deg, #c6efe9, #9fe0d7); }
+.ia-miami-vice button:active { transform: translateY(1px); background: #8fd8ce; }
+.ia-miami-vice button.ia-primary { background: linear-gradient(180deg, #f9b6c6, #f28aa8); }
+.ia-miami-vice button.ia-primary:hover { background: linear-gradient(180deg, #fbc4d1, #f59ab5); }
+.ia-miami-vice button.ia-primary:active { background: #ee7b9c; }
+.ia-miami-vice button:focus-visible { clip-path: none; outline-offset: 3px; }
+.ia-miami-vice button:disabled { cursor: default; color: #8a8b9c; background: #ece9e3; transform: none; }
+
+/* fields: white stucco with a seafoam rule underneath */
+.ia-miami-vice label { font-size: 14px; font-weight: 500; }
+.ia-miami-vice :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1px solid #b9ddd7; border-bottom: 3px solid var(--ia-seafoam); border-radius: 0; background-color: #fff; color: var(--ia-text); font: 15px var(--ia-font-body); transition: border-color .15s; }
+.ia-miami-vice :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-bottom-color: var(--ia-pink); }
+.ia-miami-vice :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-flamingo); border-bottom-color: var(--ia-focus); box-shadow: 0 0 0 3px rgb(242 138 168 / .3); }
+.ia-miami-vice select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231b1b3a' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.ia-miami-vice input[type=search] { padding-left: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%231d8f86' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-miami-vice [aria-invalid=true] { border-color: #e9a3b2 !important; border-bottom-color: var(--ia-danger) !important; background-color: #fff6f7 !important; }
+.ia-miami-vice .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 500; }
+.ia-miami-vice :is(input, select, textarea):disabled { background: #f1efea; color: #8a8b9c; border-color: #dedad2; border-bottom-color: #cfcac0; }
+.ia-miami-vice fieldset { padding: 12px 16px 14px; border: 1px solid #b9ddd7; border-top: 3px solid var(--ia-seafoam); }
+.ia-miami-vice legend { padding: 0 8px; font: italic 600 12px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-teal); }
+
+/* checkbox, radio: navy squares and Deco diamonds */
+.ia-miami-vice :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid var(--ia-text); background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-miami-vice input[type=radio] { width: 18px; height: 18px; rotate: 45deg; margin: 2px; }
+.ia-miami-vice :is(input[type=checkbox], input[type=radio]):hover { background: #fdeef2; }
+.ia-miami-vice input[type=checkbox]:checked { background: var(--ia-seafoam); }
+.ia-miami-vice input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2.5px solid var(--ia-text); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-miami-vice input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; background: var(--ia-flamingo); box-shadow: 0 0 0 1px var(--ia-text); }
+
+/* switch: a seafoam slot with a pink stepped knob */
+.ia-miami-vice input[type=checkbox][role=switch] { width: 48px; height: 24px; rotate: 0deg; border-radius: 0; background: #e7e3db; place-content: center start; padding: 0 2px; transition: background .2s; }
+.ia-miami-vice input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; rotate: 0deg; background: var(--ia-text); transition: translate .2s, background .2s; }
+.ia-miami-vice input[type=checkbox][role=switch]:checked { background: var(--ia-seafoam); }
+.ia-miami-vice input[type=checkbox][role=switch]:checked::before { translate: 24px 0; background: var(--ia-flamingo); box-shadow: 0 0 0 2px var(--ia-text); }
+
+/* range: a pinstripe track and a diamond */
+.ia-miami-vice input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-miami-vice input[type=range]::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(180deg, var(--ia-flamingo) 0 2px, #fff 2px 4px, var(--ia-seafoam) 4px 6px); }
+.ia-miami-vice input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -6px; rotate: 45deg; background: var(--ia-flamingo); border: 2px solid var(--ia-text); }
+.ia-miami-vice input[type=range]::-moz-range-track { height: 6px; background: linear-gradient(180deg, var(--ia-flamingo) 0 2px, #fff 2px 4px, var(--ia-seafoam) 4px 6px); }
+.ia-miami-vice input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 0; rotate: 45deg; background: var(--ia-flamingo); border: 2px solid var(--ia-text); }
+
+/* progress: a pink to peach to lemon run in a white channel */
+.ia-miami-vice progress { appearance: none; height: 14px; border: 1px solid #b9ddd7; border-radius: 0; background: #fff; }
+.ia-miami-vice progress::-webkit-progress-bar { background: #fff; }
+.ia-miami-vice progress::-webkit-progress-value { background: linear-gradient(90deg, var(--ia-flamingo), var(--ia-peach) 60%, var(--ia-lemon)); }
+.ia-miami-vice progress::-moz-progress-bar { background: linear-gradient(90deg, var(--ia-flamingo), var(--ia-peach) 60%, var(--ia-lemon)); }
+
+/* app bar: white stucco over a triple pinstripe */
+.ia-miami-vice .ia-appbar { height: 64px; padding: 0 16px 10px 20px; background: linear-gradient(0deg, var(--ia-seafoam) 0 2px, transparent 2px 4px, var(--ia-peach) 4px 6px, transparent 6px 8px, var(--ia-flamingo) 8px 10px, var(--ia-surface) 10px); box-shadow: var(--ia-shadow); }
+.ia-miami-vice .ia-brand { display: flex; align-items: center; gap: 10px; font: 400 28px var(--ia-font-display); letter-spacing: .08em; color: var(--ia-text); text-decoration: none; }
+.ia-miami-vice .ia-brand::before { content: ""; width: 22px; height: 22px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(180deg, var(--ia-flamingo) 0 33%, var(--ia-peach) 33% 66%, var(--ia-seafoam) 66%); }
+.ia-miami-vice .ia-brand:hover { color: var(--ia-text); }
+.ia-miami-vice .ia-appbar nav { margin-left: 20px; }
+.ia-miami-vice .ia-appbar nav a { padding: 8px 14px; font: italic 600 13px var(--ia-font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-text-muted); text-decoration: none; }
+.ia-miami-vice .ia-appbar nav a:hover { color: var(--ia-text); background: var(--ia-surface-2); }
+.ia-miami-vice .ia-appbar nav a[aria-current] { color: var(--ia-text); background: linear-gradient(0deg, var(--ia-flamingo) 0 3px, transparent 3px); }
+
+/* window: white stucco with a seafoam title band and pinstripes */
+.ia-miami-vice .ia-window { background: var(--ia-surface); clip-path: var(--ia-step); }
+.ia-miami-vice .ia-window__bar { min-height: 48px; padding: 0 12px 10px 18px; background: linear-gradient(0deg, var(--ia-flamingo) 0 2px, transparent 2px 4px, var(--ia-peach) 4px 6px, transparent 6px 8px, var(--ia-pink) 8px 10px, var(--ia-seafoam) 10px); }
+.ia-miami-vice .ia-window__title { font: 400 22px var(--ia-font-display); letter-spacing: .06em; color: var(--ia-text); }
+.ia-miami-vice .ia-window__controls { gap: 8px; }
+.ia-miami-vice .ia-window__controls button { width: 14px; height: 14px; padding: 0; clip-path: none; rotate: 45deg; border: 2px solid var(--ia-text); background: #fff; }
+.ia-miami-vice .ia-window__controls button:nth-child(2) { background: var(--ia-peach); }
+.ia-miami-vice .ia-window__controls button:last-child { background: var(--ia-flamingo); }
+.ia-miami-vice .ia-window__controls button:hover { background: var(--ia-text); }
+.ia-miami-vice .ia-window__body { padding: 20px; }
+.ia-miami-vice .ia-window__status { padding: 8px 18px; border-top: 1px solid #d5ece8; background: var(--ia-surface-2); color: var(--ia-text-muted); font: italic 500 12px var(--ia-font-body); letter-spacing: .08em; }
+
+/* card: white stucco, a chevron cap and stepped corners */
+.ia-miami-vice .ia-card { padding: 24px 22px 22px; clip-path: var(--ia-step); background: linear-gradient(180deg, var(--ia-flamingo) 0 2px, transparent 2px 4px, var(--ia-peach) 4px 6px, transparent 6px 8px, var(--ia-seafoam) 8px 10px, transparent 10px), var(--ia-surface); }
+.ia-miami-vice .ia-card > h2 { display: flex; align-items: center; gap: 12px; }
+.ia-miami-vice .ia-card > h2::after { content: ""; flex: 1; height: 8px; background: linear-gradient(135deg, transparent 0 25%, var(--ia-pink) 25% 50%, transparent 50% 75%, var(--ia-pink) 75%) 0 0 / 8px 8px; opacity: .8; }
+
+/* tabs: stepped tops, the current one flamingo */
+.ia-miami-vice [role=tablist] { gap: 4px; border-bottom: 2px solid var(--ia-text); }
+.ia-miami-vice [role=tab] { height: 36px; padding: 0 16px; clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% 100%, 0 100%); background: #e6f6f3; font-size: 12px; }
+.ia-miami-vice [role=tab][aria-selected=true] { background: var(--ia-flamingo); }
+
+/* table */
+.ia-miami-vice table { font-size: 14px; }
+.ia-miami-vice th { padding: 10px 12px 16px; font: italic 600 12px var(--ia-font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-teal); background: linear-gradient(0deg, var(--ia-pink) 0 2px, transparent 2px 4px, var(--ia-text) 4px 6px, transparent 6px) no-repeat; }
+.ia-miami-vice td { padding: 10px 12px; border-bottom: 1px solid #e3efec; }
+.ia-miami-vice tbody tr:hover td { background: #fdeef2; }
+
+/* badges: small stepped tags */
+.ia-miami-vice .ia-badge { height: 24px; padding: 0 12px; clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)); font: italic 600 11px var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ia-text); background: #c9ecfb; }
+.ia-miami-vice .ia-badge[data-tone=success] { background: #b8ebe4; }
+.ia-miami-vice .ia-badge[data-tone=warning] { background: var(--ia-lemon); }
+.ia-miami-vice .ia-badge[data-tone=danger] { background: #f9c2cf; color: #8e1d38; }
+
+/* alerts: a chevron edge */
+.ia-miami-vice .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 30px; background: repeating-linear-gradient(-45deg, var(--ia-seafoam) 0 4px, transparent 4px 8px) no-repeat 0 0 / 14px 100%, #e6f7f4; color: #11524d; font-weight: 500; }
+.ia-miami-vice .ia-alert[data-tone=danger] { background: repeating-linear-gradient(-45deg, var(--ia-flamingo) 0 4px, transparent 4px 8px) no-repeat 0 0 / 14px 100%, #fdecef; color: #8e1d38; }
+
+/* menu */
+.ia-miami-vice .ia-menu { padding: 12px 0 6px; background: linear-gradient(180deg, var(--ia-flamingo) 0 2px, transparent 2px 4px, var(--ia-seafoam) 4px 6px, transparent 6px), #fff; border: 1px solid #b9ddd7; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-miami-vice .ia-menu [role=menuitem] { padding: 8px 16px; }
+.ia-miami-vice .ia-menu [role=menuitem]:hover { background: #fdeef2; }
+.ia-miami-vice .ia-menu [aria-disabled=true] { color: #9a9aaa; }
+.ia-miami-vice .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-miami-vice .ia-menu [role=separator] { height: 1px; margin: 6px 16px; background: #d5ece8; }
+.ia-miami-vice .ia-menu kbd { box-shadow: none; border-color: #b9ddd7; }
+
+/* tooltip */
+.ia-miami-vice [role=tooltip] { padding: 6px 12px; background: var(--ia-text); color: #fff; font: italic 500 12px var(--ia-font-body); letter-spacing: .06em; box-shadow: 0 3px 0 var(--ia-flamingo); }
+
+/* disclosure */
+.ia-miami-vice details { background: #fff; border: 1px solid #b9ddd7; }
+.ia-miami-vice details + details { margin-top: 8px; }
+.ia-miami-vice summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; list-style: none; font-weight: 500; }
+.ia-miami-vice summary::-webkit-details-marker { display: none; }
+.ia-miami-vice summary::before { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--ia-flamingo); border-bottom: 2px solid var(--ia-flamingo); rotate: -45deg; transition: rotate .15s; }
+.ia-miami-vice details[open] summary::before { rotate: 45deg; }
+.ia-miami-vice summary:hover { background: var(--ia-surface-2); }
+.ia-miami-vice details p { margin: 0; padding: 0 16px 14px 37px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-miami-vice .ia-brand { font-size: 22px; }
+  .ia-miami-vice .ia-appbar { gap: 10px; padding: 0 10px 10px 12px; }
+  .ia-miami-vice button { padding: 0 14px; }
+  .ia-miami-vice [role=tablist] { flex-wrap: wrap; }
+  .ia-miami-vice .ia-card { padding: 22px 14px 16px; }
+  .ia-miami-vice .ia-window__body { padding: 16px; }
+}

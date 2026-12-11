@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Bodoni Moda", "weights": "500;700;900" },
+    { "family": "DM Sans", "weights": "400;500;700" },
+    { "family": "Pacifico", "weights": "400" },
+    { "family": "DM Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Stay in one colour family: hot pink #e0218a, deep magenta #b8126f, pink #ff69b4, blush #ffc0e3 on a #ffe3f1 page, with pearl white surfaces. Never black-heavy, never muted neutrals.",
+    "Make raised parts glossy plastic: the hot pink gradient #f6479f to #d61a83 to #b8126f under a white gloss that stops at the middle. The main action, selected tab, checked controls and progress all use it.",
+    "Everything is rounded: pill buttons, fields and tabs, 22 to 26px corners on cards and windows, round knobs.",
+    "Headings are Bodoni Moda (a Didone) 700 to 900 in #b8126f; body text is DM Sans 400 at 15px in berry #4a0b2e; a rounded script (Pacifico) appears only in the brand.",
+    "Trim with thin gold #c9a24a: the line under window title bands and card headings, the rims of pearl knobs, menu separators.",
+    "Keep the text readable on pink: white only on the glossy hot pink or deep magenta, berry ink on blush and pearl. Focus is a 3px #e0218a ring with a 3px gap.",
+    "Shine stays in the material (gloss, pearl, a small sparkle in alerts). Do not use any brand wordmark or logo lettering, and do not draw dream houses, cars, hearts or heels."
+  ]
+}

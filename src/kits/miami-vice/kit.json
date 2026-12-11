@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Poiret One", "weights": "400" },
+    { "family": "Lexend", "weights": "400;500;600" },
+    { "family": "DM Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Build by day, not by night: white stucco surfaces (#fffdf8) and a pale seafoam glass-block page (#e3f5f2 with a 56px tile and white mortar), never neon on black.",
+    "Colour is pastel and sun-bleached: flamingo #f28aa8 for the main action and selection, seafoam #7fd6cb for structure, peach #ffc8a2 and lemon #f9e79f as accents, navy #1b1b3a for all text.",
+    "Rule things with triple racing pinstripes (pink, peach and seafoam, 2px each with 2px gaps) under the app bar, window title bands, card caps and table heads.",
+    "Corners are Deco: square, or stepped in two 4px steps on buttons, cards and badges. Radio buttons and the slider thumb are diamonds; no rounded pills.",
+    "Display type is Poiret One (a thin Art Deco face) at 22px and up; labels, buttons and table heads are Lexend 600 italic caps tracked .12 to .16em; body text is Lexend 400 at 15px.",
+    "Keep navy text on every pastel; white text only on navy. Focus is a 3px #e0457b ring.",
+    "Ornament stays in the edges: pinstripes, chevron bands and stepped corners. Never draw palms, flamingos, sunsets or cars."
+  ]
+}
