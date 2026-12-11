@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Michroma", "weights": "400" },
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Exo 2", "weights": "400;600" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Build on dark glossy surfaces: a #05080f void with a faint #00b4ff hexagon grid at 7 to 10%, and panels of #121a24 to #0a0f17 with a gloss line across their top half (white at 6%, hard stop at 50%) and a 1px #00b4ff edge glowing 0 0 14px at 35%.",
+    "Neon blue #00b4ff is the hologram: it carries the main action (with #05080f text), focus, selection, progress and every live readout. Orange #ff5a1f is the only warm colour, kept for warnings, danger and the close control.",
+    "Angles, not curves: buttons, tabs and badges are elongated hexagons (clip-path points of 10px at each end); radios and window controls are small hexagons; panels have 12px chamfers on two opposite corners. No rounded pills.",
+    "Type is Eurostile (Michroma) in tracked capitals for headings and window titles, a condensed tech sans (Barlow Semi Condensed 700, tracked .12em) for labels, tabs and table heads, Exo 2 at 15px for reading and Share Tech Mono for readouts and status.",
+    "HUD details only where they mean something: bracket corners on cards, a scanline on the hero, a mono status line with a blinking cursor that rests under reduced motion, and carbon fibre on the app bar.",
+    "Keep everything dark and cool: no warm naturals, no hand-drawn texture and no daylight backgrounds."
+  ]
+}

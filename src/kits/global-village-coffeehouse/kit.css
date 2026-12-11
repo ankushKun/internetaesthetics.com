@@ -1,0 +1,199 @@
+/* Global Village Coffeehouse, hand-made 1990s design for cafes, bookshops and world-music sleeves: rough paper
+   under lamp light, linocut-carved bands, hand-drawn frames, squiggles and spirals as small marks, inscriptional
+   capitals and a warm serif. Earth tones with a few bright accents; nothing machine-smooth. */
+.ia-global-village-coffeehouse {
+  --ia-bg: #f1e3c6;
+  --ia-surface: #f8eedb;
+  --ia-surface-2: #ead7b0;
+  --ia-text: #3e2a1e;
+  --ia-text-muted: #6e5643;
+  --ia-border: #b79a73;
+  --ia-accent: #b5562c;
+  --ia-accent-text: #fff6e4;
+  --ia-focus: #2b7a8c;
+  --ia-success: #6b7f3a;
+  --ia-warning: #c88420;
+  --ia-danger: #a3361f;
+  --ia-radius: 3px;
+  --ia-shadow: 3px 4px 0 rgb(62 42 30 / .18);
+  --ia-font-body: "Alegreya", Georgia, serif;
+  --ia-font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --ia-font-hand: "Caveat Brush", "Comic Sans MS", cursive;
+  --ia-font-mono: "Courier Prime", "Courier New", monospace;
+  --ia-ink: #3e2a1e;
+  --ia-rust: #b5562c;
+  --ia-ochre: #e1a140;
+  --ia-olive: #6b7f3a;
+  --ia-teal: #2b7a8c;
+  --ia-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .13 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* linocut: cream gouge marks cut into a dark brown block */
+  --ia-lino: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' fill='none' stroke='%23f1e3c6' stroke-linecap='round'%3E%3Cpath d='M4 8c10-3 18 2 28-1M40 6c8 2 14-2 22 0M70 9c9-3 16 1 26-2M102 5c6 2 10 0 15 1' stroke-width='1.3' opacity='.35'/%3E%3Cpath d='M10 22c7 2 13-1 20 1M38 25c11-3 19 2 30-1M76 21c8 3 14-1 22 1M104 26c5-2 9 1 14-1' stroke-width='1.1' opacity='.28'/%3E%3Cpath d='M2 35c9-2 15 2 24 0M34 37c6-1 11 1 17 0M60 34c10 3 18-2 28 1M96 36c8-2 13 1 21 0' stroke-width='1.2' opacity='.3'/%3E%3C/svg%3E");
+  /* a hand-drawn frame for sheets: wobbly corners that repeat along the edges */
+  --ia-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%233e2a1e' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M3.5 4.4C10 2.8 14 5 19 3.8s9 1.4 13.6.2M32.4 3.2c1.3 6-.9 10 .5 16s-1 9.4.4 13.4M33.2 32.6c-6 1.4-10-.8-15 .5S8 31.8 3 33M3.6 33.4C2.3 27 4.6 23 3.3 18S4.4 9 2.8 3.6'/%3E%3C/svg%3E");
+  --ia-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' fill='none' stroke='%23b5562c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 5c4-4 7 3 11-1s7 3 11-1 7 3 11-1 4 2 5 1'/%3E%3C/svg%3E");
+  --ia-spiral: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5562c' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 12.4c.9-.2 1.2-1.4.4-2-1.2-.9-3 .2-3 1.7 0 2.1 2.4 3.3 4.2 2.6 2.6-1 3.3-4.3 1.8-6.4C13.7 5.6 9.4 5.5 7.4 8 4.9 11 6 16 9.6 17.5c4.2 1.8 9.1-.9 9.9-5.4'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 400 16px/1.55 var(--ia-font-body);
+  background:
+    radial-gradient(900px 600px at 8% 0, rgb(225 161 64 / .34), transparent 70%),
+    radial-gradient(700px 520px at 96% 90%, rgb(181 86 44 / .14), transparent 70%),
+    var(--ia-fibre) 0 0 / 220px 220px,
+    #f1e3c6;
+}
+
+/* type: inscriptional capitals with a hand-drawn squiggle under them, a warm serif to read */
+.ia-global-village-coffeehouse :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 600; color: var(--ia-ink); letter-spacing: .06em; text-transform: uppercase; }
+.ia-global-village-coffeehouse h1 { font-size: 38px; line-height: 1.12; }
+.ia-global-village-coffeehouse h2 { font-size: 20px; line-height: 1.25; padding-bottom: 12px; background: var(--ia-squiggle) 0 100% / 40px 8px repeat-x; background-size: 40px 8px; width: fit-content; }
+.ia-global-village-coffeehouse h3 { font: 600 15px/1.2 var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-rust); }
+.ia-global-village-coffeehouse a { color: var(--ia-teal); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-style: wavy; text-decoration-color: rgb(43 122 140 / .6); }
+.ia-global-village-coffeehouse a:hover { color: #1d5866; text-decoration-color: currentColor; }
+.ia-global-village-coffeehouse small { color: var(--ia-text-muted); font-size: 14px; font-style: italic; }
+.ia-global-village-coffeehouse code { font: 14px var(--ia-font-mono); padding: 1px 5px; background: #ead7b0; color: #5a3d2a; border-radius: 2px; }
+.ia-global-village-coffeehouse kbd { font: 600 12.5px var(--ia-font-body); padding: 0 6px; border: 1.5px solid var(--ia-ink); border-radius: 3px 5px 3px 4px; background: #f8eedb; box-shadow: 1px 2px 0 var(--ia-ink); }
+.ia-global-village-coffeehouse blockquote { margin: 0; padding: 10px 16px 10px 20px; border-left: 4px double var(--ia-rust); background: rgb(225 161 64 / .16); font-style: italic; color: #4f3727; }
+.ia-global-village-coffeehouse hr { border: 0; height: 8px; width: 100%; background: var(--ia-squiggle) 0 0 / 40px 8px repeat-x; opacity: .8; }
+.ia-global-village-coffeehouse :focus-visible { outline: 2px dashed var(--ia-teal); outline-offset: 3px; }
+
+/* buttons: hand-printed stamps with a slightly uneven edge; the main action is rust */
+.ia-global-village-coffeehouse button { min-height: 38px; padding: 0 18px; border: 2px solid var(--ia-ink); border-radius: 4px 7px 5px 6px; cursor: pointer; color: var(--ia-ink); font: 600 13.5px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; background: #f8eedb; box-shadow: 2px 3px 0 var(--ia-ink); transition: translate .1s, box-shadow .1s, background-color .15s; }
+.ia-global-village-coffeehouse button:hover { background: #fff3d9; }
+.ia-global-village-coffeehouse button:active { translate: 2px 3px; box-shadow: 0 0 0 var(--ia-ink); }
+.ia-global-village-coffeehouse button.ia-primary { color: #fff6e4; background: var(--ia-fibre) 0 0 / 220px 220px, var(--ia-rust); }
+.ia-global-village-coffeehouse button.ia-primary:hover { background: var(--ia-fibre) 0 0 / 220px 220px, #c2602f; }
+.ia-global-village-coffeehouse button:disabled { cursor: default; color: #9c8670; border-color: #b79a73; background: #ede0c4; box-shadow: none; translate: none; }
+
+/* fields: written on the page, a warm ruled box */
+.ia-global-village-coffeehouse label { font: 600 14px var(--ia-font-body); color: var(--ia-ink); }
+.ia-global-village-coffeehouse :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1.5px solid #8a6c4f; border-radius: 3px 6px 4px 5px; background-color: #fffaf0; color: var(--ia-text); font: 400 16px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-global-village-coffeehouse :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-ink); }
+.ia-global-village-coffeehouse :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-teal); box-shadow: 0 0 0 3px rgb(43 122 140 / .2); }
+.ia-global-village-coffeehouse ::placeholder { color: #9c8670; font-style: italic; }
+.ia-global-village-coffeehouse select:not([multiple]) { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' fill='none' stroke='%233e2a1e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 2.2 7 8l5.5-5.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.ia-global-village-coffeehouse input[type=search] { padding-left: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%233e2a1e' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='6.3' cy='6.2' r='4.6'/%3E%3Cpath d='M9.8 9.9 13.6 13.8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 11px center; }
+.ia-global-village-coffeehouse [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fbeee6 !important; }
+.ia-global-village-coffeehouse .ia-error { color: var(--ia-danger); font: 400 17px var(--ia-font-hand); }
+.ia-global-village-coffeehouse :is(input, select, textarea):disabled { color: #9c8670; border-color: #cbb492; background-color: #efe2c7; }
+.ia-global-village-coffeehouse fieldset { padding: 10px 16px 16px; border: 1.5px dashed #8a6c4f; border-radius: 4px 8px 5px 7px; }
+.ia-global-village-coffeehouse legend { padding: 0 8px; font: 400 19px var(--ia-font-hand); color: var(--ia-rust); }
+
+/* checkbox and radio: ink-drawn box and circle, filled by hand */
+.ia-global-village-coffeehouse :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 19px; height: 19px; border: 2px solid var(--ia-ink); background: #fffaf0; cursor: pointer; display: grid; place-content: center; }
+.ia-global-village-coffeehouse input[type=checkbox] { border-radius: 3px 5px 2px 4px; }
+.ia-global-village-coffeehouse input[type=radio] { border-radius: 50% 46% 52% 48%; }
+.ia-global-village-coffeehouse :is(input[type=checkbox], input[type=radio]):hover { background: #fff1d6; }
+.ia-global-village-coffeehouse input[type=checkbox]:checked { background: var(--ia-olive); border-color: var(--ia-ink); }
+.ia-global-village-coffeehouse input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2.4px solid #fff6e4; border-top: 0; border-right: 0; rotate: -48deg; }
+.ia-global-village-coffeehouse input[type=radio]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50% 44% 52% 47%; background: var(--ia-rust); }
+
+/* switch: a hand-drawn pill track with a stamped knob */
+.ia-global-village-coffeehouse input[type=checkbox][role=switch] { width: 42px; height: 22px; border-radius: 12px 10px 11px 12px; background: #ead7b0; place-content: center start; padding: 0 2px; }
+.ia-global-village-coffeehouse input[type=checkbox][role=switch]::before { content: ""; width: 14px; height: 14px; margin: 0; border: 2px solid var(--ia-ink); border-radius: 50%; rotate: 0deg; background: #fffaf0; transition: translate .2s; }
+.ia-global-village-coffeehouse input[type=checkbox][role=switch]:checked { background: var(--ia-olive); }
+.ia-global-village-coffeehouse input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: var(--ia-ochre); }
+
+/* range: a wavy cord with a clay bead */
+.ia-global-village-coffeehouse input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-global-village-coffeehouse input[type=range]::-webkit-slider-runnable-track { height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' fill='none' stroke='%233e2a1e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 4c3-3 6 3 12 0s9 3 12 0'/%3E%3C/svg%3E") 0 0 / 24px 8px repeat-x; }
+.ia-global-village-coffeehouse input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -6px; border: 2px solid var(--ia-ink); border-radius: 50% 46% 52% 48%; background: var(--ia-ochre); box-shadow: 1px 2px 0 var(--ia-ink); }
+.ia-global-village-coffeehouse input[type=range]::-moz-range-track { height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' fill='none' stroke='%233e2a1e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 4c3-3 6 3 12 0s9 3 12 0'/%3E%3C/svg%3E") 0 0 / 24px 8px repeat-x; }
+.ia-global-village-coffeehouse input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid var(--ia-ink); border-radius: 50%; background: var(--ia-ochre); }
+
+/* progress: a hand-inked bar, olive filled with ochre hatching */
+.ia-global-village-coffeehouse progress { appearance: none; height: 14px; border: 2px solid var(--ia-ink); border-radius: 4px 7px 5px 6px; background: #fffaf0; overflow: hidden; }
+.ia-global-village-coffeehouse progress::-webkit-progress-bar { background: #fffaf0; }
+.ia-global-village-coffeehouse progress::-webkit-progress-value { background: repeating-linear-gradient(-55deg, var(--ia-olive) 0 6px, #7f9447 6px 9px); }
+.ia-global-village-coffeehouse progress::-moz-progress-bar { background: repeating-linear-gradient(-55deg, var(--ia-olive) 0 6px, #7f9447 6px 9px); }
+
+/* app bar: a carved linocut block; the brand mark is a spiral */
+.ia-global-village-coffeehouse .ia-appbar { min-height: 62px; padding: 0 12px 0 18px; border-radius: 4px 8px 5px 7px; color: #f1e3c6; background: var(--ia-lino) 0 0 / 120px 40px, var(--ia-ink); box-shadow: 3px 4px 0 rgb(62 42 30 / .25); }
+.ia-global-village-coffeehouse .ia-brand { display: flex; align-items: center; gap: 10px; color: #f8eedb; font: 600 18px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.ia-global-village-coffeehouse .ia-brand::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--ia-spiral) center / 22px no-repeat, var(--ia-ochre); }
+.ia-global-village-coffeehouse .ia-brand:hover { color: #fff; }
+.ia-global-village-coffeehouse .ia-appbar nav { margin-left: 18px; gap: 4px; }
+.ia-global-village-coffeehouse .ia-appbar nav a { padding: 6px 12px; color: #ead7b0; font: 600 14px var(--ia-font-display); letter-spacing: .08em; text-decoration: none; text-transform: uppercase; border-radius: 4px 7px 5px 6px; }
+.ia-global-village-coffeehouse .ia-appbar nav a:hover { color: #fff6e4; background: rgb(241 227 198 / .1); }
+.ia-global-village-coffeehouse .ia-appbar nav a[aria-current] { color: var(--ia-ink); background: var(--ia-ochre); }
+.ia-global-village-coffeehouse .ia-appbar input[type=search] { border-color: #b79a73; }
+
+/* window: a paper sheet in a hand-drawn frame, under a carved title band */
+.ia-global-village-coffeehouse .ia-window { border: 8px solid transparent; border-image: var(--ia-frame) 12 round; background: var(--ia-fibre) 0 0 / 220px 220px, var(--ia-surface); background-clip: padding-box; box-shadow: none; filter: drop-shadow(3px 4px 0 rgb(62 42 30 / .16)); }
+.ia-global-village-coffeehouse .ia-window__bar { min-height: 44px; padding: 0 12px 0 16px; background: var(--ia-lino) 0 0 / 120px 40px, var(--ia-ink); }
+.ia-global-village-coffeehouse .ia-window__title { padding: 0; background: none; width: auto; font: 600 13.5px var(--ia-font-display); letter-spacing: .14em; text-transform: uppercase; color: #f8eedb; }
+.ia-global-village-coffeehouse .ia-window__controls { gap: 6px; }
+.ia-global-village-coffeehouse .ia-window__controls button { width: 14px; height: 14px; min-height: 14px; padding: 0; border: 1.5px solid #f1e3c6; border-radius: 50% 44% 52% 47%; background: var(--ia-ochre); box-shadow: none; }
+.ia-global-village-coffeehouse .ia-window__controls button:nth-child(2) { background: var(--ia-olive); }
+.ia-global-village-coffeehouse .ia-window__controls button:last-child { background: var(--ia-rust); }
+.ia-global-village-coffeehouse .ia-window__controls button:active { translate: none; }
+.ia-global-village-coffeehouse .ia-window__body { padding: 18px 18px 20px; }
+.ia-global-village-coffeehouse .ia-window__status { padding: 6px 16px; border-top: 1.5px dashed #b79a73; color: var(--ia-text-muted); font: 400 16px var(--ia-font-hand); }
+
+/* card: a paper sheet in a hand-drawn frame */
+.ia-global-village-coffeehouse .ia-card { padding: 18px 20px 20px; border: 8px solid transparent; border-image: var(--ia-frame) 12 round; background: var(--ia-fibre) 0 0 / 220px 220px, var(--ia-surface); background-clip: padding-box; filter: drop-shadow(3px 4px 0 rgb(62 42 30 / .14)); }
+
+/* hero: an ochre-washed sheet in the frame, a carved band down its left side */
+.ia-global-village-coffeehouse .ia-hero { border: 8px solid transparent; border-image: var(--ia-frame) 12 round; border-radius: 0; padding-left: clamp(40px, 6vw, 64px); background: var(--ia-lino) 0 0 / 22px 40px repeat-y, linear-gradient(var(--ia-ink), var(--ia-ink)) 0 0 / 22px 100% no-repeat, radial-gradient(600px 320px at 85% 0, rgb(225 161 64 / .45), transparent 70%), var(--ia-fibre) 0 0 / 220px 220px, #f8e7c5; background-clip: padding-box; color: var(--ia-text); }
+.ia-global-village-coffeehouse .ia-hero h1 { color: var(--ia-ink); }
+.ia-global-village-coffeehouse .ia-hero p { color: #5a4232; font-size: 18px; }
+
+/* pricing: sheets, the featured one on rust-tinted paper */
+.ia-global-village-coffeehouse .ia-price { font-family: var(--ia-font-display); font-weight: 600; color: var(--ia-rust); }
+.ia-global-village-coffeehouse .ia-price small { font: 400 .45em var(--ia-font-hand); color: var(--ia-text-muted); }
+.ia-global-village-coffeehouse .ia-pricing ul { padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.ia-global-village-coffeehouse .ia-pricing li { padding-left: 26px; background: var(--ia-spiral) 0 3px / 17px no-repeat; }
+.ia-global-village-coffeehouse .ia-pricing .ia-card:nth-child(2) { background: radial-gradient(400px 200px at 100% 0, rgb(225 161 64 / .35), transparent 70%), var(--ia-fibre) 0 0 / 220px 220px, #f8e7c5; background-clip: padding-box; }
+
+/* tabs: hand-cut paper tabs */
+.ia-global-village-coffeehouse [role=tablist] { gap: 4px; border-bottom: 2px solid var(--ia-ink); }
+.ia-global-village-coffeehouse [role=tab] { min-height: 32px; margin-bottom: -2px; padding: 0 14px; border: 2px solid var(--ia-ink); border-bottom: 0; border-radius: 7px 9px 0 0; background: #ead7b0; box-shadow: none; font-size: 12.5px; }
+.ia-global-village-coffeehouse [role=tab]:active { translate: none; }
+.ia-global-village-coffeehouse [role=tab][aria-selected=true] { background: var(--ia-ochre); }
+
+/* table: a hand-ruled list under a carved head */
+.ia-global-village-coffeehouse table { font-size: 15.5px; }
+.ia-global-village-coffeehouse th { padding: 8px 12px; color: #f8eedb; font: 600 12.5px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; background: var(--ia-lino) 0 0 / 120px 40px, var(--ia-ink); }
+.ia-global-village-coffeehouse td { padding: 8px 12px; border-bottom: 1.5px dashed #c4a984; }
+.ia-global-village-coffeehouse tbody tr:hover td { background: rgb(225 161 64 / .2); }
+
+/* badges: little stamped tags */
+.ia-global-village-coffeehouse .ia-badge { height: 22px; padding: 0 9px; border: 1.5px solid currentColor; border-radius: 4px 7px 5px 6px; font: 400 15px var(--ia-font-hand); color: var(--ia-teal); background: #fffaf0; rotate: -2deg; }
+.ia-global-village-coffeehouse .ia-badge[data-tone=success] { color: #4f5f28; background: #eef0d8; }
+.ia-global-village-coffeehouse .ia-badge[data-tone=warning] { color: #8a5612; background: #fbe8c2; rotate: 1.5deg; }
+.ia-global-village-coffeehouse .ia-badge[data-tone=danger] { color: var(--ia-danger); background: #fbe4da; }
+
+/* alerts: hand-written notes with a spiral */
+.ia-global-village-coffeehouse .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1.5px dashed var(--ia-teal); border-radius: 5px 9px 6px 8px; background: rgb(43 122 140 / .09); color: #1d4f5b; }
+.ia-global-village-coffeehouse .ia-alert::before { content: ""; flex: none; width: 20px; height: 20px; background: var(--ia-spiral) center / contain no-repeat; filter: hue-rotate(160deg) saturate(.8); }
+.ia-global-village-coffeehouse .ia-alert[data-tone=danger] { border-color: var(--ia-danger); background: rgb(163 54 31 / .08); color: #7a2715; }
+.ia-global-village-coffeehouse .ia-alert[data-tone=danger]::before { filter: none; }
+
+/* menu: a paper card with ink rules */
+.ia-global-village-coffeehouse .ia-menu { padding: 6px; border: 2px solid var(--ia-ink); border-radius: 5px 8px 6px 7px; background: var(--ia-fibre) 0 0 / 220px 220px, var(--ia-surface); box-shadow: 3px 4px 0 rgb(62 42 30 / .2); }
+.ia-global-village-coffeehouse .ia-menu [role=menuitem] { padding: 6px 10px; border-radius: 3px; }
+.ia-global-village-coffeehouse .ia-menu [role=menuitem]:hover { background: var(--ia-ochre); }
+.ia-global-village-coffeehouse .ia-menu [aria-disabled=true] { color: #9c8670; }
+.ia-global-village-coffeehouse .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-global-village-coffeehouse .ia-menu [role=separator] { height: 8px; margin: 2px 6px; background: var(--ia-squiggle) 0 0 / 40px 8px repeat-x; opacity: .7; }
+.ia-global-village-coffeehouse .ia-menu kbd { border: 0; background: none; box-shadow: none; color: var(--ia-text-muted); }
+
+/* tooltip: a scribbled note */
+.ia-global-village-coffeehouse [role=tooltip] { padding: 4px 10px; border-radius: 4px 7px 5px 6px; background: var(--ia-ink); color: #f8eedb; font: 400 16px var(--ia-font-hand); box-shadow: 2px 3px 0 rgb(62 42 30 / .25); }
+
+/* disclosure: spiral markers that turn */
+.ia-global-village-coffeehouse details { border: 1.5px solid #8a6c4f; border-radius: 4px 8px 5px 7px; background: #fbf3e2; }
+.ia-global-village-coffeehouse details + details { margin-top: 8px; }
+.ia-global-village-coffeehouse summary { display: flex; align-items: center; gap: 10px; padding: 9px 14px; list-style: none; font: 600 16px var(--ia-font-body); color: var(--ia-ink); }
+.ia-global-village-coffeehouse summary::-webkit-details-marker { display: none; }
+.ia-global-village-coffeehouse summary::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--ia-spiral) center / contain no-repeat; transition: rotate .2s; }
+.ia-global-village-coffeehouse details[open] summary::before { rotate: 90deg; }
+.ia-global-village-coffeehouse summary:hover { background: rgb(225 161 64 / .16); }
+.ia-global-village-coffeehouse details p { margin: 0; padding: 0 14px 12px 42px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-global-village-coffeehouse .ia-appbar { gap: 8px; padding: 0 8px 0 12px; }
+  .ia-global-village-coffeehouse .ia-appbar button { padding: 0 12px; }
+  .ia-global-village-coffeehouse .ia-brand { font-size: 15px; letter-spacing: .06em; }
+  .ia-global-village-coffeehouse h1 { font-size: 28px; }
+  .ia-global-village-coffeehouse [role=tablist] { flex-wrap: wrap; }
+  .ia-global-village-coffeehouse [role=tab] { padding: 0 10px; }
+}

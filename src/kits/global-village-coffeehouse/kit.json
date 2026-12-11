@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Cinzel", "weights": "400;600" },
+    { "family": "Alegreya", "weights": "400;600;700" },
+    { "family": "Caveat Brush", "weights": "400" }
+  ],
+  "notes": [
+    "Work on rough paper: #f1e3c6 stock with visible fibre and a warm lamp glow (#e1a140 at 25 to 35%) from the top left. Panels are lighter sheets, #f8eedb, framed by a hand-drawn line in #3e2a1e rather than a ruled border.",
+    "Carve the bands: the app bar, window title bands and table heads are dark brown #3e2a1e linocut blocks with cream gouge marks cut into them, never flat fills or gradients.",
+    "Earth tones with bright accents: rust #b5562c is the main action (cream text), ochre #e1a140 marks the current item and highlights, olive #6b7f3a is success and the on state, and teal #2b7a8c is the one cool accent for links and focus.",
+    "Type is inscriptional Roman capitals (Cinzel, standing in for Lithos and the Papyrus era) for headings, titles and labels, a warm humanist serif (Alegreya, 16px) for reading, and brush hand lettering (Caveat Brush) only for small notes, the status line and tooltips.",
+    "Hand-made marks stay small and functional: a squiggle under headings, a spiral as the brand mark and list bullet, a wavy hand-drawn rule. No suns, globes, cups or figures.",
+    "Keep it warm and handmade: no chrome, glass, neon or cold corporate blue."
+  ]
+}
