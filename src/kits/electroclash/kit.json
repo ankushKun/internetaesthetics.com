@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Jost", "weights": "400;500;700" },
+    { "family": "Saira Stencil One", "weights": "400" },
+    { "family": "Silkscreen", "weights": "400" }
+  ],
+  "notes": [
+    "Black club dark (#000, panels #0a0a0a) lit by harsh flash: one hard white hotspot and stark black shadows offset 6px, never soft natural light or earth tones.",
+    "Clash the neon makeup colours on purpose: hot pink #ff1493 for the main action and the radio, cyan #00ffef for the current item, focus and checks, yellow #ffff00 for the chosen tab and tooltips. Text on any neon is black.",
+    "Silver lame is the metal: a raked gradient (#f4f4f4, #9b9b9b, #e6e6e6, #7a7a7a) on window title bars, table heads, secondary buttons and the slider thumb, framed in a 2px silver edge.",
+    "Headings are stencil caps (Saira Stencil One) in white with a 3px pink and a -3px cyan offset, like two layers of eyeliner. The h1 and brand only get both offsets.",
+    "Small labels, tabs, badges and status lines are pixel caps (Silkscreen) tracked .08em; reading text is Futura (Jost 400) at 15px in #f2f2f2.",
+    "Mark sections with a three-stripe makeup swatch (pink, cyan, yellow, 3px each) along card tops and under the app bar. Keep the layout DIY: a 1deg tilt on h2 headings is the only skew.",
+    "Square corners throughout, 2px at most on controls."
+  ]
+}

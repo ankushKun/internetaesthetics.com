@@ -1,0 +1,190 @@
+/* Electroclash, the Liquid Sky revival as a working product: black club dark under harsh flash, clashing neon makeup
+   colours (hot pink, cyan, yellow), silver lame metallics, stencil headlines and pixel labels. DIY punk layout, no
+   sunglasses, synths or faces drawn: the glam is in colour, metal and type. */
+.ia-electroclash {
+  --ia-bg: #000000;
+  --ia-surface: #0a0a0a;
+  --ia-surface-2: #161616;
+  --ia-text: #f2f2f2;
+  --ia-text-muted: #a8a8a8;
+  --ia-border: #4a4a4a;
+  --ia-accent: #ff1493;
+  --ia-accent-text: #000000;
+  --ia-focus: #00ffef;
+  --ia-success: #00ffef;
+  --ia-warning: #ffff00;
+  --ia-danger: #ff3b5c;
+  --ia-radius: 2px;
+  --ia-shadow: 6px 6px 0 #000, 0 0 0 1px #000;
+  --ia-font-body: "Jost", "Futura", "Century Gothic", sans-serif;
+  --ia-font-display: "Saira Stencil One", "Stencil", "Jost", sans-serif;
+  --ia-font-mono: "Silkscreen", "Courier New", ui-monospace, monospace;
+  --ia-pink: #ff1493;
+  --ia-cyan: #00ffef;
+  --ia-yellow: #ffff00;
+  --ia-lame: linear-gradient(115deg, #f4f4f4 0%, #9b9b9b 22%, #e6e6e6 44%, #7a7a7a 62%, #d8d8d8 80%, #a4a4a4 100%);
+  --ia-swatch: linear-gradient(180deg, #ff1493 0 3px, #00ffef 3px 6px, #ffff00 6px 9px);
+  color: var(--ia-text);
+  font: 15px/1.5 var(--ia-font-body);
+  background:
+    radial-gradient(260px 200px at 72% 6%, rgb(255 255 255 / .22), transparent 70%),
+    radial-gradient(520px 340px at 6% 30%, rgb(255 20 147 / .16), transparent 70%),
+    radial-gradient(480px 320px at 96% 70%, rgb(0 255 239 / .12), transparent 70%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .018) 0 1px, transparent 1px 6px),
+    var(--ia-bg);
+}
+
+/* type */
+.ia-electroclash :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; color: #fff; line-height: 1.05; }
+.ia-electroclash h1 { font-size: clamp(32px, 6vw, 56px); text-shadow: 3px 3px 0 var(--ia-pink), -3px -3px 0 var(--ia-cyan); }
+.ia-electroclash h2 { font-size: 24px; text-shadow: 2px 2px 0 var(--ia-pink), -2px -1px 0 var(--ia-cyan); rotate: -1deg; transform-origin: left; }
+.ia-electroclash h3 { font-size: 18px; color: var(--ia-cyan); }
+.ia-electroclash a { color: var(--ia-cyan); text-decoration: underline; text-underline-offset: 3px; }
+.ia-electroclash a:hover { color: #000; background: var(--ia-cyan); text-decoration: none; }
+.ia-electroclash small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-electroclash code { font: 13px ui-monospace, Menlo, monospace; padding: 1px 5px; color: var(--ia-yellow); background: #161616; border: 1px solid #333; }
+.ia-electroclash kbd { font: 10px var(--ia-font-mono); padding: 2px 6px; color: #000; background: var(--ia-lame); border: 1px solid #000; box-shadow: 2px 2px 0 #000; }
+.ia-electroclash blockquote { margin: 0; padding: 8px 14px; border-left: 4px solid var(--ia-pink); background: #111; color: #e6e6e6; font-style: italic; }
+.ia-electroclash hr { border: 0; height: 9px; width: 100%; background: var(--ia-swatch); }
+.ia-electroclash :focus-visible { outline: 2px solid var(--ia-cyan); outline-offset: 3px; }
+
+/* buttons: silver lame slabs with a hard flash shadow; the main action is hot pink */
+.ia-electroclash button { height: 38px; padding: 0 18px; border: 2px solid #000; border-radius: var(--ia-radius); cursor: pointer; color: #000; font: 11px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; background: var(--ia-lame); box-shadow: 4px 4px 0 #000, 0 0 0 1px #6a6a6a; transition: translate .1s, box-shadow .1s, filter .15s; }
+.ia-electroclash button:hover { filter: brightness(1.12); }
+.ia-electroclash button:active { translate: 3px 3px; box-shadow: 1px 1px 0 #000, 0 0 0 1px #6a6a6a; }
+.ia-electroclash button.ia-primary { background: var(--ia-pink); color: #000; box-shadow: 4px 4px 0 var(--ia-cyan), 0 0 18px rgb(255 20 147 / .45); }
+.ia-electroclash button.ia-primary:hover { background: #ff3aa6; filter: none; }
+.ia-electroclash button.ia-primary:active { box-shadow: 1px 1px 0 var(--ia-cyan); }
+.ia-electroclash button:disabled { cursor: default; color: #6a6a6a; background: #1a1a1a; border-color: #333; box-shadow: none; filter: none; translate: none; }
+
+/* fields: black wells framed in silver */
+.ia-electroclash label { font-size: 14px; color: var(--ia-text); }
+.ia-electroclash :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 12px; border: 2px solid #9b9b9b; border-radius: var(--ia-radius); background-color: #000; color: #fff; font: 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-electroclash :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #e6e6e6; }
+.ia-electroclash :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-cyan); box-shadow: 0 0 0 3px rgb(0 255 239 / .25), 0 0 14px rgb(0 255 239 / .35); }
+.ia-electroclash :is(input, textarea)::placeholder { color: #8a8a8a; }
+.ia-electroclash select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23000'/%3E%3C/svg%3E"), linear-gradient(90deg, #ff1493, #ff1493); background-repeat: no-repeat; background-position: right 10px center, right 0 top 0; background-size: 12px 8px, 32px 100%; }
+.ia-electroclash input[type=search] { padding-left: 34px; background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2300ffef' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 11px center; }
+.ia-electroclash [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: 0 0 12px rgb(255 59 92 / .4) !important; }
+.ia-electroclash .ia-error { color: var(--ia-danger); font: 11px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.ia-electroclash .ia-error::before { content: "! "; }
+.ia-electroclash :is(input, select, textarea):disabled { border-color: #333; color: #6a6a6a; background-color: #111; }
+.ia-electroclash fieldset { padding: 10px 16px 14px; border: 2px dashed #4a4a4a; border-radius: 0; }
+.ia-electroclash legend { padding: 0 6px; font: 11px var(--ia-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ia-yellow); }
+
+/* checkbox and radio */
+.ia-electroclash :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 2px solid #c8c8c8; background: #000; cursor: pointer; display: grid; place-content: center; }
+.ia-electroclash input[type=checkbox] { border-radius: 0; }
+.ia-electroclash input[type=radio] { border-radius: 50%; }
+.ia-electroclash :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-cyan); }
+.ia-electroclash input[type=checkbox]:checked { background: var(--ia-cyan); border-color: var(--ia-cyan); }
+.ia-electroclash input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 3px solid #000; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-electroclash input[type=radio]:checked { border-color: var(--ia-pink); }
+.ia-electroclash input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-pink); box-shadow: 0 0 8px var(--ia-pink); }
+
+/* switch */
+.ia-electroclash input[type=checkbox][role=switch] { width: 44px; height: 22px; border-radius: 0; border: 2px solid #c8c8c8; background: #000; place-content: center start; padding: 0 2px; transition: background-color .15s; }
+.ia-electroclash input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 14px; margin: 0; border: 0; rotate: 0deg; background: var(--ia-lame); box-shadow: 0 0 0 1px #000; transition: translate .15s; }
+.ia-electroclash input[type=checkbox][role=switch]:checked { background: var(--ia-pink); border-color: var(--ia-pink); }
+.ia-electroclash input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a three-colour eyeshadow track, a silver thumb */
+.ia-electroclash input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-electroclash input[type=range]::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, #ff1493, #00ffef 55%, #ffff00); border: 1px solid #000; }
+.ia-electroclash input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 24px; margin-top: -10px; border: 2px solid #000; background: var(--ia-lame); box-shadow: 2px 2px 0 #000; }
+.ia-electroclash input[type=range]::-moz-range-track { height: 6px; background: linear-gradient(90deg, #ff1493, #00ffef 55%, #ffff00); border: 1px solid #000; }
+.ia-electroclash input[type=range]::-moz-range-thumb { width: 10px; height: 20px; border: 2px solid #000; border-radius: 0; background: var(--ia-lame); }
+
+/* progress */
+.ia-electroclash progress { appearance: none; height: 14px; border: 2px solid #9b9b9b; border-radius: 0; background: #000; overflow: hidden; }
+.ia-electroclash progress::-webkit-progress-bar { background: #000; }
+.ia-electroclash progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, #ff1493 0 10px, #000 10px 12px); }
+.ia-electroclash progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, #ff1493 0 10px, #000 10px 12px); }
+
+/* app bar: black with a makeup swatch underneath */
+.ia-electroclash .ia-appbar { min-height: 60px; padding: 0 12px 9px 18px; border: 2px solid #9b9b9b; background: var(--ia-swatch) bottom / 100% 9px no-repeat, #000; box-shadow: var(--ia-shadow); }
+.ia-electroclash .ia-brand { font: 26px var(--ia-font-display); text-transform: uppercase; letter-spacing: .04em; color: #fff; text-decoration: none; text-shadow: 2px 2px 0 var(--ia-pink), -2px -2px 0 var(--ia-cyan); }
+.ia-electroclash .ia-brand:hover { color: #fff; background: none; }
+.ia-electroclash .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-electroclash .ia-appbar nav a { padding: 6px 10px; color: #e6e6e6; font: 11px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.ia-electroclash .ia-appbar nav a:hover { color: #000; background: #e6e6e6; }
+.ia-electroclash .ia-appbar nav a[aria-current] { color: #000; background: var(--ia-cyan); box-shadow: 3px 3px 0 var(--ia-pink); }
+
+/* window: a black panel under a silver lame title bar */
+.ia-electroclash .ia-window { border: 2px solid #9b9b9b; background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-electroclash .ia-window__bar { min-height: 38px; padding: 0 8px 0 14px; background: var(--ia-lame); border-bottom: 2px solid #000; }
+.ia-electroclash .ia-window__title { font: 18px var(--ia-font-display); text-transform: uppercase; letter-spacing: .04em; color: #000; text-shadow: none; rotate: 0deg; }
+.ia-electroclash .ia-window__controls { gap: 4px; }
+.ia-electroclash .ia-window__controls button { width: 18px; height: 18px; padding: 0; border: 2px solid #000; box-shadow: none; }
+.ia-electroclash .ia-window__controls button:nth-child(1) { background: var(--ia-yellow); }
+.ia-electroclash .ia-window__controls button:nth-child(2) { background: var(--ia-cyan); }
+.ia-electroclash .ia-window__controls button:nth-child(3) { background: var(--ia-pink); }
+.ia-electroclash .ia-window__body { padding: 18px; }
+.ia-electroclash .ia-window__status { padding: 6px 14px; border-top: 2px solid #333; background: #000; color: var(--ia-cyan); font: 10px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+/* card: black panel with a silver edge and a makeup swatch on top */
+.ia-electroclash .ia-card { padding: 26px 20px 20px; border: 2px solid #9b9b9b; background: var(--ia-swatch) top / 100% 9px no-repeat, var(--ia-surface); box-shadow: var(--ia-shadow); }
+
+/* hero: flash-lit black, stencil headline */
+.ia-electroclash .ia-hero { border: 2px solid #9b9b9b; border-radius: 0; background: radial-gradient(300px 200px at 85% 0%, rgb(255 255 255 / .28), transparent 70%), radial-gradient(400px 260px at 0% 100%, rgb(255 20 147 / .22), transparent 70%), #050505; box-shadow: var(--ia-shadow); }
+.ia-electroclash .ia-hero p { color: #e6e6e6; font-size: 17px; }
+
+/* pricing */
+.ia-electroclash .ia-pricing .ia-card:nth-child(2) { border-color: var(--ia-pink); box-shadow: 6px 6px 0 var(--ia-cyan); }
+.ia-electroclash .ia-price { font: 40px/1 var(--ia-font-display); color: var(--ia-yellow); }
+.ia-electroclash .ia-price small { font: 10px var(--ia-font-mono); letter-spacing: .08em; color: var(--ia-text-muted); text-transform: uppercase; margin-left: 4px; }
+.ia-electroclash .ia-pricing ul { padding-left: 18px; color: #e6e6e6; }
+
+/* tabs: pixel words, the chosen one on yellow */
+.ia-electroclash [role=tablist] { gap: 4px; border-bottom: 2px solid #4a4a4a; }
+.ia-electroclash [role=tab] { height: 30px; padding: 0 12px; border: 0; box-shadow: none; background: transparent; color: #c8c8c8; }
+.ia-electroclash [role=tab]:hover { color: #000; background: #e6e6e6; filter: none; }
+.ia-electroclash [role=tab][aria-selected=true] { color: #000; background: var(--ia-yellow); }
+
+/* table */
+.ia-electroclash table { font-size: 14px; border: 2px solid #9b9b9b; }
+.ia-electroclash thead tr { background: var(--ia-lame); }
+.ia-electroclash th { padding: 8px 12px; background: transparent; color: #000; font: 10px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid #000; }
+.ia-electroclash td { padding: 8px 12px; border-top: 1px solid #262626; }
+.ia-electroclash tbody tr:hover td { background: rgb(255 20 147 / .16); }
+
+/* badges: neon stickers with black text */
+.ia-electroclash .ia-badge { height: 20px; padding: 0 7px; font: 9px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; color: #000; background: var(--ia-lame); border: 1px solid #000; }
+.ia-electroclash .ia-badge[data-tone=success] { background: var(--ia-cyan); }
+.ia-electroclash .ia-badge[data-tone=warning] { background: var(--ia-yellow); }
+.ia-electroclash .ia-badge[data-tone=danger] { background: var(--ia-danger); }
+
+/* alert */
+.ia-electroclash .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid var(--ia-cyan); background: #050505; color: #f2f2f2; }
+.ia-electroclash .ia-alert::before { content: "INFO"; flex: none; padding: 2px 6px; font: 9px var(--ia-font-mono); color: #000; background: var(--ia-cyan); }
+.ia-electroclash .ia-alert[data-tone=danger] { border-color: var(--ia-danger); }
+.ia-electroclash .ia-alert[data-tone=danger]::before { content: "ERR"; background: var(--ia-danger); }
+
+/* menu */
+.ia-electroclash .ia-menu { padding: 4px; border: 2px solid #9b9b9b; background: #000; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-electroclash .ia-menu [role=menuitem] { padding: 7px 10px; }
+.ia-electroclash .ia-menu [role=menuitem]:hover { color: #000; background: var(--ia-pink); }
+.ia-electroclash .ia-menu [aria-disabled=true] { color: #6a6a6a; }
+.ia-electroclash .ia-menu [aria-disabled=true]:hover { color: #6a6a6a; background: none; }
+.ia-electroclash .ia-menu [role=separator] { height: 9px; margin: 4px 0; background: var(--ia-swatch); }
+.ia-electroclash .ia-menu kbd { box-shadow: none; }
+
+/* tooltip */
+.ia-electroclash [role=tooltip] { padding: 5px 8px; border: 2px solid #000; background: var(--ia-yellow); color: #000; font: 10px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; box-shadow: 3px 3px 0 #000; }
+
+/* disclosure */
+.ia-electroclash details { border: 2px solid #4a4a4a; background: #050505; }
+.ia-electroclash details + details { margin-top: 8px; }
+.ia-electroclash summary { padding: 10px 14px; list-style: none; display: flex; justify-content: space-between; gap: 10px; font: 16px var(--ia-font-display); text-transform: uppercase; color: #fff; }
+.ia-electroclash summary::-webkit-details-marker { display: none; }
+.ia-electroclash summary::after { content: "+"; font: 14px var(--ia-font-mono); color: var(--ia-pink); }
+.ia-electroclash details[open] summary::after { content: "-"; color: var(--ia-cyan); }
+.ia-electroclash summary:hover { background: #111; }
+.ia-electroclash details p { margin: 0; padding: 0 14px 12px; color: #c8c8c8; }
+
+@media (max-width: 480px) {
+  .ia-electroclash .ia-appbar { gap: 8px; padding-inline: 10px; }
+  .ia-electroclash .ia-brand { font-size: 20px; }
+  .ia-electroclash .ia-appbar button { padding: 0 10px; }
+  .ia-electroclash [role=tablist] { flex-wrap: wrap; }
+}

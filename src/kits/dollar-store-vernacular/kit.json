@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Anton", "weights": "400" },
+    { "family": "Comic Neue", "weights": "700" },
+    { "family": "Arimo", "weights": "400;700" },
+    { "family": "Kaushan Script", "weights": "400" }
+  ],
+  "notes": [
+    "Clash the primaries on purpose: red #e10600, yellow #ffe600, blue #0047ab, green #00a651 and orange #ff7f00, with black #000 for outlines and text. Never muted, never tasteful restraint.",
+    "Use the default effects as the material: WordArt headings (Impact-style Anton caps filled with a red-to-yellow gradient, a 1.5px black outline and a soft grey drop shadow), Office-style glossy gradient buttons, and a soft 4px drop shadow under every white panel.",
+    "Set type from the cheap system shelf: Impact (Anton) for headings and buttons, Comic Sans (Comic Neue 700) for labels, tabs and notes, Brush Script (Kaushan Script) for the brand only, and plain Arial (Arimo) at 15px for anything people read.",
+    "Starbursts and price flashes are the one shape: a red-edged yellow burst for a single NEW! flash per screen, and tilted yellow price tags with red text for badges.",
+    "Crowd the layout but keep it working: thick 3px black outlines on panels, red and yellow stripes under bars, zebra rows on #fffbe0, and every interactive state still visible.",
+    "Text on red and blue is white; text on yellow, orange and green is black. Body text stays black on white."
+  ]
+}

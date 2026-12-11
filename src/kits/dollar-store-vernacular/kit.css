@@ -1,0 +1,192 @@
+/* Dollar store vernacular as a working product: firework-pack primaries that clash on purpose, WordArt headings,
+   Office-era glossy gradients, default drop shadows, starburst price flashes and the cheap type shelf (Impact, Comic
+   Sans, Brush Script, Arial). Crowded but usable; no mascots, products or knock-off characters drawn. */
+.ia-dollar-store-vernacular {
+  --ia-bg: #ffe600;
+  --ia-surface: #ffffff;
+  --ia-surface-2: #fffbe0;
+  --ia-text: #111111;
+  --ia-text-muted: #4a4a4a;
+  --ia-border: #000000;
+  --ia-accent: #e10600;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #0047ab;
+  --ia-success: #00a651;
+  --ia-warning: #ff7f00;
+  --ia-danger: #c40000;
+  --ia-radius: 6px;
+  --ia-shadow: 4px 4px 5px rgb(0 0 0 / .45);
+  --ia-font-body: "Arimo", Arial, Helvetica, sans-serif;
+  --ia-font-display: "Anton", Impact, "Haettenschweiler", sans-serif;
+  --ia-font-mono: "Courier New", ui-monospace, monospace;
+  --ia-font-comic: "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive;
+  --ia-font-brush: "Kaushan Script", "Brush Script MT", cursive;
+  --ia-red: #e10600;
+  --ia-yellow: #ffe600;
+  --ia-blue: #0047ab;
+  --ia-green: #00a651;
+  --ia-orange: #ff7f00;
+  --ia-stripes: repeating-linear-gradient(90deg, #e10600 0 18px, #ffe600 18px 36px);
+  --ia-gloss: linear-gradient(180deg, rgb(255 255 255 / .55) 0%, rgb(255 255 255 / .15) 48%, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / .12) 100%);
+  --ia-burst: polygon(50% 0%, 57% 18%, 75% 7%, 71% 27%, 93% 25%, 80% 41%, 100% 50%, 80% 59%, 93% 75%, 71% 73%, 75% 93%, 57% 82%, 50% 100%, 43% 82%, 25% 93%, 29% 73%, 7% 75%, 20% 59%, 0% 50%, 20% 41%, 7% 25%, 29% 27%, 25% 7%, 43% 18%);
+  color: var(--ia-text);
+  font: 15px/1.5 var(--ia-font-body);
+  background:
+    repeating-conic-gradient(from 0deg at 50% -10%, rgb(225 6 0 / .14) 0deg 6deg, transparent 6deg 12deg),
+    var(--ia-bg);
+}
+
+/* type: WordArt for headings */
+.ia-dollar-store-vernacular :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; }
+.ia-dollar-store-vernacular h1 { font-size: clamp(34px, 6.4vw, 60px); color: var(--ia-red); background: linear-gradient(180deg, #ffe600 8%, #ff7f00 48%, #e10600 70%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px #000; filter: drop-shadow(4px 4px 2px rgb(0 0 0 / .5)); transform: skewY(-3deg); transform-origin: left; }
+.ia-dollar-store-vernacular h2 { font-size: 28px; color: var(--ia-red); -webkit-text-stroke: 1px #000; text-shadow: 3px 3px 2px rgb(0 0 0 / .35); }
+.ia-dollar-store-vernacular h3 { font: 700 19px var(--ia-font-comic); color: var(--ia-blue); }
+.ia-dollar-store-vernacular a { color: var(--ia-blue); font-weight: 700; text-decoration: underline; }
+.ia-dollar-store-vernacular a:hover { color: var(--ia-red); }
+.ia-dollar-store-vernacular small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-dollar-store-vernacular strong { color: var(--ia-red); }
+.ia-dollar-store-vernacular code { font: 700 13px var(--ia-font-mono); padding: 0 4px; background: var(--ia-yellow); border: 1px solid #000; }
+.ia-dollar-store-vernacular kbd { font: 700 12px var(--ia-font-body); padding: 1px 6px; border: 2px outset #d8d8d8; background: #eee; }
+.ia-dollar-store-vernacular blockquote { margin: 0; padding: 8px 14px; border: 2px dashed var(--ia-red); background: var(--ia-surface-2); font: 700 15px var(--ia-font-comic); }
+.ia-dollar-store-vernacular hr { border: 0; height: 8px; width: 100%; background: var(--ia-stripes); border-top: 2px solid #000; border-bottom: 2px solid #000; }
+.ia-dollar-store-vernacular :focus-visible { outline: 3px solid var(--ia-blue); outline-offset: 2px; }
+
+/* buttons: Office-era glossy gradients in clashing primaries */
+.ia-dollar-store-vernacular button { height: 38px; padding: 0 16px; border: 2px solid #000; border-radius: var(--ia-radius); cursor: pointer; color: #fff; font: 16px var(--ia-font-display); letter-spacing: .03em; text-transform: uppercase; text-shadow: 1px 1px 0 rgb(0 0 0 / .45); background: var(--ia-gloss), var(--ia-blue); box-shadow: 3px 3px 3px rgb(0 0 0 / .4); transition: filter .1s, translate .1s; }
+.ia-dollar-store-vernacular button:hover { filter: brightness(1.15) saturate(1.2); }
+.ia-dollar-store-vernacular button:active { translate: 2px 2px; box-shadow: 1px 1px 1px rgb(0 0 0 / .4); }
+.ia-dollar-store-vernacular button.ia-primary { background: var(--ia-gloss), var(--ia-red); }
+.ia-dollar-store-vernacular button:disabled { cursor: default; color: #777; text-shadow: none; background: #d8d8d8; border-color: #888; box-shadow: none; filter: none; translate: none; }
+
+/* fields: default boxes with a thick black edge */
+.ia-dollar-store-vernacular label { font: 700 14px var(--ia-font-comic); }
+.ia-dollar-store-vernacular :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 10px; border: 2px solid #000; border-radius: 3px; background-color: #fff; color: var(--ia-text); font: 15px var(--ia-font-body); box-shadow: inset 2px 2px 0 #c8c8c8; }
+.ia-dollar-store-vernacular :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-blue); box-shadow: inset 2px 2px 0 #c8c8c8, 0 0 0 3px rgb(0 71 171 / .35); }
+.ia-dollar-store-vernacular :is(input, textarea)::placeholder { color: #666; }
+.ia-dollar-store-vernacular select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23000'/%3E%3C/svg%3E"), linear-gradient(180deg, #ffe600, #ff7f00); background-repeat: no-repeat; background-position: right 10px center, right 0 top 0; background-size: 12px 8px, 32px 100%; }
+.ia-dollar-store-vernacular input[type=search] { padding-left: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%230047ab' stroke-width='2.5'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 11px center; }
+.ia-dollar-store-vernacular [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #ffe3e1 !important; }
+.ia-dollar-store-vernacular .ia-error { color: var(--ia-danger); font: 700 13px var(--ia-font-comic); }
+.ia-dollar-store-vernacular .ia-error::before { content: "!! "; }
+.ia-dollar-store-vernacular :is(input, select, textarea):disabled { color: #777; background-color: #eee; border-color: #999; box-shadow: none; }
+.ia-dollar-store-vernacular fieldset { padding: 10px 14px 12px; border: 3px double #000; border-radius: 6px; background: var(--ia-surface-2); }
+.ia-dollar-store-vernacular legend { padding: 0 8px; font: 16px var(--ia-font-display); text-transform: uppercase; color: #fff; background: var(--ia-green); border: 2px solid #000; color: #000; }
+
+/* checkbox and radio */
+.ia-dollar-store-vernacular :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid #000; background: #fff; cursor: pointer; display: grid; place-content: center; box-shadow: inset 2px 2px 0 #c8c8c8; }
+.ia-dollar-store-vernacular input[type=checkbox] { border-radius: 3px; }
+.ia-dollar-store-vernacular input[type=radio] { border-radius: 50%; }
+.ia-dollar-store-vernacular input[type=checkbox]:checked { background: var(--ia-red); box-shadow: none; }
+.ia-dollar-store-vernacular input[type=checkbox]:checked::before { content: ""; width: 11px; height: 6px; margin-top: -3px; border: 3px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-dollar-store-vernacular input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-blue); }
+
+/* switch */
+.ia-dollar-store-vernacular input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; place-content: center start; padding: 0 2px; background: #d8d8d8; }
+.ia-dollar-store-vernacular input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 2px solid #000; border-radius: 50%; rotate: 0deg; background: var(--ia-yellow); transition: translate .15s; }
+.ia-dollar-store-vernacular input[type=checkbox][role=switch]:checked { background: var(--ia-green); }
+.ia-dollar-store-vernacular input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a primary-colour ribbon, a yellow knob */
+.ia-dollar-store-vernacular input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-dollar-store-vernacular input[type=range]::-webkit-slider-runnable-track { height: 8px; border: 2px solid #000; background: linear-gradient(90deg, #e10600, #ff7f00, #ffe600, #00a651, #0047ab); }
+.ia-dollar-store-vernacular input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -9px; border: 2px solid #000; border-radius: 50%; background: var(--ia-gloss), var(--ia-yellow); }
+.ia-dollar-store-vernacular input[type=range]::-moz-range-track { height: 8px; border: 2px solid #000; background: linear-gradient(90deg, #e10600, #ff7f00, #ffe600, #00a651, #0047ab); }
+.ia-dollar-store-vernacular input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid #000; border-radius: 50%; background: var(--ia-yellow); }
+
+/* progress: candy stripes */
+.ia-dollar-store-vernacular progress { appearance: none; height: 18px; border: 2px solid #000; border-radius: 9px; background: #fff; overflow: hidden; }
+.ia-dollar-store-vernacular progress::-webkit-progress-bar { background: #fff; }
+.ia-dollar-store-vernacular progress::-webkit-progress-value { background: repeating-linear-gradient(-45deg, #e10600 0 8px, #ffe600 8px 16px); }
+.ia-dollar-store-vernacular progress::-moz-progress-bar { background: repeating-linear-gradient(-45deg, #e10600 0 8px, #ffe600 8px 16px); }
+
+/* app bar: blue with a red and yellow stripe underneath, brush-script brand */
+.ia-dollar-store-vernacular .ia-appbar { min-height: 64px; padding: 0 12px 10px 16px; border: 3px solid #000; border-radius: 8px; background: var(--ia-stripes) bottom / 100% 10px no-repeat, var(--ia-blue); box-shadow: var(--ia-shadow); }
+.ia-dollar-store-vernacular .ia-brand { font: 30px/1 var(--ia-font-brush); color: var(--ia-yellow); text-decoration: none; -webkit-text-stroke: 1px #000; text-shadow: 3px 3px 0 var(--ia-red), 4px 4px 2px rgb(0 0 0 / .4); }
+.ia-dollar-store-vernacular .ia-brand:hover { color: var(--ia-yellow); }
+.ia-dollar-store-vernacular .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-dollar-store-vernacular .ia-appbar nav a { padding: 6px 10px; border-radius: 4px; color: #fff; font: 700 15px var(--ia-font-comic); text-decoration: none; }
+.ia-dollar-store-vernacular .ia-appbar nav a:hover { color: #000; background: #fff; }
+.ia-dollar-store-vernacular .ia-appbar nav a[aria-current] { color: #000; background: var(--ia-yellow); border: 2px solid #000; }
+.ia-dollar-store-vernacular .ia-appbar input[type=search] { border-color: #000; }
+
+/* window: a default gradient title bar over a white box */
+.ia-dollar-store-vernacular .ia-window { border: 3px solid #000; border-radius: 8px; background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-dollar-store-vernacular .ia-window__bar { min-height: 38px; padding: 0 8px 0 14px; background: linear-gradient(90deg, #0047ab, #3fa0ff); border-bottom: 3px solid #000; }
+.ia-dollar-store-vernacular .ia-window__title { font: 700 16px var(--ia-font-body); color: #fff; text-shadow: 1px 1px 0 rgb(0 0 0 / .5); }
+.ia-dollar-store-vernacular .ia-window__controls { gap: 4px; }
+.ia-dollar-store-vernacular .ia-window__controls button { width: 22px; height: 20px; padding: 0; border: 2px solid #000; border-radius: 3px; box-shadow: none; }
+.ia-dollar-store-vernacular .ia-window__controls button:nth-child(1) { background: var(--ia-gloss), var(--ia-yellow); }
+.ia-dollar-store-vernacular .ia-window__controls button:nth-child(2) { background: var(--ia-gloss), var(--ia-green); }
+.ia-dollar-store-vernacular .ia-window__controls button:nth-child(3) { background: var(--ia-gloss), var(--ia-red); }
+.ia-dollar-store-vernacular .ia-window__body { padding: 16px; }
+.ia-dollar-store-vernacular .ia-window__status { padding: 6px 14px; border-top: 2px solid #000; background: var(--ia-surface-2); color: var(--ia-text); font: 700 13px var(--ia-font-comic); }
+
+/* card: white box, black edge, cheap drop shadow, a stripe on top */
+.ia-dollar-store-vernacular .ia-card { padding: 24px 18px 18px; border: 3px solid #000; border-radius: 8px; background: var(--ia-stripes) top / 100% 8px no-repeat, var(--ia-surface); box-shadow: var(--ia-shadow); }
+
+/* hero: one starburst price flash */
+.ia-dollar-store-vernacular .ia-hero { position: relative; border: 3px solid #000; border-radius: 10px; background: repeating-conic-gradient(from 0deg at 100% 0%, rgb(255 230 0 / .35) 0deg 5deg, transparent 5deg 10deg), #fff; box-shadow: var(--ia-shadow); }
+.ia-dollar-store-vernacular .ia-hero p { font-size: 17px; }
+.ia-dollar-store-vernacular .ia-hero::before, .ia-dollar-store-vernacular .ia-hero::after { position: absolute; right: 26px; top: -22px; width: 112px; height: 112px; clip-path: var(--ia-burst); }
+.ia-dollar-store-vernacular .ia-hero::before { content: ""; background: var(--ia-red); scale: 1.12; }
+.ia-dollar-store-vernacular .ia-hero::after { content: "NEW!"; display: grid; place-items: center; background: var(--ia-yellow); color: var(--ia-red); font: 24px var(--ia-font-display); rotate: 12deg; }
+
+/* pricing: tags and big red prices */
+.ia-dollar-store-vernacular .ia-pricing .ia-card:nth-child(2) { background: var(--ia-stripes) top / 100% 8px no-repeat, var(--ia-surface-2); border-color: var(--ia-red); }
+.ia-dollar-store-vernacular .ia-price { font: 44px/1 var(--ia-font-display); color: var(--ia-red); -webkit-text-stroke: 1px #000; }
+.ia-dollar-store-vernacular .ia-price small { font: 700 14px var(--ia-font-comic); color: var(--ia-text); -webkit-text-stroke: 0; margin-left: 4px; }
+.ia-dollar-store-vernacular .ia-pricing ul { padding-left: 20px; }
+
+/* tabs: chunky comic buttons */
+.ia-dollar-store-vernacular [role=tablist] { gap: 6px; }
+.ia-dollar-store-vernacular [role=tab] { height: 32px; padding: 0 14px; border: 2px solid #000; border-radius: 16px; color: #000; text-shadow: none; font: 700 14px var(--ia-font-comic); text-transform: none; letter-spacing: 0; background: #fff; box-shadow: 2px 2px 0 #000; }
+.ia-dollar-store-vernacular [role=tab][aria-selected=true] { background: var(--ia-gloss), var(--ia-orange); }
+
+/* table */
+.ia-dollar-store-vernacular table { border: 3px solid #000; font-size: 14px; }
+.ia-dollar-store-vernacular thead tr { background: var(--ia-red); }
+.ia-dollar-store-vernacular th { padding: 8px 10px; color: #fff; font: 16px var(--ia-font-display); text-transform: uppercase; letter-spacing: .03em; border-bottom: 3px solid #000; }
+.ia-dollar-store-vernacular td { padding: 7px 10px; border-top: 1px solid #000; }
+.ia-dollar-store-vernacular tbody tr:nth-child(even) td { background: var(--ia-surface-2); }
+.ia-dollar-store-vernacular tbody tr:hover td { background: var(--ia-yellow); }
+
+/* badges: tilted price tags */
+.ia-dollar-store-vernacular .ia-badge { height: 22px; padding: 0 8px; border: 2px solid #000; border-radius: 3px; background: var(--ia-yellow); color: var(--ia-danger); font: 13px var(--ia-font-display); letter-spacing: .03em; text-transform: uppercase; rotate: -3deg; }
+.ia-dollar-store-vernacular .ia-badge[data-tone=success] { background: var(--ia-green); color: #000; }
+.ia-dollar-store-vernacular .ia-badge[data-tone=warning] { background: var(--ia-orange); color: #000; }
+.ia-dollar-store-vernacular .ia-badge[data-tone=danger] { background: var(--ia-red); color: #fff; }
+
+/* alert */
+.ia-dollar-store-vernacular .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 3px solid #000; border-radius: 6px; background: var(--ia-yellow); font: 700 15px var(--ia-font-comic); box-shadow: 3px 3px 3px rgb(0 0 0 / .35); }
+.ia-dollar-store-vernacular .ia-alert::before { content: "!!"; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ia-blue); color: #fff; font: 14px var(--ia-font-display); }
+.ia-dollar-store-vernacular .ia-alert[data-tone=danger] { background: var(--ia-red); color: #fff; }
+.ia-dollar-store-vernacular .ia-alert[data-tone=danger]::before { background: var(--ia-yellow); color: var(--ia-red); }
+
+/* menu */
+.ia-dollar-store-vernacular .ia-menu { padding: 4px; border: 3px solid #000; border-radius: 6px; background: #fff; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-dollar-store-vernacular .ia-menu [role=menuitem] { padding: 6px 10px; border-radius: 3px; }
+.ia-dollar-store-vernacular .ia-menu [role=menuitem]:hover { background: var(--ia-blue); color: #fff; }
+.ia-dollar-store-vernacular .ia-menu [aria-disabled=true] { color: #888; }
+.ia-dollar-store-vernacular .ia-menu [aria-disabled=true]:hover { background: none; color: #888; }
+.ia-dollar-store-vernacular .ia-menu [role=separator] { height: 6px; margin: 4px 0; background: var(--ia-stripes); }
+
+/* tooltip */
+.ia-dollar-store-vernacular [role=tooltip] { padding: 5px 9px; border: 2px solid #000; border-radius: 4px; background: var(--ia-yellow); color: #000; font: 700 13px var(--ia-font-comic); box-shadow: 3px 3px 2px rgb(0 0 0 / .35); }
+
+/* disclosure */
+.ia-dollar-store-vernacular details { border: 3px solid #000; border-radius: 6px; background: #fff; }
+.ia-dollar-store-vernacular details + details { margin-top: 8px; }
+.ia-dollar-store-vernacular summary { padding: 8px 12px; list-style: none; display: flex; gap: 10px; align-items: center; font: 700 15px var(--ia-font-comic); }
+.ia-dollar-store-vernacular summary::-webkit-details-marker { display: none; }
+.ia-dollar-store-vernacular summary::before { content: "+"; display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid #000; border-radius: 50%; background: var(--ia-green); font: 700 15px/1 var(--ia-font-body); }
+.ia-dollar-store-vernacular details[open] summary::before { content: "-"; background: var(--ia-orange); }
+.ia-dollar-store-vernacular summary:hover { background: var(--ia-surface-2); }
+.ia-dollar-store-vernacular details p { margin: 0; padding: 0 12px 10px 42px; }
+
+@media (max-width: 480px) {
+  .ia-dollar-store-vernacular .ia-appbar { gap: 8px; padding-inline: 10px; }
+  .ia-dollar-store-vernacular .ia-brand { font-size: 24px; }
+  .ia-dollar-store-vernacular .ia-appbar button { padding: 0 10px; }
+  .ia-dollar-store-vernacular [role=tablist] { flex-wrap: wrap; }
+  .ia-dollar-store-vernacular .ia-hero::before, .ia-dollar-store-vernacular .ia-hero::after { display: none; }
+}
