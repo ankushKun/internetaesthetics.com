@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Bodoni Moda", "weights": "400;500" },
+    { "family": "Inter Tight", "weights": "300;400;500" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set the room in beige plaster #e6ded1 under hard directional light from the upper left; shadows are cast long and sharp to the lower right (18px 22px offset plus a soft 40px fall-off), never a soft glow from below.",
+    "Leave a lot of empty space: 28px inside cards, 24px inside windows, headlines set sparse on the left of a wide surface.",
+    "Headlines are a high-contrast serif (Bodoni Moda 400, the GT Sectra stand-in) at 52px for h1 and 30px for h2, tracked -.015em to -.025em. Everything else is a thin grotesque (Inter Tight 300 at 15.5px); labels, tabs, buttons and table heads are Inter Tight 400 caps at 10 to 11.5px, tracked .16em to .22em.",
+    "Black #1c1c1c is the one decisive action and the only fill on chosen states; bronze #b08d57 is the single metal, used only on small marks (the brand dot, the switch knob, the close control), with darker #7a5a32 wherever it carries text or a line.",
+    "Stone and travertine are the only texture: a fine plaster grain on the page and a banded travertine slab behind the hero. No busy patterns.",
+    "Fields are a single 1px line, not boxes; checkboxes and radios are hairline squares and circles that fill black. Corners stay at 1 to 2px.",
+    "No saturated colour, no gradients between hues and no illustration; the luxury comes from space, light and type."
+  ]
+}

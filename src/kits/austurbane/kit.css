@@ -1,0 +1,188 @@
+/* Austurbane: muted, classy minimalism as a modern product. A beige plaster room in hard directional light,
+   long dramatic shadows cast down and to the right, travertine and stone as the only texture, black for the one
+   decisive action, bronze as the single metal. Sparse high-contrast serif headlines over thin grotesque text and
+   a lot of empty space. No saturated colour, no busy pattern, no illustration. */
+.ia-austurbane {
+  --ia-bg: #e6ded1;
+  --ia-bg-image: linear-gradient(118deg, rgb(255 252 246 / .55) 0%, transparent 38%), radial-gradient(90% 70% at 92% 100%, rgb(60 46 32 / .12), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, #ebe4d9, #e2d9cb);
+  --ia-surface: #f4efe7;
+  --ia-surface-2: #ede6db;
+  --ia-text: #1c1c1c;
+  --ia-text-muted: #5e5a52;
+  --ia-heading: #1c1c1c;
+  --ia-border: #cfc5b5;
+  --ia-accent: #1c1c1c;
+  --ia-accent-text: #f4efe7;
+  --ia-focus: #8c6a4f;
+  --ia-success: #4f5d46;
+  --ia-warning: #8c6a4f;
+  --ia-danger: #8a3b2a;
+  --ia-radius: 2px;
+  --ia-shadow: 10px 14px 0 -6px rgb(28 28 28 / .06), 24px 30px 40px -22px rgb(28 28 28 / .28);
+  --ia-font-body: "Inter Tight", "Neue Haas Grotesk", Helvetica, Arial, sans-serif;
+  --ia-font-display: "Bodoni Moda", "GT Sectra", Didot, "Times New Roman", serif;
+  --ia-font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --ia-bronze: #b08d57;
+  --ia-bronze-ink: #7a5a32;
+  --ia-stone: #7a7a72;
+  --ia-travertine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='320'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .06' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .26 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"), linear-gradient(180deg, #e9dfcf, #ddd1bd);
+  --ia-cast: linear-gradient(118deg, transparent 60%, rgb(28 28 28 / .07) 60.2%, rgb(28 28 28 / .015) 100%);
+  color: var(--ia-text);
+  font: 300 15.5px/1.65 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: sparse high-contrast serif headlines, thin grotesque text */
+.ia-austurbane :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); font-weight: 400; letter-spacing: -.015em; }
+.ia-austurbane h1 { font-size: 52px; line-height: 1.02; letter-spacing: -.025em; }
+.ia-austurbane h2 { font-size: 30px; line-height: 1.1; }
+.ia-austurbane h3 { font-size: 20px; font-weight: 500; }
+.ia-austurbane strong { font-weight: 500; }
+.ia-austurbane a { color: var(--ia-text); text-decoration: underline; text-decoration-color: var(--ia-bronze); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ia-austurbane a:hover { color: var(--ia-bronze-ink); }
+.ia-austurbane small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-austurbane code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 1px; background: var(--ia-surface-2); border: 1px solid var(--ia-border); }
+.ia-austurbane kbd { font: 400 11px var(--ia-font-mono); padding: 1px 6px; border: 1px solid #b6aa96; border-radius: 1px; background: #f8f4ee; box-shadow: 2px 2px 0 rgb(28 28 28 / .12); }
+.ia-austurbane blockquote { margin: 0; padding: 2px 0 2px 20px; border-left: 1px solid var(--ia-text); font: italic 400 21px/1.35 var(--ia-font-display); color: #33302b; }
+.ia-austurbane hr { border: 0; height: 1px; width: 100%; background: linear-gradient(90deg, var(--ia-text) 0 64px, var(--ia-border) 64px); }
+.ia-austurbane :focus-visible { outline: 1.5px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: thin outlined tiles; the decisive action is solid black, both cast a hard shadow */
+.ia-austurbane button { min-height: 40px; padding: 0 22px; border: 1px solid var(--ia-text); border-radius: var(--ia-radius); cursor: pointer; color: var(--ia-text); font: 400 11.5px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; background: transparent; box-shadow: 4px 5px 0 -1px rgb(28 28 28 / .1); transition: background-color .2s, color .2s, box-shadow .2s, translate .2s; }
+.ia-austurbane button:hover { background: rgb(28 28 28 / .05); }
+.ia-austurbane button:active { translate: 2px 2px; box-shadow: 1px 1px 0 0 rgb(28 28 28 / .1); }
+.ia-austurbane button.ia-primary { color: var(--ia-accent-text); background: var(--ia-accent); box-shadow: 6px 8px 0 -2px rgb(140 106 79 / .35); }
+.ia-austurbane button.ia-primary:hover { background: #33302b; }
+.ia-austurbane button.ia-primary:active { box-shadow: 2px 2px 0 0 rgb(140 106 79 / .35); }
+.ia-austurbane button:disabled { cursor: default; color: #a39a8c; border-color: #cfc5b5; background: transparent; box-shadow: none; translate: none; }
+
+/* fields: a single thin line on stone paper */
+.ia-austurbane label { font-size: 13px; font-weight: 400; color: var(--ia-text-muted); letter-spacing: .02em; }
+.ia-austurbane :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 2px; border: 0; border-bottom: 1px solid #8f877a; border-radius: 0; background-color: transparent; color: var(--ia-text); font: 300 16px var(--ia-font-body); transition: border-color .2s, box-shadow .2s; }
+.ia-austurbane :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-bottom-color: var(--ia-text); }
+.ia-austurbane :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-bottom-color: var(--ia-text); box-shadow: 0 1px 0 0 var(--ia-text); }
+.ia-austurbane textarea { padding: 8px 10px; border: 1px solid #8f877a; }
+.ia-austurbane input::placeholder { color: #9a9184; }
+.ia-austurbane select { appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' fill='none' stroke='%231c1c1c' stroke-width='1.1'%3E%3Cpath d='M.5.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; }
+.ia-austurbane input[type=search] { padding: 6px 12px 6px 32px; border: 1px solid #8f877a; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%231c1c1c' stroke-width='1.1'%3E%3Ccircle cx='6' cy='6' r='4.8'/%3E%3Cpath d='M9.6 9.6 13.4 13.4'/%3E%3C/svg%3E") no-repeat 11px center; }
+.ia-austurbane [aria-invalid=true] { border-bottom-color: var(--ia-danger) !important; box-shadow: 0 1px 0 0 var(--ia-danger) !important; }
+.ia-austurbane .ia-error { color: var(--ia-danger); font-size: 13px; }
+.ia-austurbane :is(input, select, textarea):disabled { color: #a39a8c; border-color: #cfc5b5; border-bottom-style: dashed; }
+.ia-austurbane fieldset { padding: 14px 18px 16px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); }
+.ia-austurbane legend { padding: 0 8px; font: 400 10.5px var(--ia-font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--ia-bronze-ink); }
+
+/* checkbox and radio: hairline squares and circles that fill black */
+.ia-austurbane :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 16px; height: 16px; border: 1px solid var(--ia-text); background: transparent; cursor: pointer; display: grid; place-content: center; transition: background .15s; }
+.ia-austurbane input[type=checkbox] { border-radius: 1px; }
+.ia-austurbane input[type=radio] { border-radius: 50%; }
+.ia-austurbane :is(input[type=checkbox], input[type=radio]):hover { background: rgb(28 28 28 / .06); }
+.ia-austurbane input[type=checkbox]:checked { background: var(--ia-text); }
+.ia-austurbane input[type=checkbox]:checked::before { content: ""; width: 8px; height: 4px; margin-top: -2px; border: 1.5px solid var(--ia-surface); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-austurbane input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-text); }
+
+/* switch: a thin track that fills black, a bronze knob */
+.ia-austurbane input[type=checkbox][role=switch] { width: 40px; height: 20px; border-radius: 10px; border: 1px solid var(--ia-text); background: transparent; place-content: center start; padding: 0 2px; transition: background .2s; }
+.ia-austurbane input[type=checkbox][role=switch]::before { content: ""; width: 14px; height: 14px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-text); transition: translate .2s, background .2s; }
+.ia-austurbane input[type=checkbox][role=switch]:checked { background: var(--ia-text); }
+.ia-austurbane input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: var(--ia-bronze); }
+
+/* range: a hairline with a black disc */
+.ia-austurbane input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-austurbane input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--ia-text); }
+.ia-austurbane input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -6.5px; border-radius: 50%; background: var(--ia-text); box-shadow: 3px 4px 0 -1px rgb(140 106 79 / .45); }
+.ia-austurbane input[type=range]::-moz-range-track { height: 1px; background: var(--ia-text); }
+.ia-austurbane input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ia-text); }
+
+/* progress: a bronze line on a stone hairline */
+.ia-austurbane progress { appearance: none; height: 3px; border: 0; border-radius: 0; background: var(--ia-border); overflow: hidden; }
+.ia-austurbane progress::-webkit-progress-bar { background: var(--ia-border); }
+.ia-austurbane progress::-webkit-progress-value { background: var(--ia-bronze-ink); }
+.ia-austurbane progress::-moz-progress-bar { background: var(--ia-bronze-ink); }
+
+/* app bar: a quiet beige band with a black rule; the brand is the serif alone */
+.ia-austurbane .ia-appbar { height: 64px; padding: 0 0 0 4px; border-bottom: 1px solid var(--ia-text); background: transparent; }
+.ia-austurbane .ia-brand { color: var(--ia-text); font: 400 26px/1 var(--ia-font-display); letter-spacing: -.02em; text-decoration: none; }
+.ia-austurbane .ia-brand::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: var(--ia-bronze); vertical-align: 2px; }
+.ia-austurbane .ia-brand:hover { color: var(--ia-text); }
+.ia-austurbane .ia-appbar nav { margin-left: 32px; gap: 22px; }
+.ia-austurbane .ia-appbar nav a { padding: 6px 0; color: var(--ia-text-muted); font: 400 11.5px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
+.ia-austurbane .ia-appbar nav a:hover { color: var(--ia-text); }
+.ia-austurbane .ia-appbar nav a[aria-current] { color: var(--ia-text); box-shadow: 0 1px 0 var(--ia-text); }
+
+/* window: a stone slab in hard light, its shadow cast long to the lower right */
+.ia-austurbane .ia-window { border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-austurbane .ia-window__bar { min-height: 48px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--ia-border); background: var(--ia-cast), var(--ia-surface); }
+.ia-austurbane .ia-window__title { font: 400 10.5px var(--ia-font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--ia-text); }
+.ia-austurbane .ia-window__controls { gap: 10px; }
+.ia-austurbane .ia-window__controls button { width: 10px; height: 10px; min-height: 0; padding: 0; border: 1px solid var(--ia-stone); border-radius: 50%; background: transparent; box-shadow: none; }
+.ia-austurbane .ia-window__controls button:hover { background: var(--ia-stone); translate: none; }
+.ia-austurbane .ia-window__controls button:last-child { border-color: var(--ia-bronze); background: var(--ia-bronze); }
+.ia-austurbane .ia-window__body { padding: 24px 22px; }
+.ia-austurbane .ia-window__status { padding: 9px 20px; border-top: 1px solid var(--ia-border); font: 400 11px var(--ia-font-mono); color: var(--ia-text-muted); letter-spacing: .04em; }
+
+/* card: a plain stone sheet with lots of air */
+.ia-austurbane .ia-card { padding: 28px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+/* the one raking shadow on the main card, like light falling across a shelf */
+.ia-austurbane .ia-stack > .ia-card:first-child { background: var(--ia-cast), var(--ia-surface); }
+
+/* hero: travertine in raking light, the headline set sparse on the left */
+.ia-austurbane .ia-hero { padding: clamp(28px, 5vw, 56px); border: 0; border-radius: var(--ia-radius); background: linear-gradient(118deg, rgb(255 252 246 / .45) 0%, transparent 46%), linear-gradient(118deg, transparent 62%, rgb(28 28 28 / .1) 62.3%, rgb(28 28 28 / .03) 100%), var(--ia-travertine); box-shadow: var(--ia-shadow); color: var(--ia-text); }
+.ia-austurbane .ia-hero > p { font-size: 16px; color: #3f3b35; }
+.ia-austurbane .ia-price { font-weight: 400; letter-spacing: -.02em; }
+.ia-austurbane .ia-price small { font-family: var(--ia-font-body); font-weight: 300; }
+.ia-austurbane .ia-pricing .ia-card:nth-child(2) { border-color: var(--ia-text); }
+
+/* tabs: spaced capitals, the chosen one underlined black */
+.ia-austurbane [role=tablist] { gap: 26px; border-bottom: 1px solid var(--ia-border); }
+.ia-austurbane [role=tab] { min-height: 36px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: none; box-shadow: none; color: var(--ia-text-muted); font: 400 11px var(--ia-font-body); letter-spacing: .18em; }
+.ia-austurbane [role=tab]:hover { background: none; color: var(--ia-text); }
+.ia-austurbane [role=tab]:active { translate: none; box-shadow: none; }
+.ia-austurbane [role=tab][aria-selected=true] { color: var(--ia-text); border-bottom-color: var(--ia-text); }
+
+/* table: hairlines, spaced capital heads, figures in mono */
+.ia-austurbane table { font-size: 14.5px; background: transparent; }
+.ia-austurbane th { padding: 10px 12px; border-bottom: 1px solid var(--ia-text); font: 400 10px var(--ia-font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-austurbane td { padding: 11px 12px; border-bottom: 1px solid var(--ia-border); }
+.ia-austurbane td:nth-child(3) { font: 400 13px var(--ia-font-mono); }
+.ia-austurbane tbody tr:hover td { background: rgb(176 141 87 / .1); }
+
+/* badges: spaced capitals in a hairline frame */
+.ia-austurbane .ia-badge { height: 20px; padding: 0 8px; border: 1px solid var(--ia-text); border-radius: 1px; font: 400 9.5px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-text); background: transparent; }
+.ia-austurbane .ia-badge[data-tone=success] { border-color: var(--ia-text); color: var(--ia-surface); background: var(--ia-text); }
+.ia-austurbane .ia-badge[data-tone=warning] { border-color: var(--ia-bronze-ink); color: var(--ia-bronze-ink); }
+.ia-austurbane .ia-badge[data-tone=danger] { border-color: var(--ia-danger); color: var(--ia-surface); background: var(--ia-danger); }
+
+/* alert: a stone note with a black rule */
+.ia-austurbane .ia-alert { padding: 12px 18px; border-left: 2px solid var(--ia-text); background: var(--ia-surface-2); color: var(--ia-text); }
+.ia-austurbane .ia-alert[data-tone=danger] { border-left-color: var(--ia-danger); color: #6b2c1f; background: #efe2d9; }
+
+/* menu */
+.ia-austurbane .ia-menu { padding: 6px 0; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-austurbane .ia-menu [role=menuitem] { padding: 8px 16px; font-size: 14px; }
+.ia-austurbane .ia-menu [role=menuitem]:hover { background: var(--ia-surface-2); }
+.ia-austurbane .ia-menu [aria-disabled=true] { color: #a39a8c; }
+.ia-austurbane .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-austurbane .ia-menu [role=separator] { height: 0; margin: 5px 16px; border-top: 1px solid var(--ia-border); }
+.ia-austurbane .ia-menu kbd { border: 0; background: none; box-shadow: none; color: var(--ia-text-muted); }
+
+/* tooltip */
+.ia-austurbane [role=tooltip] { padding: 6px 12px; border-radius: 1px; background: var(--ia-text); color: var(--ia-surface); font: 300 12.5px var(--ia-font-body); letter-spacing: .02em; box-shadow: 6px 8px 0 -2px rgb(140 106 79 / .3); }
+
+/* disclosure: hairline rows with a thin plus */
+.ia-austurbane details { border-top: 1px solid var(--ia-border); }
+.ia-austurbane details:last-of-type { border-bottom: 1px solid var(--ia-border); }
+.ia-austurbane summary { padding: 14px 2px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 400 18px var(--ia-font-display); }
+.ia-austurbane summary::-webkit-details-marker { display: none; }
+.ia-austurbane summary::after { content: "+"; font: 300 20px/1 var(--ia-font-body); color: var(--ia-bronze-ink); transition: rotate .2s; }
+.ia-austurbane details[open] summary::after { rotate: 45deg; }
+.ia-austurbane details p { margin: 0; padding: 0 2px 16px; color: var(--ia-text-muted); }
+
+/* small phones */
+@media (max-width: 480px) {
+  .ia-austurbane .ia-appbar { gap: 10px; }
+  .ia-austurbane .ia-brand { font-size: 22px; }
+  .ia-austurbane .ia-appbar button { padding: 0 14px; }
+  .ia-austurbane h1 { font-size: 38px; }
+  .ia-austurbane [role=tablist] { gap: 18px; }
+  .ia-austurbane .ia-card { padding: 20px; }
+}

@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Mulish", "weights": "300;400;600" },
+    { "family": "Varela Round", "weights": "400" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Light the room like a 1999 home catalogue: cream #f5f1e8 in bright daylight with a blue-tinted photo cast from the top right and soft colour washes of lime, lavender and orange. No dark industrial surfaces and no neon.",
+    "Every panel is frosted coloured glass: white at 62 to 90% with 12px backdrop blur and a 2px white edge, tinted lavender, blue or lime per card. Corners are soft and wobbly (26px 38px 30px 34px / 34px 28px 36px 26px), never square.",
+    "Blue #3a7bd5 and lime #b5e655 are the accents. The main action is a blue pill (#4b8ae0 to #2b66c0, white text) on a 3px darker lip; lime fills checks, the on switch and the current nav item, always with dark #1f2a44 text on it.",
+    "Orange #f2a541 and lavender #9c89b8 are the friendly extras: the slider bead and window controls, the fieldset legend and quote washes.",
+    "Headings are a rounded sans (Varela Round 400, the VAG Rounded role) in catalogue blue #1d4f9c; everything else is a Frutiger-style humanist sans (Mulish 400 to 700 at 15px).",
+    "Curves replace rules: a blue wave under card titles, as the hr and as menu separators; pill buttons, pill tabs and chubby rounded checkboxes.",
+    "Draw no objects (no daisies, vases, beanbags or phones); the period lives in glass, colour, curves and daylight."
+  ]
+}
