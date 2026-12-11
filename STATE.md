@@ -193,3 +193,4 @@ Next candidates: kits for light-academia, atompunk, cassette-futurism, miami-vic
 - 2026-12-12 later: kits zen-x, eco-beige, austurbane, gen-x-home, groovival, nouveau-organic (122 total, counted; all 320/390 clean live). 46 entries without kits.
 - 2026-12-12 later: kits decoplex, factory-pomo, festival-marketplace, gay-nineties-revival, mid-century-medieval, pacific-punk-wave (128 total, counted; all 320/390 clean live). 40 entries without kits.
 - 2026-12-12 later: kits rad-dog-neon-surf, new-wave-tropical, cyberdelia, bubblegum-bling, neo-vectorheart, jumbled-font (134 total, counted; all 320/390 clean live). 34 entries without kits.
+- 2026-12-12 later: kits dorfic, four-colors, superflat-pop, silicon-dreams, preschool-pop, memphis-jr (140 total, counted; all 320/390 clean live). 28 entries without kits.
