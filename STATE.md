@@ -185,3 +185,4 @@ Next candidates: kits for light-academia, atompunk, cassette-futurism, miami-vic
 - 2026-12-12 later: kits glassmorphism, neumorphism, danish-pastel, pc-98, punk-zine, glitchcore (74 total, counted; all 320/390 clean live).
 - 2026-12-12 later: kits neo-y2k, nu-brutalism, old-web, googie-kitsch, pastel-goth, psx-horror (80 total, counted; all 320/390 clean live).
 - 2026-12-12 later: kits risograph, rave-flyer, boho-chic, nightcore, soft-grunge, vectorheart (86 total, counted; all 320/390 clean live). Lesson: brief from the entry, not memory (vectorheart and nightcore entries differ from popular descriptions; forks rightly followed the entries).
+- 2026-12-12 later: kits corporate-scene, corporate-grunge, corporate-cyberspace, cyberbougie, curly-girly, live-laugh-love (92 total, counted; all 320/390 clean live). Briefs now name the entry as the source of truth.
