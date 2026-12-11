@@ -1,0 +1,179 @@
+/* Metalheart: the loud, metallic side of Y2K 3D design (1998 to 2004) as a product UI. Liquid chrome with an
+   iridescent sheen over gunmetal in a dark studio, rim light and glow, molten rounded forms, Eurostile-style caps. */
+.ia-metalheart {
+  --ia-bg: #1a1c20;
+  --ia-bg-image: radial-gradient(55% 50% at 100% 0%, rgb(61 123 255 / .28), transparent 70%), radial-gradient(45% 45% at 0% 100%, rgb(176 92 255 / .22), transparent 70%), radial-gradient(35% 35% at 12% 8%, rgb(255 79 179 / .12), transparent 70%), repeating-linear-gradient(180deg, transparent 0 22px, rgb(255 255 255 / .025) 22px 23px, transparent 23px 61px), linear-gradient(180deg, #1d2025, #141619);
+  --ia-surface: #23262c;
+  --ia-surface-2: #121418;
+  --ia-text: #e3e6ea;
+  --ia-text-muted: #9aa1ab;
+  --ia-border: #3a3f47;
+  --ia-accent: #2a63e6;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #9cff3d;
+  --ia-success: #9cff3d;
+  --ia-warning: #ffc23d;
+  --ia-danger: #ff4fb3;
+  --ia-radius: 18px;
+  --ia-shadow: 0 18px 40px -16px rgb(0 0 0 / .85);
+  --ia-font-body: "Saira", "Segoe UI", system-ui, sans-serif;
+  --ia-font-display: "Michroma", "Eurostile", "Saira", sans-serif;
+  --ia-font-mono: "Share Tech Mono", "OCR A Std", ui-monospace, monospace;
+  --ia-chrome: linear-gradient(180deg, #f4f6f8 0%, #c3c9d0 20%, #8a9099 44%, #3a3f47 49%, #d7dce1 52%, #9aa1ab 74%, #eef1f4 100%);
+  --ia-chrome-soft: linear-gradient(180deg, #f6f8fa 0%, #d7dce1 30%, #b3b9c1 48%, #c9ced5 52%, #aab1ba 78%, #eef1f4 100%);
+  --ia-iris: linear-gradient(115deg, rgb(176 92 255 / .32), rgb(255 79 179 / .2) 35%, rgb(61 123 255 / .3) 70%, rgb(156 255 61 / .12));
+  --ia-edge: linear-gradient(140deg, #f4f6f8, #6a717c 30%, #d7dce1 55%, #3a3f47 80%, #aab1ba);
+  --ia-orb: radial-gradient(circle at 38% 30%, #ffffff 0 14%, #d7dce1 30%, #7a828c 62%, #2a2d33 100%);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type */
+.ia-metalheart :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: #eef1f4; }
+.ia-metalheart h1 { font-size: 34px; line-height: 1.15; background: linear-gradient(180deg, #ffffff 0%, #c3c9d0 40%, #5a616b 50%, #e3e6ea 56%, #aab1ba 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgb(61 123 255 / .45)); }
+.ia-metalheart h2 { font-size: 19px; line-height: 1.3; text-shadow: 0 0 12px rgb(61 123 255 / .35); }
+.ia-metalheart h3 { font: 600 14px/1.3 var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; color: #ffffff; }
+.ia-metalheart a { color: #7fa8ff; text-decoration: none; border-bottom: 1px solid rgb(127 168 255 / .4); }
+.ia-metalheart a:hover { color: #9cff3d; border-bottom-color: #9cff3d; }
+.ia-metalheart small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-metalheart code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 6px; background: #121418; color: #9cff3d; border: 1px solid #3a3f47; }
+.ia-metalheart kbd { font: 600 11px var(--ia-font-body); padding: 1px 7px; border-radius: 6px; color: #15171b; background: var(--ia-iris), var(--ia-chrome-soft); border: 1px solid #5a616b; }
+.ia-metalheart blockquote { margin: 0; padding: 10px 16px; border-left: 3px solid #3d7bff; border-radius: 0 12px 12px 0; background: linear-gradient(90deg, rgb(61 123 255 / .14), transparent); color: #cdd3da; }
+.ia-metalheart hr { border: 0; height: 2px; width: 100%; background: linear-gradient(90deg, transparent, #aab1ba 20%, #ffffff 50%, #aab1ba 80%, transparent); box-shadow: 0 0 8px rgb(61 123 255 / .5); }
+.ia-metalheart :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: liquid chrome pills; the main action an electric blue gel */
+.ia-metalheart button { height: 36px; padding: 0 18px; border: 1px solid #2a2d33; border-radius: 999px; cursor: pointer; color: #15171b; font: 600 12.5px var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; background: var(--ia-iris), var(--ia-chrome-soft); box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px -4px rgb(0 0 0 / .8); transition: box-shadow .15s, filter .15s; }
+.ia-metalheart button:hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 #ffffff, 0 0 0 1px rgb(127 168 255 / .6), 0 0 16px rgb(61 123 255 / .45); }
+.ia-metalheart button:active { filter: brightness(.92); transform: translateY(1px); }
+.ia-metalheart button.ia-primary { color: #fff; border-color: #0f2f8a; text-shadow: 0 1px 1px rgb(0 20 80 / .6); background: linear-gradient(180deg, rgb(255 255 255 / .5) 0%, rgb(255 255 255 / .08) 48%, transparent 52%), linear-gradient(180deg, #4d86ff, #2a63e6 55%, #1f55d6); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 0 18px rgb(61 123 255 / .55), 0 6px 14px -6px rgb(0 0 0 / .9); }
+.ia-metalheart button:disabled { cursor: default; color: #5a616b; border-color: #2a2d33; background: #1d2025; box-shadow: none; text-shadow: none; filter: none; transform: none; }
+
+/* fields: dark wells with a chrome edge that lights blue */
+.ia-metalheart label { font-size: 12.5px; font-weight: 500; letter-spacing: .04em; color: #c3c9d0; }
+.ia-metalheart :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 7px 14px; border: 1px solid #4a5059; border-radius: 12px; background-color: #121418; color: #eef1f4; font: 400 15px var(--ia-font-body); box-shadow: inset 0 2px 6px rgb(0 0 0 / .6); transition: border-color .15s, box-shadow .15s; }
+.ia-metalheart :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #7a828c; }
+.ia-metalheart :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #7fa8ff; box-shadow: inset 0 2px 6px rgb(0 0 0 / .6), 0 0 0 3px rgb(61 123 255 / .3), 0 0 14px rgb(61 123 255 / .35); }
+.ia-metalheart ::placeholder { color: #6a717c; }
+.ia-metalheart select:not([multiple]) { appearance: none; padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2315171b'/%3E%3C/svg%3E"), var(--ia-orb); background-repeat: no-repeat, no-repeat; background-position: right 15px center, right 7px center; background-size: 10px 6px, 24px 24px; background-color: #121418; }
+.ia-metalheart input[type=search] { padding-right: 36px; background: #121418 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23aab1ba' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.ia-metalheart [aria-invalid=true] { border-color: #ff4fb3 !important; box-shadow: inset 0 2px 6px rgb(0 0 0 / .6), 0 0 12px rgb(255 79 179 / .35) !important; }
+.ia-metalheart .ia-error { color: #ff7fc8; font: 12.5px var(--ia-font-mono); }
+.ia-metalheart :is(input, select, textarea):disabled { color: #5a616b; border-color: #2a2d33; background-color: #17191d; box-shadow: none; }
+.ia-metalheart fieldset { padding: 12px 16px 14px; border: 1px solid #3a3f47; border-radius: 16px; background: rgb(18 20 24 / .5); }
+.ia-metalheart legend { padding: 0 8px; font: 400 11px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; color: #aab1ba; }
+
+/* checkbox and radio: chrome rings that fill blue and lime */
+.ia-metalheart :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1px solid #2a2d33; background: var(--ia-chrome); box-shadow: inset 0 0 0 3px #121418, 0 1px 2px #000; cursor: pointer; display: grid; place-content: center; }
+.ia-metalheart input[type=checkbox] { border-radius: 6px; }
+.ia-metalheart input[type=radio] { border-radius: 50%; }
+.ia-metalheart :is(input[type=checkbox], input[type=radio]):hover { box-shadow: inset 0 0 0 3px #121418, 0 0 10px rgb(61 123 255 / .5); }
+.ia-metalheart input[type=checkbox]:checked { box-shadow: inset 0 0 0 3px #1f55d6, 0 0 10px rgb(61 123 255 / .6); }
+.ia-metalheart input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #15171b; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-metalheart input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e8ffd0, #9cff3d 50%, #3d7a12); box-shadow: 0 0 8px rgb(156 255 61 / .8); }
+
+/* switch: a dark groove that glows blue, a chrome orb knob */
+.ia-metalheart input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; border-color: #3a3f47; background: #121418; box-shadow: inset 0 2px 4px #000; place-content: center start; padding: 0 2px; transition: background .2s, box-shadow .2s; }
+.ia-metalheart input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-orb); box-shadow: 0 1px 3px #000; transition: translate .2s; }
+.ia-metalheart input[type=checkbox][role=switch]:checked { border-color: #2a63e6; background: linear-gradient(90deg, #1f55d6, #4d86ff); box-shadow: inset 0 1px 3px rgb(0 0 0 / .5), 0 0 12px rgb(61 123 255 / .6); }
+.ia-metalheart input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a glowing groove and a chrome orb */
+.ia-metalheart input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-metalheart input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #3d7bff, #b05cff 50%, #ff4fb3); box-shadow: 0 0 10px rgb(61 123 255 / .45); }
+.ia-metalheart input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; border: 1px solid #2a2d33; background: var(--ia-orb); box-shadow: 0 2px 6px #000; }
+.ia-metalheart input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #3d7bff, #b05cff 50%, #ff4fb3); }
+.ia-metalheart input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #2a2d33; background: var(--ia-orb); }
+
+/* progress: a liquid blue to lime bar with motion streaks */
+.ia-metalheart progress { appearance: none; height: 12px; border: 1px solid #3a3f47; border-radius: 6px; background: #121418; overflow: hidden; }
+.ia-metalheart progress::-webkit-progress-bar { background: #121418; }
+.ia-metalheart progress::-webkit-progress-value { border-radius: 6px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .18) 0 2px, transparent 2px 10px), linear-gradient(90deg, #2a63e6, #3d7bff 55%, #9cff3d); box-shadow: 0 0 10px rgb(61 123 255 / .6); }
+.ia-metalheart progress::-moz-progress-bar { border-radius: 6px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .18) 0 2px, transparent 2px 10px), linear-gradient(90deg, #2a63e6, #3d7bff 55%, #9cff3d); }
+
+/* app bar: a liquid chrome capsule */
+.ia-metalheart .ia-appbar { height: 58px; padding: 0 10px 0 16px; border: 1px solid #2a2d33; border-radius: 999px; background: var(--ia-iris), var(--ia-chrome-soft); box-shadow: inset 0 1px 0 #ffffff, var(--ia-shadow), 0 0 24px -6px rgb(61 123 255 / .4); color: #15171b; }
+.ia-metalheart .ia-brand { display: flex; align-items: center; gap: 10px; color: #15171b; font: 400 16px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border: 0; }
+.ia-metalheart .ia-brand::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ffffff 0 12%, transparent 30%), conic-gradient(from 210deg, #b05cff, #3d7bff, #9cff3d, #ff4fb3, #b05cff); box-shadow: 0 0 10px rgb(176 92 255 / .7), inset 0 -2px 4px rgb(0 0 0 / .45); }
+.ia-metalheart .ia-brand:hover { color: #15171b; }
+.ia-metalheart .ia-appbar nav { margin-left: 14px; }
+.ia-metalheart .ia-appbar nav a { padding: 7px 14px; border: 0; border-radius: 999px; color: #2a2d33; font: 600 12.5px var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; }
+.ia-metalheart .ia-appbar nav a:hover { color: #000; background: rgb(255 255 255 / .35); }
+.ia-metalheart .ia-appbar nav a[aria-current] { color: #fff; background: linear-gradient(180deg, #2a2d33, #121418); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 0 10px rgb(61 123 255 / .5); }
+.ia-metalheart .ia-appbar input[type=search] { border-radius: 999px; }
+
+/* panels: gunmetal with a chrome edge and molten corners */
+.ia-metalheart :is(.ia-window, .ia-card, .ia-hero) { border: 1px solid transparent; border-radius: 22px; background: linear-gradient(180deg, #282b32, #1f2227) padding-box, var(--ia-edge) border-box; box-shadow: var(--ia-shadow); }
+.ia-metalheart .ia-window { overflow: hidden; }
+.ia-metalheart .ia-window__bar { min-height: 44px; padding: 0 12px 0 18px; background: var(--ia-iris), var(--ia-chrome-soft); border-bottom: 1px solid #2a2d33; }
+.ia-metalheart .ia-window__title { font: 400 12px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; color: #15171b; }
+.ia-metalheart .ia-window__controls { gap: 6px; }
+.ia-metalheart .ia-window__controls button { width: 18px; height: 18px; padding: 0; border: 1px solid #2a2d33; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0 14%, var(--c, #9cff3d) 50%, #1a1c20 110%); box-shadow: 0 0 8px var(--c, #9cff3d); display: grid; place-items: center; }
+.ia-metalheart .ia-window__controls button:nth-child(1) { --c: #9cff3d; }
+.ia-metalheart .ia-window__controls button:nth-child(2) { --c: #3d7bff; }
+.ia-metalheart .ia-window__controls button:nth-child(3) { --c: #ff4fb3; }
+.ia-metalheart .ia-window__body { padding: 18px; }
+.ia-metalheart .ia-window__status { padding: 8px 18px; border-top: 1px solid #3a3f47; background: #121418; color: #9cff3d; font: 12.5px var(--ia-font-mono); letter-spacing: .04em; }
+.ia-metalheart :is(.ia-card) { position: relative; padding: 20px; }
+.ia-metalheart .ia-card::before, .ia-metalheart .ia-card::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1.5px solid #3d7bff; opacity: .7; pointer-events: none; }
+.ia-metalheart .ia-card::before { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.ia-metalheart .ia-card::after { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.ia-metalheart .ia-hero { padding: clamp(24px, 4vw, 40px); background: radial-gradient(60% 90% at 100% 0%, rgb(61 123 255 / .22), transparent 70%) padding-box, radial-gradient(50% 80% at 0% 100%, rgb(176 92 255 / .18), transparent 70%) padding-box, linear-gradient(180deg, #282b32, #1f2227) padding-box, var(--ia-edge) border-box; }
+.ia-metalheart .ia-price { background: var(--ia-chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* tabs: a chrome track with a dark selected pill */
+.ia-metalheart [role=tablist] { width: fit-content; gap: 2px; padding: 3px; border: 1px solid #2a2d33; border-radius: 999px; background: var(--ia-iris), var(--ia-chrome-soft); }
+.ia-metalheart [role=tab] { height: 30px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: #2a2d33; }
+.ia-metalheart [role=tab]:hover { background: rgb(255 255 255 / .35); filter: none; box-shadow: none; }
+.ia-metalheart [role=tab][aria-selected=true] { color: #fff; background: linear-gradient(180deg, #2a2d33, #121418); box-shadow: 0 0 10px rgb(61 123 255 / .5); }
+
+/* table */
+.ia-metalheart table { font-size: 14px; border: 1px solid #3a3f47; border-radius: 14px; overflow: hidden; border-collapse: separate; border-spacing: 0; }
+.ia-metalheart th { padding: 9px 12px; font: 600 11px var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; color: #15171b; background: var(--ia-chrome-soft); }
+.ia-metalheart td { padding: 9px 12px; border-top: 1px solid #30343b; }
+.ia-metalheart tbody tr:hover td { background: rgb(61 123 255 / .14); box-shadow: inset 0 0 0 0 transparent; }
+
+/* badges: dark pills with a neon edge */
+.ia-metalheart .ia-badge { height: 22px; padding: 0 10px; border: 1px solid #7fa8ff; border-radius: 999px; background: #121418; color: #a9c4ff; font: 600 11px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 0 8px rgb(61 123 255 / .4); }
+.ia-metalheart .ia-badge[data-tone=success] { border-color: #9cff3d; color: #c4ff8a; box-shadow: 0 0 8px rgb(156 255 61 / .4); }
+.ia-metalheart .ia-badge[data-tone=warning] { border-color: #ffc23d; color: #ffd57a; box-shadow: 0 0 8px rgb(255 194 61 / .35); }
+.ia-metalheart .ia-badge[data-tone=danger] { border-color: #ff4fb3; color: #ff9fd5; box-shadow: 0 0 8px rgb(255 79 179 / .4); }
+
+/* alerts */
+.ia-metalheart .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border: 1px solid #3d7bff; border-radius: 14px; background: linear-gradient(90deg, rgb(61 123 255 / .18), rgb(18 20 24 / .6)); color: #dfe8ff; box-shadow: 0 0 14px -4px rgb(61 123 255 / .6); }
+.ia-metalheart .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0 14%, #3d7bff 55%); box-shadow: 0 0 8px #3d7bff; }
+.ia-metalheart .ia-alert[data-tone=danger] { border-color: #ff4fb3; background: linear-gradient(90deg, rgb(255 79 179 / .18), rgb(18 20 24 / .6)); color: #ffe0f1; box-shadow: 0 0 14px -4px rgb(255 79 179 / .6); }
+.ia-metalheart .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 35% 30%, #ffffff 0 14%, #ff4fb3 55%); box-shadow: 0 0 8px #ff4fb3; }
+
+/* menu */
+.ia-metalheart .ia-menu { padding: 6px; border: 1px solid transparent; border-radius: 16px; background: linear-gradient(180deg, #282b32, #1d2025) padding-box, var(--ia-edge) border-box; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-metalheart .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 10px; color: #e3e6ea; }
+.ia-metalheart .ia-menu [role=menuitem]:hover { background: rgb(61 123 255 / .22); color: #fff; }
+.ia-metalheart .ia-menu [aria-disabled=true] { color: #5a616b; }
+.ia-metalheart .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-metalheart .ia-menu [role=separator] { height: 1px; margin: 5px 8px; background: linear-gradient(90deg, transparent, #aab1ba, transparent); }
+.ia-metalheart .ia-menu kbd { background: #121418; color: #9aa1ab; border-color: #3a3f47; }
+
+/* tooltip: a chrome chip */
+.ia-metalheart [role=tooltip] { padding: 5px 10px; border: 1px solid #2a2d33; border-radius: 999px; background: var(--ia-iris), var(--ia-chrome-soft); color: #15171b; font: 600 11.5px var(--ia-font-body); box-shadow: 0 4px 12px rgb(0 0 0 / .6); }
+
+/* disclosure */
+.ia-metalheart details { border: 1px solid #3a3f47; border-radius: 14px; background: #1d2025; }
+.ia-metalheart details + details { margin-top: 8px; }
+.ia-metalheart summary { padding: 10px 14px; list-style: none; display: flex; align-items: center; gap: 12px; font-weight: 500; color: #eef1f4; }
+.ia-metalheart summary::-webkit-details-marker { display: none; }
+.ia-metalheart summary::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ia-orb); box-shadow: 0 0 6px rgb(61 123 255 / .5); transition: box-shadow .15s; }
+.ia-metalheart details[open] summary::before { background: radial-gradient(circle at 35% 30%, #e8ffd0, #9cff3d 50%, #3d7a12); box-shadow: 0 0 8px rgb(156 255 61 / .8); }
+.ia-metalheart summary:hover { color: #fff; }
+.ia-metalheart details p { margin: 0; padding: 0 14px 12px 40px; color: var(--ia-text-muted); }
+
+/* small phones */
+@media (max-width: 480px) {
+  .ia-metalheart .ia-appbar { gap: 8px; padding-inline: 12px 8px; }
+  .ia-metalheart .ia-appbar button { padding-inline: 12px; }
+  .ia-metalheart .ia-brand { font-size: 13px; }
+  .ia-metalheart h1 { font-size: 21px; }
+  .ia-metalheart [role=tablist] { flex-wrap: wrap; border-radius: 18px; }
+  .ia-metalheart table { display: block; max-width: 100%; overflow-x: auto; }
+}

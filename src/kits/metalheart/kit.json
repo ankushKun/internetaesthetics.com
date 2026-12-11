@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Michroma", "weights": "400" },
+    { "family": "Saira", "weights": "400;500;600" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Work in a dark studio: a #1a1c20 ground with a blue (#3d7bff) rim glow from one corner, an iridescent violet and pink haze from another and faint horizontal motion streaks. Panels are gunmetal #23262c, wells #121418.",
+    "Liquid chrome is the material: a horizon-reflection gradient (#f4f6f8, #aab1ba, a hard dark band at #3a3f47 to #d7dce1 at the middle, back up to #f0f2f4) with a violet-pink-blue iridescent sheen over it. It covers the app bar, the default buttons, the table head, the tab track and every knob.",
+    "Every panel has a 1px chrome edge (a white to gunmetal gradient border) and 18 to 22px molten corners; controls are pills. Thin blue reticle corners on cards are the only interface fragment.",
+    "The main action is electric blue (#4d86ff to #1f55d6) with white text and a blue glow; lime #9cff3d is for success, on states and focus; pink #ff4fb3 for danger.",
+    "Set display type in Michroma (the Eurostile stand-in) in capitals, with the h1 filled in liquid chrome. Text is Saira at 15px (#e3e6ea on gunmetal), readouts and the status line in Share Tech Mono.",
+    "Depth comes from rim light and glow, never from flat colour: glowing edges on focus and hover, soft blue bloom under the primary, dark wells for fields."
+  ]
+}

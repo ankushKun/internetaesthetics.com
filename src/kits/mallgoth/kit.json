@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Metal Mania", "weights": "400" },
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Work on black: a #0d0d0d ground with fine grunge noise, a purple (#5a1a7a) glow from one corner, a blood red (#b0001e) glow from the other and a faint webcam-flash hotspot at the top. Panels are #151515, wells #0a0a0a.",
+    "Blood red #b0001e is the main action and the alarm colour; purple #5a1a7a marks selection, hover and title bars; silver #c0c0c0 is hardware. Toxic green #8cff2e appears only as the focus ring and the success tone.",
+    "Hardware is the only ornament: a row of silver studs along the top edge of windows, cards and the hero, and a chain of silver links for rules and separators. Never draw skulls, spiders, webs or band logos.",
+    "Set headings and the brand in Metal Mania (the nu-metal logo face), silver #d9d9d9 with a hard black drop. Everything else is Verdana or Tahoma (Arimo where missing) at 14px, labels and buttons in bold capitals tracked .08em.",
+    "Lay out like an early forum: square corners (2px at most), a dark gradient header row with a red rule under it, alternating #151515 and #1b1b1b table rows.",
+    "Buttons are black plates with a 1px #5c5c5c edge that light purple on hover; the main action is a red plate (#c4122e to #7a0014) with white capitals. Progress runs in red hazard stripes.",
+    "Body text is #e6e6e6 on #151515 and muted text #a8a8a8; never put text straight on the ground, always on a panel."
+  ]
+}
