@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Public Sans", "weights": "400;500;600" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Build on technical fabric: a stone #e4dfd2 page and #f6f4ee panels, both with a faint 7px ripstop grid, and slate #2d2f2c shells for the app bar and menus.",
+    "Every panel has taped seams: a 4px inset band in stone at 16% with a 1px line at 32% inside a 1.5px edge. Corners stay at 3px.",
+    "The reflective strip is the one trim: a silver gradient #b9bdc1 to #eef0f2, 3 to 5px tall, under the app bar, window bars and headings, and as the rule.",
+    "Hi-vis orange #ff6f00 with dark #1b1b19 text is the main action, the current nav underline and the zipper-pull slider; safety yellow #f2d600 is for warnings and tooltips.",
+    "Olive #5a6b3b carries structure and success: window bars, checks, the on switch and segmented progress. Lake blue #2f6690 is for links and focus.",
+    "Headings, buttons, tabs and labels are Barlow Semi Condensed 700 in uppercase, tracked .04 to .08em; text is Public Sans 15px; specs, table heads and tags are IBM Plex Mono.",
+    "Badges are gear hang tags with a punched hole; the table is a spec sheet with mono heads, a 2px slate rule and dashed row lines."
+  ]
+}

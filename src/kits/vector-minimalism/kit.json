@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Roboto", "weights": "300;400;500;700" }
+  ],
+  "notes": [
+    "Flat colour only: no gradients, bevels, gloss or textures anywhere. Depth is Material 1 elevation (0 1px 3px at 12% plus 0 1px 2px at 24%) on cards, the app bar and menus.",
+    "Use the Flat UI palette on a #ecf0f1 page with white cards: belize blue #2471a3 for the app bar, the main action and focus; midnight #2c3e50 and wet asphalt #34495e for text and dark bands; turquoise #1abc9c, emerald, sunflower #f1c40f and pomegranate #c0392b for status.",
+    "Keep long shadows to icons: a flat square or circle icon whose glyph casts a 45 degree shadow in a darker shade of its fill, clipped to the icon. Never on text, buttons or panels.",
+    "Type is Roboto: 300 for display (44px), 400 for headings, 500 uppercase at 14px tracked .04em for buttons and tabs, 15px body in #34495e.",
+    "Text fields are Material underlines: no box, a 1px #bdc3c7 rule that becomes a 2px blue rule on focus, the label small and grey above.",
+    "Corners are a crisp 2px; switches, radios and avatars are the only round things. Leave generous whitespace: 24px card padding, 48px table rows.",
+    "Tabs are uppercase words with a 2px underline on the chosen one; badges and alerts are solid flat colour with white or midnight text that passes 4.5:1."
+  ]
+}

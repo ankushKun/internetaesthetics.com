@@ -1,0 +1,191 @@
+/* Vector minimalism: the flat design of the early 2010s, from Flat UI and Windows 8 to Material Design 1. Flat fills
+   from the Flat UI palette on clouds grey and white, Material elevation instead of bevels, underline fields, Roboto,
+   and long shadows kept to icons. No gradients, gloss, textures or illustrations. */
+.ia-vector-minimalism {
+  --ia-bg: #ecf0f1;
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f5f7f8;
+  --ia-text: #34495e;
+  --ia-text-muted: #687778;
+  --ia-border: #bdc3c7;
+  --ia-accent: #2471a3;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #2471a3;
+  --ia-success: #1e8449;
+  --ia-warning: #f1c40f;
+  --ia-danger: #c0392b;
+  --ia-radius: 2px;
+  --ia-shadow: 0 1px 3px rgb(0 0 0 / .12), 0 1px 2px rgb(0 0 0 / .24);
+  --ia-font-body: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-mono: Menlo, Consolas, ui-monospace, monospace;
+  --ia-midnight: #2c3e50;
+  --ia-turquoise: #1abc9c;
+  --ia-raised: 0 3px 6px rgb(0 0 0 / .16), 0 3px 6px rgb(0 0 0 / .23);
+  --ia-menu-shadow: 0 10px 20px rgb(0 0 0 / .19), 0 6px 6px rgb(0 0 0 / .23);
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg);
+}
+
+/* type: Roboto light for display, regular headings, flat colour only */
+.ia-vector-minimalism :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-midnight); line-height: 1.2; }
+.ia-vector-minimalism h1 { font-size: clamp(32px, 5vw, 44px); font-weight: 300; letter-spacing: -.01em; }
+.ia-vector-minimalism h2 { font-size: 24px; font-weight: 400; }
+.ia-vector-minimalism h3 { font-size: 16px; font-weight: 500; }
+.ia-vector-minimalism a { color: var(--ia-accent); text-decoration: none; font-weight: 500; }
+.ia-vector-minimalism a:hover { text-decoration: underline; }
+.ia-vector-minimalism small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-vector-minimalism code { font: 13px var(--ia-font-mono); padding: 2px 6px; border-radius: var(--ia-radius); background: var(--ia-bg); color: #c0392b; }
+.ia-vector-minimalism kbd { font: 500 12px var(--ia-font-body); padding: 2px 7px; border-radius: var(--ia-radius); background: var(--ia-midnight); color: #fff; }
+.ia-vector-minimalism blockquote { margin: 0; padding: 4px 16px; border-left: 4px solid var(--ia-turquoise); color: var(--ia-text-muted); font-size: 17px; font-weight: 300; }
+.ia-vector-minimalism hr { border: 0; height: 1px; width: 100%; background: #dfe4e6; }
+.ia-vector-minimalism :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: Material raised and flat buttons, uppercase 500 */
+.ia-vector-minimalism button { min-height: 38px; padding: 0 18px; border: 0; border-radius: var(--ia-radius); background: var(--ia-bg); color: var(--ia-midnight); font: 500 14px var(--ia-font-body); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; transition: background-color .15s, box-shadow .2s; }
+.ia-vector-minimalism button:hover { background: #dfe5e7; }
+.ia-vector-minimalism button:active { background: #d0d8db; }
+.ia-vector-minimalism button.ia-primary { background: var(--ia-accent); color: var(--ia-accent-text); box-shadow: var(--ia-shadow); }
+.ia-vector-minimalism button.ia-primary:hover { background: #1f6492; box-shadow: var(--ia-raised); }
+.ia-vector-minimalism button:disabled { cursor: default; background: #f2f4f4; color: #a6b0b2; box-shadow: none; }
+
+/* fields: Material underlines */
+.ia-vector-minimalism label { font-size: 13px; color: var(--ia-text-muted); }
+.ia-vector-minimalism :is(input:not([type=checkbox], [type=radio], [type=range]), select) { min-height: 38px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--ia-border); border-radius: 0; background-color: transparent; color: var(--ia-text); font: 400 16px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-vector-minimalism textarea { min-height: 38px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--ia-border); border-radius: 0; background: transparent; color: var(--ia-text); font: 400 16px var(--ia-font-body); resize: vertical; }
+.ia-vector-minimalism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-bottom-color: var(--ia-accent); box-shadow: 0 1px 0 var(--ia-accent); }
+.ia-vector-minimalism select { appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5'%3E%3Cpath d='M0 0h10L5 5z' fill='%2334495e'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; }
+.ia-vector-minimalism input[type=search] { padding-left: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23687778' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11 15 15'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 2px center; }
+.ia-vector-minimalism [aria-invalid=true] { border-bottom-color: var(--ia-danger) !important; box-shadow: 0 1px 0 var(--ia-danger) !important; }
+.ia-vector-minimalism .ia-error { color: var(--ia-danger); font-size: 12.5px; }
+.ia-vector-minimalism :is(input, select, textarea):disabled { color: #a6b0b2; border-bottom-style: dotted; }
+.ia-vector-minimalism fieldset { padding: 12px 16px 14px; border: 1px solid #dfe4e6; border-radius: var(--ia-radius); }
+.ia-vector-minimalism legend { padding: 0 6px; font-size: 13px; font-weight: 500; color: var(--ia-accent); text-transform: uppercase; letter-spacing: .04em; }
+
+/* checkbox and radio: Material controls */
+.ia-vector-minimalism :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; display: grid; place-content: center; border: 2px solid #7f8c8d; background: transparent; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.ia-vector-minimalism input[type=checkbox] { border-radius: 2px; }
+.ia-vector-minimalism input[type=radio] { border-radius: 50%; }
+.ia-vector-minimalism input[type=checkbox]:checked { background: var(--ia-accent); border-color: var(--ia-accent); }
+.ia-vector-minimalism input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -2px; border: 2px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-vector-minimalism input[type=radio]:checked { border-color: var(--ia-accent); }
+.ia-vector-minimalism input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-accent); }
+
+/* switch: the Material 1 switch, a thumb overhanging a thin track */
+.ia-vector-minimalism input[type=checkbox][role=switch] { width: 36px; height: 14px; border: 0; border-radius: 7px; background: #c4cccf; place-content: center start; overflow: visible; }
+.ia-vector-minimalism input[type=checkbox][role=switch]::before { content: ""; width: 20px; height: 20px; margin: 0 0 0 -2px; border: 0; rotate: 0deg; border-radius: 50%; background: #fafafa; box-shadow: 0 1px 3px rgb(0 0 0 / .4); transition: translate .2s, background-color .2s; }
+.ia-vector-minimalism input[type=checkbox][role=switch]:checked { background: #8fb8d6; }
+.ia-vector-minimalism input[type=checkbox][role=switch]:checked::before { translate: 18px 0; background: var(--ia-accent); }
+
+/* range: a thin track and a flat round thumb */
+.ia-vector-minimalism input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-vector-minimalism input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--ia-border); }
+.ia-vector-minimalism input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: var(--ia-accent); transition: transform .15s; }
+.ia-vector-minimalism input[type=range]:active::-webkit-slider-thumb { transform: scale(1.4); }
+.ia-vector-minimalism input[type=range]::-moz-range-track { height: 2px; background: var(--ia-border); }
+.ia-vector-minimalism input[type=range]::-moz-range-progress { height: 2px; background: var(--ia-accent); }
+.ia-vector-minimalism input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ia-accent); }
+
+/* progress: a 4px Material bar */
+.ia-vector-minimalism progress { appearance: none; height: 4px; border: 0; background: #c8dbe9; }
+.ia-vector-minimalism progress::-webkit-progress-bar { background: #c8dbe9; }
+.ia-vector-minimalism progress::-webkit-progress-value { background: var(--ia-accent); }
+.ia-vector-minimalism progress::-moz-progress-bar { background: var(--ia-accent); }
+
+/* app bar: a flat blue Material app bar; the brand icon carries the long shadow */
+.ia-vector-minimalism .ia-appbar { min-height: 64px; padding: 0 16px; border-radius: var(--ia-radius); background: var(--ia-accent); color: #fff; box-shadow: var(--ia-raised); }
+.ia-vector-minimalism .ia-brand { display: flex; align-items: center; gap: 12px; color: #fff; font: 500 20px var(--ia-font-body); text-decoration: none; }
+.ia-vector-minimalism .ia-brand::before { content: "O"; width: 34px; height: 34px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: var(--ia-turquoise); color: #fff; font: 700 17px/1 var(--ia-font-body); text-shadow: 1px 1px 0 #13866f, 2px 2px 0 #13866f, 3px 3px 0 #13866f, 4px 4px 0 #13866f, 5px 5px 0 #13866f, 6px 6px 0 #13866f, 7px 7px 0 #13866f, 8px 8px 0 #13866f, 9px 9px 0 #13866f, 10px 10px 0 #13866f, 11px 11px 0 #13866f, 12px 12px 0 #13866f, 13px 13px 0 #13866f, 14px 14px 0 #13866f, 15px 15px 0 #13866f, 16px 16px 0 #13866f, 17px 17px 0 #13866f, 18px 18px 0 #13866f, 19px 19px 0 #13866f, 20px 20px 0 #13866f, 21px 21px 0 #13866f, 22px 22px 0 #13866f, 23px 23px 0 #13866f, 24px 24px 0 #13866f, 25px 25px 0 #13866f, 26px 26px 0 #13866f, 27px 27px 0 #13866f, 28px 28px 0 #13866f; }
+.ia-vector-minimalism .ia-brand:hover { color: #fff; text-decoration: none; }
+.ia-vector-minimalism .ia-appbar nav { margin-left: 24px; gap: 0; align-self: stretch; }
+.ia-vector-minimalism .ia-appbar nav a { display: flex; align-items: center; padding: 0 16px; border-bottom: 2px solid transparent; color: rgb(255 255 255 / .74); font: 500 14px var(--ia-font-body); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
+.ia-vector-minimalism .ia-appbar nav a:hover { color: #fff; text-decoration: none; }
+.ia-vector-minimalism .ia-appbar nav a[aria-current] { color: #fff; border-bottom-color: #fff; }
+.ia-vector-minimalism .ia-appbar input[type=search] { min-height: 36px; padding: 6px 10px 6px 34px; border: 0; border-radius: var(--ia-radius); background-color: rgb(255 255 255 / .16); color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11 15 15'/%3E%3C/svg%3E"); background-position: 10px center; box-shadow: none; }
+.ia-vector-minimalism .ia-appbar input[type=search]::placeholder { color: rgb(255 255 255 / .74); }
+.ia-vector-minimalism .ia-appbar input[type=search]:focus { background-color: #fff; color: var(--ia-text); box-shadow: none; }
+.ia-vector-minimalism .ia-appbar button.ia-primary { background: #fff; color: var(--ia-accent); }
+.ia-vector-minimalism .ia-appbar button.ia-primary:hover { background: #ecf0f1; }
+
+/* window: a Material dialog under a flat wet-asphalt bar */
+.ia-vector-minimalism .ia-window { border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-menu-shadow); overflow: hidden; }
+.ia-vector-minimalism .ia-window__bar { min-height: 52px; padding: 0 8px 0 20px; background: #34495e; color: #fff; }
+.ia-vector-minimalism .ia-window__title { font: 500 17px var(--ia-font-body); color: #fff; }
+.ia-vector-minimalism .ia-window__controls { gap: 0; }
+.ia-vector-minimalism .ia-window__controls button { width: 36px; min-height: 36px; height: 36px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: transparent; color: rgb(255 255 255 / .8); letter-spacing: 0; }
+.ia-vector-minimalism .ia-window__controls button:hover { background: rgb(255 255 255 / .12); color: #fff; }
+.ia-vector-minimalism .ia-window__controls button:last-child:hover { background: var(--ia-danger); }
+.ia-vector-minimalism .ia-window__controls button::before { font: 400 18px/1 var(--ia-font-body); }
+.ia-vector-minimalism .ia-window__controls button:nth-child(1)::before { content: "\2013"; }
+.ia-vector-minimalism .ia-window__controls button:nth-child(2)::before { content: "\25A1"; font-size: 15px; }
+.ia-vector-minimalism .ia-window__controls button:last-child::before { content: "\00D7"; font-size: 22px; }
+.ia-vector-minimalism .ia-window__body { padding: 24px; }
+.ia-vector-minimalism .ia-window__status { padding: 10px 24px; background: var(--ia-surface-2); border-top: 1px solid #e6eaeb; color: var(--ia-text-muted); font-size: 13px; }
+
+/* card: a white Material card at 1dp */
+.ia-vector-minimalism .ia-card { padding: 24px; border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-vector-minimalism .ia-card > h2 { display: flex; align-items: center; gap: 14px; }
+.ia-vector-minimalism .ia-card > h2::before { content: "\266B"; flex: none; width: 40px; height: 40px; display: grid; place-items: center; overflow: hidden; border-radius: var(--ia-radius); background: var(--ia-turquoise); color: #fff; font: 400 20px/1 var(--ia-font-body); text-shadow: 1px 1px 0 #148f77, 2px 2px 0 #148f77, 3px 3px 0 #148f77, 4px 4px 0 #148f77, 5px 5px 0 #148f77, 6px 6px 0 #148f77, 7px 7px 0 #148f77, 8px 8px 0 #148f77, 9px 9px 0 #148f77, 10px 10px 0 #148f77, 11px 11px 0 #148f77, 12px 12px 0 #148f77, 13px 13px 0 #148f77, 14px 14px 0 #148f77, 15px 15px 0 #148f77, 16px 16px 0 #148f77, 17px 17px 0 #148f77, 18px 18px 0 #148f77, 19px 19px 0 #148f77, 20px 20px 0 #148f77, 21px 21px 0 #148f77, 22px 22px 0 #148f77, 23px 23px 0 #148f77, 24px 24px 0 #148f77; }
+.ia-vector-minimalism .ia-stack .ia-card + .ia-card > h2::before { content: "\25A0"; background: #9b59b6; text-shadow: 1px 1px 0 #7d3c98, 2px 2px 0 #7d3c98, 3px 3px 0 #7d3c98, 4px 4px 0 #7d3c98, 5px 5px 0 #7d3c98, 6px 6px 0 #7d3c98, 7px 7px 0 #7d3c98, 8px 8px 0 #7d3c98, 9px 9px 0 #7d3c98, 10px 10px 0 #7d3c98, 11px 11px 0 #7d3c98, 12px 12px 0 #7d3c98, 13px 13px 0 #7d3c98, 14px 14px 0 #7d3c98, 15px 15px 0 #7d3c98, 16px 16px 0 #7d3c98, 17px 17px 0 #7d3c98, 18px 18px 0 #7d3c98, 19px 19px 0 #7d3c98, 20px 20px 0 #7d3c98, 21px 21px 0 #7d3c98, 22px 22px 0 #7d3c98, 23px 23px 0 #7d3c98, 24px 24px 0 #7d3c98; }
+.ia-vector-minimalism .ia-hero { background: var(--ia-midnight); color: #fff; box-shadow: var(--ia-shadow); }
+.ia-vector-minimalism .ia-hero > h1 { color: #fff; }
+.ia-vector-minimalism .ia-hero > p { color: #d5dde3; font-size: 17px; font-weight: 300; }
+.ia-vector-minimalism .ia-hero button:not(.ia-primary) { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); }
+.ia-vector-minimalism .ia-hero button:not(.ia-primary):hover { background: rgb(255 255 255 / .1); }
+.ia-vector-minimalism .ia-hero button.ia-primary { background: var(--ia-turquoise); color: var(--ia-midnight); }
+.ia-vector-minimalism .ia-hero button.ia-primary:hover { background: #17a589; }
+.ia-vector-minimalism .ia-price { font-weight: 300; color: var(--ia-midnight); }
+
+/* tabs: Material tabs, uppercase words with a 2px underline */
+.ia-vector-minimalism [role=tablist] { gap: 0; border-bottom: 1px solid #e6eaeb; }
+.ia-vector-minimalism [role=tab] { min-height: 44px; padding: 0 18px; border-radius: 0; background: transparent; color: var(--ia-text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; box-shadow: none; }
+.ia-vector-minimalism [role=tab]:hover { background: var(--ia-surface-2); }
+.ia-vector-minimalism [role=tab][aria-selected=true] { color: var(--ia-accent); border-bottom-color: var(--ia-accent); }
+
+/* table: a Material data table */
+.ia-vector-minimalism table { font-size: 14px; }
+.ia-vector-minimalism th { padding: 14px 12px; font-size: 12.5px; font-weight: 500; color: var(--ia-text-muted); border-bottom: 1px solid #e6eaeb; }
+.ia-vector-minimalism td { padding: 14px 12px; border-bottom: 1px solid #eef1f2; }
+.ia-vector-minimalism tbody tr:hover td { background: var(--ia-surface-2); }
+
+/* badges: solid flat colour */
+.ia-vector-minimalism .ia-badge { height: 22px; padding: 0 8px; border-radius: var(--ia-radius); background: var(--ia-accent); color: #fff; font: 500 11px var(--ia-font-body); letter-spacing: .05em; text-transform: uppercase; }
+.ia-vector-minimalism .ia-badge[data-tone=success] { background: var(--ia-success); }
+.ia-vector-minimalism .ia-badge[data-tone=warning] { background: var(--ia-warning); color: var(--ia-midnight); }
+.ia-vector-minimalism .ia-badge[data-tone=danger] { background: var(--ia-danger); }
+
+/* alert: a solid flat band with a long-shadow icon */
+.ia-vector-minimalism .ia-alert { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: var(--ia-radius); background: var(--ia-accent); color: #fff; }
+.ia-vector-minimalism .ia-alert::before { content: "i"; flex: none; width: 28px; height: 28px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #2e86c1; color: #fff; font: 700 15px/1 var(--ia-font-body); text-shadow: 1px 1px 0 #1a5a85, 2px 2px 0 #1a5a85, 3px 3px 0 #1a5a85, 4px 4px 0 #1a5a85, 5px 5px 0 #1a5a85, 6px 6px 0 #1a5a85, 7px 7px 0 #1a5a85, 8px 8px 0 #1a5a85, 9px 9px 0 #1a5a85, 10px 10px 0 #1a5a85, 11px 11px 0 #1a5a85, 12px 12px 0 #1a5a85, 13px 13px 0 #1a5a85, 14px 14px 0 #1a5a85, 15px 15px 0 #1a5a85, 16px 16px 0 #1a5a85; }
+.ia-vector-minimalism .ia-alert[data-tone=danger] { background: var(--ia-danger); }
+.ia-vector-minimalism .ia-alert[data-tone=danger]::before { content: "!"; background: #d9483a; text-shadow: 1px 1px 0 #8e2a20, 2px 2px 0 #8e2a20, 3px 3px 0 #8e2a20, 4px 4px 0 #8e2a20, 5px 5px 0 #8e2a20, 6px 6px 0 #8e2a20, 7px 7px 0 #8e2a20, 8px 8px 0 #8e2a20, 9px 9px 0 #8e2a20, 10px 10px 0 #8e2a20, 11px 11px 0 #8e2a20, 12px 12px 0 #8e2a20, 13px 13px 0 #8e2a20, 14px 14px 0 #8e2a20, 15px 15px 0 #8e2a20, 16px 16px 0 #8e2a20; }
+
+/* menu: a white Material menu at 8dp */
+.ia-vector-minimalism .ia-menu { padding: 8px 0; border-radius: var(--ia-radius); background: #fff; box-shadow: var(--ia-menu-shadow); font-size: 15px; }
+.ia-vector-minimalism .ia-menu [role=menuitem] { min-height: 44px; padding: 0 16px; }
+.ia-vector-minimalism .ia-menu [role=menuitem]:hover { background: var(--ia-surface-2); }
+.ia-vector-minimalism .ia-menu [aria-disabled=true] { color: #a6b0b2; }
+.ia-vector-minimalism .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-vector-minimalism .ia-menu [role=separator] { height: 1px; margin: 8px 0; background: #e6eaeb; }
+.ia-vector-minimalism .ia-menu kbd { background: transparent; color: var(--ia-text-muted); font-weight: 400; }
+
+/* tooltip: the Material grey tooltip */
+.ia-vector-minimalism [role=tooltip] { padding: 6px 10px; border-radius: var(--ia-radius); background: #616161; color: #fff; font-size: 12px; }
+
+/* disclosure: Material expansion panels */
+.ia-vector-minimalism details { border-radius: var(--ia-radius); background: #fff; box-shadow: var(--ia-shadow); }
+.ia-vector-minimalism details + details { margin-top: 8px; }
+.ia-vector-minimalism summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; list-style: none; font-weight: 500; color: var(--ia-midnight); }
+.ia-vector-minimalism summary::-webkit-details-marker { display: none; }
+.ia-vector-minimalism summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid #7f8c8d; border-bottom: 2px solid #7f8c8d; rotate: 45deg; translate: 0 -2px; transition: rotate .2s; }
+.ia-vector-minimalism details[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.ia-vector-minimalism summary:hover { background: var(--ia-surface-2); }
+.ia-vector-minimalism details p { margin: 0; padding: 0 16px 16px; color: var(--ia-text-muted); }
+
+/* small phones */
+@media (max-width: 480px) {
+  .ia-vector-minimalism .ia-appbar { gap: 10px; padding: 0 10px; }
+  .ia-vector-minimalism .ia-brand { font-size: 18px; gap: 8px; }
+  .ia-vector-minimalism .ia-appbar button { padding: 0 12px; }
+}
