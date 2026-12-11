@@ -1,0 +1,13 @@
+{
+  "fonts": [
+    { "family": "DotGothic16", "weights": "400" }
+  ],
+  "notes": [
+    "Shade with dither, never smooth gradients: a 2 or 4px checkerboard of two palette colours (pink #e86a92 into periwinkle #5b5fcf, teal #2e8b8b into navy #1b1b3a) for fills, and dusk skies built as hard bands under a 2px dither.",
+    "Frame every text box in double lines: 2px navy, 2px #d8d8ff, 2px navy, 2px #8a8cd8 (box-shadow rings), on #0e0e28, with a hard 12px #050512 offset and no radius.",
+    "Keep to a small fixed palette: navy #1b1b3a and #0e0e28 grounds, periwinkle #5b5fcf title strips, pink #e86a92 actions, pale skin #f2d0a4 for highlights and the selected line, cyan #4fd1d9 for values and hover.",
+    "Set everything in one Japanese bitmap gothic (DotGothic16) at 16px, 24px and 32px, with font smoothing off and pixelated rendering; mark lists and menus with diamond and triangle cursors.",
+    "Selection is inversion: the chosen tab, nav item or menu line turns skin #f2d0a4 with navy text and a pointing cursor, like a game menu.",
+    "Draw icons, ticks and arrows as crisp pixel SVG (shape-rendering crispEdges), and finish dialogue boxes with a blinking down-triangle that rests under reduced motion."
+  ]
+}

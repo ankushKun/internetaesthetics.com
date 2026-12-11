@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Caprasimo", "weights": "400" },
+    { "family": "Nunito", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Keep the walls white (#fbf9f5) and put the colour in objects: lilac #d8c8f0, butter #fff1b8, mint #cfe8c9, baby blue #c9dff2 and pink #f7c6d0, never all at once in one block.",
+    "Shapes are chunky and soft: 22px corners on panels, full pills on buttons, tabs and badges, a 2px ink #2e2a40 outline with a solid 3px ink drop under raised controls.",
+    "Pattern stays small: a pastel checkerboard strip (pink and butter, 8 to 16px squares) under the app bar, along the hero foot and as progress; a lilac wave as the crown of panels and the rule.",
+    "Set display type in a soft fat Cooper-like serif (Caprasimo, 400) and everything else in a rounded sans (Nunito 400 to 700, 15px text).",
+    "Pastels never carry white text: buttons, badges and tabs use ink #2e2a40 on the pastel. The main action is pink #f4a6b8.",
+    "Each panel sits on a different pastel drop shadow (lilac, blue, pink, mint), like objects in a bright room; avoid dark walls, heavy wood and neon."
+  ]
+}
