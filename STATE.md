@@ -168,3 +168,4 @@ Next:
 - 2026-12-12 later: kits mid-century-modern, retrofuturism, goth, steampunk shipped (17). Entry fact chips wrap (all 168 entries 320 and 390 clean). fonts.mjs skips half-made kits. In progress: japandi, solarpunk, kidcore, crt-vhs.
 - 2026-12-12 later: kits japandi, solarpunk, kidcore, crt-vhs shipped (21 total, all 320/390 clean live). Note: solarpunk is the weakest (close to generic green SaaS); a stronger Art Nouveau pass is a candidate.
 Next candidates: kits for light-academia, atompunk, cassette-futurism, miami-vice, barbiecore, yume-kawaii, mcbling, gen-x-soft-club, heisei-retro, frutiger-metro; group /kits/ by family once it passes ~24.
+- 2026-12-12 later: kits light-academia, atompunk, cassette-futurism, miami-vice, barbiecore shipped and solarpunk reworked (27 total, all 320/390 clean live). /kits/ grouped by family. README has a UI kits section (.github/readme/kits-*.webp, built from public/kits previews).
