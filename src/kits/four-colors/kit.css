@@ -1,0 +1,206 @@
+/* Four Colors, the gadget palette of about 2004: electric lime, sky blue, hot pink and tangerine on bright white.
+   Each colour codes a product family, the way a music player came in four finishes. Surfaces are white under
+   even product light; controls are glossy anodised pills; the hero is one flat field of colour with black type. */
+.ia-four-colors {
+  --ia-bg: #f4f5f7;
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f6f7f9;
+  --ia-text: #1b1b1f;
+  --ia-text-muted: #5b6270;
+  --ia-border: #e2e5ea;
+  --ia-accent: #3fb8f0;
+  --ia-accent-text: #1b1b1f;
+  --ia-focus: #0b78b5;
+  --ia-success: #b5e61d;
+  --ia-warning: #ff8a1f;
+  --ia-danger: #ff3e9a;
+  --ia-radius: 18px;
+  --ia-shadow: 0 1px 2px rgb(20 30 50 / .06), 0 16px 32px -18px rgb(20 30 50 / .28);
+  --ia-font-body: "Mulish", "Myriad Pro", "Helvetica Neue", Helvetica, sans-serif;
+  --ia-font-display: "Varela Round", "VAG Rounded", "Arial Rounded MT Bold", sans-serif;
+  --ia-font-mono: "DM Mono", ui-monospace, monospace;
+  --ia-lime: #b5e61d;
+  --ia-sky: #3fb8f0;
+  --ia-pink: #ff3e9a;
+  --ia-tangerine: #ff8a1f;
+  --ia-ink: #1b1b1f;
+  --ia-card: #ffffff;
+  --ia-gloss: linear-gradient(180deg, rgb(255 255 255 / .55), rgb(255 255 255 / .12) 50%, rgb(255 255 255 / 0) 51%);
+  --ia-stripe: linear-gradient(90deg, #b5e61d 0 25%, #3fb8f0 25% 50%, #ff3e9a 50% 75%, #ff8a1f 75%);
+  color: var(--ia-text);
+  font: 400 15px/1.55 var(--ia-font-body);
+  background: radial-gradient(1200px 520px at 50% 0, #ffffff 35%, rgb(255 255 255 / 0) 100%), linear-gradient(180deg, #ffffff, #f4f5f7);
+}
+
+/* type: rounded display, a clean humanist body, small heavy labels */
+.ia-four-colors :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-ink); letter-spacing: -.01em; }
+.ia-four-colors h1 { font-size: 40px; line-height: 1.08; }
+.ia-four-colors h2 { font-size: 20px; line-height: 1.25; }
+.ia-four-colors h3 { font: 800 12.5px/1.2 var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-four-colors a { color: #0a6fa3; font-weight: 700; text-decoration: underline; text-decoration-color: rgb(63 184 240 / .6); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-four-colors a:hover { color: var(--ia-ink); text-decoration-color: var(--ia-pink); }
+.ia-four-colors small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-four-colors code { font: 13.5px var(--ia-font-mono); padding: 1px 7px; border-radius: 6px; background: #eef0f3; color: var(--ia-ink); }
+.ia-four-colors kbd { font: 12px var(--ia-font-mono); padding: 1px 7px; border: 1px solid #d5d9df; border-bottom-width: 2px; border-radius: 6px; background: #ffffff; color: var(--ia-ink); }
+.ia-four-colors blockquote { margin: 0; padding: 12px 18px; border-radius: 14px; background: linear-gradient(var(--ia-pink), var(--ia-pink)) 0 12px / 4px calc(100% - 24px) no-repeat, #f6f7f9; color: #33363d; }
+.ia-four-colors hr { border: 0; height: 4px; width: 100%; border-radius: 2px; background: var(--ia-stripe); }
+.ia-four-colors :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: glossy anodised pills; the main action is sky blue */
+.ia-four-colors button { min-height: 38px; padding: 0 20px; border: 1px solid #cfd4db; border-radius: 999px; cursor: pointer; color: var(--ia-ink); font: 700 14.5px var(--ia-font-body); background: var(--ia-gloss), linear-gradient(180deg, #ffffff, #eceef2); box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgb(20 30 50 / .1); transition: filter .15s, box-shadow .15s, translate .1s; }
+.ia-four-colors button:hover { filter: brightness(1.03); box-shadow: inset 0 1px 0 #ffffff, 0 4px 10px rgb(20 30 50 / .14); }
+.ia-four-colors button:active { translate: 0 1px; filter: brightness(.96); box-shadow: inset 0 1px 3px rgb(20 30 50 / .2); }
+.ia-four-colors button.ia-primary { border-color: #1e93c9; background: var(--ia-gloss), linear-gradient(180deg, #6fcbf5, #3fb8f0 55%, #26a3dd); box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 3px 8px rgb(38 163 221 / .4); }
+.ia-four-colors button.ia-primary:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 5px 14px rgb(38 163 221 / .5); }
+.ia-four-colors button:disabled { cursor: default; color: #8a909c; border-color: #e2e5ea; background: #f2f3f5; box-shadow: none; filter: none; translate: none; }
+
+/* fields: white rounded wells that ring sky blue in use */
+.ia-four-colors label { font: 700 13.5px var(--ia-font-body); color: var(--ia-ink); }
+.ia-four-colors :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 8px 14px; border: 1px solid #d5d9df; border-radius: 12px; background-color: #ffffff; color: var(--ia-ink); font: 400 15px var(--ia-font-body); box-shadow: inset 0 1px 2px rgb(20 30 50 / .06); transition: border-color .15s, box-shadow .15s; }
+.ia-four-colors :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #b4bac4; }
+.ia-four-colors :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-focus); box-shadow: 0 0 0 3px rgb(63 184 240 / .35); }
+.ia-four-colors ::placeholder { color: #7d8492; }
+.ia-four-colors select:not([multiple]) { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231b1b1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E"), radial-gradient(circle 12px at center, #3fb8f0 98%, transparent); background-repeat: no-repeat; background-position: right 14px center, right 8px center; background-size: 12px 8px, 24px 24px; }
+.ia-four-colors input[type=search] { padding-left: 38px; border-radius: 999px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%231b1b1f' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.5' r='4.8'/%3E%3Cpath d='M10.2 10.2 13.8 13.8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; }
+.ia-four-colors [aria-invalid=true] { border-color: #d1006a !important; box-shadow: 0 0 0 3px rgb(255 62 154 / .3) !important; }
+.ia-four-colors .ia-error { color: #b3005c; font: 700 13px var(--ia-font-body); }
+.ia-four-colors .ia-error::before { content: "!"; display: inline-grid; place-content: center; width: 16px; height: 16px; margin-right: 6px; border-radius: 50%; background: var(--ia-pink); color: var(--ia-ink); font: 800 11px/1 var(--ia-font-body); vertical-align: 1px; }
+.ia-four-colors :is(input, select, textarea):disabled { color: #8a909c; border-color: #e6e8ec; background-color: #f4f5f7; box-shadow: none; }
+.ia-four-colors fieldset { padding: 10px 16px 14px; border: 1px solid #e2e5ea; border-radius: 14px; background: #ffffff; }
+.ia-four-colors legend { padding: 0 8px; font: 800 12.5px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ia-text-muted); }
+
+/* checkbox and radio: each control family takes one colour; boxes are sky, radios are pink */
+.ia-four-colors :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid #a8afba; border-radius: 6px; background: #ffffff; cursor: pointer; display: grid; place-content: center; transition: background-color .15s, border-color .15s; }
+.ia-four-colors label:has(> :is(input[type=checkbox], input[type=radio])) { font: 400 15px var(--ia-font-body); color: var(--ia-ink); }
+.ia-four-colors :is(input[type=checkbox], input[type=radio]):hover { border-color: #6d7482; }
+.ia-four-colors input[type=checkbox]:checked { border-color: #1e93c9; background: var(--ia-gloss), var(--ia-sky); }
+.ia-four-colors input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid var(--ia-ink); border-top: 0; border-right: 0; border-radius: 1px; rotate: -45deg; }
+.ia-four-colors input[type=radio] { border-radius: 50%; }
+.ia-four-colors input[type=radio]:checked { border-color: #d1006a; background: var(--ia-gloss), var(--ia-pink); }
+.ia-four-colors input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-ink); }
+
+/* switch: a rounded track that fills lime */
+.ia-four-colors input[type=checkbox][role=switch] { width: 46px; height: 26px; border: 1.5px solid #c3c8d0; border-radius: 999px; background: #e4e7eb; place-content: center start; padding: 0 2px; }
+.ia-four-colors input[type=checkbox][role=switch]::before { content: ""; width: 20px; height: 20px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: linear-gradient(180deg, #ffffff, #eef0f3); box-shadow: 0 1px 3px rgb(20 30 50 / .35); transition: translate .2s; }
+.ia-four-colors input[type=checkbox][role=switch]:checked { border-color: #8db40f; background: var(--ia-gloss), var(--ia-lime); }
+.ia-four-colors input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+@media (prefers-reduced-motion: reduce) { .ia-four-colors input[type=checkbox][role=switch]::before { transition: none; } }
+
+/* range: a soft rail with a glossy tangerine knob */
+.ia-four-colors input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-four-colors input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #e4e7eb; box-shadow: inset 0 1px 2px rgb(20 30 50 / .12); }
+.ia-four-colors input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border: 1px solid #e0700c; border-radius: 50%; background: var(--ia-gloss), var(--ia-tangerine); box-shadow: 0 2px 5px rgb(20 30 50 / .25); }
+.ia-four-colors input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #e4e7eb; }
+.ia-four-colors input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--ia-tangerine); }
+.ia-four-colors input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 1px solid #e0700c; border-radius: 50%; background: var(--ia-gloss), var(--ia-tangerine); }
+
+/* progress: a glossy sky capsule */
+.ia-four-colors progress { appearance: none; height: 10px; border: 0; border-radius: 999px; overflow: hidden; background: #e4e7eb; }
+.ia-four-colors progress::-webkit-progress-bar { border-radius: 999px; background: #e4e7eb; box-shadow: inset 0 1px 2px rgb(20 30 50 / .12); }
+.ia-four-colors progress::-webkit-progress-value { border-radius: 999px; background: var(--ia-gloss), var(--ia-sky); }
+.ia-four-colors progress::-moz-progress-bar { border-radius: 999px; background: var(--ia-gloss), var(--ia-sky); }
+
+/* app bar: a white capsule; the brand is a two by two swatch of the four finishes, and each section has its colour */
+.ia-four-colors .ia-appbar { min-height: 60px; padding: 0 10px 0 18px; border: 1px solid #e6e8ec; border-radius: 999px; background: #ffffff; box-shadow: var(--ia-shadow); }
+.ia-four-colors .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-ink); font: 400 19px var(--ia-font-display); text-decoration: none; }
+.ia-four-colors .ia-brand::before { content: ""; width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(var(--ia-lime), var(--ia-lime)) 0 0 / 10px 10px no-repeat, linear-gradient(var(--ia-sky), var(--ia-sky)) 100% 0 / 10px 10px no-repeat, linear-gradient(var(--ia-pink), var(--ia-pink)) 0 100% / 10px 10px no-repeat, linear-gradient(var(--ia-tangerine), var(--ia-tangerine)) 100% 100% / 10px 10px no-repeat; }
+.ia-four-colors .ia-brand:hover { color: var(--ia-ink); }
+.ia-four-colors .ia-appbar nav { margin-left: 14px; gap: 4px; }
+.ia-four-colors .ia-appbar nav a { --ia-tint: var(--ia-lime); display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; color: var(--ia-ink); font: 700 14px var(--ia-font-body); text-decoration: none; }
+.ia-four-colors .ia-appbar nav a:nth-child(2) { --ia-tint: var(--ia-sky); }
+.ia-four-colors .ia-appbar nav a:nth-child(3) { --ia-tint: var(--ia-pink); }
+.ia-four-colors .ia-appbar nav a:nth-child(4) { --ia-tint: var(--ia-tangerine); }
+.ia-four-colors .ia-appbar nav a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-tint); }
+.ia-four-colors .ia-appbar nav a:hover { background: #f2f3f5; }
+.ia-four-colors .ia-appbar nav a[aria-current] { background: var(--ia-gloss), var(--ia-tint); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); }
+.ia-four-colors .ia-appbar nav a[aria-current]::before { background: var(--ia-ink); }
+
+/* window: a white device panel with a four colour band under a glossy title bar */
+.ia-four-colors .ia-window { border: 1px solid #e2e5ea; border-radius: var(--ia-radius); background: #ffffff; box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-four-colors .ia-window__bar { min-height: 44px; padding: 0 12px 0 18px; border-bottom: 0; background: var(--ia-stripe) 0 100% / 100% 4px no-repeat, linear-gradient(180deg, #ffffff, #f1f3f6); }
+.ia-four-colors .ia-window__title { font: 400 15px var(--ia-font-display); color: var(--ia-ink); }
+.ia-four-colors .ia-window__controls { gap: 7px; }
+.ia-four-colors .ia-window__controls button { width: 14px; height: 14px; min-height: 14px; padding: 0; border: 1px solid #8db40f; border-radius: 50%; background: var(--ia-gloss), var(--ia-lime); box-shadow: none; }
+.ia-four-colors .ia-window__controls button:nth-child(2) { border-color: #e0700c; background: var(--ia-gloss), var(--ia-tangerine); }
+.ia-four-colors .ia-window__controls button:last-child { border-color: #d1006a; background: var(--ia-gloss), var(--ia-pink); }
+.ia-four-colors .ia-window__controls button:hover { filter: brightness(.92); }
+.ia-four-colors .ia-window__body { padding: 18px 20px; }
+.ia-four-colors .ia-window__status { padding: 8px 20px; border-top: 1px solid #eceef1; background: #f8f9fa; color: var(--ia-text-muted); font: 400 13px var(--ia-font-body); }
+
+/* card: white panels; each one's heading carries a colour chip from the family */
+.ia-four-colors .ia-card { padding: 22px; border: 1px solid #e6e8ec; border-radius: var(--ia-radius); background: #ffffff; box-shadow: var(--ia-shadow); }
+.ia-four-colors .ia-card > h2::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 10px; border-radius: 4px; vertical-align: 1px; background: var(--ia-sky); }
+.ia-four-colors .ia-card:nth-of-type(2n) > h2::before { background: var(--ia-tangerine); }
+
+/* hero: one flat field of hot pink with black type, like a colour ad on a billboard */
+.ia-four-colors .ia-hero { border-radius: 24px; background: var(--ia-pink); color: var(--ia-ink); }
+.ia-four-colors .ia-hero h1 { font-size: 52px; line-height: 1.02; max-width: 16ch; letter-spacing: -.02em; }
+.ia-four-colors .ia-hero p { color: var(--ia-ink); font-size: 17px; font-weight: 600; }
+.ia-four-colors .ia-hero button { min-height: 44px; padding: 0 26px; font-size: 15.5px; border-color: transparent; background: #ffffff; box-shadow: 0 2px 6px rgb(120 0 50 / .25); }
+.ia-four-colors .ia-hero button.ia-primary { color: #ffffff; background: var(--ia-ink); box-shadow: 0 2px 6px rgb(120 0 50 / .3); }
+
+/* pricing: one colour family per plan, shown as a band across the top */
+.ia-four-colors .ia-pricing .ia-card { --ia-tint: var(--ia-lime); padding-top: 28px; background: linear-gradient(var(--ia-tint), var(--ia-tint)) 0 0 / 100% 8px no-repeat, #ffffff; }
+.ia-four-colors .ia-pricing .ia-card:nth-child(2) { --ia-tint: var(--ia-pink); box-shadow: 0 0 0 2px var(--ia-pink), var(--ia-shadow); }
+.ia-four-colors .ia-pricing .ia-card:nth-child(3) { --ia-tint: var(--ia-tangerine); }
+.ia-four-colors .ia-pricing .ia-card > h3 { min-height: 24px; }
+.ia-four-colors .ia-price { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-ink); }
+.ia-four-colors .ia-price small { margin-left: 2px; font: 600 15px var(--ia-font-body); }
+.ia-four-colors .ia-pricing ul { padding-left: 0; list-style: none; display: grid; gap: 6px; color: #33363d; }
+.ia-four-colors .ia-pricing li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; vertical-align: 1px; background: var(--ia-tint); }
+
+/* tabs: a segmented capsule; the open tab is a glossy sky pill */
+.ia-four-colors [role=tablist] { gap: 2px; padding: 3px; width: fit-content; max-width: 100%; border-radius: 999px; background: #eceef1; box-shadow: inset 0 1px 2px rgb(20 30 50 / .08); }
+.ia-four-colors [role=tab] { min-height: 32px; padding: 0 18px; border: 0; background: transparent; box-shadow: none; color: #454a55; font-size: 14px; }
+.ia-four-colors [role=tab]:hover { color: var(--ia-ink); background: rgb(255 255 255 / .7); box-shadow: none; }
+.ia-four-colors [role=tab][aria-selected=true] { color: var(--ia-ink); background: var(--ia-gloss), var(--ia-sky); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 1px 3px rgb(20 30 50 / .2); }
+
+/* table: a clean track list */
+.ia-four-colors table { font-size: 14.5px; }
+.ia-four-colors th { padding: 8px 12px; border-bottom: 1px solid #e2e5ea; color: var(--ia-text-muted); font: 800 12px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; }
+.ia-four-colors td { padding: 10px 12px; border-bottom: 1px solid #f0f1f4; }
+.ia-four-colors td:nth-child(3) { font: 13.5px var(--ia-font-mono); color: #454a55; }
+.ia-four-colors tbody tr:hover td { background: #eef8fd; }
+
+/* badges: solid pills in the four finishes, always with dark text */
+.ia-four-colors .ia-badge { height: 22px; padding: 0 10px; border-radius: 999px; font: 800 11.5px var(--ia-font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--ia-ink); background: #e8f6fd; box-shadow: inset 0 0 0 1px #bfe6f9; }
+.ia-four-colors .ia-badge[data-tone=success] { background: var(--ia-gloss), var(--ia-lime); box-shadow: none; }
+.ia-four-colors .ia-badge[data-tone=warning] { background: var(--ia-gloss), var(--ia-tangerine); box-shadow: none; }
+.ia-four-colors .ia-badge[data-tone=danger] { background: var(--ia-gloss), var(--ia-pink); box-shadow: none; }
+
+/* alerts: tinted capsules with a colour dot */
+.ia-four-colors .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: 14px; background: #eaf7fd; color: var(--ia-ink); box-shadow: inset 0 0 0 1px #c6e9fa; }
+.ia-four-colors .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ia-sky); box-shadow: 0 0 0 4px rgb(63 184 240 / .25); }
+.ia-four-colors .ia-alert[data-tone=danger] { background: #ffe9f3; box-shadow: inset 0 0 0 1px #ffc2dd; }
+.ia-four-colors .ia-alert[data-tone=danger]::before { background: var(--ia-pink); box-shadow: 0 0 0 4px rgb(255 62 154 / .25); }
+
+/* menu: a white popover with sky highlights */
+.ia-four-colors .ia-menu { padding: 6px; border: 1px solid #e2e5ea; border-radius: 14px; background: #ffffff; box-shadow: var(--ia-shadow); font-size: 14.5px; }
+.ia-four-colors .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 9px; }
+.ia-four-colors .ia-menu [role=menuitem]:hover { color: var(--ia-ink); background: var(--ia-gloss), var(--ia-sky); }
+.ia-four-colors .ia-menu [aria-disabled=true] { color: #8a909c; }
+.ia-four-colors .ia-menu [aria-disabled=true]:hover { color: #8a909c; background: none; }
+.ia-four-colors .ia-menu [role=separator] { height: 1px; margin: 4px 8px; background: #eceef1; }
+.ia-four-colors .ia-menu kbd { border: 0; background: none; color: inherit; opacity: .7; }
+
+/* tooltip: a small ink capsule */
+.ia-four-colors [role=tooltip] { padding: 5px 12px; border-radius: 999px; background: var(--ia-ink); color: #ffffff; font: 700 12.5px var(--ia-font-body); box-shadow: 0 4px 12px rgb(20 30 50 / .25); }
+
+/* disclosure: rounded panels with a coloured plus that turns when open */
+.ia-four-colors details { border: 1px solid #e2e5ea; border-radius: 14px; background: #ffffff; }
+.ia-four-colors details + details { margin-top: 8px; }
+.ia-four-colors summary { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: 14px; list-style: none; font: 700 15px var(--ia-font-body); color: var(--ia-ink); cursor: pointer; }
+.ia-four-colors summary::-webkit-details-marker { display: none; }
+.ia-four-colors summary::before { content: "+"; flex: none; display: grid; place-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ia-gloss), var(--ia-lime); color: var(--ia-ink); font: 800 15px/1 var(--ia-font-body); transition: rotate .2s; }
+.ia-four-colors details[open] summary::before { rotate: 45deg; background: var(--ia-gloss), var(--ia-pink); }
+.ia-four-colors summary:hover { background: #f6f7f9; }
+.ia-four-colors details p { margin: 0; padding: 0 16px 12px 48px; color: var(--ia-text-muted); }
+@media (prefers-reduced-motion: reduce) { .ia-four-colors summary::before { transition: none; } }
+
+@media (max-width: 480px) {
+  .ia-four-colors .ia-appbar { gap: 8px; padding: 0 8px 0 14px; }
+  .ia-four-colors .ia-appbar button { padding: 0 14px; }
+  .ia-four-colors h1, .ia-four-colors .ia-hero h1 { font-size: 32px; }
+  .ia-four-colors [role=tablist] { flex-wrap: wrap; border-radius: 18px; }
+  .ia-four-colors [role=tab] { padding: 0 13px; }
+}

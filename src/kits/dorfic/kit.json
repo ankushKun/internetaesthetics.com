@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Exo 2", "weights": "600;700" },
+    { "family": "Barlow", "weights": "400;500" },
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Build on stark white in hard daylight: #ffffff panels on a #eceef0 floor with a faint #b8bcc2 hexagon grid, a 1px #c9ccd1 edge, 2px corners and crisp offset shadows (5px 5px 0 at 10% ink). No blur, no glow, no gloss.",
+    "Safety orange #ff6a00 is the action colour and always carries #1a1a1a text, since white on it fails contrast; use #b84300 for orange links and #d14f00 for focus rings. Signal red #e52521 is only for danger and the close control.",
+    "Machine grey #b8bcc2 is hardware: field edges, switch slots, rails and seams. Yellow #f7c600 appears only on warnings, with #1a1a1a text.",
+    "Type is Exo 2 600 to 700 for headings and prices, Barlow (a DIN cut) at 15px for reading, Barlow Semi Condensed 700 in capitals tracked .12em for labels, tabs, table heads and buttons, and DM Mono for readouts.",
+    "Use hexagons as small technical marks (the brand, list bullets, alert and error markers) and the hexagon grid as floor texture; mark cards with a 28 by 4px orange index tab and the featured plan with a 2px orange frame and an ink shadow.",
+    "Keep it a clean lab or glass office: no nature, no dark moody palettes, no ornament and no drawn figures."
+  ]
+}

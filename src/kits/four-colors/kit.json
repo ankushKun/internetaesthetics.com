@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Varela Round", "weights": "400" },
+    { "family": "Mulish", "weights": "400;600;700;800" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Use exactly four accents and nothing else: lime #b5e61d, sky #3fb8f0, hot pink #ff3e9a and tangerine #ff8a1f, on white #ffffff surfaces over a #f4f5f7 floor. No dark backgrounds, no muted or earthy colour, no fifth hue.",
+    "Every accent carries #1b1b1f text, never white: all four fail with white and pass 5:1 or better with ink. For coloured text on white use the deep forms #0a6fa3 (sky) and #b3005c (pink); the focus ring is #0b78b5 at 3px.",
+    "Colour codes families: give each plan, nav section or control type one accent (pricing bands lime, pink, tangerine; checkboxes and progress sky; radios pink; switches lime; range tangerine) and keep it consistent.",
+    "Finish controls like anodised metal: pills at 999px with a gloss of white 55% to 12% over the top half, a hard stop at 50%, and a darker 1px edge of the same hue. Panels are flat white at 18px corners with an even product shadow.",
+    "Make the hero one flat field of a single accent with #1b1b1f type and an ink primary button, like a colour ad; never draw silhouettes, players or earbuds.",
+    "Type is Varela Round (a VAG Rounded stand-in) for headings, window titles and prices, Mulish (a Myriad stand-in) at 15px for reading and 800 in small capitals for labels, and DM Mono for times."
+  ]
+}
