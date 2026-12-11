@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Leckerli One", "weights": "400" },
+    { "family": "Jost", "weights": "400;500;600;700" }
+  ],
+  "notes": [
+    "Paint the page as a cream sky #f4f1de under a turquoise #3fb8af roof that sweeps upward across the top at about 8 degrees, edged by a thin mustard #ffd166 line.",
+    "Give every panel the boomerang swoop: square corners with one wide upswept corner (6px 36px 6px 6px), and a 3px chrome gradient rim instead of a flat border.",
+    "Use flat sign paint, never pastel washes: turquoise #3fb8af, coral #ff6f59, mustard #ffd166 and charcoal #2e2e2e. Coral is the main action with charcoal text (white on coral fails contrast).",
+    "Set the brand and the big heading in a jaunty neon script (Leckerli One) that glows coral on a charcoal sign; set everything plain in bold Futura capitals (Jost 700) tracked .08 to .1em.",
+    "Buttons, tags and tabs are boomerang-cut sign panels (4px 16px 4px 16px) with a chrome rim; hover paints them mustard and press drops them 2px.",
+    "Keep starbursts and boomerangs as tiny marks only: a mustard starburst beside card titles and alerts, a coral boomerang before window titles and at the end of rules.",
+    "Never draw buildings, signs, cars or saucers; the upswept angles, chrome and sign paint carry the look. Stay bright and sunny; no grey concrete or grunge."
+  ]
+}

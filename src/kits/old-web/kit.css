@@ -1,0 +1,172 @@
+/* Old Web, the earnest web of 1994 to 1997 before the GeoCities excess: Netscape's grey #c0c0c0 page, Times on
+   everything, blue underlined links that turn purple once visited, HTML 2.0 grey push buttons, 3D groove rules,
+   tables drawn with border=2, black label bars over link lists, a text link bar between pipes. No tiles, no GIFs,
+   no WordArt. Modern spacing and states; the period carries the look. */
+.ia-old-web {
+  --ia-bg: #c0c0c0;
+  --ia-surface: #ffffff;
+  --ia-surface-2: #c0c0c0;
+  --ia-text: #000000;
+  --ia-text-muted: #404040;
+  --ia-border: #808080;
+  --ia-accent: #000080;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #000000;
+  --ia-success: #006600;
+  --ia-warning: #806000;
+  --ia-danger: #cc0000;
+  --ia-radius: 0px;
+  --ia-shadow: none;
+  --ia-font-body: "Tinos", "Times New Roman", Times, serif;
+  --ia-font-display: "Tinos", "Times New Roman", Times, serif;
+  --ia-font-mono: "Courier New", Courier, monospace;
+  --ia-font-ui: "Arimo", Arial, Helvetica, sans-serif;
+  --ia-link: #0000ee;
+  --ia-visited: #551a8b;
+  --ia-active: #ff0000;
+  --ia-raised: inset -1px -1px #000000, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --ia-sunken: inset 1px 1px #808080, inset -1px -1px #ffffff, inset 2px 2px #000000, inset -2px -2px #dfdfdf;
+  --ia-outset: 2px outset #dfdfdf;
+  --ia-groove: linear-gradient(#808080 0 1px, #ffffff 1px 2px);
+  color: var(--ia-text);
+  font: 16px/1.4 var(--ia-font-body);
+  background: var(--ia-bg);
+}
+
+/* type: Times at browser-default sizes, bold for headings, nothing lighter */
+.ia-old-web :is(h1, h2, h3) { font-family: var(--ia-font-display); color: #000; letter-spacing: 0; }
+.ia-old-web h1 { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.ia-old-web h2 { font-size: 24px; font-weight: 700; line-height: 1.15; }
+.ia-old-web h3 { font-size: 18.7px; font-weight: 700; line-height: 1.2; }
+.ia-old-web a { color: var(--ia-link); text-decoration: underline; }
+.ia-old-web a:visited { color: var(--ia-visited); }
+.ia-old-web a:hover { color: var(--ia-active); }
+.ia-old-web small { font-size: 13px; color: var(--ia-text-muted); }
+.ia-old-web code { font: 15px var(--ia-font-mono); }
+.ia-old-web kbd { font: 13px var(--ia-font-mono); padding: 0 4px; background: #c0c0c0; box-shadow: var(--ia-raised); }
+.ia-old-web blockquote { margin: 0; padding: 0 0 0 32px; font-style: italic; }
+.ia-old-web hr { width: 100%; height: 2px; margin: 4px 0; border: 0; background: var(--ia-groove); }
+.ia-old-web ul:not(.ia-menu) { padding-left: 32px; list-style: disc; }
+.ia-old-web :focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+
+/* buttons: the HTML 2.0 grey push button; the default action gets the extra black frame */
+.ia-old-web button { min-height: 30px; padding: 3px 14px; border: 0; border-radius: 0; cursor: pointer; color: #000; font: 14px var(--ia-font-ui); background: #c0c0c0; box-shadow: var(--ia-raised); }
+.ia-old-web button:hover { background: #cfcfcf; }
+.ia-old-web button:active { box-shadow: var(--ia-sunken); padding: 4px 13px 2px 15px; }
+.ia-old-web button.ia-primary { font-weight: 700; outline: 1px solid #000; outline-offset: 0; }
+.ia-old-web button.ia-primary:focus-visible { outline: 1px solid #000; box-shadow: var(--ia-raised), inset 0 0 0 4px #c0c0c0, inset 0 0 0 5px #000; }
+.ia-old-web button:disabled { cursor: default; color: #808080; text-shadow: 1px 1px #fff; background: #c0c0c0; outline: 0; }
+
+/* fields: white, sunken, Courier inside like a 1995 form */
+.ia-old-web label { font: 16px var(--ia-font-body); color: #000; }
+.ia-old-web :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 30px; padding: 4px 6px; border: 0; border-radius: 0; background-color: #fff; color: #000; font: 15px var(--ia-font-mono); box-shadow: var(--ia-sunken); }
+.ia-old-web :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: 1px dotted #000; outline-offset: 2px; }
+.ia-old-web select:not([multiple]) { appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22'%3E%3Crect width='18' height='22' fill='%23c0c0c0'/%3E%3Cpath d='M0 0h18v1H1v21H0z' fill='%23fff'/%3E%3Cpath d='M17 1h1v21H1v-1h16z' fill='%23000'/%3E%3Cpath d='M16 2h1v19H2v-1h14z' fill='%23808080'/%3E%3Cpath d='M5 9h8l-4 5z' fill='%23000'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; }
+.ia-old-web input[type=search] { padding-left: 6px; }
+.ia-old-web [aria-invalid=true] { background-color: #ffcccc !important; }
+.ia-old-web .ia-error { color: var(--ia-danger); font: 700 14px var(--ia-font-body); }
+.ia-old-web .ia-error::before { content: "Error: "; }
+.ia-old-web :is(input, select, textarea):disabled { background-color: #c0c0c0; color: #808080; }
+.ia-old-web fieldset { padding: 10px 14px 14px; border: 2px groove #dfdfdf; }
+.ia-old-web legend { padding: 0 4px; font: 700 16px var(--ia-font-body); }
+
+/* checkbox and radio: the white sunken box with a black X, the white well with a black dot */
+.ia-old-web :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 15px; height: 15px; background: #fff; box-shadow: var(--ia-sunken); cursor: pointer; display: grid; place-content: center; }
+.ia-old-web input[type=radio] { width: 14px; height: 14px; border-radius: 0; box-shadow: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='6.5' fill='%23fff'/%3E%3Cpath d='M12 2.5A6.5 6.5 0 0 0 2.5 12' fill='none' stroke='%23808080' stroke-width='1'/%3E%3Cpath d='M11 3.8A5 5 0 0 0 3.8 11' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M2 11.5A6.5 6.5 0 0 0 11.5 2' fill='none' stroke='%23dfdfdf' stroke-width='1'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.ia-old-web input[type=checkbox]:checked { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Cpath d='M4 4l7 7M11 4l-7 7' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center no-repeat; }
+.ia-old-web input[type=radio]:checked::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #000; box-shadow: 0 0 0 .5px #000; }
+
+/* switch: there was none, so a toggle drawn like a push button sliding in a sunken slot */
+.ia-old-web input[type=checkbox][role=switch] { width: 40px; height: 20px; border-radius: 0; background: #fff; place-content: center start; padding: 0 3px; }
+.ia-old-web input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 14px; background: #c0c0c0; box-shadow: var(--ia-raised); }
+.ia-old-web input[type=checkbox][role=switch]:checked { background: #000080; place-content: center end; }
+
+/* range: a grooved track and a grey bevel thumb */
+.ia-old-web input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-old-web input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+.ia-old-web input[type=range]::-webkit-slider-thumb { appearance: none; width: 12px; height: 22px; margin-top: -9px; background: #c0c0c0; box-shadow: var(--ia-raised); }
+.ia-old-web input[type=range]::-moz-range-track { height: 4px; background: #fff; box-shadow: inset 1px 1px #808080; }
+.ia-old-web input[type=range]::-moz-range-thumb { width: 12px; height: 22px; border: 0; border-radius: 0; background: #c0c0c0; box-shadow: var(--ia-raised); }
+
+/* progress: the navy bar of a 1995 download dialog */
+.ia-old-web progress { appearance: none; height: 18px; border: 0; background: #fff; box-shadow: var(--ia-sunken); }
+.ia-old-web progress::-webkit-progress-bar { background: #fff; box-shadow: var(--ia-sunken); }
+.ia-old-web progress::-webkit-progress-value { background: #000080; border: 2px solid #fff; }
+.ia-old-web progress::-moz-progress-bar { background: #000080; }
+
+/* app bar: a grey page header with a groove under it and the classic text link bar between pipes */
+.ia-old-web .ia-appbar { min-height: 56px; padding: 0 0 10px; background: var(--ia-groove) bottom / 100% 2px no-repeat; }
+.ia-old-web .ia-brand { color: #000; text-decoration: none; font: italic 700 28px/1 var(--ia-font-display); }
+.ia-old-web .ia-brand:visited { color: #000; }
+.ia-old-web .ia-appbar nav { gap: 0; margin-left: 8px; font: 16px var(--ia-font-body); }
+.ia-old-web .ia-appbar nav::before { content: "[\a0"; }
+.ia-old-web .ia-appbar nav::after { content: "\a0]"; }
+.ia-old-web .ia-appbar nav a + a::before { content: "\a0|\a0"; color: #000; display: inline-block; text-decoration: none; }
+.ia-old-web .ia-appbar nav a[aria-current] { color: #000; font-weight: 700; text-decoration: none; }
+
+/* window: a framed table with the black label bar of a 1996 campaign site on top */
+.ia-old-web .ia-window { border: var(--ia-outset); background: #c0c0c0; }
+.ia-old-web .ia-window__bar { min-height: 26px; padding: 2px 4px 2px 8px; background: #000; color: #fff; }
+.ia-old-web .ia-window__title { font: 700 15px var(--ia-font-body); color: #fff; text-transform: uppercase; letter-spacing: .04em; }
+.ia-old-web .ia-window__controls button { width: 18px; min-height: 16px; height: 16px; padding: 0; display: grid; place-items: center; }
+.ia-old-web .ia-window__controls button:active { padding: 1px 0 0 1px; }
+.ia-old-web .ia-window__controls button::before { content: ""; }
+.ia-old-web .ia-window__controls button:nth-child(1)::before { width: 7px; height: 2px; margin-top: 6px; background: #000; }
+.ia-old-web .ia-window__controls button:nth-child(2)::before { width: 8px; height: 7px; border: 1px solid #000; border-top-width: 2px; }
+.ia-old-web .ia-window__controls button:nth-child(3)::before { width: 9px; height: 9px; background: linear-gradient(45deg, transparent 43%, #000 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, #000 43% 57%, transparent 57%); }
+.ia-old-web .ia-window__body { padding: 16px; }
+.ia-old-web .ia-window__status { padding: 3px 6px; font: 13px var(--ia-font-ui); color: #000; background: #c0c0c0; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; margin: 0 2px 2px; }
+
+/* card: white content in a border=2 table */
+.ia-old-web .ia-card { padding: 16px; border: var(--ia-outset); background: #fff; }
+.ia-old-web .ia-card > h2 { padding-bottom: 6px; background: var(--ia-groove) bottom / 100% 2px no-repeat; }
+.ia-old-web .ia-hero { border: var(--ia-outset); }
+
+/* tabs: a row of push buttons, the chosen one held down */
+.ia-old-web [role=tablist] { gap: 4px; }
+.ia-old-web [role=tab] { font-size: 14px; }
+.ia-old-web [role=tab][aria-selected=true] { box-shadow: var(--ia-sunken); background: #dfdfdf; font-weight: 700; padding: 4px 13px 2px 15px; }
+
+/* table: border=1 cellspacing=2, the raised outer frame and sunken cells of every 1996 table */
+.ia-old-web table { border-collapse: separate; border-spacing: 2px; border: var(--ia-outset); font-size: 15px; background: #fff; }
+.ia-old-web th, .ia-old-web td { padding: 3px 6px; border: 1px inset #dfdfdf; }
+.ia-old-web th { font-weight: 700; background: #c0c0c0; }
+.ia-old-web tbody tr:hover td { background: #ffffcc; }
+
+/* badges: web-safe colour blocks with a black frame */
+.ia-old-web .ia-badge { padding: 0 6px; border: 1px solid #000; font: 700 12px/18px var(--ia-font-ui); text-transform: uppercase; color: #fff; background: #0000ff; }
+.ia-old-web .ia-badge[data-tone=success] { color: #000; background: #00ff00; }
+.ia-old-web .ia-badge[data-tone=warning] { color: #000; background: #ffff00; }
+.ia-old-web .ia-badge[data-tone=danger] { color: #000; background: #ff0000; }
+
+/* alert: a one-cell table with a bold lead word */
+.ia-old-web .ia-alert { padding: 8px 12px; border: 1px solid #000; background: #fff; }
+.ia-old-web .ia-alert::before { content: "Note: "; font-weight: 700; }
+.ia-old-web .ia-alert[data-tone=danger] { background: #ffcccc; }
+.ia-old-web .ia-alert[data-tone=danger]::before { content: "Error: "; color: var(--ia-danger); }
+
+/* menu: a framed list whose hover row turns navy like a selected list box line */
+.ia-old-web .ia-menu { padding: 2px; border: var(--ia-outset); background: #c0c0c0; font: 14px var(--ia-font-ui); }
+.ia-old-web .ia-menu [role=menuitem] { padding: 3px 10px; }
+.ia-old-web .ia-menu [role=menuitem]:hover { background: #000080; color: #fff; }
+.ia-old-web .ia-menu [aria-disabled=true] { color: #808080; text-shadow: 1px 1px #fff; }
+.ia-old-web .ia-menu [aria-disabled=true]:hover { background: none; color: #808080; }
+.ia-old-web .ia-menu [role=separator] { height: 2px; margin: 3px 2px; background: var(--ia-groove); }
+.ia-old-web .ia-menu kbd { background: none; box-shadow: none; padding: 0; color: inherit; }
+
+/* tooltip: the pale yellow hint box */
+.ia-old-web [role=tooltip] { padding: 2px 6px; border: 1px solid #000; background: #ffffe1; color: #000; font: 13px var(--ia-font-ui); }
+
+/* disclosure: the bold question and a plain answer, as on an FAQ page */
+.ia-old-web details { padding: 4px 0; }
+.ia-old-web details + details { border-top: 0; }
+.ia-old-web summary { font-weight: 700; color: var(--ia-link); text-decoration: underline; }
+.ia-old-web summary:hover { color: var(--ia-active); }
+.ia-old-web details p { margin: 6px 0 0; padding-left: 22px; }
+
+.ia-old-web .ia-price { font: 700 2.25em/1 var(--ia-font-display); }
+
+@media (max-width: 480px) {
+  .ia-old-web .ia-brand { font-size: 22px; }
+  .ia-old-web table { font-size: 14px; }
+}

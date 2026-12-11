@@ -1,0 +1,193 @@
+/* Googie Kitsch, 1950s roadside space-age architecture made into a product UI: a turquoise roof that sweeps up
+   across a cream sky, chrome edging on every panel, swooping boomerang corners, a neon script sign for the brand,
+   bold Futura caps for the plain words, turquoise, coral and mustard as flat sign paint. Starbursts and atoms only
+   as tiny marks. Modern spacing and states; the shapes and paint carry the look. */
+.ia-googie-kitsch {
+  --ia-bg: #f4f1de;
+  --ia-surface: #fffbf0;
+  --ia-surface-2: #f4f1de;
+  --ia-text: #2e2e2e;
+  --ia-text-muted: #5c584c;
+  --ia-border: #cfc8b0;
+  --ia-accent: #ff6f59;
+  --ia-accent-text: #2e2e2e;
+  --ia-focus: #2a9d94;
+  --ia-success: #2a7d4f;
+  --ia-warning: #b07a00;
+  --ia-danger: #c8412c;
+  --ia-radius: 8px;
+  --ia-shadow: 0 10px 0 -4px rgb(46 46 46 / .14), 0 16px 28px -14px rgb(46 46 46 / .35);
+  --ia-font-body: "Jost", "Futura", "Century Gothic", sans-serif;
+  --ia-font-display: "Leckerli One", "Brush Script MT", cursive;
+  --ia-font-mono: "Courier New", ui-monospace, monospace;
+  --ia-turquoise: #3fb8af;
+  --ia-turquoise-dark: #2a9d94;
+  --ia-coral: #ff6f59;
+  --ia-mustard: #ffd166;
+  --ia-charcoal: #2e2e2e;
+  --ia-chrome: linear-gradient(180deg, #e6e9ed 0%, #bcc3ca 30%, #8c949d 52%, #dfe3e7 70%, #a6aeb6 100%);
+  --ia-chrome-edge: linear-gradient(180deg, #b9c0c7 0%, #7a838c 55%, #a9b1b9 100%);
+  /* a boomerang swoop: square corners with one wide upswept corner */
+  --ia-swoop: 6px 48px 6px 6px;
+  --ia-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l1.6 7.2L18 4l-4.4 5.6L20 10l-6.4 1.4L18 16l-6.4-3.2L10 20l-1.6-7.2L2 16l4.4-4.6L0 10l6.4-.4L2 4l6.4 3.2z' fill='%23ffd166'/%3E%3C/svg%3E");
+  --ia-boomerang: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M1 12C6 4 13 1 23 1c-7 3-11 7-13 12-3-2-6-2-9-1z' fill='%23ff6f59'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 15px/1.5 var(--ia-font-body);
+  /* an upswept turquoise roof line across a cream sky, scattered starbursts, a mustard horizon */
+  background:
+    var(--ia-star) 7% 220px / 18px no-repeat,
+    var(--ia-star) 94% 150px / 12px no-repeat,
+    var(--ia-star) 62% 40px / 10px no-repeat,
+    var(--ia-star) 30% 720px / 14px no-repeat,
+    var(--ia-star) 88% 900px / 16px no-repeat,
+    linear-gradient(172deg, var(--ia-turquoise) 0 230px, #f4f1de 230px) 0 0 / 100% 100% no-repeat,
+    linear-gradient(172deg, transparent 0 236px, var(--ia-mustard) 236px 244px, transparent 244px) 0 0 / 100% 100% no-repeat,
+    #f4f1de;
+}
+
+/* type: a jaunty neon script for the sign words, bold Futura capitals for everything plain */
+.ia-googie-kitsch :is(h1, h2, h3) { color: var(--ia-charcoal); letter-spacing: 0; }
+.ia-googie-kitsch h1 { font: 400 42px/1.1 var(--ia-font-display); color: var(--ia-coral); text-shadow: 2px 2px 0 var(--ia-charcoal); }
+.ia-googie-kitsch h2 { font: 700 21px/1.2 var(--ia-font-body); text-transform: uppercase; letter-spacing: .08em; }
+.ia-googie-kitsch h3 { font: 700 16px/1.25 var(--ia-font-body); text-transform: uppercase; letter-spacing: .06em; }
+.ia-googie-kitsch a { color: #1f7c75; text-decoration: underline; text-decoration-color: var(--ia-coral); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-googie-kitsch a:hover { color: var(--ia-charcoal); background: var(--ia-mustard); }
+.ia-googie-kitsch small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-googie-kitsch code { font: 13.5px var(--ia-font-mono); padding: 1px 5px; border-radius: 4px; background: #efe9d2; }
+.ia-googie-kitsch kbd { font: 600 11.5px var(--ia-font-body); padding: 1px 6px; border-radius: 4px 9px 4px 4px; background: var(--ia-chrome); color: var(--ia-charcoal); box-shadow: 0 1px 0 #7d858e; }
+.ia-googie-kitsch blockquote { margin: 0; padding: 8px 16px; border-radius: 4px 22px 4px 4px; background: #e6f5f3; border-left: 4px solid var(--ia-turquoise); }
+.ia-googie-kitsch hr { width: 100%; height: 14px; border: 0; background: var(--ia-boomerang) right center / 24px 14px no-repeat, linear-gradient(176deg, transparent 0 46%, var(--ia-turquoise) 46% 64%, transparent 64%) left center / calc(100% - 30px) 14px no-repeat; }
+.ia-googie-kitsch :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: boomerang-cut sign panels with a chrome rim; the main action is coral sign paint */
+.ia-googie-kitsch button { min-height: 40px; padding: 0 20px; border: 2px solid transparent; border-radius: 3px 20px 3px 20px; cursor: pointer; color: var(--ia-charcoal); font: 700 13px var(--ia-font-body); text-transform: uppercase; letter-spacing: .08em; background: linear-gradient(#fffbf0, #fffbf0) padding-box, var(--ia-chrome) border-box; box-shadow: 0 3px 0 rgb(46 46 46 / .22); transition: background-color .15s, transform .1s, box-shadow .1s; }
+.ia-googie-kitsch button:hover { background: linear-gradient(var(--ia-mustard), var(--ia-mustard)) padding-box, var(--ia-chrome) border-box; }
+.ia-googie-kitsch button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(46 46 46 / .22); }
+.ia-googie-kitsch button.ia-primary { background: linear-gradient(180deg, #ff8a77, var(--ia-coral) 55%, #f25b43) padding-box, var(--ia-chrome) border-box; box-shadow: 0 3px 0 #b3412f; }
+.ia-googie-kitsch button.ia-primary:hover { background: linear-gradient(180deg, #ff9b8a, #ff806c 55%, #ff6a52) padding-box, var(--ia-chrome) border-box; }
+.ia-googie-kitsch button:disabled { cursor: default; color: #8a8576; background: linear-gradient(#efebdc, #efebdc) padding-box, linear-gradient(#d7d1bc, #d7d1bc) border-box; box-shadow: none; transform: none; }
+
+/* fields: cream wells with a turquoise underline that lights coral on focus */
+.ia-googie-kitsch label { font-size: 14px; font-weight: 500; }
+.ia-googie-kitsch :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 8px 12px; border: 2px solid var(--ia-border); border-bottom: 3px solid var(--ia-turquoise); border-radius: 4px 14px 4px 4px; background-color: #fffdf6; color: var(--ia-text); font: 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-googie-kitsch :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #b9b196; border-bottom-color: var(--ia-turquoise-dark); }
+.ia-googie-kitsch :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-bottom-color: var(--ia-coral); box-shadow: 0 0 0 3px rgb(63 184 175 / .35); }
+.ia-googie-kitsch select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='10' fill='%233fb8af'/%3E%3Cpath d='M6.5 9h9L11 14.5z' fill='%232e2e2e'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.ia-googie-kitsch input[type=search] { padding-left: 36px; background: #fffdf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232e2e2e' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 15 15'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-googie-kitsch [aria-invalid=true] { border-color: var(--ia-danger) !important; border-bottom-color: var(--ia-danger) !important; background-color: #fff1ee !important; }
+.ia-googie-kitsch .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 600; }
+.ia-googie-kitsch :is(input, select, textarea):disabled { background-color: #efebdc; color: #8a8576; border-bottom-color: var(--ia-border); }
+.ia-googie-kitsch fieldset { padding: 12px 16px 16px; border: 2px solid var(--ia-border); border-radius: 4px 24px 4px 4px; }
+.ia-googie-kitsch legend { padding: 2px 10px; border-radius: 4px 10px 4px 4px; background: var(--ia-mustard); font: 700 12px var(--ia-font-body); text-transform: uppercase; letter-spacing: .1em; }
+
+/* checkbox and radio: a turquoise sign tile, an atomic coral dot in a chrome ring */
+.ia-googie-kitsch :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid transparent; background: linear-gradient(#fffdf6, #fffdf6) padding-box, var(--ia-chrome-edge) border-box; cursor: pointer; display: grid; place-content: center; }
+.ia-googie-kitsch input[type=checkbox] { border-radius: 3px 8px 3px 3px; }
+.ia-googie-kitsch input[type=radio] { border-radius: 50%; }
+.ia-googie-kitsch input[type=checkbox]:checked { background: linear-gradient(var(--ia-turquoise), var(--ia-turquoise)) padding-box, var(--ia-chrome-edge) border-box; }
+.ia-googie-kitsch input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: 2.5px solid var(--ia-charcoal); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-googie-kitsch input[type=radio]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ia-coral); box-shadow: 0 0 0 2px #fffdf6, 0 0 0 3px var(--ia-coral); }
+
+/* switch: a turquoise track with a chrome knob */
+.ia-googie-kitsch input[type=checkbox][role=switch] { width: 44px; height: 24px; border-radius: 12px; background: linear-gradient(#e2dcc6, #e2dcc6) padding-box, var(--ia-chrome-edge) border-box; place-content: center start; padding: 0 2px; transition: background .2s; }
+.ia-googie-kitsch input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; rotate: 0deg; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, #c9cfd6 55%, #7f8891); box-shadow: 0 1px 2px rgb(0 0 0 / .35); transition: translate .2s; }
+.ia-googie-kitsch input[type=checkbox][role=switch]:checked { background: linear-gradient(var(--ia-turquoise), var(--ia-turquoise)) padding-box, var(--ia-chrome-edge) border-box; }
+.ia-googie-kitsch input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a mustard track and a chrome atom with a coral nucleus */
+.ia-googie-kitsch input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-googie-kitsch input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ia-turquoise), var(--ia-mustard), var(--ia-coral)); }
+.ia-googie-kitsch input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; border: 2px solid #7f8891; background: radial-gradient(circle, var(--ia-coral) 0 30%, transparent 32%), radial-gradient(circle at 35% 30%, #fff 0 20%, #d0d5db 60%, #98a0a8); box-shadow: 0 2px 3px rgb(0 0 0 / .3); }
+.ia-googie-kitsch input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ia-turquoise), var(--ia-mustard), var(--ia-coral)); }
+.ia-googie-kitsch input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #7f8891; background: radial-gradient(circle, var(--ia-coral) 0 30%, transparent 32%), radial-gradient(circle at 35% 30%, #fff 0 20%, #d0d5db 60%, #98a0a8); }
+
+/* progress: a saucer-shaped turquoise tube in chrome */
+.ia-googie-kitsch progress { appearance: none; height: 14px; border: 2px solid transparent; border-radius: 7px; background: linear-gradient(#efe9d2, #efe9d2) padding-box, var(--ia-chrome) border-box; overflow: hidden; }
+.ia-googie-kitsch progress::-webkit-progress-bar { background: #efe9d2; border-radius: 5px; }
+.ia-googie-kitsch progress::-webkit-progress-value { border-radius: 5px; background: repeating-linear-gradient(115deg, var(--ia-turquoise) 0 12px, var(--ia-turquoise-dark) 12px 15px); }
+.ia-googie-kitsch progress::-moz-progress-bar { border-radius: 5px; background: repeating-linear-gradient(115deg, var(--ia-turquoise) 0 12px, var(--ia-turquoise-dark) 12px 15px); }
+
+/* app bar: a charcoal roadside sign with chrome trim and a neon script name */
+.ia-googie-kitsch .ia-appbar { min-height: 64px; padding: 0 12px 0 20px; border: 3px solid transparent; border-radius: 8px 40px 8px 8px; background: linear-gradient(var(--ia-charcoal), var(--ia-charcoal)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+.ia-googie-kitsch .ia-brand { display: flex; align-items: center; gap: 8px; color: #ff8a77; font: 400 28px/1 var(--ia-font-display); text-decoration: none; text-shadow: 0 0 6px rgb(255 111 89 / .9), 0 0 16px rgb(255 111 89 / .6); }
+.ia-googie-kitsch .ia-brand::after { content: ""; width: 14px; height: 14px; background: var(--ia-star) center / contain no-repeat; filter: drop-shadow(0 0 4px rgb(255 209 102 / .8)); }
+.ia-googie-kitsch .ia-brand:hover { background: none; color: #ff9b8a; }
+.ia-googie-kitsch .ia-appbar nav { margin-left: 16px; gap: 6px; }
+.ia-googie-kitsch .ia-appbar nav a { padding: 6px 14px; border-radius: 4px 12px 4px 4px; color: #f4f1de; font: 700 13px var(--ia-font-body); text-transform: uppercase; letter-spacing: .1em; text-decoration: none; }
+.ia-googie-kitsch .ia-appbar nav a:hover { background: rgb(255 255 255 / .12); color: #fff; }
+.ia-googie-kitsch .ia-appbar nav a[aria-current] { background: var(--ia-turquoise); color: var(--ia-charcoal); }
+.ia-googie-kitsch .ia-appbar input[type=search] { border-color: #4a4a4a; background-color: #fffdf6; }
+
+/* window: a cream panel under a turquoise canopy, swept up at one corner */
+.ia-googie-kitsch .ia-window { border: 3px solid transparent; border-radius: var(--ia-swoop); background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-googie-kitsch .ia-window__bar { min-height: 50px; padding: 0 26px 8px 16px; background: linear-gradient(175deg, var(--ia-turquoise) 0 74%, var(--ia-mustard) 74% 84%, transparent 84%); }
+.ia-googie-kitsch .ia-window__title { display: flex; align-items: center; gap: 8px; font: 700 13px var(--ia-font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--ia-charcoal); }
+.ia-googie-kitsch .ia-window__title::before { content: ""; width: 22px; height: 13px; background: var(--ia-boomerang) center / contain no-repeat; }
+.ia-googie-kitsch .ia-window__controls { gap: 6px; }
+.ia-googie-kitsch .ia-window__controls button { width: 16px; height: 16px; min-height: 16px; padding: 0; border: 2px solid transparent; border-radius: 50%; box-shadow: none; }
+.ia-googie-kitsch .ia-window__controls button:nth-child(1) { background: linear-gradient(var(--ia-mustard), var(--ia-mustard)) padding-box, var(--ia-chrome) border-box; }
+.ia-googie-kitsch .ia-window__controls button:nth-child(2) { background: linear-gradient(#fffbf0, #fffbf0) padding-box, var(--ia-chrome) border-box; }
+.ia-googie-kitsch .ia-window__controls button:nth-child(3) { background: linear-gradient(var(--ia-coral), var(--ia-coral)) padding-box, var(--ia-chrome) border-box; }
+.ia-googie-kitsch .ia-window__controls button:hover { filter: brightness(1.1); transform: none; }
+.ia-googie-kitsch .ia-window__body { padding: 18px 18px 20px; }
+.ia-googie-kitsch .ia-window__status { padding: 7px 18px; border-top: 2px dashed var(--ia-border); color: var(--ia-text-muted); font-size: 12.5px; }
+
+/* card and hero: cream panels with chrome edging and the boomerang swoop */
+.ia-googie-kitsch .ia-card { padding: 22px; border: 3px solid transparent; border-radius: var(--ia-swoop); background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+.ia-googie-kitsch .ia-card > h2 { display: flex; align-items: center; gap: 10px; }
+.ia-googie-kitsch .ia-card > h2::after { content: ""; width: 16px; height: 16px; background: var(--ia-star) center / contain no-repeat; }
+.ia-googie-kitsch .ia-hero { border: 3px solid transparent; border-radius: 8px 64px 8px 8px; background: radial-gradient(circle at 92% 18%, rgb(255 209 102 / .35) 0 70px, transparent 71px) padding-box, linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+
+/* tabs: sign panels in a row, the chosen one painted mustard */
+.ia-googie-kitsch [role=tablist] { gap: 6px; }
+.ia-googie-kitsch [role=tab] { min-height: 34px; padding: 0 16px; font-size: 12px; }
+.ia-googie-kitsch [role=tab][aria-selected=true] { background: linear-gradient(var(--ia-mustard), var(--ia-mustard)) padding-box, var(--ia-chrome) border-box; }
+
+/* table: a turquoise head band, cream rows */
+.ia-googie-kitsch table { font-size: 14px; border-radius: 4px 18px 4px 4px; overflow: hidden; }
+.ia-googie-kitsch th { padding: 9px 12px; background: var(--ia-turquoise); color: var(--ia-charcoal); font: 700 11.5px var(--ia-font-body); text-transform: uppercase; letter-spacing: .1em; }
+.ia-googie-kitsch td { padding: 9px 12px; border-bottom: 1px solid #e7e0c8; }
+.ia-googie-kitsch tbody tr:hover td { background: #fff3cc; }
+
+/* badges: little boomerang tags in sign paint */
+.ia-googie-kitsch .ia-badge { height: 22px; padding: 0 10px; border-radius: 3px 10px 3px 10px; font: 700 10.5px var(--ia-font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--ia-charcoal); background: var(--ia-turquoise); }
+.ia-googie-kitsch .ia-badge[data-tone=success] { background: #8fd6a3; }
+.ia-googie-kitsch .ia-badge[data-tone=warning] { background: var(--ia-mustard); }
+.ia-googie-kitsch .ia-badge[data-tone=danger] { background: var(--ia-coral); }
+
+/* alert: a cream sign with a starburst */
+.ia-googie-kitsch .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 2px solid var(--ia-turquoise); border-radius: 4px 18px 4px 4px; background: #e9f7f5; }
+.ia-googie-kitsch .ia-alert::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--ia-star) center / contain no-repeat; }
+.ia-googie-kitsch .ia-alert[data-tone=danger] { border-color: var(--ia-danger); background: #ffece8; color: #7a2213; }
+.ia-googie-kitsch .ia-alert[data-tone=danger]::before { filter: hue-rotate(-40deg) saturate(1.6); }
+
+/* menu: a cream panel with chrome edging, mustard on hover */
+.ia-googie-kitsch .ia-menu { padding: 6px; border: 2px solid transparent; border-radius: 4px 18px 4px 4px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+.ia-googie-kitsch .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 3px 10px 3px 3px; }
+.ia-googie-kitsch .ia-menu [role=menuitem]:hover { background: var(--ia-mustard); }
+.ia-googie-kitsch .ia-menu [aria-disabled=true] { color: #8a8576; }
+.ia-googie-kitsch .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-googie-kitsch .ia-menu [role=separator] { height: 2px; margin: 5px 6px; background: linear-gradient(90deg, var(--ia-turquoise), var(--ia-mustard), var(--ia-coral)); }
+.ia-googie-kitsch .ia-menu kbd { background: none; box-shadow: none; color: var(--ia-text-muted); }
+
+/* tooltip: a charcoal sign with a coral edge */
+.ia-googie-kitsch [role=tooltip] { padding: 5px 10px; border: 2px solid var(--ia-coral); border-radius: 3px 10px 3px 3px; background: var(--ia-charcoal); color: #fffbf0; font-size: 12.5px; }
+
+/* disclosure: chrome-rimmed panels with a coral plus */
+.ia-googie-kitsch details { border: 2px solid transparent; border-radius: 4px 16px 4px 4px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; }
+.ia-googie-kitsch details + details { margin-top: 8px; }
+.ia-googie-kitsch summary { padding: 9px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.ia-googie-kitsch summary::-webkit-details-marker { display: none; }
+.ia-googie-kitsch summary::before { content: "+"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ia-coral); color: var(--ia-charcoal); font: 700 14px/1 var(--ia-font-body); }
+.ia-googie-kitsch details[open] summary::before { content: "\2212"; background: var(--ia-turquoise); }
+.ia-googie-kitsch details p { margin: 0; padding: 0 14px 12px 42px; color: var(--ia-text-muted); }
+
+.ia-googie-kitsch .ia-price { font: 700 2.25em/1 var(--ia-font-body); color: var(--ia-charcoal); }
+
+@media (max-width: 480px) {
+  .ia-googie-kitsch .ia-appbar { padding: 0 8px 0 12px; gap: 8px; border-radius: 8px 24px 8px 8px; }
+  .ia-googie-kitsch .ia-brand { font-size: 22px; }
+  .ia-googie-kitsch .ia-appbar button { padding: 0 12px; }
+  .ia-googie-kitsch h1 { font-size: 32px; }
+  .ia-googie-kitsch [role=tablist] { flex-wrap: wrap; }
+}

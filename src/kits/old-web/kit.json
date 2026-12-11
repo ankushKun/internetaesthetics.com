@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Tinos", "weights": "400;700" },
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Set the page on Netscape grey #c0c0c0 with black Times text at 16px; no background tiles, images or gradients anywhere.",
+    "Links are #0000ee and underlined, #551a8b once visited and #ff0000 while pressed; the current page in a link bar is bold black and not a link.",
+    "Buttons are HTML 2.0 grey push buttons (#c0c0c0, 1px white and black bevel, Arial 14px); the default action is bold with an extra 1px black frame. Corners are always square.",
+    "Draw structure with the browser's own 3D: border=2 outset tables with sunken cells and 2px spacing, groove rules (#808080 over #ffffff), sunken white fields set in Courier.",
+    "Label sections with black bars in white uppercase Times bold, like the side columns of a 1996 campaign site; separate nav links with [ | ] pipes.",
+    "Use web-safe colour only where it carries meaning: #0000ff, #00ff00, #ffff00 and #ff0000 blocks with a black frame for badges, navy #000080 for progress and selection.",
+    "Keep it earnest and sparse: no tiled starfields, WordArt, animated GIFs, counters or guestbooks; that is the later webcore excess."
+  ]
+}
