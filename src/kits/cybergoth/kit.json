@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Orbitron", "weights": "700;900" },
+    { "family": "Exo 2", "weights": "400;700" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set everything on black under UV light: a #050505 ground with a magenta #ff00cc and green #39ff14 haze, never a grey or navy page.",
+    "Neon is reactive, not decorative: UV green #39ff14 for the main action and on states, hot pink #ff00cc for alarms and the window edge, cyan #00f0ff for focus and data. Each glows with a tight 0 0 12px halo of its own colour.",
+    "Controls are black PVC: a gloss that breaks hard at the middle (#3a3a40 to #141417, then #050506 to #1c1c20) with a 1px #000 edge and 2px corners.",
+    "Hazard stripes are the only pattern and only as thin functional bands (6px under the app bar, 4px card crowns, progress fill, the rule): -45deg stripes of neon and black, 8px each.",
+    "Type is industrial: Orbitron 900 caps for headings, Share Tech Mono caps tracked .12em for labels, tabs, badges and status, Exo 2 15px for reading text in #ecf5ee.",
+    "Keep body text off the neon: reading text sits on #0e0e10 panels; neon fills carry black #000 text only."
+  ]
+}

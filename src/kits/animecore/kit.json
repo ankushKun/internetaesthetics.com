@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Mochiy Pop One", "weights": "400" },
+    { "family": "M PLUS Rounded 1c", "weights": "400;700;800" },
+    { "family": "DotGothic16", "weights": "400" }
+  ],
+  "notes": [
+    "Set the page on a cel-shaded sky: flat bands from #9fd8ff to #cdeeff to a #ffe3f1 horizon, with manga screentone dots (1px ink at 14%, 7px apart) only on small areas.",
+    "Outline everything like a cel: 2.5px #2b2d42 ink lines on panels and controls, and a hard offset shadow in sky #66ccff or aqua #a0e7e5 instead of a blur.",
+    "Pink #ff66b3 is the main action with ink #2b2d42 text, never white on pink. Sky #66ccff marks selection and focus.",
+    "Alerts and tooltips are speech bubbles: white or pink panels with an ink outline and a tail.",
+    "Headings are Mochiy Pop One with a 1.5px ink stroke and a pink offset, like fan-site title graphics. Body text is M PLUS Rounded 1c 15px; small system labels use DotGothic16 for the MS Gothic feel.",
+    "Sparkles stay tiny: one four-point star beside the brand and section titles, never a field of them."
+  ]
+}
