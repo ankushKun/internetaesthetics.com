@@ -22,6 +22,7 @@ const use = `<link rel="stylesheet" href="https://internetaesthetics.com/kits/{i
 <Base title={title} description={description} path="/kits/" nav="/kits/" jsonld={jsonld}>
   <div class="wrap">
     <div class="head"><h1>ui kits</h1><p class="lede">each look as one stylesheet. the class names are shared, so switching looks means switching one link.</p></div>
+    <nav class="kjump" aria-label="Families">{groups.map(({ f, items }) => <a class="chip" href={`#f-${f.id}`}>{f.name.toLowerCase()} <em>{items.length}</em></a>)}</nav>
     {groups.map(({ f, items }) => (
       <section class="kfam" aria-labelledby={`f-${f.id}`}>
         <h2 id={`f-${f.id}`}>{f.name.toLowerCase()} <span>{items.length}</span></h2>
@@ -46,6 +47,8 @@ const use = `<link rel="stylesheet" href="https://internetaesthetics.com/kits/{i
 </Base>
 
 <style is:global>
+.kjump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-8px auto 48px;max-width:900px}
+.kfam{scroll-margin-top:80px}
 .kfam+.kfam{margin-top:56px}
 .kfam h2{font-size:clamp(19px,1.7vw,22px);letter-spacing:-.025em;margin:0 0 18px}
 .kfam h2 span{font:500 13px var(--mono);color:var(--faint);letter-spacing:0;margin-left:4px}
