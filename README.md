@@ -498,7 +498,7 @@ Pass the server as a tool to the Responses API:
 | Tool | What it does |
 | --- | --- |
 | `search_aesthetics` | Find looks by name, alias, colour, era or motif. Typos are fine. |
-| `get_aesthetic` | One entry in full, as JSON or Markdown. |
+| `get_aesthetic` | One entry in full, as JSON, Markdown or a DESIGN.md. |
 | `get_kit` | A ready UI kit for a look: stylesheet, component HTML, Tailwind theme and a picture of it. |
 | `get_prompt` | A ready prompt for one look with your subject filled in. |
 | `match_palette` | Which looks fit a set of hex colours. |
@@ -515,6 +515,7 @@ Plain HTTPS, no key, cached at the edge. Replace `{id}` with an entry's id, like
 | [`/llms.txt`](https://internetaesthetics.com/llms.txt) | The collection as an index for language models |
 | [`/llms-full.txt`](https://internetaesthetics.com/llms-full.txt) | Every entry in one Markdown file |
 | `/aesthetics/{id}.md` | One entry as Markdown |
+| `/aesthetics/{id}/DESIGN.md` | One entry as a DESIGN.md: tokens in YAML plus do's and don'ts |
 | [`/api/v1/aesthetics.json`](https://internetaesthetics.com/api/v1/aesthetics.json) | Every entry, short form |
 | `/api/v1/aesthetics/{id}.json` | One entry in full, with references and prompt templates |
 | [`/api/v1/families.json`](https://internetaesthetics.com/api/v1/families.json) | The families and the entries in each |

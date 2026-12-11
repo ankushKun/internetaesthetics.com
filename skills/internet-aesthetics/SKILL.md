@@ -14,7 +14,7 @@ Use the MCP server when it is connected (`https://internetaesthetics.com/mcp`):
 | Tool | Use it to |
 | --- | --- |
 | `search_aesthetics` | find ids by name, alias, era, colour or motif; typos are fine |
-| `get_aesthetic` | read one entry in full (`format: "markdown"` reads best) |
+| `get_aesthetic` | read one entry in full (`format: "markdown"` reads best; `format: "design"` gives a DESIGN.md of tokens and rules) |
 | `get_kit` | get a ready UI kit when the look has one: stylesheet, component HTML, Tailwind theme and a picture of it |
 | `get_prompt` | get a ready prompt with your subject filled in (`image`, `midjourney`, `design`, `css`) |
 | `compare_aesthetics` | tell two close looks apart |
@@ -26,6 +26,7 @@ Without MCP, the same data is plain HTTPS, no key:
 - Index of every entry: `https://internetaesthetics.com/llms.txt`
 - One entry as Markdown: `https://internetaesthetics.com/aesthetics/{id}.md`
 - One entry as JSON: `https://internetaesthetics.com/api/v1/aesthetics/{id}.json`
+- One entry as a DESIGN.md: `https://internetaesthetics.com/aesthetics/{id}/DESIGN.md`
 - A UI kit, when the look has one: `https://internetaesthetics.com/kits/{id}.css`, live at `https://internetaesthetics.com/kits/{id}/`
 - Search index: `https://internetaesthetics.com/search.json`
 - Pairs people confuse: `https://internetaesthetics.com/api/v1/pairs.json`

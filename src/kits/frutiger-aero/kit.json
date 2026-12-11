@@ -1,8 +1,17 @@
 {
-  "fonts": [{ "family": "Mulish", "weights": "400;600;800" }],
+  "fonts": [
+    {
+      "family": "Mulish",
+      "weights": "300;400;600;800"
+    }
+  ],
   "copy": {
     "brand": "skyline",
-    "nav": ["Home", "Photos", "Music"],
+    "nav": [
+      "Home",
+      "Photos",
+      "Music"
+    ],
     "cta": "Sign in",
     "h1": "Your world, clearer.",
     "lede": "Glass, light and a little bit of sky in everything you open.",
@@ -12,16 +21,33 @@
     "label": "Name your computer",
     "value": "aero-pc",
     "check": "Keep my photos in sync",
-    "badges": ["Fast", "Secure", "Wireless"],
+    "badges": [
+      "Fast",
+      "Secure",
+      "Wireless"
+    ],
     "action": "Continue",
-    "list": [["Photo Gallery", "Your memories, beautifully"], ["Media Player", "Music that moves you"], ["Messenger", "Friends online: 12"]]
+    "list": [
+      [
+        "Photo Gallery",
+        "Your memories, beautifully"
+      ],
+      [
+        "Media Player",
+        "Music that moves you"
+      ],
+      [
+        "Messenger",
+        "Friends online: 12"
+      ]
+    ]
   },
   "notes": [
-    "Every raised surface gets a gloss: a white gradient on its top half that stops at a hard edge in the middle.",
-    "Panels are frosted glass: translucent white over the sky, a thin white border, a blur behind and a soft blue shadow below.",
-    "Backgrounds are sky to water: white at the top, cyan and blue lower down, with a green hill or aurora at the bottom edge.",
-    "Primary actions are blue gel pills; green means go or online.",
-    "Type is a clean humanist sans in light weights for headings, never condensed and never all caps.",
-    "Add depth with reflections and bubbles, not with dark colours; the whole screen stays bright."
+    "Gloss every raised surface: a white gradient over its top half that stops at a hard line in the middle (--ia-gloss).",
+    "The backdrop is an aurora: teal and sky blue (#2aa6d6) falling to deep navy (#083b5e), with soft green and cyan light bands and faint light rays from a top corner.",
+    "Chrome is dark glass (--ia-toolbar, #1d3a50 to #0f2536) with a sheen on its top half; window frames are tinted glass with diagonal light streaks around a near-white client area (#f3fafe).",
+    "The main action is a green gel capsule (#8ae86a to #1f9a35) with white text; other buttons are pale blue-white gel. Links are #0a63b5.",
+    "Type is Segoe UI or a humanist stand-in such as Mulish: light (300) and glowing white for big headings on the aurora, 13 to 14px for controls. Never condensed, never all caps.",
+    "Depth comes from reflections, glossy orbs and glass bubbles, not flat shadows. Keep radii small on windows (6 to 9px) and round only buttons and orbs."
   ]
 }

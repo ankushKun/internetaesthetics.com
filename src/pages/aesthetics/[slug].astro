@@ -95,7 +95,7 @@ const jsonld = graph(
           <pre id="kit-use">{kitUse}</pre>
         </Win>
         <ul class="rules">{kit.notes.map((n) => <li>{n}</li>)}</ul>
-        <p class="kitlinks"><a href={`/kits/${kit.id}.css`}>kit.css</a><a href={`/api/v1/aesthetics/${a.id}.json`}>tokens and components as json</a><a href={`/aesthetics/${a.id}.md`}>as markdown</a></p>
+        <p class="kitlinks"><a href={`/kits/${kit.id}.css`}>kit.css</a><a href={`/api/v1/aesthetics/${a.id}.json`}>tokens and components as json</a><a href={`/aesthetics/${a.id}/DESIGN.md`}>DESIGN.md</a></p>
       </div>
     </div></section>
   )}
@@ -146,11 +146,12 @@ const jsonld = graph(
   </div></section>
 
   <section class="sec" id="agents"><div class="wrap">
-    <div><h2>for agents</h2><p class="note">the same entry as json and markdown</p></div>
+    <div><h2>for agents</h2><p class="note">the same entry as json, markdown and design.md</p></div>
     <Win term title="terminal">
       <button slot="tools" class="copy" type="button" data-copy-from="agentcmd">copy</button>
       <pre id="agentcmd">curl https://internetaesthetics.com/api/v1/aesthetics/{a.id}.json
-curl https://internetaesthetics.com/aesthetics/{a.id}.md</pre>
+curl https://internetaesthetics.com/aesthetics/{a.id}.md
+curl https://internetaesthetics.com/aesthetics/{a.id}/DESIGN.md</pre>
     </Win>
   </div></section>
 

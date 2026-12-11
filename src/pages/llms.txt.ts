@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
 
 > A field guide to ${all.length} internet aesthetics, from Frutiger Aero and Y2K to liminal spaces. Each entry gives what the look is, where it came from, its markers, motifs, palette and type, public domain references and prompts for image models and design agents.
 
-Every entry has a Markdown twin (the links below) and JSON at ${SITE}/api/v1/aesthetics/{id}.json. Images are public domain or CC0, credited to their makers. Last reviewed ${UPDATED}.
+Every entry has a Markdown twin (the links below) JSON at ${SITE}/api/v1/aesthetics/{id}.json and a DESIGN.md (tokens and rules in the format design agents read) at ${SITE}/aesthetics/{id}/DESIGN.md. Images are public domain or CC0, credited to their makers. Last reviewed ${UPDATED}.
 
 ${fams}
 

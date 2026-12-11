@@ -58,6 +58,13 @@ test("get_aesthetic returns the full entry, or its markdown", async () => {
   assert.match((await call("get_aesthetic", { id: "vaporwave", format: "markdown" })).content[0].text, /^# Vaporwave/m);
 });
 
+test("get_aesthetic can return a DESIGN.md with the palette as tokens", async () => {
+  const r = await call("get_aesthetic", { id: "vaporwave", format: "design" });
+  assert.match(r.content[0].text, /^---\nversion: alpha\n/);
+  assert.match(r.content[0].text, /palette-1: "#ff71ce"/);
+  assert.match(r.content[0].text, /## Do's and Don'ts/);
+});
+
 test("get_prompt fills in the subject", async () => {
   const r = await call("get_prompt", { id: "vaporwave", target: "image", subject: "a tea shop menu" });
   assert.match(r.content[0].text, /^a tea shop menu, in the Vaporwave aesthetic/);

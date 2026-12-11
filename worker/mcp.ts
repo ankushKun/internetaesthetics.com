@@ -114,8 +114,8 @@ export const TOOLS = [
   {
     name: "get_aesthetic",
     title: "Get an aesthetic",
-    description: "The full entry for one aesthetic: summary, origin, markers, motifs, palette, type, lighting, what to avoid, related looks, design references, public domain images with credits, prompt templates and sources.",
-    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, format: { type: "string", enum: ["json", "markdown"], default: "json" } }, required: ["id"] },
+    description: "The full entry for one aesthetic, as JSON, Markdown or a DESIGN.md: summary, origin, markers, motifs, palette, type, lighting, what to avoid, related looks, design references, public domain images with credits, prompt templates and sources.",
+    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, format: { type: "string", enum: ["json", "markdown", "design"], default: "json", description: "design returns a DESIGN.md: tokens in YAML plus do's and don'ts" } }, required: ["id"] },
     annotations: { title: "Get an aesthetic", ...ro },
   },
   {
@@ -171,9 +171,10 @@ const run: Record<string, (a: Json, assets: Assets) => Promise<Out>> = {
   },
   async get_aesthetic(a, assets) {
     const id = slug(a, "id");
-    if ((a.format ?? "json") === "markdown") {
+    const format = a.format ?? "json";
+    if (format === "markdown" || format === "design") {
       await entry(assets, id);
-      return { text: await file(assets, `/aesthetics/${id}.md`, "text") };
+      return { text: await file(assets, format === "design" ? `/aesthetics/${id}/DESIGN.md` : `/aesthetics/${id}.md`, "text") };
     }
     return { data: await entry(assets, id) };
   },

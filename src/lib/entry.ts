@@ -61,6 +61,7 @@ export const entry = async (a: Aesthetic) => {
     confidence: a.confidence,
     url: `${SITE}/aesthetics/${a.id}/`,
     markdown: `${SITE}/aesthetics/${a.id}.md`,
+    design_md: `${SITE}/aesthetics/${a.id}/DESIGN.md`,
     updated: UPDATED,
   };
 };
@@ -79,6 +80,7 @@ ${a.summary}
 - Era: ${a.era} (${a.start} to ${a.end})
 - Family: ${e.family.name}
 ${e.named_by ? `- Named by: ${e.named_by}\n` : ""}- Page: ${e.url}
+- DESIGN.md: ${e.design_md}
 - Last reviewed: ${UPDATED}
 
 ## Where it comes from
