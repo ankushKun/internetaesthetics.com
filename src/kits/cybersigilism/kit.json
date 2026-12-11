@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Pirata One", "weights": "400" },
+    { "family": "Inter Tight", "weights": "300;400;500;700;800" },
+    { "family": "Chakra Petch", "weights": "500;600;700" }
+  ],
+  "notes": [
+    "Keep it black and needle-fine: a #050505 ground, panels #0d0d0e, and every edge a 1px hairline (#4a4d52, or silver #bfc3c7 where it should catch light). No thick strokes, no colour fills, no rounded corners.",
+    "Thorns are the ornament: a 10px barbed rule (a hairline with symmetric barbs every 16px) under the app bar, along window titles, on card crowns, under table heads and as the hr. Nothing larger than that.",
+    "Headings only in a spiky blackletter (Pirata One), the biggest filled with chrome (#ffffff to #7d8288 with a hard break at 50%). Read in Inter Tight, label in Chakra Petch capitals tracked .2em.",
+    "One cold accent, ice blue #9fe4ff, for focus, selection, the checked mark and the current item. Silver and white do everything else.",
+    "Shapes are pointed: buttons and badges are blades with 10px points at both ends, radios and window controls are diamonds, the slider thumb a chrome diamond.",
+    "The main action is polished chrome with black text; every other button is a hairline blade on black that brightens on hover.",
+    "Daggers (the dagger glyph) mark list items, errors and alerts; use them sparingly, never as decoration on their own."
+  ]
+}

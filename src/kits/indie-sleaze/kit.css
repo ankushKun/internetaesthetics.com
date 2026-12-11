@@ -1,0 +1,188 @@
+/* Indie sleaze, as the 2007 party blogs and band pages had it: black night, a direct flash that blows the white out,
+   American Apparel Helvetica set heavy and light, marker-drawn nav words on candy blocks, sticker labels, digicam grain,
+   neon pink and acid green on black and white. Layered a little messily, never sloppy. */
+.ia-indie-sleaze {
+  --ia-bg: #0b0b0b;
+  --ia-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(70% 50% at 50% 0%, rgb(255 255 255 / .07), transparent 70%);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f1f1f1;
+  --ia-text: #111111;
+  --ia-text-muted: #555555;
+  --ia-border: #111111;
+  --ia-accent: #ff2e88;
+  --ia-accent-text: #111111;
+  --ia-focus: #3cff00;
+  --ia-success: #2fbf00;
+  --ia-warning: #ffd400;
+  --ia-danger: #e0002a;
+  --ia-radius: 2px;
+  --ia-shadow: 6px 6px 0 #ff2e88;
+  --ia-font-body: "Helvetica Neue", "Inter Tight", Helvetica, Arial, sans-serif;
+  --ia-font-display: "Helvetica Neue", "Inter Tight", Helvetica, Arial, sans-serif;
+  --ia-font-mono: "Silkscreen", "Courier New", monospace;
+  --ia-font-hand: "Permanent Marker", "Comic Sans MS", cursive;
+  --ia-pink: #ff2e88;
+  --ia-green: #3cff00;
+  --ia-grey: #bfbfbf;
+  --ia-flash: radial-gradient(120% 90% at 30% 0%, #ffffff 0 45%, #f3f3f3 80%, #e9e9e9);
+  color: var(--ia-text);
+  font: 15px/1.5 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Helvetica set heavy against light, a marker hand for labels and stickers */
+.ia-indie-sleaze :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-text); letter-spacing: -.035em; line-height: 1; }
+.ia-indie-sleaze h1 { font-size: 52px; font-weight: 800; text-transform: uppercase; }
+.ia-indie-sleaze h2 { font-size: 26px; font-weight: 800; text-transform: uppercase; }
+.ia-indie-sleaze h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.ia-indie-sleaze p { margin: 0; }
+.ia-indie-sleaze a { color: #111; text-decoration: underline; text-decoration-color: var(--ia-pink); text-decoration-thickness: 3px; text-underline-offset: 2px; }
+.ia-indie-sleaze a:hover { background: var(--ia-green); text-decoration: none; }
+.ia-indie-sleaze small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-indie-sleaze strong { font-weight: 800; }
+.ia-indie-sleaze code { font: 12px var(--ia-font-mono); padding: 1px 5px; background: #111; color: var(--ia-green); }
+.ia-indie-sleaze kbd { font: 11px var(--ia-font-mono); padding: 1px 6px; background: #fff; color: #111; border: 2px solid #111; box-shadow: 2px 2px 0 var(--ia-pink); }
+.ia-indie-sleaze blockquote { margin: 0; padding: 8px 14px; border-left: 6px solid var(--ia-pink); font: 400 19px/1.3 var(--ia-font-hand); color: #111; }
+.ia-indie-sleaze hr { border: 0; height: 6px; width: 100%; background: repeating-linear-gradient(90deg, #111 0 18px, var(--ia-pink) 18px 36px, #111 36px 54px, var(--ia-green) 54px 72px); }
+.ia-indie-sleaze ul { padding-left: 20px; }
+.ia-indie-sleaze :focus-visible { outline: 3px solid var(--ia-green); outline-offset: 2px; }
+
+/* buttons: black slabs with white caps, the main action hot pink; hover flashes acid green */
+.ia-indie-sleaze button { min-height: 38px; padding: 0 16px; border: 2px solid #111; border-radius: var(--ia-radius); cursor: pointer; background: #111; color: #fff; font: 700 13px var(--ia-font-body); letter-spacing: .06em; text-transform: uppercase; box-shadow: 3px 3px 0 var(--ia-grey); transition: background-color .12s, color .12s, transform .08s, box-shadow .08s; }
+.ia-indie-sleaze button:hover { background: var(--ia-green); color: #111; }
+.ia-indie-sleaze button:active { transform: translate(3px, 3px); box-shadow: none; }
+.ia-indie-sleaze button.ia-primary { background: var(--ia-pink); color: #111; box-shadow: 3px 3px 0 #111; }
+.ia-indie-sleaze button.ia-primary:hover { background: var(--ia-green); }
+.ia-indie-sleaze button:disabled { cursor: default; background: #e4e4e4; color: #6b6b6b; border-color: #9a9a9a; box-shadow: none; transform: none; }
+
+/* fields: white boxes with a black edge; values typed like a blog comment */
+.ia-indie-sleaze label { font: 700 12px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; color: #111; }
+.ia-indie-sleaze label:has(> input[type=checkbox], > input[type=radio]) { font: 500 14px var(--ia-font-body); letter-spacing: 0; text-transform: none; }
+.ia-indie-sleaze :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 10px; border: 2px solid #111; border-radius: var(--ia-radius); background-color: #fff; color: #111; font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; }
+.ia-indie-sleaze :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: 4px 4px 0 var(--ia-green); }
+.ia-indie-sleaze ::placeholder { color: #777; }
+.ia-indie-sleaze select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23111111'/%3E%3C/svg%3E"), linear-gradient(var(--ia-green), var(--ia-green)); background-repeat: no-repeat; background-position: right 10px center, right 0 top 0; background-size: 12px 8px, 32px 100%; }
+.ia-indie-sleaze input[type=search] { padding-left: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23111' stroke-width='2.5'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 11px center; }
+.ia-indie-sleaze [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: 4px 4px 0 var(--ia-pink) !important; }
+.ia-indie-sleaze .ia-error { color: var(--ia-danger); font: 700 12.5px var(--ia-font-body); }
+.ia-indie-sleaze .ia-error::before { content: "!! "; }
+.ia-indie-sleaze :is(input, select, textarea):disabled { background: #ececec; color: #6b6b6b; border-color: #9a9a9a; }
+.ia-indie-sleaze fieldset { padding: 10px 14px 14px; border: 2px dashed #111; border-radius: var(--ia-radius); }
+.ia-indie-sleaze legend { padding: 2px 8px; background: var(--ia-pink); color: #111; font: 400 15px var(--ia-font-hand); letter-spacing: 0; text-transform: none; rotate: -2deg; }
+
+/* checkbox and radio: drawn boxes that fill neon */
+.ia-indie-sleaze :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid #111; background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-indie-sleaze input[type=radio] { border-radius: 50%; }
+.ia-indie-sleaze input[type=checkbox]:checked { background: var(--ia-green); }
+.ia-indie-sleaze input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -3px; border: 3px solid #111; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-indie-sleaze input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-pink); box-shadow: 0 0 0 2px #111; }
+
+/* switch: a black slot, a white plug that slides onto acid green */
+.ia-indie-sleaze input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 0; background: #111; place-content: center start; padding: 0 2px; transition: background-color .15s; }
+.ia-indie-sleaze input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; rotate: 0deg; background: #fff; transition: translate .15s; }
+.ia-indie-sleaze input[type=checkbox][role=switch]:checked { background: var(--ia-green); }
+.ia-indie-sleaze input[type=checkbox][role=switch]:checked::before { translate: 22px 0; background: #111; }
+
+/* range: a black line with a pink sticker dot */
+.ia-indie-sleaze input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-indie-sleaze input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #111; }
+.ia-indie-sleaze input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border: 2px solid #111; border-radius: 50%; background: var(--ia-pink); box-shadow: 2px 2px 0 #111; }
+.ia-indie-sleaze input[type=range]::-moz-range-track { height: 4px; background: #111; }
+.ia-indie-sleaze input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid #111; border-radius: 50%; background: var(--ia-pink); }
+
+/* progress: acid green tape on black */
+.ia-indie-sleaze progress { appearance: none; height: 14px; border: 2px solid #111; border-radius: 0; background: #111; overflow: hidden; }
+.ia-indie-sleaze progress::-webkit-progress-bar { background: #111; }
+.ia-indie-sleaze progress::-webkit-progress-value { background: repeating-linear-gradient(-45deg, var(--ia-green) 0 8px, #2fd400 8px 16px); }
+.ia-indie-sleaze progress::-moz-progress-bar { background: repeating-linear-gradient(-45deg, var(--ia-green) 0 8px, #2fd400 8px 16px); }
+
+/* app bar: a black strip, the name in heavy caps, nav words drawn on candy blocks */
+.ia-indie-sleaze .ia-appbar { min-height: 60px; padding: 8px 12px 8px 16px; background: #111; border-bottom: 4px solid var(--ia-pink); color: #fff; }
+.ia-indie-sleaze .ia-brand { color: #fff; font: 800 22px var(--ia-font-display); letter-spacing: -.05em; text-transform: uppercase; text-decoration: none; }
+.ia-indie-sleaze .ia-brand::after { content: " party"; font-weight: 300; color: var(--ia-pink); }
+.ia-indie-sleaze .ia-brand:hover { background: none; color: #fff; }
+.ia-indie-sleaze .ia-appbar nav { margin-left: 12px; gap: 8px; }
+.ia-indie-sleaze .ia-appbar nav a { padding: 3px 10px 2px; color: #111; font: 400 15px var(--ia-font-hand); text-decoration: none; background: #fff; }
+.ia-indie-sleaze .ia-appbar nav a:nth-child(2) { background: #8fd8ff; rotate: 1.5deg; }
+.ia-indie-sleaze .ia-appbar nav a:nth-child(3) { background: #ffe14d; rotate: -1deg; }
+.ia-indie-sleaze .ia-appbar nav a[aria-current] { background: var(--ia-pink); rotate: -2deg; }
+.ia-indie-sleaze .ia-appbar nav a:hover { background: var(--ia-green); }
+.ia-indie-sleaze .ia-appbar input[type=search] { border-color: #fff; }
+
+/* window: a blog post module; the title sits on an acid green strip */
+.ia-indie-sleaze .ia-window { border: 2px solid #111; border-radius: var(--ia-radius); background: var(--ia-flash); box-shadow: var(--ia-shadow); }
+.ia-indie-sleaze .ia-window__bar { min-height: 40px; padding: 0 8px 0 14px; background: var(--ia-green); border-bottom: 2px solid #111; }
+.ia-indie-sleaze .ia-window__title { font: 400 19px var(--ia-font-hand); color: #111; letter-spacing: 0; text-transform: none; }
+.ia-indie-sleaze .ia-window__controls { gap: 4px; }
+.ia-indie-sleaze .ia-window__controls button { width: 22px; min-height: 22px; height: 22px; padding: 0; border: 2px solid #111; background: #fff; box-shadow: none; display: grid; place-items: center; }
+.ia-indie-sleaze .ia-window__controls button:hover { background: var(--ia-pink); }
+.ia-indie-sleaze .ia-window__controls button::before { content: ""; }
+.ia-indie-sleaze .ia-window__controls button:nth-child(1)::before { width: 10px; height: 3px; margin-top: 6px; background: #111; }
+.ia-indie-sleaze .ia-window__controls button:nth-child(2)::before { width: 10px; height: 9px; border: 2px solid #111; }
+.ia-indie-sleaze .ia-window__controls button:last-child::before { content: "\2715"; font: 700 12px/1 var(--ia-font-body); color: #111; }
+.ia-indie-sleaze .ia-window__body { padding: 18px; }
+.ia-indie-sleaze .ia-window__status { padding: 8px 14px; border-top: 2px solid #111; background: #111; color: var(--ia-grey); font: 10px var(--ia-font-mono); letter-spacing: .04em; }
+
+/* card: a flash-lit white panel with an offset neon edge, the second one green */
+.ia-indie-sleaze .ia-card { padding: 20px; border: 2px solid #111; border-radius: var(--ia-radius); background: var(--ia-flash); box-shadow: var(--ia-shadow); }
+.ia-indie-sleaze .ia-stack > .ia-card:nth-child(2), .ia-indie-sleaze .ia-pricing > .ia-card:nth-child(2) { box-shadow: 6px 6px 0 var(--ia-green); }
+.ia-indie-sleaze .ia-hero { border: 2px solid #111; background: radial-gradient(90% 120% at 20% 0%, #ffffff 0 40%, #ececec 85%); box-shadow: 8px 8px 0 var(--ia-pink); }
+.ia-indie-sleaze .ia-hero h1 { font-size: 56px; }
+.ia-indie-sleaze .ia-price { font-weight: 800; letter-spacing: -.04em; }
+.ia-indie-sleaze .ia-price small { letter-spacing: 0; font-weight: 500; }
+
+
+/* tabs: marker words, the chosen one on a pink block */
+.ia-indie-sleaze [role=tablist] { gap: 10px; padding-bottom: 6px; border-bottom: 2px solid #111; }
+.ia-indie-sleaze [role=tab] { min-height: 32px; padding: 2px 10px; border: 0; background: transparent; box-shadow: none; color: #111; font: 400 16px var(--ia-font-hand); letter-spacing: 0; text-transform: none; }
+.ia-indie-sleaze [role=tab]:hover { background: var(--ia-green); }
+.ia-indie-sleaze [role=tab][aria-selected=true] { background: var(--ia-pink); rotate: -2deg; }
+.ia-indie-sleaze [role=tab]:active { transform: none; }
+
+/* table: the blog list; a black head in pixel caps */
+.ia-indie-sleaze table { font-size: 14px; border: 2px solid #111; background: #fff; }
+.ia-indie-sleaze th { padding: 8px 10px; background: #111; color: #fff; font: 10px var(--ia-font-mono); letter-spacing: .06em; }
+.ia-indie-sleaze td { padding: 8px 10px; border-top: 1px solid #d0d0d0; }
+.ia-indie-sleaze tbody tr:hover td { background: #fff1f7; }
+
+/* badges: stickers, slightly crooked */
+.ia-indie-sleaze .ia-badge { height: 22px; padding: 0 8px; border: 2px solid #111; background: #fff; color: #111; font: 400 13px var(--ia-font-hand); rotate: -3deg; box-shadow: 2px 2px 0 #111; }
+.ia-indie-sleaze .ia-badge[data-tone=success] { background: var(--ia-green); rotate: 2deg; }
+.ia-indie-sleaze .ia-badge[data-tone=warning] { background: #ffe14d; rotate: -1deg; }
+.ia-indie-sleaze .ia-badge[data-tone=danger] { background: var(--ia-pink); rotate: 3deg; }
+
+/* alert: a note taped to the page */
+.ia-indie-sleaze .ia-alert { position: relative; padding: 12px 14px 10px; border: 2px solid #111; background: #fff; color: #111; font-weight: 500; }
+.ia-indie-sleaze .ia-alert::before { content: ""; position: absolute; left: 14px; top: -8px; width: 56px; height: 14px; background: rgb(60 255 0 / .75); rotate: -4deg; }
+.ia-indie-sleaze .ia-alert[data-tone=danger] { background: #111; color: #fff; border-color: #111; }
+.ia-indie-sleaze .ia-alert[data-tone=danger]::before { background: rgb(255 46 136 / .85); }
+
+/* menu: black, white words, a pink block under the hovered one */
+.ia-indie-sleaze .ia-menu { padding: 6px; background: #111; color: #fff; border: 2px solid #111; box-shadow: 5px 5px 0 var(--ia-green); }
+.ia-indie-sleaze .ia-menu [role=menuitem] { padding: 7px 10px; font-weight: 600; }
+.ia-indie-sleaze .ia-menu [role=menuitem]:hover { background: var(--ia-pink); color: #111; }
+.ia-indie-sleaze .ia-menu [aria-disabled=true] { color: #7d7d7d; }
+.ia-indie-sleaze .ia-menu [aria-disabled=true]:hover { background: none; color: #7d7d7d; }
+.ia-indie-sleaze .ia-menu [role=separator] { height: 2px; margin: 4px 0; background: var(--ia-grey); }
+.ia-indie-sleaze .ia-menu kbd { border-color: #fff; background: #111; color: #fff; box-shadow: none; }
+
+/* tooltip: an acid green sticker */
+.ia-indie-sleaze [role=tooltip] { padding: 4px 10px; border: 2px solid #111; background: var(--ia-green); color: #111; font: 400 14px var(--ia-font-hand); rotate: -2deg; }
+
+/* disclosure: rows with a hand-drawn plus */
+.ia-indie-sleaze details { border: 2px solid #111; background: #fff; }
+.ia-indie-sleaze details + details { margin-top: 8px; }
+.ia-indie-sleaze summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; font-weight: 700; }
+.ia-indie-sleaze summary::-webkit-details-marker { display: none; }
+.ia-indie-sleaze summary::after { content: "+"; font: 400 22px/1 var(--ia-font-hand); color: var(--ia-pink); }
+.ia-indie-sleaze details[open] summary::after { content: "\2212"; }
+.ia-indie-sleaze summary:hover { background: var(--ia-green); }
+.ia-indie-sleaze details p { margin: 0; padding: 0 12px 12px; color: #333; }
+
+@media (max-width: 480px) {
+  .ia-indie-sleaze .ia-appbar { padding-inline: 10px; gap: 8px; }
+  .ia-indie-sleaze .ia-brand::after { content: none; }
+  .ia-indie-sleaze .ia-appbar button { padding-inline: 10px; }
+  .ia-indie-sleaze .ia-hero h1 { font-size: 38px; }
+  .ia-indie-sleaze [role=tablist] { flex-wrap: wrap; }
+}

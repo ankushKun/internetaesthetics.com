@@ -1,0 +1,188 @@
+/* Cybersigilism: needle-fine blackwork turned into interface. Black ground, hairline silver edges, barbed thorn rules,
+   pointed chrome on the one main action, a spiky blackletter for headings only, ice blue as the single cold accent.
+   Sharp and symmetrical; nothing rounded, nothing filled with colour. */
+.ia-cybersigilism {
+  --ia-bg: #050505;
+  --ia-bg-image: radial-gradient(60% 45% at 50% 0%, rgb(191 195 199 / .09), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23ffffff' stroke-opacity='.035' stroke-width='.6'%3E%3Cpath d='M60 0v120M0 60h120M60 18l-6 10m6-10 6 10M60 102l-6-10m6 10 6-10M18 60l10-6m-10 6 10 6M102 60l-10-6m10 6-10 6'/%3E%3C/svg%3E");
+  --ia-surface: #0d0d0e;
+  --ia-surface-2: #151517;
+  --ia-text: #e9eaec;
+  --ia-text-muted: #9a9ea4;
+  --ia-border: #4a4d52;
+  --ia-accent: #9fe4ff;
+  --ia-accent-text: #050505;
+  --ia-focus: #9fe4ff;
+  --ia-success: #b9f2d4;
+  --ia-warning: #e6dcb4;
+  --ia-danger: #ff8fa3;
+  --ia-radius: 0px;
+  --ia-shadow: 0 0 0 1px #000, 0 24px 48px -24px rgb(0 0 0 / .9);
+  --ia-font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "Pirata One", "UnifrakturMaguntia", serif;
+  --ia-font-mono: "Chakra Petch", "Share Tech Mono", monospace;
+  --ia-chrome: linear-gradient(180deg, #ffffff 0%, #c9cdd2 30%, #7d8288 49%, #f2f4f6 52%, #9aa0a6 78%, #e6e8ea 100%);
+  --ia-hair: #bfc3c7;
+  --ia-thorns: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' fill='none' stroke='%23bfc3c7' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M0 6h40M11 6q-2-3-6-5.5M11 6q-2 3-6 5.5M29 6q2-3 6-5.5M29 6q2 3 6 5.5'/%3E%3Cpath d='M20 4.2 21.8 6 20 7.8 18.2 6z' fill='%23bfc3c7' stroke='none'/%3E%3C/svg%3E");
+  --ia-point: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: blackletter with thorns for headings only, a light grotesk to read, techno capitals for labels */
+.ia-cybersigilism :is(h1, h2, h3) { color: #f4f5f6; font-weight: 400; letter-spacing: .01em; line-height: 1.05; }
+.ia-cybersigilism :is(h1, h2) { font-family: var(--ia-font-display); }
+.ia-cybersigilism h1 { font-size: 54px; background: var(--ia-chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ia-cybersigilism h2 { font-size: 32px; }
+.ia-cybersigilism h3 { font: 500 13px var(--ia-font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ia-hair); }
+.ia-cybersigilism p { margin: 0; }
+.ia-cybersigilism a { color: var(--ia-accent); text-decoration: none; border-bottom: 1px solid rgb(159 228 255 / .45); }
+.ia-cybersigilism a:hover { border-bottom-color: var(--ia-accent); }
+.ia-cybersigilism small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-cybersigilism strong { font-weight: 600; color: #fff; }
+.ia-cybersigilism code { font: 12.5px var(--ia-font-mono); padding: 0 5px; border: 1px solid var(--ia-border); color: var(--ia-accent); }
+.ia-cybersigilism kbd { font: 500 11px var(--ia-font-mono); padding: 0 6px; border: 1px solid var(--ia-hair); color: #fff; }
+.ia-cybersigilism blockquote { margin: 0; padding: 4px 16px; border-left: 1px solid var(--ia-hair); color: var(--ia-text-muted); font-style: italic; position: relative; }
+.ia-cybersigilism blockquote::before { content: ""; position: absolute; left: -4px; top: 0; width: 7px; height: 7px; border: 1px solid var(--ia-hair); rotate: 45deg; background: #050505; }
+.ia-cybersigilism hr { border: 0; height: 12px; width: 100%; background: var(--ia-thorns) repeat-x center; }
+.ia-cybersigilism ul { padding-left: 18px; }
+.ia-cybersigilism ul:not(.ia-menu) li::marker { color: var(--ia-hair); content: "\2020  "; }
+.ia-cybersigilism :focus-visible { outline: 1px solid var(--ia-focus); outline-offset: 3px; box-shadow: 0 0 0 4px rgb(159 228 255 / .18); }
+
+/* buttons: pointed hairline blades; the main action in polished chrome */
+.ia-cybersigilism button { position: relative; min-height: 38px; padding: 0 22px; border: 0; cursor: pointer; clip-path: var(--ia-point); background: linear-gradient(var(--ia-hair), var(--ia-hair)); color: #e9eaec; font: 500 12px var(--ia-font-mono); letter-spacing: .2em; text-transform: uppercase; isolation: isolate; transition: color .15s; }
+.ia-cybersigilism button::after { content: ""; position: absolute; inset: 1px; z-index: -1; clip-path: var(--ia-point); background: #0b0b0c; transition: background-color .15s; }
+.ia-cybersigilism button:hover::after { background: #1b1c1e; }
+.ia-cybersigilism button:hover { color: #fff; }
+.ia-cybersigilism button:active::after { background: #000; }
+.ia-cybersigilism button.ia-primary { background: var(--ia-chrome); color: #050505; font-weight: 600; }
+.ia-cybersigilism button.ia-primary::after { content: none; }
+.ia-cybersigilism button.ia-primary:hover { filter: brightness(1.08) drop-shadow(0 0 6px rgb(159 228 255 / .5)); }
+.ia-cybersigilism button:disabled { cursor: default; color: #5f6267; background: linear-gradient(#2f3134, #2f3134); filter: none; }
+.ia-cybersigilism button:disabled::after { background: #0b0b0c; }
+
+/* fields: black wells with a hairline edge, a cold line when focused */
+.ia-cybersigilism label { font: 500 11px var(--ia-font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-cybersigilism label:has(> input[type=checkbox], > input[type=radio]) { font: 400 14px var(--ia-font-body); letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+.ia-cybersigilism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 12px; border: 1px solid var(--ia-border); border-radius: 0; background-color: #000; color: #f4f5f6; font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; transition: border-color .15s, box-shadow .15s; }
+.ia-cybersigilism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #7a7e84; }
+.ia-cybersigilism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-accent); box-shadow: 0 1px 0 var(--ia-accent), 0 0 12px rgb(159 228 255 / .18); }
+.ia-cybersigilism ::placeholder { color: #6c7076; }
+.ia-cybersigilism select:not([multiple]) { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' fill='none' stroke='%23bfc3c7'%3E%3Cpath d='M1 1l5 8 5-8M6 9V1'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.ia-cybersigilism input[type=search] { padding-left: 34px; background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23bfc3c7' stroke-width='1.2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-cybersigilism [aria-invalid=true] { border-color: var(--ia-danger) !important; }
+.ia-cybersigilism .ia-error { color: var(--ia-danger); font: 500 11.5px var(--ia-font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.ia-cybersigilism .ia-error::before { content: "\2020 "; }
+.ia-cybersigilism :is(input, select, textarea):disabled { color: #6c7076; border-color: #2a2c2f; background-color: #0a0a0b; }
+.ia-cybersigilism fieldset { padding: 12px 14px 14px; border: 1px solid var(--ia-border); }
+.ia-cybersigilism legend { padding: 0 8px; font: 500 11px var(--ia-font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ia-hair); }
+
+/* checkbox and radio: hairline square and diamond, a cold mark inside */
+.ia-cybersigilism :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 16px; height: 16px; border: 1px solid var(--ia-hair); background: #000; cursor: pointer; display: grid; place-content: center; }
+.ia-cybersigilism input[type=radio] { rotate: 45deg; width: 14px; height: 14px; margin: 1px; }
+.ia-cybersigilism input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 1.5px solid var(--ia-accent); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-cybersigilism input[type=radio]:checked::before { content: ""; width: 6px; height: 6px; background: var(--ia-accent); box-shadow: 0 0 6px rgb(159 228 255 / .7); }
+.ia-cybersigilism :is(input[type=checkbox], input[type=radio]):hover { border-color: #fff; }
+
+/* switch: a hairline slot; the pointed blade slides over and turns ice */
+.ia-cybersigilism input[type=checkbox][role=switch] { width: 46px; height: 20px; rotate: 0deg; padding: 0 2px; place-content: center start; }
+.ia-cybersigilism input[type=checkbox][role=switch]::before { content: ""; width: 20px; height: 12px; margin: 0; border: 0; rotate: 0deg; background: #6c7076; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); transition: translate .15s, background-color .15s; }
+.ia-cybersigilism input[type=checkbox][role=switch]:checked { border-color: var(--ia-accent); }
+.ia-cybersigilism input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: var(--ia-accent); }
+
+/* range: a hairline, a chrome diamond */
+.ia-cybersigilism input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-cybersigilism input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--ia-hair); }
+.ia-cybersigilism input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -6.5px; background: var(--ia-chrome); rotate: 45deg; border: 1px solid #000; box-shadow: 0 0 0 1px var(--ia-hair); }
+.ia-cybersigilism input[type=range]::-moz-range-track { height: 1px; background: var(--ia-hair); }
+.ia-cybersigilism input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border: 1px solid #000; border-radius: 0; background: #e6e8ea; transform: rotate(45deg); }
+
+/* progress: a thin line that fills ice to silver */
+.ia-cybersigilism progress { appearance: none; height: 4px; border: 0; background: #2a2c2f; overflow: hidden; }
+.ia-cybersigilism progress::-webkit-progress-bar { background: #2a2c2f; }
+.ia-cybersigilism progress::-webkit-progress-value { background: linear-gradient(90deg, #bfc3c7, #9fe4ff); box-shadow: 0 0 8px rgb(159 228 255 / .6); }
+.ia-cybersigilism progress::-moz-progress-bar { background: linear-gradient(90deg, #bfc3c7, #9fe4ff); }
+
+/* app bar: black with a thorn rule under it; nav words in spaced capitals */
+.ia-cybersigilism .ia-appbar { min-height: 60px; padding: 0 14px 0 18px; background: #000 var(--ia-thorns) repeat-x left bottom; border-top: 1px solid var(--ia-border); padding-bottom: 6px; }
+.ia-cybersigilism .ia-brand { color: transparent; background: var(--ia-chrome); -webkit-background-clip: text; background-clip: text; font: 400 30px var(--ia-font-display); text-decoration: none; border: 0; line-height: 1; }
+.ia-cybersigilism .ia-appbar nav { margin-left: 18px; gap: 14px; }
+.ia-cybersigilism .ia-appbar nav a { padding: 6px 2px; border: 0; color: var(--ia-text-muted); font: 500 11px var(--ia-font-mono); letter-spacing: .22em; text-transform: uppercase; }
+.ia-cybersigilism .ia-appbar nav a:hover { color: #fff; }
+.ia-cybersigilism .ia-appbar nav a[aria-current] { color: #fff; }
+.ia-cybersigilism .ia-appbar nav a[aria-current]::before { content: "\2020 "; color: var(--ia-accent); }
+
+/* window: a black panel framed by a hairline, thorns along its title */
+.ia-cybersigilism .ia-window { border: 1px solid var(--ia-border); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-cybersigilism .ia-window__bar { min-height: 46px; padding: 0 10px 6px 16px; background: #000 var(--ia-thorns) repeat-x left bottom; }
+.ia-cybersigilism .ia-window__title { font: 500 12px var(--ia-font-mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ia-hair); }
+.ia-cybersigilism .ia-window__controls { gap: 10px; }
+.ia-cybersigilism .ia-window__controls button { width: 12px; min-height: 12px; height: 12px; padding: 0; clip-path: none; rotate: 45deg; background: transparent; border: 1px solid var(--ia-hair); }
+.ia-cybersigilism .ia-window__controls button::after { content: none; }
+.ia-cybersigilism .ia-window__controls button:last-child { border-color: var(--ia-accent); }
+.ia-cybersigilism .ia-window__controls button:hover { background: var(--ia-hair); }
+.ia-cybersigilism .ia-window__body { padding: 18px; }
+.ia-cybersigilism .ia-window__status { padding: 8px 16px; border-top: 1px solid var(--ia-border); color: var(--ia-text-muted); font: 500 10.5px var(--ia-font-mono); letter-spacing: .18em; text-transform: uppercase; }
+
+/* card and hero: black panels with hairline frames and a thorn crown */
+.ia-cybersigilism .ia-card { position: relative; padding: 24px 20px 20px; border: 1px solid var(--ia-border); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-cybersigilism .ia-card::before { content: ""; position: absolute; left: 20px; right: 20px; top: -5px; height: 10px; background: var(--ia-thorns) repeat-x center; }
+.ia-cybersigilism .ia-hero { position: relative; border: 1px solid var(--ia-border); background: radial-gradient(80% 120% at 50% 0%, #17181a, #0b0b0c 70%); }
+.ia-cybersigilism .ia-hero::before { content: ""; position: absolute; left: 24px; right: 24px; top: -5px; height: 10px; background: var(--ia-thorns) repeat-x center; }
+.ia-cybersigilism .ia-price { font: 400 44px/1 var(--ia-font-display); color: #fff; }
+.ia-cybersigilism .ia-price small { font: 500 11px var(--ia-font-mono); letter-spacing: .14em; text-transform: uppercase; }
+
+/* tabs: spaced capitals over a hairline; the chosen one carries a cold rule */
+.ia-cybersigilism [role=tablist] { gap: 18px; border-bottom: 1px solid var(--ia-border); }
+.ia-cybersigilism [role=tab] { min-height: 34px; padding: 0 2px; clip-path: none; background: none; color: var(--ia-text-muted); border-bottom: 1px solid transparent; margin-bottom: -1px; }
+.ia-cybersigilism [role=tab]::after { content: none; }
+.ia-cybersigilism [role=tab]:hover { color: #fff; }
+.ia-cybersigilism [role=tab][aria-selected=true] { color: #fff; border-bottom-color: var(--ia-accent); }
+
+/* table: hairline rows, the head in spaced capitals over a thorn rule */
+.ia-cybersigilism table { font-size: 14px; }
+.ia-cybersigilism thead tr { background: var(--ia-thorns) repeat-x left bottom; }
+.ia-cybersigilism th { padding: 8px 10px 20px; color: var(--ia-hair); font: 500 10.5px var(--ia-font-mono); letter-spacing: .2em; text-transform: uppercase; }
+.ia-cybersigilism td { padding: 9px 10px; border-bottom: 1px solid #1f2023; }
+.ia-cybersigilism tbody tr:hover td { background: #141517; color: #fff; }
+
+/* badges: pointed hairline tags */
+.ia-cybersigilism .ia-badge { height: 20px; padding: 0 12px; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%); background: #2a2c2f; color: #e9eaec; font: 500 10px var(--ia-font-mono); letter-spacing: .16em; text-transform: uppercase; }
+.ia-cybersigilism .ia-badge[data-tone=success] { background: #1d3a2f; color: var(--ia-success); }
+.ia-cybersigilism .ia-badge[data-tone=warning] { background: #3a3522; color: var(--ia-warning); }
+.ia-cybersigilism .ia-badge[data-tone=danger] { background: #45202a; color: var(--ia-danger); }
+
+/* alert: a hairline box with a dagger in the margin */
+.ia-cybersigilism .ia-alert { display: flex; gap: 12px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--ia-border); border-left: 1px solid var(--ia-accent); background: #0a0a0b; }
+.ia-cybersigilism .ia-alert::before { content: "\2020"; color: var(--ia-accent); }
+.ia-cybersigilism .ia-alert[data-tone=danger] { border-left-color: var(--ia-danger); }
+.ia-cybersigilism .ia-alert[data-tone=danger]::before { color: var(--ia-danger); }
+
+/* menu: a black sheet, a hairline frame, the hovered row lit silver */
+.ia-cybersigilism .ia-menu { padding: 6px 0; border: 1px solid var(--ia-border); background: #000; box-shadow: var(--ia-shadow); }
+.ia-cybersigilism .ia-menu [role=menuitem] { padding: 7px 14px; }
+.ia-cybersigilism .ia-menu [role=menuitem]:hover { background: #1b1c1e; color: #fff; }
+.ia-cybersigilism .ia-menu [aria-disabled=true] { color: #5f6267; }
+.ia-cybersigilism .ia-menu [aria-disabled=true]:hover { background: none; color: #5f6267; }
+.ia-cybersigilism .ia-menu [role=separator] { height: 10px; margin: 2px 12px; background: var(--ia-thorns) repeat-x center; }
+
+/* tooltip */
+.ia-cybersigilism [role=tooltip] { padding: 5px 10px; border: 1px solid var(--ia-hair); background: #000; color: #fff; font: 500 11px var(--ia-font-mono); letter-spacing: .12em; text-transform: uppercase; }
+
+/* disclosure: hairline rows with a turning diamond */
+.ia-cybersigilism details { border: 1px solid var(--ia-border); background: #0a0a0b; }
+.ia-cybersigilism details + details { margin-top: 8px; }
+.ia-cybersigilism summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.ia-cybersigilism summary::-webkit-details-marker { display: none; }
+.ia-cybersigilism summary::before { content: ""; width: 7px; height: 7px; border: 1px solid var(--ia-hair); rotate: 45deg; transition: background-color .15s; }
+.ia-cybersigilism details[open] summary::before { background: var(--ia-accent); border-color: var(--ia-accent); }
+.ia-cybersigilism summary:hover { color: #fff; background: #111214; }
+.ia-cybersigilism details p { margin: 0; padding: 0 14px 12px 33px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-cybersigilism .ia-appbar { padding-inline: 10px; gap: 8px; }
+  .ia-cybersigilism .ia-brand { font-size: 24px; }
+  .ia-cybersigilism .ia-appbar button { padding-inline: 14px; }
+  .ia-cybersigilism h1 { font-size: 40px; }
+  .ia-cybersigilism [role=tablist] { gap: 12px; flex-wrap: wrap; }
+}

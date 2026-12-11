@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Inter Tight", "weights": "300;400;500;700;800" },
+    { "family": "Permanent Marker", "weights": "400" },
+    { "family": "Silkscreen", "weights": "400" }
+  ],
+  "notes": [
+    "Set the night first: a #0b0b0b page with fine digicam grain at about 9%. Content lives on harsh flash-white panels (#ffffff falling to #e9e9e9 at the edge, like a direct flash fall-off), never on soft studio greys.",
+    "Use Helvetica, or Inter Tight where it is missing, heavy against light: 800 uppercase for headings at -0.035em, a 300 word beside a heavy one for the name. Labels and buttons are 700 caps tracked .06 to .08em.",
+    "Draw the human parts by hand: nav words, tabs, stickers, the window title and legends in Permanent Marker on candy blocks (white, #8fd8ff, #ffe14d, pink #ff2e88), each tilted 1 to 3 degrees.",
+    "Two neons only, on black and white: hot pink #ff2e88 for the main action, the current item and offset shadows; acid green #3cff00 for hover, focus and checked states. Text on both is black #111.",
+    "Layer a little messily: hard 6px offset shadows in pink or green with no blur, crooked stickers, tape strips on notes. Keep the grid straight underneath so it reads as a blog, not a mess.",
+    "Small machine text is pixel type: Silkscreen 10px for table heads and the status line, a nod to MySpace-era profile chrome.",
+    "Corners stay 2px and edges 2px solid #111; no gradients except the flash fall-off and the striped green progress tape."
+  ]
+}
