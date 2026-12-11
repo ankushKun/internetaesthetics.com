@@ -22,6 +22,7 @@ const items = index([
   look("PC-98", [], "dithered anime 1982"),
   look("Cyberpunk", [], "neon signs rain 1980s"),
   look("Neobrutalism", [], "thick borders 2019"),
+  look("Frutiger Eco", [], "green tech 2020s"),
 ]);
 const top = (q: string, n = 1) => rank(items, q).slice(0, n).map((h) => h.item.name);
 
@@ -30,6 +31,10 @@ test("names match whatever the spacing, hyphens or slashes", () => {
   assert.deepEqual(top("8bit"), ["8-Bit"]);
   assert.deepEqual(top("pc98"), ["PC-98"]);
   assert.deepEqual(top("crt vhs"), ["CRT / VHS"]);
+});
+
+test("among names that start with what was typed, the more popular look comes first", () => {
+  assert.deepEqual(top("frut", 2), ["Frutiger Aero", "Frutiger Eco"]);
 });
 
 test("an exact name beats a longer name that starts the same", () => {

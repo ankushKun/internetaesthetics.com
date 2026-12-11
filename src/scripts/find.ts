@@ -48,7 +48,7 @@ const near = (q: string, x: string) => {
 
 const score = (it: Indexed, qc: string, qw: string[]): [number, string?] => {
   if (it.c === qc) return [1000];
-  if (it.c.startsWith(qc)) return [900 - Math.min(50, it.c.length - qc.length)];
+  if (it.c.startsWith(qc)) return [900]; // ties keep the collection's popularity order
   if (qw.every((q) => starts(it.w, q))) return [700];
   for (const a of it.a) if (a.c === qc) return [650, a.name];
   for (const a of it.a) if (a.c.startsWith(qc) || qw.every((q) => starts(a.w, q))) return [600, a.name];
