@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Major Mono Display", "weights": "400" },
+    { "family": "Silkscreen", "weights": "400" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Work on black (#000) with grid paper: 1px lines in #00e0ff at 7% every 24px, and a faint magenta and violet heat bloom in opposite corners. Panels are #0a0a12, never grey.",
+    "The thermal false-colour band is the signature material: #5b00ff to #ff00a0 to #ff5a00 to #ffe600. Use it for rules, card crowns, the app bar edge, progress and the switch, nowhere else.",
+    "Type is layered and raw: Major Mono Display for headings, with the h1 offset 2px magenta and -2px cyan; Silkscreen in capitals for every label, button, tab and table head; IBM Plex Mono for reading and data.",
+    "Each colour has a job: cyan #00e0ff for structure and focus, magenta #ff00a0 for the main action, yellow #ffe600 for headings in tables and the current item, terminal green #39ff14 for values and status.",
+    "Corners are square. Depth is a hard violet offset (4px 4px 0 #5b00ff) that buttons drop into when pressed; buttons invert to white on hover.",
+    "Keep edges bitmap-crisp: pixel arrows, segmented progress, dotted and dashed rules. No blur, no gloss, no smooth gradients except the thermal band.",
+    "Notices read like a terminal: [i] and [!] prefixes, ERR before errors, > before window titles and list items."
+  ]
+}

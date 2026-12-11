@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Instrument Serif", "weights": "400" },
+    { "family": "Manrope", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Light everything like bright soft daylight: page #f4ede6 with a peach glow (#ffe2d0) at the top left and a warm white glow at the top right. Surfaces are #fffdfa with a dewy highlight, never flat grey or pure white.",
+    "Keep to warm neutrals: ivory, sand #d9c3ae, nude #eadccd, latte #6f5b4b for the main action, espresso #3b322b for text. Colour beyond that is a soft tint only (sage, honey, rose) on badges and alerts.",
+    "Gold is the jewellery: a slick gradient (#f1dcaa, #c9a25e, #f4e3bd, #a9803f) for the hoop brand mark, the chosen radio, the switch, progress, the nav dot and fine rules. Use it sparingly.",
+    "Set headings in Instrument Serif 400 (46px h1, 28px h2) and everything else in Manrope 400 to 500. Labels and table heads are 11 to 12px capitals tracked .14em to .16em in #7a6a5e.",
+    "Shapes are soft: pills for buttons, tabs, search and badges, 14px on fields, 22px on panels. Shadows are long, low and warm: 0 18px 40px -22px at 35% brown.",
+    "Leave a lot of air: 22px inside panels, 40px controls, 10px between table rows. One quiet idea per panel.",
+    "No neon, no clutter, no heavy borders: hairlines in #ebdfd3, and focus as a 2px gold ring."
+  ]
+}
