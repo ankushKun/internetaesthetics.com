@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Jost", "weights": "400;500;700" },
+    { "family": "Michroma", "weights": "400" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Print on black stock (#000, panels #0c0c10) with fluorescent inks only: yellow #ffeb00, pink #ff00b4, green #00ff6a, blue #00b3ff and orange #ff6a00. No muted neutrals and no serifs.",
+    "Blend the inks: a rainbow gradient (pink, orange, yellow, green, blue) for card frames, the window title band, table heads, rules, progress and the on switch. Soft fluoro glows in the corners of the page.",
+    "Set logotypes in slanted Futura bold caps (Jost 700 with a synthesised slant), filled with a yellow-to-pink blend and extruded in 3D with stacked 1px drop shadows ending in a blue edge. Use it for h1, the brand and prices only.",
+    "Event headings are Eurostile caps (Michroma) in yellow with a 2px pink offset; info lines, labels, tabs and badges are OCR-style caps (Share Tech Mono) tracked .08 to .14em.",
+    "Typeset lists like a lineup: dense rows, the first column in slanted bold caps, each row's name in the next fluoro ink.",
+    "The main action is a yellow block with black text and a 4px pink print offset; secondary buttons are blue outlines that flood blue on hover. Text on any fluoro ink is black.",
+    "Square corners everywhere. Glow only in the ink's own colour, at 0.3 to 0.6 opacity, so it reads as blacklight rather than neon tube."
+  ]
+}

@@ -1,0 +1,183 @@
+/* Risograph as a working product: uncoated cream stock with grain, three fluorescent spot inks (pink, blue, yellow)
+   that overprint into new colours where they cross, halftone dots, and layers that never quite line up. A heavy
+   grotesk for display, a typewriter mono for labels. Flat ink, no gradients, no photographs. */
+.ia-risograph {
+  --ia-bg: #f1ece1;
+  --ia-surface: #faf6ee;
+  --ia-surface-2: #ece5d6;
+  --ia-text: #221f1c;
+  --ia-text-muted: #55504a;
+  --ia-border: #221f1c;
+  --ia-accent: #ff48b0;
+  --ia-accent-text: #221f1c;
+  --ia-focus: #0078bf;
+  --ia-success: #00a95c;
+  --ia-warning: #ffe800;
+  --ia-danger: #ff6c2f;
+  --ia-radius: 2px;
+  --ia-shadow: 6px 6px 0 #ffe800;
+  --ia-font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
+  --ia-pink: #ff48b0;
+  --ia-blue: #0078bf;
+  --ia-blue-text: #005a93;
+  --ia-yellow: #ffe800;
+  --ia-green: #00a95c;
+  --ia-orange: #ff6c2f;
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .12 0 0 0 0 .11 0 0 0 .5 -.24'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-dots: radial-gradient(circle, currentColor 1.15px, transparent 1.6px);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-grain), var(--ia-bg);
+}
+
+/* type: a heavy grotesk in blue ink, its pink plate printed a few pixels off */
+.ia-risograph :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; color: var(--ia-blue-text); text-shadow: 3px 2px 0 var(--ia-pink); }
+.ia-risograph h1 { font-size: clamp(30px, 5vw, 50px); letter-spacing: -.015em; word-spacing: .14em; text-shadow: 4px 3px 0 var(--ia-pink); }
+.ia-risograph h2 { font-size: 24px; }
+.ia-risograph h3 { font: 700 16px var(--ia-font-body); color: var(--ia-text); }
+.ia-risograph a { color: var(--ia-blue-text); text-decoration: underline; text-decoration-color: var(--ia-pink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.ia-risograph a:hover { color: var(--ia-text); background: var(--ia-yellow); }
+.ia-risograph small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-risograph code { font: 13px var(--ia-font-mono); padding: 1px 5px; background: color-mix(in srgb, var(--ia-yellow) 70%, transparent); }
+.ia-risograph kbd { font: 12px var(--ia-font-mono); padding: 0 5px; border: 1.5px solid var(--ia-text); border-bottom-width: 3px; background: var(--ia-surface); }
+.ia-risograph blockquote { margin: 0; padding: 8px 14px; border-left: 6px solid var(--ia-pink); background: radial-gradient(circle, rgb(255 72 176 / .28) 1.1px, transparent 1.5px) 0 0 / 6px 6px; font-weight: 500; }
+.ia-risograph hr { width: 100%; height: 2px; border: 0; background: var(--ia-text); box-shadow: 3px 3px 0 var(--ia-pink); }
+.ia-risograph :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: an ink block with its second plate showing at the edge; pressing lines the plates up */
+.ia-risograph button { height: 40px; padding: 0 18px; border: 2px solid var(--ia-text); border-radius: var(--ia-radius); cursor: pointer; color: var(--ia-text); background: var(--ia-surface); font: 700 13px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .06em; box-shadow: 3px 3px 0 var(--ia-blue); transition: transform .1s, box-shadow .1s, background-color .1s; }
+.ia-risograph button:hover { background: var(--ia-yellow); }
+.ia-risograph button:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ia-blue); }
+.ia-risograph button.ia-primary { background: var(--ia-pink); box-shadow: 3px 3px 0 var(--ia-blue); }
+.ia-risograph button.ia-primary:hover { background: #ff69c0; }
+.ia-risograph button:disabled { cursor: default; color: #8c857b; background: var(--ia-surface-2); border-color: #a39b8e; border-style: dashed; box-shadow: none; transform: none; }
+
+/* fields: paper boxes ruled in black ink */
+.ia-risograph label { font: 13px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .05em; }
+.ia-risograph label:has(> input[type=checkbox], > input[type=radio]) { font: 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; }
+.ia-risograph :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 11px; border: 2px solid var(--ia-text); border-radius: var(--ia-radius); background-color: #fffdf8; color: var(--ia-text); font: 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; }
+.ia-risograph :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea)::placeholder { color: #8c857b; }
+.ia-risograph :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: 3px 3px 0 var(--ia-pink), 0 0 0 3px color-mix(in srgb, var(--ia-blue) 45%, transparent); }
+.ia-risograph select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M0 0h14L7 10z' fill='%23ff48b0'/%3E%3Cpath d='M2 2h10L7 9z' fill='%230078bf' fill-opacity='.85'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.ia-risograph input[type=search] { padding-right: 36px; background: #fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke-width='2.4'%3E%3Ccircle cx='7.5' cy='6.5' r='5' stroke='%23ff48b0'/%3E%3Ccircle cx='6.5' cy='6.5' r='5' stroke='%23221f1c'/%3E%3Cpath d='M10.5 10.5 15 15' stroke='%23221f1c'/%3E%3C/svg%3E") no-repeat right 11px center; }
+.ia-risograph [aria-invalid=true] { border-color: var(--ia-orange) !important; background-color: #fff0e8 !important; box-shadow: 3px 3px 0 var(--ia-orange); }
+.ia-risograph .ia-error { font: 12.5px var(--ia-font-mono); color: #b33d0c; text-transform: uppercase; letter-spacing: .04em; }
+.ia-risograph :is(input, select, textarea):disabled { color: #8c857b; background-color: var(--ia-surface-2); border-color: #a39b8e; border-style: dashed; }
+.ia-risograph fieldset { padding: 12px 16px 14px; border: 2px dashed var(--ia-text); border-radius: var(--ia-radius); background: radial-gradient(circle, rgb(0 120 191 / .14) 1.1px, transparent 1.5px) 0 0 / 7px 7px; }
+.ia-risograph legend { padding: 1px 8px; font: 700 12.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .08em; background: var(--ia-yellow); }
+
+/* checkbox and radio: inked boxes; checked fills with blue ink, the yellow plate a step off */
+.ia-risograph :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid var(--ia-text); background: #fffdf8; cursor: pointer; display: grid; place-content: center; }
+.ia-risograph input[type=radio] { border-radius: 50%; }
+.ia-risograph :is(input[type=checkbox], input[type=radio]):hover { background: #fff7b3; }
+.ia-risograph input[type=checkbox]:checked { background: var(--ia-blue); box-shadow: 2px 2px 0 var(--ia-yellow); }
+.ia-risograph input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2.5px solid #fffdf8; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-risograph input[type=radio]:checked { box-shadow: 2px 2px 0 var(--ia-yellow); }
+.ia-risograph input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-pink); box-shadow: 1px 1px 0 var(--ia-blue); }
+
+/* switch: an inked slot; on, it fills with yellow and the pink dot slides over */
+.ia-risograph input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; padding: 0 2px; place-content: center start; box-shadow: none; }
+.ia-risograph input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 2px solid var(--ia-text); border-radius: 50%; rotate: 0deg; background: #fffdf8; transition: translate .15s; }
+.ia-risograph input[type=checkbox][role=switch]:checked { background: var(--ia-yellow); box-shadow: 2px 2px 0 var(--ia-pink); }
+.ia-risograph input[type=checkbox][role=switch]:checked::before { translate: 22px 0; background: var(--ia-pink); }
+
+/* range: a halftone line and an off-register dot */
+.ia-risograph input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-risograph input[type=range]::-webkit-slider-runnable-track { height: 6px; border: 1.5px solid var(--ia-text); background: radial-gradient(circle, var(--ia-pink) 1.3px, transparent 1.7px) 0 0 / 4px 4px, #fffdf8; }
+.ia-risograph input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8.5px; border: 2px solid var(--ia-text); border-radius: 50%; background: var(--ia-blue); box-shadow: 3px 2px 0 var(--ia-pink); }
+.ia-risograph input[type=range]::-moz-range-track { height: 6px; border: 1.5px solid var(--ia-text); background: #fffdf8; }
+.ia-risograph input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid var(--ia-text); border-radius: 50%; background: var(--ia-blue); box-shadow: 3px 2px 0 var(--ia-pink); }
+
+/* progress: pink ink overprinted with a yellow halftone, so the dots print orange */
+.ia-risograph progress { appearance: none; height: 16px; border: 2px solid var(--ia-text); border-radius: var(--ia-radius); background: #fffdf8; overflow: hidden; }
+.ia-risograph progress::-webkit-progress-bar { background: #fffdf8; }
+.ia-risograph progress::-webkit-progress-value { background: radial-gradient(circle, var(--ia-yellow) 1.4px, transparent 1.9px) 0 0 / 5px 5px, var(--ia-pink); background-blend-mode: multiply; }
+.ia-risograph progress::-moz-progress-bar { background: radial-gradient(circle, var(--ia-yellow) 1.4px, transparent 1.9px) 0 0 / 5px 5px, var(--ia-pink); }
+
+/* app bar: paper under a misregistered double rule; the mark is two overprinted ink dots */
+.ia-risograph .ia-appbar { height: 64px; padding: 0 4px 0 6px; border-bottom: 2px solid var(--ia-blue); box-shadow: 0 5px 0 -1px var(--ia-pink); }
+.ia-risograph .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-text); font: 900 24px var(--ia-font-display); text-transform: uppercase; letter-spacing: -.02em; text-decoration: none; text-shadow: 2px 2px 0 var(--ia-yellow); }
+.ia-risograph .ia-brand::before { content: ""; width: 30px; height: 20px; background: radial-gradient(circle at 10px 10px, var(--ia-pink) 9.5px, transparent 10px), radial-gradient(circle at 20px 10px, var(--ia-blue) 9.5px, transparent 10px); background-blend-mode: multiply; }
+.ia-risograph .ia-brand:hover { color: var(--ia-text); background: none; }
+.ia-risograph .ia-appbar nav { margin-left: 24px; gap: 6px; }
+.ia-risograph .ia-appbar nav a { padding: 5px 10px; color: var(--ia-text); text-decoration: none; font: 13px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .06em; }
+.ia-risograph .ia-appbar nav a:hover { background: color-mix(in srgb, var(--ia-yellow) 70%, transparent); }
+.ia-risograph .ia-appbar nav a[aria-current] { background: var(--ia-yellow); box-shadow: 3px 2px 0 var(--ia-pink); font-weight: 700; }
+
+/* window: a sheet with its pink plate printed a few pixels off; a blue ink band carries the title */
+.ia-risograph .ia-window { position: relative; isolation: isolate; background: var(--ia-grain), var(--ia-surface); border: 2px solid var(--ia-text); border-radius: var(--ia-radius); }
+.ia-risograph .ia-window::before { content: ""; position: absolute; inset: -2px; translate: 5px 4px; border: 2px solid var(--ia-pink); border-radius: var(--ia-radius); mix-blend-mode: multiply; pointer-events: none; z-index: -1; }
+.ia-risograph .ia-window__bar { min-height: 46px; padding: 0 10px 0 16px; background: radial-gradient(circle, rgb(255 232 0 / .38) 1px, transparent 1.5px) 0 0 / 6px 6px, var(--ia-blue); border-bottom: 2px solid var(--ia-text); }
+.ia-risograph .ia-window__title { font: 900 14px var(--ia-font-display); text-transform: uppercase; letter-spacing: .05em; color: #fffdf8; text-shadow: 2px 2px 0 var(--ia-text); }
+.ia-risograph .ia-window__controls { gap: 6px; }
+.ia-risograph .ia-window__controls button { width: 22px; height: 22px; padding: 0; display: grid; place-items: center; border: 2px solid var(--ia-text); border-radius: 50%; box-shadow: none; background: var(--ia-yellow); }
+.ia-risograph .ia-window__controls button:nth-child(2) { background: var(--ia-green); }
+.ia-risograph .ia-window__controls button:last-child { background: var(--ia-pink); }
+.ia-risograph .ia-window__controls button:hover { background: #fffdf8; }
+.ia-risograph .ia-window__body { padding: 18px 18px 20px; }
+.ia-risograph .ia-window__status { padding: 7px 16px; border-top: 2px dashed var(--ia-text); font: 12px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ia-text-muted); }
+
+/* card: a paper sheet on a yellow ink block, headed in blue with the pink plate off */
+.ia-risograph .ia-card { padding: 20px 20px 22px; background: var(--ia-grain), var(--ia-surface); border: 2px solid var(--ia-text); border-radius: var(--ia-radius); box-shadow: var(--ia-shadow); }
+.ia-risograph .ia-stack > .ia-card:nth-child(2) { box-shadow: 6px 6px 0 var(--ia-pink); }
+.ia-risograph .ia-pricing > .ia-card:nth-child(2) { box-shadow: 6px 6px 0 var(--ia-blue); }
+
+/* tabs: inked segments; the chosen one is printed pink */
+.ia-risograph [role=tablist] { gap: 8px; }
+.ia-risograph [role=tab] { height: 34px; padding: 0 14px; box-shadow: none; font-size: 12px; }
+.ia-risograph [role=tab][aria-selected=true] { background: var(--ia-pink); box-shadow: 3px 2px 0 var(--ia-blue); }
+
+/* table: a yellow ink band for the head, mono labels, halftone on hover */
+.ia-risograph table { font-size: 14.5px; border: 2px solid var(--ia-text); }
+.ia-risograph th { padding: 8px 10px; background: var(--ia-yellow); border-bottom: 2px solid var(--ia-text); font: 700 11.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .07em; }
+.ia-risograph td { padding: 8px 10px; border-bottom: 1px dashed #8c857b; }
+.ia-risograph tbody tr:hover td { background: radial-gradient(circle, rgb(255 72 176 / .35) 1.1px, transparent 1.5px) 0 0 / 5px 5px; }
+
+/* badges: little ink stamps */
+.ia-risograph .ia-badge { height: 22px; padding: 0 7px; border: 1.5px solid var(--ia-text); border-radius: var(--ia-radius); font: 700 10.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .06em; color: #fffdf8; background: var(--ia-blue); }
+.ia-risograph .ia-badge[data-tone=success] { color: var(--ia-text); background: var(--ia-green); }
+.ia-risograph .ia-badge[data-tone=warning] { color: var(--ia-text); background: var(--ia-yellow); }
+.ia-risograph .ia-badge[data-tone=danger] { color: var(--ia-text); background: var(--ia-orange); }
+
+/* alert: a yellow ink panel with a blue halftone edge; danger prints orange */
+.ia-risograph .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px solid var(--ia-text); border-radius: var(--ia-radius); background: color-mix(in srgb, var(--ia-yellow) 80%, #fff); }
+.ia-risograph .ia-alert::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--ia-blue); box-shadow: 2px 2px 0 var(--ia-pink); }
+.ia-risograph .ia-alert[data-tone=danger] { background: color-mix(in srgb, var(--ia-orange) 45%, #fff); }
+.ia-risograph .ia-alert[data-tone=danger]::before { border-radius: 0; background: var(--ia-orange); box-shadow: 2px 2px 0 var(--ia-text); }
+
+/* menu: a paper sheet on a blue plate */
+.ia-risograph .ia-menu { padding: 6px 0; background: var(--ia-surface); border: 2px solid var(--ia-text); box-shadow: 5px 5px 0 var(--ia-blue); }
+.ia-risograph .ia-menu [role=menuitem] { padding: 7px 14px; }
+.ia-risograph .ia-menu [role=menuitem]:hover { background: var(--ia-yellow); }
+.ia-risograph .ia-menu [aria-disabled=true], .ia-risograph .ia-menu [aria-disabled=true]:hover { color: #8c857b; background: none; }
+.ia-risograph .ia-menu [role=separator] { height: 2px; margin: 5px 10px; background: var(--ia-text); box-shadow: 2px 2px 0 var(--ia-pink); }
+
+/* tooltip */
+.ia-risograph [role=tooltip] { padding: 5px 10px; background: var(--ia-blue); color: #fffdf8; font: 12px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .04em; box-shadow: 2px 2px 0 var(--ia-pink); }
+
+/* disclosure: ruled rows with an inked plus */
+.ia-risograph details { border: 2px solid var(--ia-text); border-radius: var(--ia-radius); background: var(--ia-surface); }
+.ia-risograph details + details { margin-top: 8px; }
+.ia-risograph summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-weight: 700; }
+.ia-risograph summary::-webkit-details-marker { display: none; }
+.ia-risograph summary::before { content: "+"; flex: none; width: 20px; height: 20px; display: grid; place-content: center; font: 700 15px/1 var(--ia-font-mono); background: var(--ia-pink); border: 1.5px solid var(--ia-text); transition: rotate .15s; }
+.ia-risograph details[open] summary::before { rotate: 45deg; }
+.ia-risograph details p { margin: 0; padding: 0 14px 12px 44px; color: var(--ia-text-muted); }
+
+/* hero: a yellow ink field with a pink halftone patch overprinted into orange */
+.ia-risograph .ia-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--ia-grain), var(--ia-yellow); border: 2px solid var(--ia-text); }
+.ia-risograph .ia-hero::before { content: ""; position: absolute; inset: 0 0 0 45%; z-index: -1; background: radial-gradient(circle, var(--ia-pink) 2.2px, transparent 2.8px) 0 0 / 9px 9px; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(70% 90% at 85% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(70% 90% at 85% 30%, #000 30%, transparent 75%); }
+.ia-risograph .ia-hero h1 { color: var(--ia-text); }
+.ia-risograph .ia-hero p { font-size: 16.5px; font-weight: 500; }
+
+/* pricing: big grotesk numbers */
+.ia-risograph .ia-price { font-weight: 900; color: var(--ia-text); }
+
+@media (max-width: 480px) {
+  .ia-risograph .ia-appbar { gap: 10px; padding-right: 2px; }
+  .ia-risograph .ia-brand { font-size: 20px; }
+  .ia-risograph .ia-appbar button { padding: 0 12px; }
+  .ia-risograph [role=tablist] { flex-wrap: wrap; }
+}

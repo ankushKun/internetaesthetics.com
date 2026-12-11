@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Archivo", "weights": "900" },
+    { "family": "DM Sans", "weights": "400;500;700" },
+    { "family": "Space Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Print on uncoated stock: a cream page #f1ece1 with a fine grain, surfaces #faf6ee, and riso black #221f1c for text and rules. No gradients and no photographic shading.",
+    "Use two to four spot inks only: fluorescent pink #ff48b0, blue #0078bf and yellow #ffe800, with green #00a95c and orange #ff6c2f for status. Where inks cross, let them overprint (mix-blend-mode or background-blend-mode multiply).",
+    "Misregister on purpose: headings are blue (#005a93 for text) with a pink copy 3 to 4px off, buttons and panels carry a second plate as a hard offset shadow, and the window frame has a pink twin 5px off.",
+    "Fill with halftone, not gradients: dot patterns at 5 to 9px for the hero patch, progress, fieldsets, row hover and the window title band.",
+    "Set display in Archivo 900 uppercase, labels and controls in Space Mono uppercase tracked .05 to .08em, and reading text in DM Sans 15px.",
+    "The main action is a pink ink block with black text and a blue plate offset 3px; pressing slides it into register. Keep text on fluoro inks black, never white.",
+    "Corners stay at 2px and rules at 2px black, dashed where something is soft, like a status line or a row divider."
+  ]
+}

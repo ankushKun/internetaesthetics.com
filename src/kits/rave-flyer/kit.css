@@ -1,0 +1,192 @@
+/* 90s UK rave flyer as a working product: black stock under fluorescent inks, rainbow gradient blends, slanted
+   Futura-bold logotypes extruded in 3D, Eurostile for event headings, OCR-style info lines, and dense lineup lists
+   where every name gets its own fluoro colour. The energy is in type and ink; no smileys, aliens or speaker stacks. */
+.ia-rave-flyer {
+  --ia-bg: #000000;
+  --ia-surface: #0c0c10;
+  --ia-surface-2: #16161d;
+  --ia-text: #f4f4f6;
+  --ia-text-muted: #b6b6c4;
+  --ia-border: #34343f;
+  --ia-accent: #ffeb00;
+  --ia-accent-text: #000000;
+  --ia-focus: #00b3ff;
+  --ia-success: #00ff6a;
+  --ia-warning: #ff6a00;
+  --ia-danger: #ff00b4;
+  --ia-radius: 0px;
+  --ia-shadow: 0 0 0 1px #000, 0 0 34px rgb(255 0 180 / .18);
+  --ia-font-body: "Jost", "Futura", "Century Gothic", sans-serif;
+  --ia-font-display: "Jost", "Futura", "Century Gothic", sans-serif;
+  --ia-font-mono: "Share Tech Mono", "OCR A Std", ui-monospace, monospace;
+  --ia-font-head: "Michroma", "Eurostile", "Microgramma", sans-serif;
+  --ia-yellow: #ffeb00;
+  --ia-pink: #ff00b4;
+  --ia-green: #00ff6a;
+  --ia-blue: #00b3ff;
+  --ia-orange: #ff6a00;
+  --ia-blend: linear-gradient(90deg, #ff00b4, #ff6a00, #ffeb00, #00ff6a, #00b3ff);
+  --ia-blend-warm: linear-gradient(180deg, #fff86b 0%, #ffeb00 38%, #ff6a00 72%, #ff00b4 100%);
+  color: var(--ia-text);
+  font: 15px/1.5 var(--ia-font-body);
+  background:
+    radial-gradient(520px 320px at 8% 4%, rgb(255 0 180 / .26), transparent 70%),
+    radial-gradient(560px 360px at 96% 22%, rgb(0 179 255 / .22), transparent 70%),
+    radial-gradient(520px 300px at 40% 70%, rgb(0 255 106 / .12), transparent 70%),
+    repeating-radial-gradient(circle at 50% 0, rgb(255 255 255 / .022) 0 2px, transparent 2px 22px),
+    var(--ia-bg);
+}
+
+/* type: the logotype is slanted Futura bold, filled with a fluoro blend and extruded in 3D */
+.ia-rave-flyer h1 { font: italic 700 clamp(32px, 5.4vw, 56px)/1 var(--ia-font-display); text-transform: uppercase; letter-spacing: -.01em; color: var(--ia-yellow); background: var(--ia-blend-warm); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(1px 1px 0 #ff00b4) drop-shadow(1px 1px 0 #c4008a) drop-shadow(1px 1px 0 #8a0062) drop-shadow(1px 1px 0 #5a0040) drop-shadow(2px 2px 0 #00b3ff); }
+.ia-rave-flyer h2 { font: 400 19px/1.2 var(--ia-font-head); text-transform: uppercase; letter-spacing: .03em; color: var(--ia-yellow); text-shadow: 2px 2px 0 var(--ia-pink); }
+.ia-rave-flyer h3 { font: italic 700 16px var(--ia-font-display); text-transform: uppercase; letter-spacing: .02em; color: var(--ia-green); }
+.ia-rave-flyer a { color: var(--ia-blue); text-decoration: underline; text-underline-offset: 3px; }
+.ia-rave-flyer a:hover { color: var(--ia-yellow); }
+.ia-rave-flyer small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-rave-flyer strong { color: #fff; }
+.ia-rave-flyer code { font: 13.5px var(--ia-font-mono); padding: 1px 5px; color: var(--ia-green); background: #0a0a0d; border: 1px solid var(--ia-border); }
+.ia-rave-flyer kbd { font: 12.5px var(--ia-font-mono); padding: 0 5px; color: #fff; background: #000; border: 1px solid #fff; border-bottom-width: 2px; }
+.ia-rave-flyer blockquote { margin: 0; padding: 6px 14px; border-left: 4px solid var(--ia-pink); font: italic 500 16px var(--ia-font-body); color: #fff; }
+.ia-rave-flyer hr { width: 100%; height: 3px; border: 0; background: var(--ia-blend); }
+.ia-rave-flyer :focus-visible { outline: 2px solid var(--ia-blue); outline-offset: 3px; box-shadow: 0 0 14px rgb(0 179 255 / .6); }
+
+/* buttons: slanted bold caps; the main action is fluoro yellow with a pink print offset */
+.ia-rave-flyer button { height: 40px; padding: 0 18px; border: 2px solid var(--ia-blue); border-radius: 0; cursor: pointer; color: var(--ia-blue); background: #000; font: italic 700 14px var(--ia-font-display); text-transform: uppercase; letter-spacing: .04em; transition: background-color .12s, color .12s, box-shadow .12s, transform .1s; }
+.ia-rave-flyer button:hover { color: #000; background: var(--ia-blue); box-shadow: 0 0 16px rgb(0 179 255 / .55); }
+.ia-rave-flyer button:active { transform: translate(2px, 2px); }
+.ia-rave-flyer button.ia-primary { color: #000; background: var(--ia-yellow); border-color: var(--ia-yellow); box-shadow: 4px 4px 0 var(--ia-pink); }
+.ia-rave-flyer button.ia-primary:hover { background: #fff35c; box-shadow: 4px 4px 0 var(--ia-blue), 0 0 18px rgb(255 235 0 / .5); }
+.ia-rave-flyer button.ia-primary:active { box-shadow: 2px 2px 0 var(--ia-pink); }
+.ia-rave-flyer button:disabled { cursor: default; color: #6c6c78; background: #000; border: 2px dashed #3c3c48; box-shadow: none; transform: none; }
+
+/* fields: black boxes, OCR labels, a cyan glow on focus */
+.ia-rave-flyer label { font: 13px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ia-text-muted); }
+.ia-rave-flyer label:has(> input[type=checkbox], > input[type=radio]) { font: 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; color: var(--ia-text); }
+.ia-rave-flyer :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 11px; border: 2px solid #3a3a48; border-radius: 0; background-color: #050507; color: #fff; font: 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; }
+.ia-rave-flyer :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea)::placeholder { color: #8a8a98; }
+.ia-rave-flyer :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-blue); box-shadow: 0 0 0 1px var(--ia-blue), 0 0 16px rgb(0 179 255 / .45); }
+.ia-rave-flyer select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23ffeb00'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
+.ia-rave-flyer input[type=search] { padding-right: 36px; background: #050507 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2300b3ff' stroke-width='2.2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 15 15'/%3E%3C/svg%3E") no-repeat right 11px center; }
+.ia-rave-flyer [aria-invalid=true] { border-color: var(--ia-pink) !important; box-shadow: 0 0 14px rgb(255 0 180 / .45) !important; }
+.ia-rave-flyer .ia-error { font: 13px var(--ia-font-mono); color: #ff5ccf; text-transform: uppercase; letter-spacing: .06em; }
+.ia-rave-flyer :is(input, select, textarea):disabled { color: #6c6c78; border-style: dashed; border-color: #34343f; background-color: #000; }
+.ia-rave-flyer fieldset { padding: 12px 16px 14px; border: 1px solid var(--ia-border); border-radius: 0; }
+.ia-rave-flyer legend { padding: 0 8px; font: 12.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--ia-pink); }
+
+/* checkbox and radio: white ink outlines; checked lights up in fluoro */
+.ia-rave-flyer :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid #fff; background: #000; cursor: pointer; display: grid; place-content: center; }
+.ia-rave-flyer input[type=radio] { border-radius: 50%; }
+.ia-rave-flyer :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-yellow); }
+.ia-rave-flyer input[type=checkbox]:checked { background: var(--ia-green); border-color: var(--ia-green); box-shadow: 0 0 10px rgb(0 255 106 / .6); }
+.ia-rave-flyer input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2.5px solid #000; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-rave-flyer input[type=radio]:checked { border-color: var(--ia-pink); }
+.ia-rave-flyer input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-pink); box-shadow: 0 0 8px var(--ia-pink); }
+
+/* switch: a slot that fills with the full rainbow blend */
+.ia-rave-flyer input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; padding: 0 2px; place-content: center start; box-shadow: none; background: #000; border-color: #fff; }
+.ia-rave-flyer input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #fff; transition: translate .15s; }
+.ia-rave-flyer input[type=checkbox][role=switch]:checked { background: var(--ia-blend); border-color: #fff; box-shadow: 0 0 12px rgb(255 0 180 / .45); }
+.ia-rave-flyer input[type=checkbox][role=switch]:checked::before { translate: 22px 0; background: #000; box-shadow: inset 0 0 0 2px #fff; }
+
+/* range: a fluoro blend line and a yellow block */
+.ia-rave-flyer input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-rave-flyer input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--ia-blend); }
+.ia-rave-flyer input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 22px; margin-top: -9px; border: 2px solid #000; background: var(--ia-yellow); box-shadow: 0 0 0 1px var(--ia-yellow), 0 0 12px rgb(255 235 0 / .6); }
+.ia-rave-flyer input[type=range]::-moz-range-track { height: 4px; background: var(--ia-blend); }
+.ia-rave-flyer input[type=range]::-moz-range-thumb { width: 12px; height: 20px; border: 2px solid #000; border-radius: 0; background: var(--ia-yellow); }
+
+/* progress: a rainbow blend filling a black slot */
+.ia-rave-flyer progress { appearance: none; height: 14px; border: 1px solid #fff; border-radius: 0; background: #000; overflow: hidden; }
+.ia-rave-flyer progress::-webkit-progress-bar { background: #000; }
+.ia-rave-flyer progress::-webkit-progress-value { background: var(--ia-blend); }
+.ia-rave-flyer progress::-moz-progress-bar { background: var(--ia-blend); }
+
+/* app bar: black over a rainbow blend rule; the brand is a small extruded logotype */
+.ia-rave-flyer .ia-appbar { height: 64px; padding: 0 6px 0 4px; border-bottom: 3px solid; border-image: var(--ia-blend) 1; }
+.ia-rave-flyer .ia-brand { display: flex; align-items: center; gap: 10px; font: italic 700 26px/1 var(--ia-font-display); text-transform: uppercase; letter-spacing: -.01em; text-decoration: none; color: var(--ia-yellow); background: var(--ia-blend-warm); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(1px 1px 0 #ff00b4) drop-shadow(1px 1px 0 #8a0062) drop-shadow(1px 1px 0 #00b3ff); }
+.ia-rave-flyer .ia-appbar nav { margin-left: 24px; gap: 6px; }
+.ia-rave-flyer .ia-appbar nav a { padding: 5px 10px; color: #fff; text-decoration: none; font: 14px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .12em; }
+.ia-rave-flyer .ia-appbar nav a:hover { color: var(--ia-pink); }
+.ia-rave-flyer .ia-appbar nav a[aria-current] { color: #000; background: var(--ia-yellow); }
+
+/* window: an info block in a yellow frame under a rainbow blend title band */
+.ia-rave-flyer .ia-window { background: var(--ia-surface); border: 2px solid var(--ia-yellow); box-shadow: 6px 6px 0 var(--ia-pink), 0 0 40px rgb(255 235 0 / .12); }
+.ia-rave-flyer .ia-window__bar { min-height: 44px; padding: 0 8px 0 14px; background: var(--ia-blend); }
+.ia-rave-flyer .ia-window__title { font: italic 700 17px var(--ia-font-display); text-transform: uppercase; letter-spacing: .02em; color: #000; text-shadow: none; }
+.ia-rave-flyer .ia-window__controls { gap: 4px; }
+.ia-rave-flyer .ia-window__controls button { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; border: 2px solid #000; background: #000; color: #fff; box-shadow: none; font: 700 13px/1 var(--ia-font-mono); }
+.ia-rave-flyer .ia-window__controls button::before { content: "\2212"; }
+.ia-rave-flyer .ia-window__controls button:nth-child(2)::before { content: "\25A1"; }
+.ia-rave-flyer .ia-window__controls button:last-child::before { content: "\00D7"; font-size: 16px; }
+.ia-rave-flyer .ia-window__controls button:hover { color: #000; background: #fff; box-shadow: none; }
+.ia-rave-flyer .ia-window__body { padding: 18px 18px 20px; }
+.ia-rave-flyer .ia-window__status { padding: 8px 14px; border-top: 1px solid var(--ia-border); background: #000; font: 13px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ia-green); }
+
+/* card: a flyer panel inside a rainbow blend frame */
+.ia-rave-flyer .ia-card { padding: 20px 20px 22px; background: var(--ia-surface); border: 3px solid; border-image: var(--ia-blend) 1; box-shadow: var(--ia-shadow); }
+
+/* tabs: OCR caps; the chosen one is a pink block */
+.ia-rave-flyer [role=tablist] { gap: 6px; border-bottom: 2px solid var(--ia-border); padding-bottom: 8px; }
+.ia-rave-flyer [role=tab] { height: 32px; padding: 0 14px; border: 1px solid #3a3a48; color: #fff; font: 13px var(--ia-font-mono); font-style: normal; letter-spacing: .12em; box-shadow: none; }
+.ia-rave-flyer [role=tab][aria-selected=true] { color: #000; background: var(--ia-pink); border-color: var(--ia-pink); box-shadow: 0 0 14px rgb(255 0 180 / .5); }
+
+/* table: a lineup; every name in its own fluoro ink */
+.ia-rave-flyer table { font-size: 14.5px; }
+.ia-rave-flyer thead tr { background: var(--ia-blend); }
+.ia-rave-flyer th { padding: 7px 10px; background: transparent; color: #000; font: 13px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .12em; }
+.ia-rave-flyer td { padding: 7px 10px; border-bottom: 1px solid #23232c; }
+.ia-rave-flyer td:first-child { font: italic 700 15px var(--ia-font-display); text-transform: uppercase; letter-spacing: .02em; }
+.ia-rave-flyer tbody tr:nth-child(5n+1) td:first-child { color: var(--ia-yellow); }
+.ia-rave-flyer tbody tr:nth-child(5n+2) td:first-child { color: var(--ia-pink); }
+.ia-rave-flyer tbody tr:nth-child(5n+3) td:first-child { color: var(--ia-green); }
+.ia-rave-flyer tbody tr:nth-child(5n+4) td:first-child { color: var(--ia-blue); }
+.ia-rave-flyer tbody tr:nth-child(5n) td:first-child { color: var(--ia-orange); }
+.ia-rave-flyer tbody tr:hover td { background: rgb(255 255 255 / .06); }
+
+/* badges: fluoro blocks, black OCR caps */
+.ia-rave-flyer .ia-badge { height: 22px; padding: 0 7px; font: 12px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .08em; color: #000; background: var(--ia-blue); }
+.ia-rave-flyer .ia-badge[data-tone=success] { background: var(--ia-green); }
+.ia-rave-flyer .ia-badge[data-tone=warning] { background: var(--ia-yellow); }
+.ia-rave-flyer .ia-badge[data-tone=danger] { background: var(--ia-pink); }
+
+/* alert: an info line on black with a blend edge; danger glows pink */
+.ia-rave-flyer .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 12px; background: #000; border: 1px solid var(--ia-border); border-left: 6px solid; border-image: var(--ia-blend) 1; color: #fff; }
+.ia-rave-flyer .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--ia-blue); box-shadow: 0 0 10px var(--ia-blue); }
+.ia-rave-flyer .ia-alert[data-tone=danger] { border: 2px solid var(--ia-pink); box-shadow: 0 0 18px rgb(255 0 180 / .3); }
+.ia-rave-flyer .ia-alert[data-tone=danger]::before { background: var(--ia-pink); box-shadow: 0 0 10px var(--ia-pink); }
+
+/* menu: a black flyer insert in a pink frame */
+.ia-rave-flyer .ia-menu { padding: 6px 0; background: #000; border: 2px solid var(--ia-pink); box-shadow: 0 0 22px rgb(255 0 180 / .3); }
+.ia-rave-flyer .ia-menu [role=menuitem] { padding: 7px 14px; color: #fff; }
+.ia-rave-flyer .ia-menu [role=menuitem]:hover { color: #000; background: var(--ia-yellow); }
+.ia-rave-flyer .ia-menu [role=menuitem]:hover kbd { color: #000; border-color: #000; background: transparent; }
+.ia-rave-flyer .ia-menu [aria-disabled=true], .ia-rave-flyer .ia-menu [aria-disabled=true]:hover { color: #6c6c78; background: none; }
+.ia-rave-flyer .ia-menu [role=separator] { height: 2px; margin: 5px 0; background: var(--ia-blend); }
+
+/* tooltip */
+.ia-rave-flyer [role=tooltip] { padding: 5px 10px; background: var(--ia-yellow); color: #000; font: 12.5px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .08em; }
+
+/* disclosure: black rows; the marker is a pink plus that turns into a cross */
+.ia-rave-flyer details { border: 1px solid var(--ia-border); background: var(--ia-surface); }
+.ia-rave-flyer details + details { margin-top: 6px; }
+.ia-rave-flyer summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; font: italic 700 15px var(--ia-font-display); text-transform: uppercase; letter-spacing: .02em; color: #fff; }
+.ia-rave-flyer summary::-webkit-details-marker { display: none; }
+.ia-rave-flyer summary::before { content: "+"; font: 700 20px/1 var(--ia-font-mono); color: var(--ia-pink); transition: rotate .15s; }
+.ia-rave-flyer details[open] summary::before { rotate: 45deg; }
+.ia-rave-flyer details p { margin: 0; padding: 0 14px 12px 36px; color: var(--ia-text-muted); }
+
+/* hero: the flyer front, black with a fluoro blend glow and a rainbow rule at its foot */
+.ia-rave-flyer .ia-hero { background: radial-gradient(70% 120% at 95% 0, rgb(255 0 180 / .32), transparent 60%), radial-gradient(60% 100% at 75% 100%, rgb(0 179 255 / .24), transparent 60%), var(--ia-surface); border: 2px solid #fff; box-shadow: 0 6px 0 -2px #000, 0 6px 0 0 var(--ia-pink); }
+.ia-rave-flyer .ia-hero p { font-size: 16.5px; color: #fff; }
+
+/* pricing: prices in yellow logotype */
+.ia-rave-flyer .ia-price { font-style: italic; font-weight: 700; color: var(--ia-yellow); }
+.ia-rave-flyer .ia-price small { font-style: normal; }
+
+@media (max-width: 480px) {
+  .ia-rave-flyer .ia-appbar { gap: 10px; }
+  .ia-rave-flyer .ia-brand { font-size: 22px; }
+  .ia-rave-flyer .ia-appbar button { padding: 0 12px; }
+  .ia-rave-flyer [role=tablist] { flex-wrap: wrap; }
+}
