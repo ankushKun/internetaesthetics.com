@@ -170,3 +170,10 @@
   .ia-memphis-milano .ia-card { padding: 28px 14px 16px; }
   .ia-memphis-milano .ia-window__body { padding-left: 14px; padding-right: 14px; }
 }
+
+/* small phones: the app bar keeps brand, search and the main action on one line */
+@media (max-width: 480px) {
+  .ia-memphis-milano .ia-appbar { gap: 8px; padding-inline: 10px; }
+  .ia-memphis-milano .ia-appbar button { padding-inline: 12px; }
+  .ia-memphis-milano .ia-brand { font-size: 18px; }
+}
