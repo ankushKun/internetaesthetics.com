@@ -1,0 +1,36 @@
+/* Structure every kit shares: layout and behaviour only, never colour, type or material. Wrapped in :where() so it
+   has no specificity and a kit's own rules always win. .ia-ROOT becomes the kit's root class when the kit is built. */
+:where(.ia-ROOT) { box-sizing: border-box; }
+:where(.ia-ROOT) :where(*, *::before, *::after) { box-sizing: inherit; }
+:where(.ia-ROOT) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(.ia-ROOT) :where(label:has(> input:not([type=checkbox], [type=radio]), > select, > textarea, > progress)) { display: grid; gap: 6px; }
+:where(.ia-ROOT) :where(label:has(> input[type=checkbox], > input[type=radio])) { display: flex; align-items: center; gap: 8px; width: fit-content; }
+:where(.ia-ROOT) :where(fieldset) { min-width: 0; margin: 0; display: grid; gap: 8px; }
+:where(.ia-ROOT) :where(progress, input[type=range]) { width: 100%; }
+:where(.ia-ROOT) :where(table) { border-collapse: collapse; width: 100%; }
+:where(.ia-ROOT) :where(th) { text-align: left; }
+:where(.ia-ROOT) :where(.ia-actions) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:where(.ia-ROOT) :where(.ia-window__body .ia-actions) { justify-content: flex-end; }
+:where(.ia-ROOT) :where(.ia-appbar) { display: flex; align-items: center; gap: 16px; }
+:where(.ia-ROOT) :where(.ia-appbar nav) { display: flex; gap: 4px; margin-right: auto; }
+:where(.ia-ROOT) :where(.ia-appbar input[type=search]) { width: 220px; }
+:where(.ia-ROOT) :where(.ia-window) { display: flex; flex-direction: column; min-width: 0; }
+:where(.ia-ROOT) :where(.ia-window__bar, .ia-window__status) { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+:where(.ia-ROOT) :where(.ia-window__title) { margin: 0; }
+:where(.ia-ROOT) :where(.ia-window__controls) { display: flex; gap: 2px; }
+:where(.ia-ROOT) :where(.ia-window__body) { display: grid; gap: 14px; margin: 0; }
+:where(.ia-ROOT) :where(.ia-card) { display: grid; gap: 14px; min-width: 0; }
+:where(.ia-ROOT) :where(.ia-card > :is(h2, p)) { margin: 0; }
+:where(.ia-ROOT) :where(.ia-appbar) { min-width: 0; }
+:where(.ia-ROOT) :where([role=tablist]) { display: flex; }
+:where(.ia-ROOT) :where(.ia-badge) { display: inline-flex; align-items: center; white-space: nowrap; }
+:where(.ia-ROOT) :where(.ia-menu) { list-style: none; margin: 0; padding: 0; min-width: 220px; width: max-content; }
+:where(.ia-ROOT) :where(.ia-menu [role=menuitem]) { display: flex; justify-content: space-between; align-items: center; gap: 24px; cursor: default; }
+:where(.ia-ROOT) :where(.ia-tip) { position: relative; display: inline-block; }
+:where(.ia-ROOT) :where(.ia-tip [role=tooltip]) { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; white-space: nowrap; pointer-events: none; }
+:where(.ia-ROOT) :where(.ia-tip:not(:hover, :focus-within) [role=tooltip]) { visibility: hidden; }
+:where(.ia-ROOT) :where(details > summary) { cursor: pointer; }
+@media (max-width: 760px) {
+  :where(.ia-ROOT) :where(.ia-appbar nav) { display: none; }
+  :where(.ia-ROOT) :where(.ia-appbar input[type=search]) { width: auto; flex: 1; min-width: 0; }
+}

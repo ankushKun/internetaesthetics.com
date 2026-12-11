@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 // A kit's showcase: every part on one screen, styled only by the kit. Embedded on its entry page and rendered for
 // the preview image agents receive. Fonts are self-hosted copies of the kit's Google Fonts.
 import { get } from "../../lib/data";
-import { kits, showcase, type Kit } from "../../lib/kits";
+import { kitCss, kits, showcase, type Kit } from "../../lib/kits";
 import { abs } from "../../lib/seo";
 
 export const getStaticPaths = () => [...kits.values()].map((k) => ({ params: { id: k.id }, props: { k } }));
@@ -19,9 +19,10 @@ const face = (family: string, file: string, weight: string) => `@font-face{font-
 const faces = k.fonts
   .map((f) => (existsSync(`public/fonts/kits/${slug(f.family)}.woff2`) ? face(f.family, slug(f.family), range(f.weights)) : f.weights.split(";").map((n) => face(f.family, `${slug(f.family)}-${n}`, n)).join("")))
   .join("");
-const LAYOUT = `body{margin:0}.ia-page{box-sizing:border-box;min-height:100vh;padding:24px 36px 40px;display:grid;gap:30px;align-content:start}.ia-page *{box-sizing:border-box}.ia-hero .ia-row{margin-top:26px}.ia-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:760px){.ia-page{padding:16px 16px 40px}.ia-grid{grid-template-columns:minmax(0,1fr)}.ia-nav a{display:none}}`;
+// the specimen's own layout: page width, the app screen grid and the sheet of samples. Not part of the kit.
+const LAYOUT = `body{margin:0}.ia-specimen{min-height:100vh;padding-bottom:48px}.ia-screen{max-width:1200px;margin:0 auto;padding:20px 24px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.ia-stack{display:grid;gap:20px;min-width:0}.ia-app{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px;align-items:start}.ia-sheet{max-width:1200px;margin:0 auto;padding:12px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;align-items:start}.ia-sample{display:grid;gap:12px;align-content:start;padding:20px;background:var(--ia-surface);color:var(--ia-text);border:1px solid var(--ia-border);border-radius:var(--ia-radius)}.ia-sample__name{margin:0;font:600 12px/1.2 var(--ia-font-body);color:var(--ia-text-muted)}.ia-sample>*{margin-block:0}.ia-specimen .ia-tip{margin-top:38px}.ia-specimen .ia-tip [role=tooltip]{visibility:visible}@media(max-width:760px){.ia-screen{padding:12px}.ia-app{grid-template-columns:minmax(0,1fr)}.ia-sheet{padding:12px}}`;
 const title = `${a.name} UI kit: tokens and components`;
-const description = `A ${a.name} UI kit to copy or link: design tokens, buttons, windows, inputs, badges and lists in one stylesheet, from Internet Aesthetics.`;
+const description = `A ${a.name} UI kit to copy or link: one stylesheet that styles buttons, inputs, selects, checkboxes, tables, tabs, windows, cards, alerts and menus, with design tokens. From Internet Aesthetics.`;
 ---
 <!doctype html>
 <html lang="en">
@@ -32,7 +33,7 @@ const description = `A ${a.name} UI kit to copy or link: design tokens, buttons,
     <meta name="description" content={description} />
     <link rel="canonical" href={abs(path)} />
     <link rel="alternate" type="text/css" href={`/kits/${k.id}.css`} title="Kit stylesheet" />
-    <style is:inline set:html={faces + LAYOUT + k.css} />
+    <style is:inline set:html={faces + LAYOUT + kitCss(k)} />
   </head>
   <body set:html={showcase(k)} />
 </html>

@@ -1,118 +1,167 @@
-/* Frutiger Aero, after Windows Vista and its era: an aurora wallpaper, dark glass toolbars, tinted glass window
-   frames with light streaks, bright client areas, green and blue gel buttons, glossy orbs. Compact Segoe-style type. */
+/* Frutiger Aero, as Windows Vista and 7 drew it: Aero glass frames over an aurora sky, a dark glass command bar,
+   bright client areas, gel buttons with a gloss line across the middle, glossy orbs, the green progress bar.
+   Modern spacing and states; the material carries the look. */
 .ia-frutiger-aero {
-  --ia-bg: #0b3a5c;
-  --ia-bg-image: radial-gradient(120% 22% at 78% 30%, rgb(170 255 210 / .55), transparent 70%), radial-gradient(90% 14% at 60% 36%, rgb(220 255 240 / .45), transparent 70%), radial-gradient(70% 30% at 90% 12%, rgb(110 230 255 / .55), transparent 70%), radial-gradient(50% 40% at 10% 20%, rgb(120 210 255 / .45), transparent 70%), radial-gradient(120% 35% at 50% 115%, rgb(60 200 140 / .35), transparent 70%), conic-gradient(from 200deg at 12% -12%, transparent 0deg, rgb(255 255 255 / .12) 7deg, transparent 15deg, rgb(255 255 255 / .08) 25deg, transparent 33deg, rgb(255 255 255 / .1) 45deg, transparent 55deg), linear-gradient(180deg, #2aa6d6 0%, #1580b3 40%, #0c5a87 75%, #083b5e 100%);
-  --ia-surface: #f3fafe;
-  --ia-surface-2: #dcefff;
-  --ia-glass: linear-gradient(135deg, rgb(255 255 255 / .55) 0%, rgb(175 220 250 / .32) 38%, rgb(90 160 220 / .38) 62%, rgb(190 230 255 / .45) 100%);
-  --ia-glass-streaks: repeating-linear-gradient(118deg, transparent 0 46px, rgb(255 255 255 / .14) 46px 74px, transparent 74px 150px);
-  --ia-toolbar: linear-gradient(180deg, #3c5f78 0%, #1d3a50 48%, #0f2536 52%, #17344a 100%);
-  --ia-text: #0c2b45;
-  --ia-text-muted: #4a6b85;
-  --ia-text-on-dark: #ffffff;
-  --ia-link: #0a63b5;
-  --ia-accent: #1e88e5;
-  --ia-go: #3cb84a;
-  --ia-border: #6f9cbf;
-  --ia-gloss: linear-gradient(180deg, rgb(255 255 255 / .9) 0%, rgb(255 255 255 / .35) 49%, rgb(255 255 255 / 0) 51%);
+  --ia-bg: #0f5a87;
+  --ia-bg-image: radial-gradient(110% 26% at 74% 24%, rgb(160 255 215 / .42), transparent 70%), radial-gradient(70% 30% at 92% 8%, rgb(120 230 255 / .5), transparent 70%), radial-gradient(60% 40% at 8% 14%, rgb(130 215 255 / .4), transparent 70%), radial-gradient(120% 40% at 50% 112%, rgb(70 200 150 / .3), transparent 70%), linear-gradient(180deg, #2aa6d6 0%, #1784b9 38%, #0f5f8e 72%, #0a3f62 100%);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #eef5fb;
+  --ia-text: #1b2a3a;
+  --ia-text-muted: #56677a;
+  --ia-heading: #1e3287;
+  --ia-border: #a7b5c4;
+  --ia-accent: #1f6fd1;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #3a96f0;
+  --ia-success: #2e9b3a;
+  --ia-warning: #c97f00;
+  --ia-danger: #d23a2a;
   --ia-radius: 6px;
-  --ia-radius-window: 9px;
-  --ia-radius-pill: 999px;
-  --ia-shadow: 0 18px 40px -14px rgb(0 20 45 / .7);
-  --ia-glow: 0 0 10px rgb(255 255 255 / .95), 0 0 2px #fff;
-  --ia-font-display: "Segoe UI", "Mulish", "Frutiger", system-ui, sans-serif;
+  --ia-shadow: 0 14px 34px -14px rgb(0 25 55 / .6);
   --ia-font-body: "Segoe UI", "Mulish", Tahoma, system-ui, sans-serif;
+  --ia-font-display: "Segoe UI", "Mulish", system-ui, sans-serif;
+  --ia-font-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --ia-gloss: linear-gradient(180deg, rgb(255 255 255 / .85) 0%, rgb(255 255 255 / .35) 49%, rgb(255 255 255 / 0) 51%);
+  --ia-glass: linear-gradient(135deg, rgb(255 255 255 / .55), rgb(170 215 245 / .32) 40%, rgb(80 150 210 / .38) 64%, rgb(185 228 255 / .45));
+  --ia-streaks: repeating-linear-gradient(118deg, transparent 0 46px, rgb(255 255 255 / .13) 46px 72px, transparent 72px 150px);
+  --ia-toolbar: linear-gradient(180deg, #3d5f78 0%, #1d3a50 48%, #0f2536 52%, #17344a 100%);
   color: var(--ia-text);
-  font: 14px/1.45 var(--ia-font-body);
+  font: 14px/1.5 var(--ia-font-body);
   background: var(--ia-bg-image), var(--ia-bg);
-  background-attachment: fixed;
 }
 
-/* gel buttons: a capsule with a hard gloss line across the middle */
-.ia-frutiger-aero .ia-btn {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 18px;
-  border: 1px solid rgb(20 60 100 / .55); border-radius: var(--ia-radius-pill); cursor: pointer;
-  font: 600 13px var(--ia-font-body); color: #12324d;
-  background: var(--ia-gloss), linear-gradient(180deg, #ffffff, #cfe6f8 55%, #e6f4ff);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7), 0 1px 3px rgb(0 30 60 / .35);
-  transition: filter .15s, transform .1s;
-}
-.ia-frutiger-aero .ia-btn--primary {
-  color: #fff; border-color: #1f7a2a; text-shadow: 0 1px 1px rgb(0 50 0 / .55);
-  background: var(--ia-gloss), linear-gradient(180deg, #8ae86a, #3cb84a 55%, #1f9a35);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 0 12px rgb(130 255 120 / .35), 0 2px 5px rgb(0 40 0 / .4);
-}
-.ia-frutiger-aero .ia-btn:hover { filter: brightness(1.1) saturate(1.15); }
-.ia-frutiger-aero .ia-btn:active { transform: translateY(1px); filter: brightness(.94); }
+/* type */
+.ia-frutiger-aero :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); letter-spacing: -.01em; }
+.ia-frutiger-aero h1 { font-size: 30px; font-weight: 300; line-height: 1.15; }
+.ia-frutiger-aero h2 { font-size: 19px; font-weight: 400; line-height: 1.25; }
+.ia-frutiger-aero h3 { font-size: 15px; font-weight: 600; color: var(--ia-text); }
+.ia-frutiger-aero a { color: #0066cc; text-decoration: none; }
+.ia-frutiger-aero a:hover { color: #3399ff; text-decoration: underline; }
+.ia-frutiger-aero small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-frutiger-aero code { font: 13px var(--ia-font-mono); padding: 1px 5px; border-radius: 3px; background: var(--ia-surface-2); border: 1px solid #d3dfeb; }
+.ia-frutiger-aero kbd { font: 600 11.5px var(--ia-font-body); padding: 1px 6px; border-radius: 3px; border: 1px solid #9aa9b8; background: var(--ia-gloss), linear-gradient(180deg, #fdfdfd, #dfe6ee); box-shadow: 0 1px 0 #7d8a97; }
+.ia-frutiger-aero blockquote { margin: 0; padding: 8px 14px; border-left: 3px solid #69b4ec; background: linear-gradient(90deg, #eaf4fc, transparent); color: #2d4a66; }
+.ia-frutiger-aero hr { border: 0; height: 1px; width: 100%; background: linear-gradient(90deg, transparent, #b9c9d8 15%, #b9c9d8 85%, transparent); }
+.ia-frutiger-aero :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
 
-/* the toolbar: dark glass, a sheen on its top half, a lit active tab */
-.ia-frutiger-aero .ia-nav {
-  display: flex; align-items: center; gap: 2px; height: 42px; padding: 0 6px 0 12px; border: 1px solid #08182a; border-radius: var(--ia-radius-window);
-  background: var(--ia-toolbar); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .08), var(--ia-shadow);
-}
-.ia-frutiger-aero .ia-brand { display: flex; align-items: center; gap: 9px; margin-right: auto; font: 600 16px var(--ia-font-display); color: #fff; text-shadow: 0 0 8px rgb(140 220 255 / .8); }
-.ia-frutiger-aero .ia-brand::before {
-  content: ""; width: 22px; height: 22px; border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, rgb(255 255 255 / .95) 0 18%, transparent 40%), radial-gradient(circle at 50% 110%, #b6ff6a 0 28%, transparent 52%), radial-gradient(circle at 50% 60%, #3ec4ff, #0a63b5 75%);
-  box-shadow: 0 0 10px rgb(80 200 255 / .8), inset 0 -2px 4px rgb(0 40 90 / .4);
-}
-.ia-frutiger-aero .ia-nav a { padding: 6px 14px; border-radius: 4px; color: #e6f4ff; text-decoration: none; font-size: 13px; }
-.ia-frutiger-aero .ia-nav a:first-of-type { background: var(--ia-gloss), linear-gradient(180deg, rgb(130 200 255 / .55), rgb(40 120 190 / .45)); box-shadow: inset 0 0 0 1px rgb(180 230 255 / .5); color: #fff; }
-.ia-frutiger-aero .ia-nav a:hover { background: rgb(255 255 255 / .12); }
-.ia-frutiger-aero .ia-nav .ia-btn { margin-left: 10px; }
+/* buttons: Aero push buttons with a gloss line; the main action is a blue gel */
+.ia-frutiger-aero button { height: 32px; padding: 0 16px; border: 1px solid #707070; border-radius: 4px; cursor: pointer; color: #1b1b1b; background: linear-gradient(180deg, #f6f6f6 0%, #ebebeb 49%, #dcdcdc 51%, #cfcfcf 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .75); transition: background-color .15s, box-shadow .15s, border-color .15s; }
+.ia-frutiger-aero button:hover { border-color: #3c7fb1; background: linear-gradient(180deg, #eaf6fd 0%, #d9f0fc 49%, #bee6fd 51%, #a7d9f5 100%); }
+.ia-frutiger-aero button:active { border-color: #2c628b; background: linear-gradient(180deg, #e5f4fc 0%, #c4e5f6 49%, #98d1ef 51%, #68b3db 100%); box-shadow: inset 0 1px 2px rgb(0 40 80 / .3); }
+.ia-frutiger-aero button.ia-primary { color: #fff; font-weight: 600; border-color: #0b4a96; text-shadow: 0 1px 1px rgb(0 30 80 / .5); background: var(--ia-gloss), linear-gradient(180deg, #5aa9f2 0%, #2a7fde 50%, #1462c2 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3), 0 0 10px rgb(90 180 255 / .35); }
+.ia-frutiger-aero button.ia-primary:hover { background: var(--ia-gloss), linear-gradient(180deg, #74baf6 0%, #3d91ea 50%, #1d71d2 100%); }
+.ia-frutiger-aero button:disabled { cursor: default; color: #8c8c8c; border-color: #adb2b5; background: #f4f4f4; box-shadow: none; text-shadow: none; }
 
-/* the hero sits on the aurora: white type with a soft glow */
-.ia-frutiger-aero .ia-hero h1 { font: 300 52px/1.05 var(--ia-font-display); letter-spacing: -.01em; color: #fff; text-shadow: 0 0 24px rgb(160 235 255 / .8), 0 2px 2px rgb(0 40 80 / .45); }
-.ia-frutiger-aero .ia-hero p { margin-top: 10px; font-size: 17px; color: #d6f1ff; text-shadow: 0 1px 2px rgb(0 40 80 / .5); }
+/* fields: white boxes with the Aero edge, blue on hover and focus */
+.ia-frutiger-aero label { font-size: 13px; color: var(--ia-text); }
+.ia-frutiger-aero :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 32px; padding: 5px 10px; border: 1px solid #abadb3; border-top-color: #8d9095; border-radius: 3px; background-color: #fff; color: var(--ia-text); font-size: 14px; transition: border-color .15s, box-shadow .15s; }
+.ia-frutiger-aero :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #7eb4ea; }
+.ia-frutiger-aero :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #3d7bad; box-shadow: 0 0 0 3px rgb(58 150 240 / .25); }
+.ia-frutiger-aero select { appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23343434'/%3E%3C/svg%3E"), linear-gradient(180deg, #fff, #f1f1f1); background-repeat: no-repeat; background-position: right 11px center, 0 0; }
+.ia-frutiger-aero input[type=search] { padding-right: 32px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23446688' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat right 10px center; }
+.ia-frutiger-aero [aria-invalid=true] { border-color: #e0614f !important; background-color: #fff6f5 !important; }
+.ia-frutiger-aero .ia-error { color: var(--ia-danger); font-size: 12.5px; }
+.ia-frutiger-aero :is(input, select, textarea):disabled { background: #f4f4f4; color: #8c8c8c; border-color: #d0d0d0; }
+.ia-frutiger-aero fieldset { padding: 10px 14px 12px; border: 1px solid #d5dfe5; border-radius: 4px; }
+.ia-frutiger-aero legend { padding: 0 4px; color: var(--ia-heading); font-size: 13px; }
 
-/* windows: a tinted glass frame with streaks of light around a bright client area */
-.ia-frutiger-aero .ia-window {
-  position: relative; padding: 0 7px 7px; border: 1px solid rgb(5 25 45 / .75); border-radius: var(--ia-radius-window);
-  background: var(--ia-glass-streaks), var(--ia-glass); backdrop-filter: blur(16px) saturate(1.8); -webkit-backdrop-filter: blur(16px) saturate(1.8);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), var(--ia-shadow);
-}
-.ia-frutiger-aero .ia-window__bar { display: flex; align-items: center; height: 32px; padding: 0 0 0 6px; }
-.ia-frutiger-aero .ia-window__title { margin-right: auto; font: 13px var(--ia-font-display); color: #0b2338; text-shadow: var(--ia-glow); }
-.ia-frutiger-aero .ia-window__controls { display: flex; align-self: start; overflow: hidden; border: 1px solid rgb(10 40 70 / .6); border-top: 0; border-radius: 0 0 5px 5px; }
-.ia-frutiger-aero .ia-window__controls i { width: 26px; height: 18px; background: var(--ia-gloss), linear-gradient(180deg, rgb(220 240 255 / .7), rgb(120 175 220 / .6)); box-shadow: inset 1px 0 0 rgb(255 255 255 / .4); }
-.ia-frutiger-aero .ia-window__controls i:last-child { width: 42px; background: var(--ia-gloss), linear-gradient(180deg, #ee9a80, #c93a1c 60%, #e2603e); }
-.ia-frutiger-aero .ia-window__controls i { display: grid; place-items: center; }
-.ia-frutiger-aero .ia-window__controls i::before { content: ""; box-sizing: border-box; filter: drop-shadow(0 1px 0 rgb(0 30 60 / .5)); }
-.ia-frutiger-aero .ia-window__controls i:nth-child(1)::before { width: 9px; height: 3px; margin-top: 6px; background: #fff; border: 1px solid #2d5a85; }
-.ia-frutiger-aero .ia-window__controls i:nth-child(2)::before { width: 10px; height: 8px; border: 1px solid #2d5a85; border-top-width: 3px; box-shadow: inset 0 0 0 1px #fff; }
-.ia-frutiger-aero .ia-window__controls i:last-child::before { content: "\2715"; font: 700 11px/1 var(--ia-font-body); color: #fff; text-shadow: 0 0 3px rgb(120 20 0 / .8); }
-.ia-frutiger-aero .ia-window__body { display: grid; gap: 12px; justify-items: start; padding: 16px; border: 1px solid #7fa3bf; border-radius: 3px; background: linear-gradient(180deg, #ffffff, var(--ia-surface) 70%, #e8f5fd); }
-.ia-frutiger-aero .ia-window__body > .ia-field { justify-self: stretch; }
+/* checkbox and radio: glossy boxes and orbs */
+.ia-frutiger-aero :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 16px; height: 16px; border: 1px solid #8e8f8f; background: linear-gradient(180deg, #f4f4f4, #dedede); box-shadow: inset 0 0 0 2px #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-frutiger-aero input[type=checkbox] { border-radius: 3px; }
+.ia-frutiger-aero input[type=radio] { border-radius: 50%; }
+.ia-frutiger-aero :is(input[type=checkbox], input[type=radio]):hover { border-color: #3c7fb1; background: linear-gradient(180deg, #e9f7fe, #b9e3fa); }
+.ia-frutiger-aero input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -2px; border: 2.5px solid #1e4f8c; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-frutiger-aero input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9f0ff 0 20%, #3aa0e8 55%, #0d4f9a); box-shadow: 0 0 4px rgb(60 160 240 / .6); }
 
-.ia-frutiger-aero .ia-field { display: grid; gap: 5px; font-size: 12.5px; color: var(--ia-text-muted); }
-.ia-frutiger-aero .ia-input { height: 28px; padding: 0 8px; border: 1px solid #a7bfd3; border-top-color: #8da6ba; border-radius: 3px; font: 14px var(--ia-font-body); color: var(--ia-text); background: #fff; box-shadow: inset 0 1px 2px rgb(0 40 80 / .12); outline: none; }
-.ia-frutiger-aero .ia-input:focus { border-color: #3d9be8; box-shadow: 0 0 0 2px rgb(110 190 255 / .45), inset 0 1px 2px rgb(0 40 80 / .12); }
-.ia-frutiger-aero .ia-check { display: flex; align-items: center; gap: 7px; font-size: 13px; }
-.ia-frutiger-aero .ia-check input { accent-color: var(--ia-accent); width: 14px; height: 14px; }
-.ia-frutiger-aero .ia-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 9px; border: 1px solid #5c8fbd; border-radius: 3px; font-size: 11.5px; color: #0c3a63; background: var(--ia-gloss), linear-gradient(180deg, #e9f6ff, #b9dcf6); }
+/* switch: a glass groove that fills with green gel, a glossy white orb */
+.ia-frutiger-aero input[type=checkbox][role=switch] { width: 40px; height: 22px; border-radius: 11px; border-color: #7f8b96; background: linear-gradient(180deg, #c9d1d8, #e9eef2); box-shadow: inset 0 1px 3px rgb(0 30 60 / .3); place-content: center start; padding: 0 2px; transition: background .2s; }
+.ia-frutiger-aero input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 1px solid #8a96a1; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle at 50% 30%, #fff 0 35%, #e2e8ee 70%); box-shadow: 0 1px 2px rgb(0 0 0 / .3); transition: translate .2s; }
+.ia-frutiger-aero input[type=checkbox][role=switch]:checked { border-color: #23782c; background: var(--ia-gloss), linear-gradient(180deg, #8ee26f, #39a845 55%, #2a8f35); }
+.ia-frutiger-aero input[type=checkbox][role=switch]:checked::before { translate: 18px 0; border-color: #2a7a31; }
 
-/* the sidebar panel, as on the Vista product pages: pale blue, glossy headings, orb icons */
-.ia-frutiger-aero .ia-panel { padding: 6px; border: 1px solid rgb(5 25 45 / .7); border-radius: var(--ia-radius-window); background: var(--ia-glass-streaks), var(--ia-glass); backdrop-filter: blur(16px) saturate(1.8); -webkit-backdrop-filter: blur(16px) saturate(1.8); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), var(--ia-shadow); }
-.ia-frutiger-aero .ia-list { list-style: none; margin: 0; padding: 4px; border: 1px solid #7fa3bf; border-radius: 3px; background: linear-gradient(180deg, #ffffff, #e3f2fc); }
-.ia-frutiger-aero .ia-list li { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; padding: 9px 10px; border-radius: 4px; border: 1px solid transparent; }
-.ia-frutiger-aero .ia-list li::before {
-  content: ""; grid-row: span 2; width: 32px; height: 32px; border-radius: 50%;
-  background: radial-gradient(circle at 50% 28%, rgb(255 255 255 / .95) 0 16%, transparent 42%), radial-gradient(circle at 50% 120%, rgb(255 255 255 / .6), transparent 55%), radial-gradient(circle at 50% 55%, var(--orb, #3ec4ff), #0a4f8f 80%);
-  box-shadow: 0 2px 4px rgb(0 40 80 / .35);
-}
-.ia-frutiger-aero .ia-list li:nth-child(2)::before { --orb: #8ae86a; }
-.ia-frutiger-aero .ia-list li:nth-child(3)::before { --orb: #ffb347; }
-.ia-frutiger-aero .ia-list li:hover { border-color: #8fc3ea; background: var(--ia-gloss), linear-gradient(180deg, #f1f9ff, #cfe8fb); }
-.ia-frutiger-aero .ia-list b { font: 600 14px var(--ia-font-display); color: var(--ia-link); }
-.ia-frutiger-aero .ia-list span { font-size: 12.5px; color: var(--ia-text-muted); }
-.ia-frutiger-aero .ia-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+/* range: a sunken groove and an aqua bubble */
+.ia-frutiger-aero input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-frutiger-aero input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; border: 1px solid #8fa3b5; background: linear-gradient(180deg, #c7d3de, #eef3f7); box-shadow: inset 0 1px 2px rgb(0 30 60 / .25); }
+.ia-frutiger-aero input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 1px solid #2a6aa8; background: radial-gradient(circle at 50% 28%, #fff 0 22%, #8fd3fb 46%, #2b86d6 80%); box-shadow: 0 1px 3px rgb(0 40 90 / .45); }
+.ia-frutiger-aero input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; border: 1px solid #8fa3b5; background: linear-gradient(180deg, #c7d3de, #eef3f7); }
+.ia-frutiger-aero input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #2a6aa8; background: radial-gradient(circle at 50% 28%, #fff 0 22%, #8fd3fb 46%, #2b86d6 80%); }
 
-/* glass bubbles beside the hero: a hot highlight, a bright rim, colour pooling at the bottom */
-.ia-frutiger-aero .ia-hero { position: relative; }
-.ia-frutiger-aero .ia-hero::before, .ia-frutiger-aero .ia-hero::after {
-  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle at 34% 26%, rgb(255 255 255 / .95) 0 7%, rgb(255 255 255 / .2) 16%, transparent 24%), radial-gradient(circle at 50% 82%, rgb(150 255 210 / .45), transparent 45%), radial-gradient(circle, transparent 58%, rgb(255 255 255 / .18) 66%, rgb(200 245 255 / .7) 71%, transparent 72%);
-}
-.ia-frutiger-aero .ia-hero::before { right: 9%; top: -18px; width: 200px; height: 200px; }
-.ia-frutiger-aero .ia-hero::after { right: 3%; top: 120px; width: 84px; height: 84px; }
+/* progress: the Windows 7 green bar */
+.ia-frutiger-aero progress { appearance: none; height: 16px; border: 1px solid #9aa4ad; border-radius: 3px; background: linear-gradient(180deg, #e6e6e6, #f7f7f7); overflow: hidden; }
+.ia-frutiger-aero progress::-webkit-progress-bar { background: linear-gradient(180deg, #e6e6e6, #f7f7f7); }
+.ia-frutiger-aero progress::-webkit-progress-value { background: var(--ia-gloss), linear-gradient(180deg, #4fd35f, #06b025 60%, #03961d); }
+.ia-frutiger-aero progress::-moz-progress-bar { background: var(--ia-gloss), linear-gradient(180deg, #4fd35f, #06b025 60%, #03961d); }
+
+/* app bar: the dark glass command bar */
+.ia-frutiger-aero .ia-appbar { height: 52px; padding: 0 10px 0 14px; border: 1px solid #08182a; border-radius: 8px; background: var(--ia-toolbar); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), var(--ia-shadow); color: #fff; }
+.ia-frutiger-aero .ia-brand { display: flex; align-items: center; gap: 9px; color: #fff; font: 600 16px var(--ia-font-display); text-decoration: none; text-shadow: 0 0 8px rgb(140 220 255 / .8); }
+.ia-frutiger-aero .ia-brand::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% 28%, rgb(255 255 255 / .95) 0 18%, transparent 40%), radial-gradient(circle at 50% 110%, #b6ff6a 0 28%, transparent 52%), radial-gradient(circle at 50% 60%, #3ec4ff, #0a63b5 75%); box-shadow: 0 0 10px rgb(80 200 255 / .7); }
+.ia-frutiger-aero .ia-brand:hover { color: #fff; text-decoration: none; }
+.ia-frutiger-aero .ia-appbar nav { margin-left: 14px; }
+.ia-frutiger-aero .ia-appbar nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 4px; color: #e6f4ff; font-size: 13.5px; }
+.ia-frutiger-aero .ia-appbar nav a:hover { text-decoration: none; color: #fff; border-color: rgb(255 255 255 / .35); background: linear-gradient(180deg, rgb(255 255 255 / .28), rgb(255 255 255 / .06) 50%, rgb(255 255 255 / .12)); }
+.ia-frutiger-aero .ia-appbar nav a[aria-current] { color: #fff; border-color: rgb(140 210 255 / .6); background: linear-gradient(180deg, rgb(160 220 255 / .5), rgb(60 140 220 / .35) 50%, rgb(40 120 210 / .5)); box-shadow: 0 0 10px rgb(90 180 255 / .45); }
+.ia-frutiger-aero .ia-appbar input[type=search] { border-color: #0b2133; border-radius: 4px; }
+
+/* window: an Aero glass frame around a bright client area */
+.ia-frutiger-aero .ia-window { padding: 0 7px 7px; border: 1px solid rgb(10 40 70 / .6); border-radius: 9px; background: var(--ia-streaks), var(--ia-glass), rgb(110 175 225 / .35); backdrop-filter: blur(12px) saturate(1.3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45), var(--ia-shadow); }
+.ia-frutiger-aero .ia-window__bar { min-height: 32px; padding: 0 2px 0 4px; }
+.ia-frutiger-aero .ia-window__title { font: 400 13.5px var(--ia-font-display); color: #0c2b45; text-shadow: 0 0 10px #fff, 0 0 4px #fff; }
+.ia-frutiger-aero .ia-window__controls { align-self: start; overflow: hidden; border: 1px solid rgb(10 40 70 / .6); border-top: 0; border-radius: 0 0 5px 5px; gap: 0; }
+.ia-frutiger-aero .ia-window__controls button { width: 27px; height: 19px; padding: 0; border: 0; border-radius: 0; display: grid; place-items: center; background: var(--ia-gloss), linear-gradient(180deg, rgb(225 242 255 / .75), rgb(120 175 220 / .6)); box-shadow: inset 1px 0 0 rgb(255 255 255 / .4); }
+.ia-frutiger-aero .ia-window__controls button:last-child { width: 44px; background: var(--ia-gloss), linear-gradient(180deg, #ee9a80, #c93a1c 60%, #e2603e); }
+.ia-frutiger-aero .ia-window__controls button:hover { filter: brightness(1.15); }
+.ia-frutiger-aero .ia-window__controls button::before { content: ""; filter: drop-shadow(0 1px 0 rgb(0 30 60 / .5)); }
+.ia-frutiger-aero .ia-window__controls button:nth-child(1)::before { width: 9px; height: 3px; margin-top: 6px; background: #fff; border: 1px solid #2d5a85; }
+.ia-frutiger-aero .ia-window__controls button:nth-child(2)::before { width: 10px; height: 8px; border: 1px solid #2d5a85; border-top-width: 3px; box-shadow: inset 0 0 0 1px #fff; }
+.ia-frutiger-aero .ia-window__controls button:last-child::before { content: "\2715"; font: 700 11px/1 var(--ia-font-body); color: #fff; text-shadow: 0 0 3px rgb(120 20 0 / .8); }
+.ia-frutiger-aero .ia-window__body { padding: 16px; border: 1px solid #6f8fae; border-bottom: 0; border-radius: 3px 3px 0 0; background: var(--ia-surface); }
+.ia-frutiger-aero .ia-window__status { padding: 5px 12px; border: 1px solid #6f8fae; border-top-color: #c5d3e0; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, #f4f8fc, #dde8f3); color: var(--ia-text-muted); font-size: 12px; }
+
+/* card: a frosted panel */
+.ia-frutiger-aero .ia-card { padding: 18px; border: 1px solid rgb(255 255 255 / .9); border-radius: 10px; background: linear-gradient(180deg, rgb(255 255 255 / .94), rgb(240 248 255 / .88)); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgb(20 70 120 / .25), var(--ia-shadow); }
+
+/* tabs: Windows 7 property tabs */
+.ia-frutiger-aero [role=tablist] { gap: 2px; border-bottom: 1px solid #898c95; }
+.ia-frutiger-aero [role=tab] { height: 28px; margin-bottom: -1px; padding: 0 14px; border: 1px solid #898c95; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #f2f2f2, #e2e2e2 50%, #d6d6d6); box-shadow: none; font-size: 13px; }
+.ia-frutiger-aero [role=tab][aria-selected=true] { height: 30px; margin-top: -2px; border-bottom-color: #fff; background: #fff; }
+
+/* table: the Explorer list view */
+.ia-frutiger-aero table { font-size: 13px; background: #fff; border: 1px solid #c8d3dd; }
+.ia-frutiger-aero th { padding: 6px 10px; font-weight: 400; color: #4c607a; background: linear-gradient(180deg, #fff, #f1f5fb); border-bottom: 1px solid #d5dfe9; border-right: 1px solid #e4eaf1; }
+.ia-frutiger-aero td { padding: 6px 10px; border-bottom: 1px solid transparent; border-top: 1px solid transparent; }
+.ia-frutiger-aero tbody tr:hover td { background: linear-gradient(180deg, #f1f8fd, #dbeefc); border-color: #b8d6fb; }
+
+/* badges: small gel pills */
+.ia-frutiger-aero .ia-badge { height: 20px; padding: 0 9px; border-radius: 10px; font-size: 11.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / .3); border: 1px solid #1a5aa8; background: var(--ia-gloss), linear-gradient(180deg, #5aa9f2, #1f6fd1); }
+.ia-frutiger-aero .ia-badge[data-tone=success] { border-color: #1f7a2a; background: var(--ia-gloss), linear-gradient(180deg, #6fd06a, #2e9b3a); }
+.ia-frutiger-aero .ia-badge[data-tone=warning] { border-color: #a86500; background: var(--ia-gloss), linear-gradient(180deg, #ffc94d, #e08a00); }
+.ia-frutiger-aero .ia-badge[data-tone=danger] { border-color: #9e2416; background: var(--ia-gloss), linear-gradient(180deg, #f07a68, #d23a2a); }
+
+/* alert: the information bar, with a glossy orb */
+.ia-frutiger-aero .ia-alert { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid #a5c8e6; border-radius: 4px; background: linear-gradient(180deg, #f4faff, #e1effb); color: #1f3e5c; }
+.ia-frutiger-aero .ia-alert::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 50% 28%, #fff 0 20%, #6cc0f5 50%, #1f6fd1); box-shadow: 0 0 6px rgb(60 150 230 / .6); }
+.ia-frutiger-aero .ia-alert[data-tone=danger] { border-color: #e3a49b; background: linear-gradient(180deg, #fff5f3, #fbe1dc); color: #7a1f12; }
+.ia-frutiger-aero .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 50% 28%, #fff 0 20%, #f58b7a 50%, #c22a18); box-shadow: 0 0 6px rgb(220 70 50 / .5); }
+
+/* menu: the Windows 7 context menu, gutter line and all */
+.ia-frutiger-aero .ia-menu { padding: 3px; border: 1px solid #979797; background: linear-gradient(90deg, #f1f1f1 0 28px, #e2e3e3 28px 29px, #fff 29px 30px, #f5f5f5 30px); box-shadow: 2px 3px 6px rgb(0 0 0 / .25); font-size: 13px; }
+.ia-frutiger-aero .ia-menu [role=menuitem] { padding: 4px 10px 4px 36px; border: 1px solid transparent; border-radius: 3px; }
+.ia-frutiger-aero .ia-menu [role=menuitem]:hover { border-color: #aeccf1; background: linear-gradient(180deg, #f2f7fd, #dbe9fa); }
+.ia-frutiger-aero .ia-menu [aria-disabled=true] { color: #8d8d8d; }
+.ia-frutiger-aero .ia-menu [aria-disabled=true]:hover { border-color: transparent; background: none; }
+.ia-frutiger-aero .ia-menu [role=separator] { height: 1px; margin: 3px 2px 3px 32px; background: #e0e0e0; border-bottom: 1px solid #fff; }
+.ia-frutiger-aero .ia-menu kbd { border: 0; background: none; box-shadow: none; color: #6d6d6d; font-weight: 400; }
+
+/* tooltip */
+.ia-frutiger-aero [role=tooltip] { padding: 4px 8px; border: 1px solid #767676; border-radius: 3px; background: linear-gradient(180deg, #fff, #e4e5f0); color: #4c4c4c; font-size: 12px; box-shadow: 1px 2px 4px rgb(0 0 0 / .25); }
+
+/* disclosure */
+.ia-frutiger-aero details { border: 1px solid #c8d6e3; border-radius: 4px; background: #fff; }
+.ia-frutiger-aero details + details { margin-top: 6px; }
+.ia-frutiger-aero summary { padding: 7px 12px; color: var(--ia-heading); list-style: none; display: flex; align-items: center; gap: 8px; }
+.ia-frutiger-aero summary::-webkit-details-marker { display: none; }
+.ia-frutiger-aero summary::before { content: ""; width: 0; height: 0; border: 5px solid transparent; border-left: 6px solid #4d7397; translate: 2px 0; transition: rotate .15s; }
+.ia-frutiger-aero details[open] summary::before { rotate: 90deg; }
+.ia-frutiger-aero summary:hover { background: linear-gradient(180deg, #f2f8fd, #e2effa); }
+.ia-frutiger-aero details p { margin: 0; padding: 0 12px 10px 30px; color: var(--ia-text-muted); }

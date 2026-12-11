@@ -1,34 +1,26 @@
-// UI kits: one stylesheet per aesthetic with real tokens and a shared component vocabulary, so an agent learns the
-// classes once and swaps looks by swapping a stylesheet. A kit lives in src/kits/<id>/: kit.css (everything scoped
-// under .ia-<id>) and kit.json (fonts, sample copy for the showcase, notes on applying it). The showcase page, the
-// exported CSS, the tokens in each format and the component snippets are all built from those two files.
-
-import { existsSync } from "node:fs";
+// UI kits: one stylesheet per aesthetic over one shared specimen. Every kit styles the same real HTML (native
+// buttons, inputs, selects, checkboxes, tables, details, progress) plus a few ia- classes for what HTML has no element
+// for (app bar, window, card, badge, alert, menu, tooltip), so an agent learns the markup once and swaps looks by
+// swapping a stylesheet. A kit lives in src/kits/<id>/: kit.css (scoped under .ia-<id>, tokens from the contract
+// below) and kit.json (fonts and rules). src/kits/specimen.html is the markup; src/kits/base.css the shared structure.
+import specimen from "../kits/specimen.html?raw";
+import base from "../kits/base.css?raw";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SITE_URL = "https://internetaesthetics.com";
 
+/** Tokens every kit declares on its root, so kits swap cleanly and their exports line up. Kits may add more. */
+export const CONTRACT = [
+  "--ia-bg", "--ia-surface", "--ia-surface-2", "--ia-text", "--ia-text-muted", "--ia-border",
+  "--ia-accent", "--ia-accent-text", "--ia-focus", "--ia-success", "--ia-warning", "--ia-danger",
+  "--ia-radius", "--ia-shadow", "--ia-font-body", "--ia-font-display", "--ia-font-mono",
+];
+
 export type KitMeta = {
-  /** Google Fonts families and weights, e.g. { family: "Mulish", weights: "400;600;800" } */
+  /** Google Fonts families and the weights the kit uses, e.g. { family: "Mulish", weights: "400;600;800" } */
   fonts: { family: string; weights: string }[];
-  /** text for the showcase; every kit shows the same parts */
-  copy: {
-    brand: string;
-    nav: [string, string, string];
-    cta: string;
-    h1: string;
-    lede: string;
-    primary: string;
-    secondary: string;
-    window: string;
-    label: string;
-    value: string;
-    check: string;
-    badges: string[];
-    action: string;
-    list: [string, string][];
-  };
-  /** what an agent must keep to stay in the look; imperative, one line each */
+  /** what an agent must keep to stay in the look; imperative, exact values, one line each */
   notes: string[];
 };
 export type Kit = KitMeta & { id: string; css: string; tokens: [string, string][] };
@@ -49,49 +41,35 @@ export const kits = new Map<string, Kit>(
       const id = idOf(path);
       const meta = metas[path.replace("kit.css", "kit.json")];
       if (!meta) throw new Error(`kit ${id} has no kit.json`);
-      return { id, css, tokens: tokensOf(id, css), ...meta };
+      const tokens = tokensOf(id, css);
+      const missing = CONTRACT.filter((t) => !tokens.some(([k]) => k === t));
+      if (missing.length) console.warn(`kit ${id} is missing contract tokens: ${missing.join(", ")}`); // MIGRATION: make this throw once every kit is v2
+      return { id, css, tokens, fonts: meta.fonts, notes: meta.notes };
     })
     .sort((a, b) => a.id.localeCompare(b.id))
     .map((k) => [k.id, k]),
 );
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** The components, cut from the specimen at its <!-- COMPONENT: name --> markers. The same markup for every kit. */
+export const COMPONENTS = [...specimen.matchAll(/<!-- COMPONENT: ([\w-]+) -->\n([\s\S]*?)\n<!-- \/COMPONENT: \1 -->/g)].map(([, name, html]) => ({
+  name,
+  html: html.replace(/<!-- \/?COMPONENT: [\w-]+ -->\n/g, ""),
+}));
+export const parts = (_k?: Kit) => COMPONENTS;
 
-/** The kit's parts, each a copy-paste snippet. They only work inside an element with the kit's root class. */
-export const parts = (k: Kit): { name: string; html: string }[] => {
-  const c = k.copy;
-  const button = `<button class="ia-btn">${esc(c.secondary)}</button>\n<button class="ia-btn ia-btn--primary">${esc(c.primary)}</button>`;
-  const nav = `<nav class="ia-nav">\n  <b class="ia-brand">${esc(c.brand)}</b>\n${c.nav.map((n) => `  <a href="#">${esc(n)}</a>`).join("\n")}\n  <button class="ia-btn ia-btn--primary">${esc(c.cta)}</button>\n</nav>`;
-  const hero = `<section class="ia-hero">\n  <h1>${esc(c.h1)}</h1>\n  <p>${esc(c.lede)}</p>\n  <div class="ia-row">\n    <button class="ia-btn ia-btn--primary">${esc(c.primary)}</button>\n    <button class="ia-btn">${esc(c.secondary)}</button>\n  </div>\n</section>`;
-  const input = `<label class="ia-field">\n  <span>${esc(c.label)}</span>\n  <input class="ia-input" value="${esc(c.value)}">\n</label>\n<label class="ia-check"><input type="checkbox" checked> ${esc(c.check)}</label>`;
-  const badge = c.badges.map((b) => `<span class="ia-badge">${esc(b)}</span>`).join("\n");
-  const window = `<div class="ia-window">\n  <div class="ia-window__bar">\n    <span class="ia-window__title">${esc(c.window)}</span>\n    <span class="ia-window__controls"><i></i><i></i><i></i></span>\n  </div>\n  <div class="ia-window__body">\n${indent(input, 4)}\n    <div class="ia-row">\n${indent(badge, 6)}\n    </div>\n    <button class="ia-btn ia-btn--primary">${esc(c.action)}</button>\n  </div>\n</div>`;
-  const list = `<ul class="ia-list">\n${c.list.map(([t, m]) => `  <li><b>${esc(t)}</b><span>${esc(m)}</span></li>`).join("\n")}\n</ul>`;
-  return [
-    { name: "nav", html: nav },
-    { name: "hero", html: hero },
-    { name: "button", html: button },
-    { name: "window", html: window },
-    { name: "input", html: input },
-    { name: "badge", html: badge },
-    { name: "list", html: list },
-  ];
-};
-const indent = (s: string, n: number) => s.split("\n").map((l) => " ".repeat(n) + l).join("\n");
+/** The specimen inside the kit's root class: the page an agent can open and the source of the preview image. */
+export const showcase = (k: Kit) => specimen.replace('<div class="ia-specimen">', `<div class="ia-${k.id} ia-specimen">`).replace(/<!-- \/?COMPONENT: [\w-]+ -->\n/g, "");
 
-/** The showcase: every part on one screen, the page an agent can open and the source of the preview image. */
-export const showcase = (k: Kit) => {
-  const p = Object.fromEntries(parts(k).map((x) => [x.name, x.html]));
-  return `<div class="ia-${k.id} ia-page">\n${p.nav}\n${p.hero}\n<div class="ia-grid">\n${p.window}\n<div class="ia-panel">\n${p.list}\n</div>\n</div>\n</div>`;
-};
+/** The kit's full stylesheet: the shared structure, then the kit. */
+export const kitCss = (k: Kit) => `${base.replaceAll(".ia-ROOT", `.ia-${k.id}`).trim()}\n\n${k.css.trim()}\n`;
 
 const googleFamily = (f: KitMeta["fonts"][number]) => `family=${f.family.replace(/ /g, "+")}:wght@${f.weights}`;
 export const googleFonts = (k: Kit) => (k.fonts.length ? `https://fonts.googleapis.com/css2?${k.fonts.map(googleFamily).join("&")}&display=swap` : null);
 
-/** The stylesheet to drop into any project: fonts from Google Fonts, then the kit. */
+/** The stylesheet to drop into any project: fonts from Google Fonts, the shared structure, then the kit. */
 export const exportCss = (k: Kit) => {
   const fonts = googleFonts(k);
-  return `/* ${k.id} UI kit from https://internetaesthetics.com/kits/${k.id}/\n   Put class="ia-${k.id}" on <body> (or any wrapper), then use the ia- classes inside it. */\n${fonts ? `@import url("${fonts}");\n` : ""}\n${k.css.trim()}\n`;
+  return `/* ${k.id} UI kit from https://internetaesthetics.com/kits/${k.id}/\n   Put class="ia-${k.id}" on <body> or a wrapper. It styles plain HTML (buttons, inputs, selects, checkboxes, tables,\n   details, progress) and the ia- classes: ia-appbar, ia-window, ia-card, ia-badge, ia-alert, ia-menu, ia-tip. */\n${fonts ? `@import url("${fonts}");\n` : ""}\n${kitCss(k)}`;
 };
 
 /** Tokens for Tailwind v4: an @theme block whose names follow Tailwind's namespaces where one fits. */
@@ -122,12 +100,23 @@ export const dtcg = (k: Kit) => {
 /** Whether the kit's preview image has been rendered into public/kits/. */
 export const hasPreview = (k: Kit) => existsSync(join(process.cwd(), "public/kits", `${k.id}.jpg`));
 
+/** The preview's pixel size, read from its JPEG header, so pages reserve the right space. */
+export const previewSize = (k: Kit) => {
+  const b = readFileSync(join(process.cwd(), "public/kits", `${k.id}.jpg`));
+  for (let i = 2; i < b.length; ) {
+    const marker = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5) };
+    i += 2 + len;
+  }
+  return { width: 1200, height: 680 };
+};
+
 /** Everything about a kit an agent needs, for the JSON API and the MCP server. */
 export const kitJson = (k: Kit) => ({
   page: `${SITE_URL}/kits/${k.id}/`,
   stylesheet: `${SITE_URL}/kits/${k.id}.css`,
   preview: hasPreview(k) ? `${SITE_URL}/kits/${k.id}.jpg` : null,
-  use: `Link the stylesheet (or copy it), put class="ia-${k.id}" on <body> or a wrapper, then use the ia- classes below inside it.`,
+  use: `Link the stylesheet (or copy it) and put class="ia-${k.id}" on <body> or a wrapper. Inside it, plain HTML is styled: buttons (add ia-primary for the main action), inputs, selects, textareas, checkboxes, radios, switches (role="switch"), ranges, fieldsets, tables, details, progress. Use the component markup below for the app bar, window, card, badge, alert, menu and tooltip.`,
   root_class: `ia-${k.id}`,
   fonts: k.fonts.map((f) => f.family),
   notes: k.notes,

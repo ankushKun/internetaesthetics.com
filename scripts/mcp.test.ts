@@ -108,7 +108,7 @@ test("get_kit returns the stylesheet, components and a preview image", async () 
   const r = await call("get_kit", { id: "frutiger-aero" });
   assert.equal(r.isError, undefined);
   assert.match(r.structuredContent.css, /\.ia-frutiger-aero/);
-  assert.match(r.structuredContent.components.find((c: any) => c.name === "button").html, /ia-btn/);
+  assert.match(r.structuredContent.components.find((c: any) => c.name === "buttons").html, /ia-primary/);
   assert.match(r.content[0].text, /```css/);
   const img = r.content.find((c: any) => c.type === "image");
   assert.equal(img.mimeType, "image/jpeg");

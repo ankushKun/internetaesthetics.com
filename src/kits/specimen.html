@@ -1,0 +1,157 @@
+<div class="ia-specimen">
+<div class="ia-screen">
+<!-- COMPONENT: app-bar -->
+<header class="ia-appbar">
+  <a class="ia-brand" href="#">Orbit</a>
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Library</a>
+    <a href="#">Playlists</a>
+    <a href="#">Radio</a>
+  </nav>
+  <input type="search" placeholder="Search" aria-label="Search">
+  <button class="ia-primary" type="button">Upload</button>
+</header>
+<!-- /COMPONENT: app-bar -->
+<div class="ia-app">
+<!-- COMPONENT: window -->
+<section class="ia-window" aria-labelledby="settings-title">
+  <header class="ia-window__bar">
+    <h2 class="ia-window__title" id="settings-title">Playback settings</h2>
+    <span class="ia-window__controls">
+      <button type="button" aria-label="Minimize"></button>
+      <button type="button" aria-label="Maximize"></button>
+      <button type="button" aria-label="Close"></button>
+    </span>
+  </header>
+  <form class="ia-window__body">
+    <label>Display name <input type="text" value="Night owl"></label>
+    <label>Output <select><option>Studio speakers</option><option>Headphones</option></select></label>
+    <label>Volume <input type="range" value="70" min="0" max="100"></label>
+    <fieldset>
+      <legend>Quality</legend>
+      <label><input type="radio" name="quality" checked> High</label>
+      <label><input type="radio" name="quality"> Normal</label>
+      <label><input type="radio" name="quality"> Data saver</label>
+    </fieldset>
+    <label><input type="checkbox" checked> Crossfade between tracks</label>
+    <label><input type="checkbox" role="switch" checked> Show lyrics</label>
+    <div class="ia-actions">
+      <button type="button">Cancel</button>
+      <button class="ia-primary" type="submit">Save changes</button>
+    </div>
+  </form>
+  <footer class="ia-window__status"><span>Saved 2 minutes ago</span><span>v2.4</span></footer>
+</section>
+<!-- /COMPONENT: window -->
+<div class="ia-stack">
+<!-- COMPONENT: card -->
+<section class="ia-card">
+  <h2>Library</h2>
+  <div role="tablist" aria-label="Library view">
+    <button role="tab" aria-selected="true" type="button">Songs</button>
+    <button role="tab" aria-selected="false" type="button">Albums</button>
+    <button role="tab" aria-selected="false" type="button">Artists</button>
+  </div>
+  <table>
+    <thead><tr><th>Title</th><th>Artist</th><th>Time</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Harbour Lights</td><td>Mina Sato</td><td>3:42</td><td><span class="ia-badge" data-tone="success">Saved</span></td></tr>
+      <tr><td>Glass Garden</td><td>The Long Weekend</td><td>4:15</td><td><span class="ia-badge">New</span></td></tr>
+      <tr><td>Signal Fire</td><td>Odd Hours</td><td>2:58</td><td><span class="ia-badge" data-tone="warning">Syncing</span></td></tr>
+      <tr><td>Low Orbit</td><td>Kite Club</td><td>5:06</td><td><span class="ia-badge">New</span></td></tr>
+      <tr><td>Paper Moon</td><td>Mina Sato</td><td>3:19</td><td><span class="ia-badge" data-tone="success">Saved</span></td></tr>
+    </tbody>
+  </table>
+  <label>Syncing 3 of 8 <progress value="38" max="100">38%</progress></label>
+</section>
+<!-- /COMPONENT: card -->
+<section class="ia-card">
+  <h2>Storage</h2>
+  <p>12.4 GB of 20 GB used. Downloads stay on this device until you remove them.</p>
+  <progress value="62" max="100">62%</progress>
+  <div class="ia-actions">
+    <button type="button">Manage downloads</button>
+    <button class="ia-primary" type="button">Get more space</button>
+  </div>
+</section>
+</div>
+</div>
+</div>
+<div class="ia-sheet">
+<section class="ia-sample"><p class="ia-sample__name">Type</p>
+<!-- COMPONENT: typography -->
+<h1>Heading one</h1>
+<h2>Heading two</h2>
+<h3>Heading three</h3>
+<p>Body text with a <a href="#">link</a>, <strong>strong words</strong>, <code>inline code</code> and <kbd>Ctrl</kbd> + <kbd>S</kbd>. <small>Small print for captions and hints.</small></p>
+<blockquote>Quoted text sits apart from the body.</blockquote>
+<ul><li>First item</li><li>Second item</li></ul>
+<hr>
+<!-- /COMPONENT: typography -->
+</section>
+<section class="ia-sample"><p class="ia-sample__name">Buttons</p>
+<!-- COMPONENT: buttons -->
+<div class="ia-actions">
+  <button type="button">Default</button>
+  <button class="ia-primary" type="button">Primary</button>
+  <button type="button" disabled>Disabled</button>
+</div>
+<!-- /COMPONENT: buttons -->
+</section>
+<section class="ia-sample"><p class="ia-sample__name">Fields</p>
+<!-- COMPONENT: fields -->
+<label>Email <input type="email" placeholder="you@example.com"></label>
+<label>Username <input type="text" value="nightowl" aria-invalid="true" aria-describedby="user-error"></label>
+<small id="user-error" class="ia-error">That name is taken</small>
+<label>Note <textarea rows="2">Play this one loud.</textarea></label>
+<label>Disabled <input type="text" value="Read only" disabled></label>
+<!-- /COMPONENT: fields -->
+</section>
+<section class="ia-sample"><p class="ia-sample__name">Choices</p>
+<!-- COMPONENT: choices -->
+<label><input type="checkbox" checked> Checked</label>
+<label><input type="checkbox"> Unchecked</label>
+<label><input type="radio" name="demo" checked> Selected</label>
+<label><input type="radio" name="demo"> Not selected</label>
+<label><input type="checkbox" role="switch" checked> Switch on</label>
+<label><input type="checkbox" role="switch"> Switch off</label>
+<!-- /COMPONENT: choices -->
+</section>
+<section class="ia-sample"><p class="ia-sample__name">Feedback</p>
+<!-- COMPONENT: alerts -->
+<div class="ia-alert" role="status">Your library is up to date.</div>
+<div class="ia-alert" data-tone="danger" role="alert">Upload failed. Check your connection.</div>
+<!-- /COMPONENT: alerts -->
+<!-- COMPONENT: badges -->
+<div class="ia-actions">
+  <span class="ia-badge">New</span>
+  <span class="ia-badge" data-tone="success">Saved</span>
+  <span class="ia-badge" data-tone="warning">Syncing</span>
+  <span class="ia-badge" data-tone="danger">Error</span>
+</div>
+<!-- /COMPONENT: badges -->
+<!-- COMPONENT: progress -->
+<progress value="62" max="100">62%</progress>
+<!-- /COMPONENT: progress -->
+</section>
+<section class="ia-sample"><p class="ia-sample__name">Menu and tooltip</p>
+<!-- COMPONENT: menu -->
+<ul class="ia-menu" role="menu" aria-label="Track">
+  <li role="menuitem">Play next <kbd>N</kbd></li>
+  <li role="menuitem">Add to playlist</li>
+  <li role="separator"></li>
+  <li role="menuitem" aria-disabled="true">Download</li>
+</ul>
+<!-- /COMPONENT: menu -->
+<!-- COMPONENT: tooltip -->
+<span class="ia-tip"><button type="button" aria-describedby="tip">Shuffle</button><span role="tooltip" id="tip">Play in random order</span></span>
+<!-- /COMPONENT: tooltip -->
+</section>
+<section class="ia-sample"><p class="ia-sample__name">Disclosure</p>
+<!-- COMPONENT: accordion -->
+<details open><summary>What formats can I upload?</summary><p>MP3, FLAC and WAV up to 200 MB each.</p></details>
+<details><summary>Can I share a playlist?</summary><p>Yes, from its menu.</p></details>
+<!-- /COMPONENT: accordion -->
+</section>
+</div>
+</div>

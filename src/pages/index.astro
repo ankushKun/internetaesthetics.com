@@ -7,7 +7,7 @@ import FileTile from "../components/FileTile.astro";
 import Sky from "../components/Sky.astro";
 import { all, allFamilies, byId, compactJson, get, ranked, refByFile, trendingList, familyUrl, url, coverOf } from "../lib/data";
 import { graph, websiteNodes, page, itemList } from "../lib/seo";
-import { hasPreview, kits } from "../lib/kits";
+import { hasPreview, kits, previewSize } from "../lib/kits";
 
 // the desktop: five windows of public domain images, two family folders, two colour stickers, two emoticons
 const DESK = [
@@ -94,7 +94,7 @@ const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description,
       <div class="center"><h2>ui kits</h2><p class="lede">a look as one stylesheet, every component styled. link it, or let an agent build from it.</p></div>
       <div class="kits">
         {kitList.map((a) => (
-          <a class="winlink" href={`/aesthetics/${a.id}/#kit`}><Win sm title={`ia-${a.id}`}><img src={`/kits/${a.id}.jpg`} width="1200" height="600" alt={`The ${a.name} UI kit`} loading="lazy" decoding="async" /></Win><span class="cap lc">{a.name}</span></a>
+          <a class="winlink" href={`/aesthetics/${a.id}/#kit`}><Win sm title={`ia-${a.id}`}><img src={`/kits/${a.id}.jpg`} {...previewSize(kits.get(a.id)!)} alt={`The ${a.name} UI kit`} loading="lazy" decoding="async" /></Win><span class="cap lc">{a.name}</span></a>
         ))}
       </div>
       <div class="actions center-row"><a class="gel sm" href="/kits/">all ui kits</a></div>
@@ -161,7 +161,7 @@ $ curl $ia/aesthetics/{demo.id}.json
 .rise .tx{display:block;padding:14px 16px 16px;font-size:14.5px;color:var(--sub);line-height:1.45;text-transform:lowercase}
 .rise .tx b{display:block;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.02em;margin-bottom:3px}
 .kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;margin-top:40px}
-.kits img{display:block;width:100%;height:auto}
+.kits img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;object-position:top}
 .center-row{justify-content:center;margin-top:34px}
 .sky .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,6vw,88px) clamp(20px,5vw,72px) clamp(44px,6vw,88px)}
 .sky pre{max-height:300px}
