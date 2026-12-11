@@ -175,3 +175,4 @@ Next candidates: kits for light-academia, atompunk, cassette-futurism, miami-vic
 - Specimen gained hero and pricing sections (from vibrant.design's section-first idea), built from parts every kit styles; components now: app-bar, window, card, hero, pricing, typography, buttons, fields, choices, alerts, badges, progress, menu, tooltip, accordion. The hero carries the page's only h1. Lesson: chain build && check && deploy, never with ";".
 - Standalone test (scratchpad tools/standalone.mjs): a blank page with only the live kit CSS and get_kit component HTML renders correctly with fonts. It caught the hero being unreadable on dark backdrops; the hero now carries its own surface, and docs say text belongs on surfaces.
 - Skill refined: triggers for retro interface and kit requests, "modern product, not a poster" rule, a check-your-work step.
+- 2026-12-12 later: kits dreamcore, witchcore, early-cyber, clean-girl, coquette, old-money (45 total; all 320/390 clean live).
