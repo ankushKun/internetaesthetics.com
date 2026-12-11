@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Inter Tight", "weights": "400;500;700" },
+    { "family": "JetBrains Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set the page on vivid soft colour fields: large radial gradients of violet #7f5af0, sky #2cb1ff and pink #ff7ac6 over a pale #e6eeff to #ffe9f4 base. Never a flat grey page.",
+    "Every surface is frosted glass: white at 44% (70% for menus and alerts), a 20px backdrop blur with 160% saturation, a 1px white edge at 62%, an inner top highlight and a wide soft shadow (0 10px 36px at 16%).",
+    "Keep text at 4.5:1 on glass: ink #17152e, muted #3b3860. If a panel sits over a strong colour, raise its fill rather than lightening the text.",
+    "Round generously: 20 to 22px on panels, 28px on the hero, 12px on fields, pills on buttons, badges and switches.",
+    "The main action is an indigo-violet pill (#6a45e8 to #3f56e0) with white text and a soft violet shadow; other buttons are frosted pills. Focus is a 2px #6a45e8 ring, offset 3px.",
+    "No gloss, chrome or highlights across the middle: depth comes only from blur, the light edge and soft shadow. Windows carry Big Sur traffic lights.",
+    "Type is SF Pro or Inter, here Inter Tight: 700 headings at -0.02 to -0.035em, 15px body, 500 for labels and controls."
+  ]
+}

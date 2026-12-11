@@ -1,0 +1,185 @@
+/* Glassmorphism, the 2020 to 2021 frosted-glass interface: translucent white panels with a strong backdrop blur and a
+   thin light edge, floating over vivid soft colour fields. No gloss, no chrome: the depth is blur, a light edge and a
+   wide soft shadow. Panels run dense enough that text keeps 4.5:1 over any colour behind them. */
+.ia-glassmorphism {
+  --ia-bg: #e6eeff;
+  --ia-bg-image: radial-gradient(520px 420px at 18% 300px, rgb(127 90 240 / .95), transparent 72%), radial-gradient(480px 400px at 70% 220px, rgb(44 177 255 / .9), transparent 72%), radial-gradient(520px 440px at 92% 620px, rgb(255 122 198 / .9), transparent 72%), radial-gradient(420px 360px at 40% 640px, rgb(255 122 198 / .55), transparent 72%), radial-gradient(420px 360px at 4% 40px, rgb(44 177 255 / .6), transparent 72%), radial-gradient(520px 440px at 18% 1100px, rgb(44 177 255 / .6), transparent 70%), radial-gradient(560px 480px at 90% 1500px, rgb(127 90 240 / .6), transparent 70%), radial-gradient(520px 440px at 30% 2100px, rgb(255 122 198 / .55), transparent 70%), linear-gradient(160deg, #e6eeff 0%, #f1e9ff 55%, #ffe9f4 100%);
+  --ia-surface: rgb(255 255 255 / .64);
+  --ia-surface-2: rgb(255 255 255 / .42);
+  --ia-text: #17152e;
+  --ia-text-muted: #3b3860;
+  --ia-border: rgb(255 255 255 / .62);
+  --ia-accent: #6a45e8;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #6a45e8;
+  --ia-success: #0f7a55;
+  --ia-warning: #8a5a00;
+  --ia-danger: #c22a56;
+  --ia-radius: 20px;
+  --ia-shadow: 0 10px 36px rgb(40 30 120 / .16);
+  --ia-font-body: "Inter Tight", "Inter", "SF Pro Text", system-ui, sans-serif;
+  --ia-font-display: "Inter Tight", "Inter", "SF Pro Display", system-ui, sans-serif;
+  --ia-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ia-glass: rgb(255 255 255 / .44);
+  --ia-glass-strong: rgb(255 255 255 / .7);
+  --ia-blur: blur(20px) saturate(160%);
+  --ia-edge: 1px solid rgb(255 255 255 / .62);
+  --ia-sheen: inset 0 1px 0 rgb(255 255 255 / .7);
+  --ia-gradient: linear-gradient(135deg, #6a45e8 0%, #5048e6 60%, #3f56e0 100%);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type */
+.ia-glassmorphism :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-text); letter-spacing: -.02em; }
+.ia-glassmorphism h1 { font-size: 44px; font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
+.ia-glassmorphism h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.ia-glassmorphism h3 { font-size: 16px; font-weight: 600; }
+.ia-glassmorphism a { color: #4e2fd0; text-decoration: underline; text-decoration-color: rgb(78 47 208 / .35); text-underline-offset: 3px; }
+.ia-glassmorphism a:hover { text-decoration-color: currentColor; }
+.ia-glassmorphism small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-glassmorphism code { font: 13px var(--ia-font-mono); padding: 2px 6px; border-radius: 6px; background: rgb(255 255 255 / .7); border: 1px solid rgb(255 255 255 / .9); }
+.ia-glassmorphism kbd { font: 500 12px var(--ia-font-body); padding: 1px 7px; border-radius: 6px; background: var(--ia-glass-strong); border: var(--ia-edge); box-shadow: 0 1px 2px rgb(40 30 120 / .14); }
+.ia-glassmorphism blockquote { margin: 0; padding: 12px 16px; border-radius: 14px; border-left: 3px solid var(--ia-accent); background: rgb(255 255 255 / .45); color: var(--ia-text-muted); }
+.ia-glassmorphism hr { border: 0; height: 1px; width: 100%; background: rgb(255 255 255 / .8); }
+.ia-glassmorphism :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: frosted pills; the main action is an indigo-violet pill with a soft coloured shadow */
+.ia-glassmorphism button { height: 40px; padding: 0 18px; border: var(--ia-edge); border-radius: 999px; cursor: pointer; color: var(--ia-text); font-weight: 500; background: rgb(255 255 255 / .55); backdrop-filter: var(--ia-blur); box-shadow: var(--ia-sheen), 0 4px 14px rgb(40 30 120 / .1); transition: background-color .15s, box-shadow .15s, transform .1s; }
+.ia-glassmorphism button:hover { background: rgb(255 255 255 / .78); }
+.ia-glassmorphism button:active { transform: scale(.98); }
+.ia-glassmorphism button.ia-primary { color: #fff; font-weight: 600; border-color: rgb(255 255 255 / .35); background: var(--ia-gradient); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 8px 22px rgb(106 69 232 / .38); }
+.ia-glassmorphism button.ia-primary:hover { background: linear-gradient(135deg, #7752f0 0%, #5a52ee 60%, #4a60ea 100%); }
+.ia-glassmorphism button:disabled { cursor: default; opacity: .5; transform: none; box-shadow: none; }
+
+/* fields: frosted wells that sharpen on focus */
+.ia-glassmorphism label { font-size: 13.5px; font-weight: 500; color: var(--ia-text); }
+.ia-glassmorphism :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea) { min-height: 42px; padding: 8px 14px; border: 1px solid rgb(255 255 255 / .85); border-radius: 12px; background-color: rgb(255 255 255 / .62); color: var(--ia-text); font-size: 15px; box-shadow: inset 0 1px 2px rgb(40 30 120 / .06); transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.ia-glassmorphism :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea)::placeholder { color: #6d6990; }
+.ia-glassmorphism :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):hover { background-color: rgb(255 255 255 / .72); }
+.ia-glassmorphism :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):focus { outline: none; border-color: var(--ia-accent); background-color: rgb(255 255 255 / .82); box-shadow: 0 0 0 4px rgb(106 69 232 / .22); }
+.ia-glassmorphism select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317152e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+.ia-glassmorphism input[type=search] { padding-left: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2347446a' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; }
+.ia-glassmorphism [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: 0 0 0 4px rgb(194 42 86 / .15) !important; }
+.ia-glassmorphism .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 500; }
+.ia-glassmorphism :is(input, select, textarea):disabled { opacity: .55; cursor: not-allowed; }
+.ia-glassmorphism fieldset { padding: 12px 16px 14px; border: 1px solid rgb(255 255 255 / .7); border-radius: 16px; background: rgb(255 255 255 / .25); }
+.ia-glassmorphism legend { padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--ia-text-muted); }
+
+/* checkbox and radio: frosted wells that fill with the accent */
+.ia-glassmorphism :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid rgb(59 56 96 / .45); background: rgb(255 255 255 / .7); box-shadow: inset 0 1px 2px rgb(40 30 120 / .12); cursor: pointer; display: grid; place-content: center; transition: background .15s; }
+.ia-glassmorphism input[type=checkbox] { border-radius: 6px; }
+.ia-glassmorphism input[type=radio] { border-radius: 50%; }
+.ia-glassmorphism input[type=checkbox]:checked { border-color: transparent; background: var(--ia-gradient); box-shadow: 0 3px 10px rgb(106 69 232 / .35); }
+.ia-glassmorphism input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-glassmorphism input[type=radio]:checked { border: 6px solid var(--ia-accent); background: #fff; box-shadow: 0 3px 10px rgb(106 69 232 / .3); }
+
+/* switch: a frosted track that fills with the gradient, a white knob */
+.ia-glassmorphism input[type=checkbox][role=switch] { width: 46px; height: 26px; border-radius: 13px; place-content: center start; padding: 0 3px; background: rgb(255 255 255 / .5); box-shadow: inset 0 1px 3px rgb(40 30 120 / .18); }
+.ia-glassmorphism input[type=checkbox][role=switch]::before { content: ""; width: 20px; height: 20px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #fff; box-shadow: 0 2px 6px rgb(40 30 120 / .25); transition: translate .2s; }
+.ia-glassmorphism input[type=checkbox][role=switch]:checked { background: var(--ia-gradient); box-shadow: 0 3px 10px rgb(106 69 232 / .35); }
+.ia-glassmorphism input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a frosted rail and a white knob ringed with the accent */
+.ia-glassmorphism input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-glassmorphism input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, rgb(106 69 232 / .55), rgb(44 177 255 / .45)); box-shadow: inset 0 1px 2px rgb(40 30 120 / .2); }
+.ia-glassmorphism input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; border: 2px solid var(--ia-accent); background: #fff; box-shadow: 0 3px 10px rgb(40 30 120 / .25); }
+.ia-glassmorphism input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, rgb(106 69 232 / .55), rgb(44 177 255 / .45)); }
+.ia-glassmorphism input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ia-accent); background: #fff; }
+
+/* progress: a frosted rail and a violet to sky to pink fill */
+.ia-glassmorphism progress { appearance: none; height: 8px; border: 0; border-radius: 4px; background: rgb(255 255 255 / .55); overflow: hidden; box-shadow: inset 0 1px 2px rgb(40 30 120 / .15); }
+.ia-glassmorphism progress::-webkit-progress-bar { background: rgb(255 255 255 / .55); border-radius: 4px; }
+.ia-glassmorphism progress::-webkit-progress-value { border-radius: 4px; background: linear-gradient(90deg, #6a45e8, #2cb1ff 60%, #ff7ac6); }
+.ia-glassmorphism progress::-moz-progress-bar { border-radius: 4px; background: linear-gradient(90deg, #6a45e8, #2cb1ff 60%, #ff7ac6); }
+
+/* app bar: a frosted bar floating over the colour */
+.ia-glassmorphism .ia-appbar { min-height: 62px; padding: 0 12px 0 18px; border: var(--ia-edge); border-radius: 20px; background: var(--ia-glass); backdrop-filter: var(--ia-blur); box-shadow: var(--ia-sheen), var(--ia-shadow); }
+.ia-glassmorphism .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-text); font: 700 18px var(--ia-font-display); letter-spacing: -.02em; text-decoration: none; }
+.ia-glassmorphism .ia-brand::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ff7ac6, transparent 60%), radial-gradient(circle at 75% 70%, #2cb1ff, transparent 60%), #6a45e8; box-shadow: 0 3px 10px rgb(106 69 232 / .4); }
+.ia-glassmorphism .ia-appbar nav { margin-left: 12px; }
+.ia-glassmorphism .ia-appbar nav a { padding: 8px 14px; border-radius: 12px; color: var(--ia-text-muted); font-size: 14.5px; font-weight: 500; text-decoration: none; }
+.ia-glassmorphism .ia-appbar nav a:hover { color: var(--ia-text); background: rgb(255 255 255 / .45); }
+.ia-glassmorphism .ia-appbar nav a[aria-current] { color: var(--ia-text); background: rgb(255 255 255 / .8); box-shadow: 0 2px 8px rgb(40 30 120 / .1); }
+.ia-glassmorphism .ia-appbar input[type=search] { min-height: 40px; border-radius: 999px; }
+
+/* window: a frosted pane with Big Sur lights */
+.ia-glassmorphism .ia-window { border: var(--ia-edge); border-radius: 22px; background: var(--ia-glass); backdrop-filter: var(--ia-blur); box-shadow: var(--ia-sheen), var(--ia-shadow); overflow: hidden; }
+.ia-glassmorphism .ia-window__bar { min-height: 50px; padding: 0 18px; border-bottom: 1px solid rgb(255 255 255 / .6); background: rgb(255 255 255 / .3); }
+.ia-glassmorphism .ia-window__title { font: 600 14.5px var(--ia-font-display); color: var(--ia-text); letter-spacing: -.01em; }
+.ia-glassmorphism .ia-window__controls { order: -1; gap: 8px; margin-right: 4px; }
+.ia-glassmorphism .ia-window__bar { justify-content: flex-start; gap: 14px; }
+.ia-glassmorphism .ia-window__controls button { width: 13px; height: 13px; padding: 0; border: 0; border-radius: 50%; backdrop-filter: none; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .18); }
+.ia-glassmorphism .ia-window__controls button:nth-child(3) { background: #ff5f57; order: -3; }
+.ia-glassmorphism .ia-window__controls button:nth-child(1) { background: #febc2e; order: -2; }
+.ia-glassmorphism .ia-window__controls button:nth-child(2) { background: #28c840; order: -1; }
+.ia-glassmorphism .ia-window__controls button:hover { filter: brightness(.92); background-color: inherit; }
+.ia-glassmorphism .ia-window__controls button:nth-child(3):hover { background: #ff5f57; }
+.ia-glassmorphism .ia-window__controls button:nth-child(1):hover { background: #febc2e; }
+.ia-glassmorphism .ia-window__controls button:nth-child(2):hover { background: #28c840; }
+.ia-glassmorphism .ia-window__body { padding: 20px; }
+.ia-glassmorphism .ia-window__status { padding: 10px 18px; border-top: 1px solid rgb(255 255 255 / .6); background: rgb(255 255 255 / .25); color: var(--ia-text-muted); font-size: 12.5px; }
+
+/* card and hero: frosted panels */
+.ia-glassmorphism .ia-card { padding: 22px; border: var(--ia-edge); border-radius: 22px; background: var(--ia-glass); backdrop-filter: var(--ia-blur); box-shadow: var(--ia-sheen), var(--ia-shadow); }
+.ia-glassmorphism .ia-hero { border: var(--ia-edge); border-radius: 28px; background: var(--ia-glass); backdrop-filter: var(--ia-blur); box-shadow: var(--ia-sheen), var(--ia-shadow); }
+.ia-glassmorphism .ia-hero h1 { font-size: clamp(32px, 5vw, 52px); }
+.ia-glassmorphism .ia-hero p { color: var(--ia-text-muted); font-size: 17px; }
+
+/* tabs: a frosted segmented control */
+.ia-glassmorphism [role=tablist] { gap: 4px; width: fit-content; padding: 4px; border-radius: 14px; background: rgb(255 255 255 / .38); border: 1px solid rgb(255 255 255 / .6); }
+.ia-glassmorphism [role=tab] { height: 34px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; backdrop-filter: none; box-shadow: none; color: var(--ia-text-muted); font-size: 14px; }
+.ia-glassmorphism [role=tab]:hover { background: rgb(255 255 255 / .45); color: var(--ia-text); }
+.ia-glassmorphism [role=tab][aria-selected=true] { background: rgb(255 255 255 / .9); color: var(--ia-text); font-weight: 600; box-shadow: 0 2px 8px rgb(40 30 120 / .12); }
+
+/* table: rows on the glass, a lighter row on hover */
+.ia-glassmorphism table { font-size: 14px; }
+.ia-glassmorphism th { padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--ia-text-muted); border-bottom: 1px solid rgb(255 255 255 / .85); }
+.ia-glassmorphism td { padding: 11px 12px; border-bottom: 1px solid rgb(255 255 255 / .5); }
+.ia-glassmorphism tbody tr:hover td { background: rgb(255 255 255 / .4); }
+.ia-glassmorphism tbody tr:hover td:first-child { border-radius: 10px 0 0 10px; }
+.ia-glassmorphism tbody tr:hover td:last-child { border-radius: 0 10px 10px 0; }
+
+/* badges: tinted glass pills */
+.ia-glassmorphism .ia-badge { height: 24px; padding: 0 10px; border: 1px solid rgb(255 255 255 / .7); border-radius: 999px; font-size: 12px; font-weight: 600; color: #4a2fc4; background: rgb(106 69 232 / .14); }
+.ia-glassmorphism .ia-badge[data-tone=success] { color: #0b6a49; background: rgb(15 160 110 / .16); }
+.ia-glassmorphism .ia-badge[data-tone=warning] { color: #7a4f00; background: rgb(255 190 60 / .28); }
+.ia-glassmorphism .ia-badge[data-tone=danger] { color: #a3224a; background: rgb(255 122 160 / .24); }
+
+/* alerts: denser glass with a coloured orb */
+.ia-glassmorphism .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: var(--ia-edge); border-radius: 16px; background: var(--ia-glass-strong); backdrop-filter: var(--ia-blur); box-shadow: var(--ia-sheen), 0 6px 20px rgb(40 30 120 / .1); }
+.ia-glassmorphism .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #6a45e8, #2cb1ff); box-shadow: 0 0 10px rgb(44 177 255 / .6); }
+.ia-glassmorphism .ia-alert[data-tone=danger] { background: rgb(255 236 244 / .82); color: #7d1838; }
+.ia-glassmorphism .ia-alert[data-tone=danger]::before { background: linear-gradient(135deg, #ff4d88, #ff7ac6); box-shadow: 0 0 10px rgb(255 77 136 / .6); }
+
+/* menu: a dense frosted popover */
+.ia-glassmorphism .ia-menu { padding: 6px; border: var(--ia-edge); border-radius: 16px; background: var(--ia-glass-strong); backdrop-filter: var(--ia-blur); box-shadow: var(--ia-sheen), 0 14px 40px rgb(40 30 120 / .2); font-size: 14px; }
+.ia-glassmorphism .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 10px; }
+.ia-glassmorphism .ia-menu [role=menuitem]:hover { background: rgb(106 69 232 / .12); color: #3a1fb0; }
+.ia-glassmorphism .ia-menu [aria-disabled=true] { color: #77738f; }
+.ia-glassmorphism .ia-menu [aria-disabled=true]:hover { background: none; color: #77738f; }
+.ia-glassmorphism .ia-menu [role=separator] { height: 1px; margin: 5px 8px; background: rgb(255 255 255 / .9); }
+.ia-glassmorphism .ia-menu kbd { background: rgb(255 255 255 / .6); box-shadow: none; color: var(--ia-text-muted); }
+
+/* tooltip: dark glass */
+.ia-glassmorphism [role=tooltip] { padding: 6px 10px; border: 1px solid rgb(255 255 255 / .18); border-radius: 10px; background: rgb(23 21 46 / .82); backdrop-filter: blur(12px); color: #fff; font-size: 12.5px; box-shadow: 0 8px 20px rgb(23 21 46 / .25); }
+
+/* disclosure: frosted rows */
+.ia-glassmorphism details { border: var(--ia-edge); border-radius: 16px; background: rgb(255 255 255 / .5); backdrop-filter: var(--ia-blur); }
+.ia-glassmorphism details + details { margin-top: 8px; }
+.ia-glassmorphism summary { padding: 13px 16px; font-weight: 600; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ia-glassmorphism summary::-webkit-details-marker { display: none; }
+.ia-glassmorphism summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ia-text-muted); border-bottom: 2px solid var(--ia-text-muted); rotate: 45deg; translate: 0 -2px; transition: rotate .2s; }
+.ia-glassmorphism details[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.ia-glassmorphism details p { margin: 0; padding: 0 16px 14px; color: var(--ia-text-muted); }
+
+/* pricing */
+.ia-glassmorphism .ia-price { font-weight: 700; letter-spacing: -.03em; color: var(--ia-text); }
+.ia-glassmorphism .ia-price small { letter-spacing: 0; }
+
+@media (max-width: 480px) {
+  .ia-glassmorphism .ia-appbar { padding: 0 8px 0 14px; gap: 10px; }
+  .ia-glassmorphism .ia-appbar button { padding: 0 14px; }
+  .ia-glassmorphism [role=tablist] { flex-wrap: wrap; }
+}

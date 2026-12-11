@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Poppins", "weights": "400;500;600" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Use one surface colour for everything, #e0e5ec. Panels and controls are that same colour; shape comes only from a paired shadow in its hue.",
+    "Light comes from the top left: raised parts cast 6px 6px 12px #a3b1c6 and -6px -6px 12px #ffffff (9px 18px for panels); pressed parts use the same pair inset. Never a border, outline or texture.",
+    "Press in to show state: fields, tracks, grooves, the chosen nav item and pressed buttons are inset; buttons, cards, knobs and badges are raised.",
+    "Keep the softness but fix the trend's contrast: text #2f3542 and muted #545d6e reach 4.5:1 on #e0e5ec, and every on or chosen state is marked with the accent, not shadow alone.",
+    "One accent, indigo #5a49e8: the main action (a #6a5af2 to #4c3bd8 pill with white text), checks, the on switch, progress and the 2px focus ring offset 4px.",
+    "Round everything: 26px panels, 14px fields, pills for buttons, tabs and badges, circles for knobs and window controls.",
+    "Type is a rounded geometric sans, Poppins: 600 headings, 500 labels and buttons, 15px body."
+  ]
+}
