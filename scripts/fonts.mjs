@@ -2,6 +2,7 @@
 // Inter and Geist Mono get the latin subset. Each aesthetic's display face gets only the letters its page shows
 // (name, lowercase name, signature typeface, "Aa"), so a display font costs a few kilobytes.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 const root = new URL("../", import.meta.url);
@@ -48,6 +49,19 @@ for (const [family, weights] of families) {
   const w = weights.split(";").map(Number);
   const range = w.length > 1 ? `${Math.min(...w)}..${Math.max(...w)}` : String(w[0]);
   const name = family.toLowerCase().replace(/ /g, "-");
+  // a family already on disk keeps the form it has: Google Fonts does not always answer the variable request the
+  // same way, and re-deciding on every run flipped files between kits. Only a missing weight is fetched.
+  const kitFile = (f) => existsSync(new URL(`public/fonts/kits/${f}.woff2`, root));
+  if (kitFile(name)) continue;
+  const have = w.filter((n) => kitFile(`${name}-${n}`));
+  if (have.length) {
+    for (const n of w.filter((n) => !have.includes(n))) {
+      const url = latin(await css(`family=${family.replace(/ /g, "+")}:wght@${n}`));
+      if (url) await save(url, `public/fonts/kits/${name}-${n}.woff2`);
+      else console.warn("no kit font", family, n);
+    }
+    continue;
+  }
   const variable = latin(await css(`family=${family.replace(/ /g, "+")}:wght@${range}`));
   // the old form of a family's files is removed only once the new form is fully saved, so a failed download never
   // leaves a family with no file at all (a network error leaves what was there)
