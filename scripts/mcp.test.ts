@@ -134,7 +134,7 @@ test("get_kit returns the stylesheet, components and a preview image", async () 
 });
 
 test("get_kit on a look without a kit names the kits there are", async () => {
-  const r = await call("get_kit", { id: "goth" });
+  const r = await call("get_kit", { id: "liminal-space" });
   assert.equal(r.isError, true);
   assert.match(r.content[0].text, /frutiger-aero/);
 });

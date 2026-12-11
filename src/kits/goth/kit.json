@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "UnifrakturMaguntia", "weights": "400" },
+    { "family": "Cinzel", "weights": "400;600" },
+    { "family": "Spectral", "weights": "400;600" }
+  ],
+  "notes": [
+    "Work black on black: a #0a0a0b ground with a plum velvet glow (#3b0a45) from the top, panels at #141117, wells at #0b090d. Body text is #e8e4ec, muted #a69dad.",
+    "Draw every edge as a pewter hairline (#48414f, #8d8794 on hover, #cfcbd6 for focus) and double it on panels: a 1px border with a second ring 4px inside.",
+    "The main action is oxblood (#8f0b26 to #6a0016) with a silver hairline 3px inside; every other button is black lacquer with a pewter edge. Plum (#3b0a45) marks selection and hover.",
+    "Set the brand and the largest heading in blackletter (UnifrakturMaguntia), titles, labels, tabs and buttons in Cinzel capitals tracked .14em to .2em, and reading text in Spectral at 15px.",
+    "Keep corners at 2px or less. The only shaped edges are lancet points: arched tab tops and the slider bead.",
+    "Candle amber (#e0b25a) is for warnings only and moss (#5f9a77) for success; never use bright colour or daylight tones.",
+    "Depth comes from deep black shadows and the double frames, never from glow, except a faint plum halo under the current nav item."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "IM Fell English SC", "weights": "400" },
+    { "family": "Libre Caslon Text", "weights": "400;700" }
+  ],
+  "notes": [
+    "Build on four materials: a dark walnut ground (#231912 with a fine vertical grain), aged paper (#efe2c4 with grain, ink #2b2016), brass (#f0d08a to #a3742f, bright on top, a dark lip below) and copper (#a5603a to #7a3f22).",
+    "Set every paper surface in a bevelled brass bezel: 5 to 6px of brass around cards and windows, 2px around fields, with a rivet in each corner of plates and cards.",
+    "The main action is a brass plate with engraved dark lettering (#241608 on brass, a light text-shadow below); other buttons are dark leather in a brass edge. Pressing sinks a button 2px.",
+    "Gauges carry the data: progress is a tube with gaslight amber (#ffd88a to #b5620f) under tick marks every 10px, the range is an engraved scale with a knurled brass knob.",
+    "Verdigris (#2f7d6d) is the colour for success, focus and switched-on states; rust (#a3361f) is for danger. Never use neon, plastic or pure white.",
+    "Set titles, labels, tabs and buttons in IM Fell English SC, reading text in Libre Caslon Text at 15px. Table heads sit on a copper band in engraved capitals.",
+    "Radii stay small (3 to 6px); only knobs, rivets, radios and switches are round."
+  ]
+}

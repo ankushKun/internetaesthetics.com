@@ -38,7 +38,9 @@ await mkdir(new URL("public/fonts/kits/", root), { recursive: true });
 const { readdir, rm } = await import("node:fs/promises");
 const families = new Map();
 for (const id of (await readdir(new URL("src/kits/", root), { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name)) {
-  const kit = JSON.parse(await readFile(new URL(`src/kits/${id}/kit.json`, root), "utf8"));
+  const raw = await readFile(new URL(`src/kits/${id}/kit.json`, root), "utf8").catch(() => null);
+  if (!raw) continue; // a kit still being made
+  const kit = JSON.parse(raw);
   for (const f of kit.fonts) families.set(f.family, f.weights);
 }
 for (const [family, weights] of families) {
