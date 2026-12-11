@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Plus Jakarta Sans", "weights": "400;500;600;700;800" }
+  ],
+  "notes": [
+    "Keep everything flat: solid fills on white and soft lilac (#f3f1ff), no outlines, no gradients, no gloss, no blur. The only depth is a flat 8px offset tint (#e6e3ff) behind panels.",
+    "Use the four brights as fields, not lines: violet #6c63ff (main action #574ee8 with white text), coral #ff8a73, sunny yellow #f9c74f and mint #43aa8b, each with a pale tint for backgrounds, badges and alerts.",
+    "Round generously and a little unevenly: panels at 28px 20px 32px 18px, the hero at 40px 28px 48px 24px, pills for buttons, tabs, nav and badges.",
+    "Set everything in a friendly geometric sans (Plus Jakarta Sans, standing in for Circular or Gilroy): headings 800 with -.02em tracking, labels 600 to 700, reading text 15px.",
+    "Give the one main action a violet pill with a flat sunny yellow offset; other buttons are violet tints. Links carry a yellow highlighter underline.",
+    "Mark state with colour blocks and dots: mint for success, sunny yellow for warning, coral for errors, always with dark text on the tint.",
+    "Leave a lot of air: 24px panel padding, 44px controls, generous gaps. No drawn people, blobs, plants or laptops; the illustration style lives in the shapes and colours."
+  ]
+}

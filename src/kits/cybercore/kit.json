@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Michroma", "weights": "400" },
+    { "family": "Exo 2", "weights": "400;600" },
+    { "family": "Silkscreen", "weights": "400" }
+  ],
+  "notes": [
+    "Light everything with blue: a deep navy screen (#040a2e to #071447) under glowing radial washes of #1f4fff, a faint soft pink (#ff9ad5) bloom in one corner, 1px scanlines and a sparse star field.",
+    "Panels are dark glass (#0b1650 at 90%) with a 1px ice-blue edge (#8fd3ff at 40%) and a blue outer glow; text is #e9f0ff, never pure white on white.",
+    "The main action is a glowing blue capsule (#6f97ff to #1f4fff with a hard break at the middle) with white text and a blue halo; other buttons are dark glass that light up ice blue on hover.",
+    "Dialog windows carry a gradient title bar running #1f4fff to #8fd3ff to lilac #c9c9e8, a pixel-font title in caps and small outlined control boxes with a pink close.",
+    "Set headings in a wide Eurostile face (Michroma) with an ice-blue glow, labels, table heads, badges and status lines in a pixel face (Silkscreen) at 9 to 11px caps, reading text in Exo 2 at 15px.",
+    "Use a four-point sparkle as the only ornament: in the brand, alerts and disclosure markers. No circuit boards, globes or binary walls.",
+    "State colours glow too: success #5ee6b0, warning #ffd36b, danger #ff6b9e, each as a lit outline over a tint of itself."
+  ]
+}
