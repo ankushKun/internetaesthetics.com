@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "IM Fell English", "weights": "400" },
+    { "family": "Caveat Brush", "weights": "400" },
+    { "family": "Alegreya", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Set it on the forest floor: loam #2a2218 with dappled light (soft #c2a878 and #a3b18a pools) and a faint moss grain. Text never sits on it; it sits on weathered labels.",
+    "Surfaces are worn found-object labels, #e7dfc6 going to #dcd1b2 at the edges, with uneven hand-worn corners (14px 6px 12px 8px) and a damp shadow, never crisp or glossy.",
+    "Moss #4b5d2a is the living colour: the app bar, the main action, checked and on states, and progress, always with a fine grain. Bark #3e2c23 carries window bars and table heads; lichen #a3b18a is for hover and success.",
+    "Rust #9a4a24 is the only warm accent, kept for danger and focus. No neon, no pastels, no clean flat fills.",
+    "Type: IM Fell English for headings (rough old serif), Caveat Brush only for the brand, tags and the status line, Alegreya 16px for reading.",
+    "Badges and tabs are tie-on tags with a punched hole; radios, knobs and window controls are pebbles. Keep shapes slightly irregular, never perfectly round or square.",
+    "No drawn mushrooms, frogs, snails, crystals or bones: the hoard is in materials, labels and colour."
+  ]
+}

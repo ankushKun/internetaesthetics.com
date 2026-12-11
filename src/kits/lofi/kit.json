@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Quicksand", "weights": "500;600;700" },
+    { "family": "Nunito", "weights": "400;600;700" },
+    { "family": "Caveat", "weights": "500;600" }
+  ],
+  "notes": [
+    "Set the room at dusk: #2b2749 to #5a4a72 with one warm lamp glow (#f8b195 at about 30%) in a lower corner and fine grain over everything. No scenes, no figures, no windows.",
+    "Surfaces are faded dusk panels (#3a345e) with soft 16 to 20px corners, light grain and a long low shadow; text on them is warm paper #f3e6d8.",
+    "The one warm light is the main action: a #f8b195 pill with #2e2a4f text and a soft glow. Everything else stays dim, lowercase and quiet.",
+    "Type is a soft rounded sans in lowercase: Quicksand for headings, Nunito 15px for reading. Never all caps, never condensed.",
+    "Small labels read like cassette inlays and sticky notes: Caveat on paper #f3e6d8 or note yellow #f6c98b, with a coloured top stripe on badges and a slight tilt on notes.",
+    "Fills run teal into lamp light (#7fb5b0 to #f8b195): progress, the slider track and the on switch. Rules are dotted, never hard.",
+    "Keep contrast calm but readable: body text stays at 4.5:1 or more against its surface."
+  ]
+}

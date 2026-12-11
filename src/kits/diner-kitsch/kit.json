@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Lobster", "weights": "400" },
+    { "family": "Jost", "weights": "400;500;600;700" }
+  ],
+  "notes": [
+    "Set it in a 1950s diner: cream laminate #f6eedb with a faint boomerang pattern behind, cream #fffaf0 panels, black #1a1a1a ink. Bright and cheerful, never dark or moody.",
+    "Trim every panel in chrome: a 5px border filled with a polished gradient (#ffffff, #d9dde2, #8e959d at the middle, #e9ecef, #b7bdc4) around the cream surface.",
+    "Red vinyl #c81d2e to #a3151f with tuck-and-roll channels every 22px carries the app bar, window title bars and the main action; mint #a8dadc laminate is the second surface and the zebra row.",
+    "A checkerboard strip (8px black and cream squares) runs only under the app bar; never use it as a background.",
+    "Type: Lobster for the brand and the big headline only, Jost (the Futura stand-in) for everything else, with menu-board headings and table heads in 700 capitals tracked .08em.",
+    "Small round controls are jukebox buttons: a coloured jewel (red, yellow #ffd166, mint) inside a chrome ring. The brand is a white neon script with a cyan glow.",
+    "No drawn burgers, milkshakes, jukeboxes, records or cars: the kitsch is in vinyl, chrome, laminate and script."
+  ]
+}

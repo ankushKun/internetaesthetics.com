@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Krona One", "weights": "400" },
+    { "family": "Work Sans", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Set the ground in cosmic black #0c0a1a with a deep purple #5e2ca5 glow and faint star dust; surfaces are indigo #171330 with cream text #f3ead6.",
+    "Trim in metallic gold: 1px #5a4a2a to #d4af37 edges, a gold leaf gradient (#f6dd8f, #d4af37, #a87d1e) on the main action, checked boxes, the range diamond and progress, with dark #1b1b3a text on gold.",
+    "Use kente-like colour bands as thin functional rules only (gold, green #1f8a4c, red #c0392b, teal #00a8a8, divided by indigo): under the app bar and window bar, on card crowns, rules and menu separators, 3 to 5px tall.",
+    "Keep textile geometry to a faint diagonal lattice on the backdrop, 3 to 4% gold; never decorate with masks, figures or symbols.",
+    "Set headings and labels in wide spaced capitals, Krona One tracked .06 to .22em, the h1 filled with gold; read in Work Sans 15px.",
+    "Teal #00a8a8 is the one cool accent: focus, links, the radio stone and the on switch. Corners stay sharp, 2 to 4px."
+  ]
+}

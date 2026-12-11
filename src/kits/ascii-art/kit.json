@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "IBM Plex Mono", "weights": "400;500" },
+    { "family": "VT323", "weights": "400" }
+  ],
+  "notes": [
+    "Everything is monospace on one character grid: IBM Plex Mono 15px for text and controls, VT323 for big headings. Never a proportional face.",
+    "Draw boxes with characters, not lines: + corners, - edges and | sides for cards, menus, fields and alerts; # corners and = edges for windows and the hero.",
+    "Controls are text: buttons are [ Label ], checkboxes [ ] and [x], radios ( ) and (*), switches [off] and [ ON], disclosure [+] and [-], tags [NEW].",
+    "Terminal black #000000 with text #e6e6e6 and one accent, green #33ff33, for the main action, checked states, focus and prompts. Amber #ffb000 and red #ff6b6b mean warning and danger only.",
+    "Bars fill with characters: progress is ##### over ....., rules are rows of - or =, the slider is a line of - with a block cursor.",
+    "Headings carry markdown hashes (# ## ###), lists use *, quotes use >, inline code sits in backticks. Hover inverts: black text on the text colour.",
+    "No images, gradients, rounded corners or shadows; keep real form controls underneath so the page stays accessible."
+  ]
+}

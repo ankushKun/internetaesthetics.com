@@ -1,0 +1,179 @@
+/* Afrofuturism: the Black diaspora's own future, from Sun Ra's Arkestra and Parliament covers to Ruth E. Carter's
+   costume work and Lina Iris Viktor's gold-leaf panels. Cosmic black and deep purple, metallic gold trim, kente-like
+   colour bands used as thin functional rules, textile geometry only as a faint texture, wide spaced display caps. */
+.ia-afrofuturism {
+  --ia-bg: #0c0a1a;
+  --ia-bg-image: radial-gradient(55% 45% at 82% 8%, rgb(94 44 165 / .45), transparent 70%), radial-gradient(45% 40% at 6% 92%, rgb(0 168 168 / .16), transparent 70%), radial-gradient(1px 1px at 20% 30%, rgb(255 240 200 / .7), transparent 2px), radial-gradient(1px 1px at 70% 60%, rgb(255 240 200 / .55), transparent 2px), radial-gradient(1.5px 1.5px at 45% 85%, rgb(255 240 200 / .5), transparent 2px), repeating-linear-gradient(45deg, rgb(212 175 55 / .035) 0 2px, transparent 2px 22px), repeating-linear-gradient(-45deg, rgb(212 175 55 / .035) 0 2px, transparent 2px 22px);
+  --ia-surface: #171330;
+  --ia-surface-2: #211b42;
+  --ia-text: #f3ead6;
+  --ia-text-muted: #c4b8d8;
+  --ia-border: #5a4a2a;
+  --ia-accent: #d4af37;
+  --ia-accent-text: #1b1b3a;
+  --ia-focus: #19c6c6;
+  --ia-success: #3fbf7f;
+  --ia-warning: #e0a43a;
+  --ia-danger: #e0604a;
+  --ia-radius: 4px;
+  --ia-shadow: 0 0 0 1px rgb(212 175 55 / .35), 0 20px 44px -22px rgb(0 0 0 / .85), 0 0 40px -18px rgb(94 44 165 / .6);
+  --ia-font-body: "Work Sans", "Helvetica Neue", system-ui, sans-serif;
+  --ia-font-display: "Krona One", "Eurostile", "Work Sans", system-ui, sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-gold: linear-gradient(180deg, #f6dd8f 0%, #d4af37 45%, #a87d1e 55%, #e9c868 100%);
+  --ia-gold-line: linear-gradient(90deg, #a87d1e, #f6dd8f 30%, #d4af37 60%, #a87d1e);
+  --ia-kente: repeating-linear-gradient(90deg, #d4af37 0 12px, #1f8a4c 12px 18px, #d4af37 18px 22px, #c0392b 22px 30px, #0c0a1a 30px 33px, #00a8a8 33px 39px, #0c0a1a 39px 42px, #d4af37 42px 48px);
+  --ia-purple: #5e2ca5;
+  --ia-teal: #00a8a8;
+  --ia-copper: #b5651d;
+  color: var(--ia-text);
+  font: 400 15px/1.65 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: wide spaced geometric caps over a clean grotesk */
+.ia-afrofuturism :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; text-transform: uppercase; color: var(--ia-text); }
+.ia-afrofuturism h1 { font-size: 34px; line-height: 1.15; letter-spacing: .06em; background: var(--ia-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ia-afrofuturism h2 { font-size: 20px; line-height: 1.3; letter-spacing: .1em; }
+.ia-afrofuturism h3 { font-size: 12px; letter-spacing: .16em; color: #e9c868; }
+.ia-afrofuturism a { color: #3fd6d6; text-decoration: underline; text-decoration-color: rgb(63 214 214 / .5); text-underline-offset: 4px; }
+.ia-afrofuturism a:hover { color: #f6dd8f; text-decoration-color: #d4af37; }
+.ia-afrofuturism small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-afrofuturism strong { color: #f6dd8f; font-weight: 600; }
+.ia-afrofuturism code { font: 13px var(--ia-font-mono); padding: 1px 7px; border: 1px solid rgb(0 168 168 / .5); border-radius: 3px; background: rgb(0 168 168 / .12); color: #7fe6e6; }
+.ia-afrofuturism kbd { font: 600 11px var(--ia-font-body); padding: 1px 7px; border: 1px solid #a87d1e; border-radius: 3px; background: #241d10; color: #f6dd8f; box-shadow: 0 2px 0 #5a4a2a; }
+.ia-afrofuturism blockquote { margin: 0; padding: 10px 16px; border-left: 4px solid; border-image: var(--ia-kente) 1; border-image-slice: 1; background: var(--ia-surface-2); color: var(--ia-text); }
+.ia-afrofuturism hr { border: 0; width: 100%; height: 4px; background: var(--ia-kente); }
+.ia-afrofuturism :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: the main action is beaten gold; others are indigo plates with a gold hairline */
+.ia-afrofuturism button { height: 42px; padding: 0 20px; border: 1px solid #8a6d2a; border-radius: var(--ia-radius); cursor: pointer; color: var(--ia-text); background: linear-gradient(180deg, #2a2352, #1d1838); font: 600 13px var(--ia-font-body); text-transform: uppercase; letter-spacing: .12em; box-shadow: inset 0 1px 0 rgb(246 221 143 / .18); transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.ia-afrofuturism button:hover { border-color: #d4af37; box-shadow: inset 0 1px 0 rgb(246 221 143 / .25), 0 0 18px -6px rgb(212 175 55 / .7); }
+.ia-afrofuturism button:active { translate: 0 1px; }
+.ia-afrofuturism button.ia-primary { color: var(--ia-accent-text); border-color: #f6dd8f; background: var(--ia-gold); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 0 22px -8px rgb(212 175 55 / .8); }
+.ia-afrofuturism button.ia-primary:hover { filter: brightness(1.08); }
+.ia-afrofuturism button:disabled { cursor: default; color: #7d7394; border-color: #3a3260; background: #1a1630; box-shadow: none; translate: none; filter: none; }
+
+/* fields: deep wells with a gold edge that lights teal on focus */
+.ia-afrofuturism label { font: 600 12px var(--ia-font-body); text-transform: uppercase; letter-spacing: .14em; color: #e9c868; }
+.ia-afrofuturism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 14px; border: 1px solid #5a4a2a; border-radius: var(--ia-radius); background-color: #0f0c22; color: var(--ia-text); font: 400 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; transition: border-color .15s, box-shadow .15s; }
+.ia-afrofuturism :is(input, textarea)::placeholder { color: #8a7fa3; }
+.ia-afrofuturism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #a87d1e; }
+.ia-afrofuturism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-teal); box-shadow: 0 0 0 3px rgb(0 168 168 / .25); }
+.ia-afrofuturism select:not([multiple]) { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1h12L7 8z' fill='%23d4af37'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.ia-afrofuturism input[type=search] { padding-left: 40px; background: #0f0c22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%23d4af37' stroke-width='1.8'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.2 10.2 14 14'/%3E%3C/svg%3E") no-repeat 14px center; }
+.ia-afrofuturism [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #1f0e18 !important; }
+.ia-afrofuturism .ia-error { font-size: 13px; color: #ff8a73; }
+.ia-afrofuturism :is(input, select, textarea):disabled { color: #7d7394; border-color: #2e2750; background-color: #151229; }
+.ia-afrofuturism fieldset { padding: 12px 16px 16px; border: 1px solid #3a3260; border-radius: var(--ia-radius); }
+.ia-afrofuturism legend { padding: 0 8px; font: 400 11px var(--ia-font-display); text-transform: uppercase; letter-spacing: .14em; color: #e9c868; }
+.ia-afrofuturism label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; color: var(--ia-text); }
+
+/* checkbox and radio: gold settings with a teal stone */
+.ia-afrofuturism :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid #a87d1e; background: #0f0c22; cursor: pointer; display: grid; place-content: center; transition: border-color .15s, background-color .15s; }
+.ia-afrofuturism input[type=checkbox] { border-radius: 3px; }
+.ia-afrofuturism input[type=radio] { border-radius: 50%; }
+.ia-afrofuturism :is(input[type=checkbox], input[type=radio]):hover { border-color: #f6dd8f; }
+.ia-afrofuturism input[type=checkbox]:checked { border-color: #f6dd8f; background: var(--ia-gold); }
+.ia-afrofuturism input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2.4px solid #1b1b3a; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-afrofuturism input[type=radio]:checked { border-color: #f6dd8f; }
+.ia-afrofuturism input[type=radio]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9ff2f2 0 20%, #00a8a8 60%, #006b6b); box-shadow: 0 0 8px rgb(0 168 168 / .8); }
+
+/* switch: an indigo slot that fills teal, a gold bead */
+.ia-afrofuturism input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 999px; border-color: #5a4a2a; background: #1d1838; place-content: center start; padding: 0 2px; transition: background-color .2s; }
+.ia-afrofuturism input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-gold); box-shadow: 0 1px 4px rgb(0 0 0 / .6); transition: translate .2s; }
+.ia-afrofuturism input[type=checkbox][role=switch]:checked { border-color: var(--ia-teal); background: linear-gradient(90deg, #006b6b, #00a8a8); }
+.ia-afrofuturism input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a gold line and a diamond */
+.ia-afrofuturism input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-afrofuturism input[type=range]::-webkit-slider-runnable-track { height: 3px; background: var(--ia-gold-line); }
+.ia-afrofuturism input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7.5px; border: 2px solid #0c0a1a; background: var(--ia-gold); rotate: 45deg; box-shadow: 0 0 0 1px #f6dd8f, 0 0 12px rgb(212 175 55 / .6); }
+.ia-afrofuturism input[type=range]::-moz-range-track { height: 3px; background: linear-gradient(90deg, #a87d1e, #f6dd8f 30%, #d4af37 60%, #a87d1e); }
+.ia-afrofuturism input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid #0c0a1a; border-radius: 0; background: #d4af37; transform: rotate(45deg); }
+
+/* progress: a gold bar under a kente strip */
+.ia-afrofuturism progress { appearance: none; height: 10px; border: 1px solid #5a4a2a; border-radius: 2px; background: #0f0c22; overflow: hidden; }
+.ia-afrofuturism progress::-webkit-progress-bar { background: #0f0c22; }
+.ia-afrofuturism progress::-webkit-progress-value { background: var(--ia-gold-line); box-shadow: 0 0 10px rgb(212 175 55 / .6); }
+.ia-afrofuturism progress::-moz-progress-bar { background: linear-gradient(90deg, #a87d1e, #f6dd8f 30%, #d4af37 60%, #a87d1e); }
+
+/* app bar: a night bar trimmed with a kente band */
+.ia-afrofuturism .ia-appbar { min-height: 64px; padding: 0 12px 6px 20px; border: 1px solid #3a3260; border-radius: var(--ia-radius); background: var(--ia-kente) bottom / 100% 5px no-repeat, linear-gradient(180deg, #1d1838, #120f26); box-shadow: var(--ia-shadow); }
+.ia-afrofuturism .ia-brand { display: flex; align-items: center; gap: 12px; color: var(--ia-text); font: 400 17px var(--ia-font-display); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; }
+.ia-afrofuturism .ia-brand::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, #f6dd8f 0 4px, transparent 4.5px), radial-gradient(circle, transparent 7px, #d4af37 7.5px 8.5px, transparent 9px), radial-gradient(circle, transparent 10.5px, #00a8a8 11px 12px, transparent 12px); }
+.ia-afrofuturism .ia-brand:hover { color: #f6dd8f; }
+.ia-afrofuturism .ia-appbar nav { margin-left: 18px; gap: 4px; }
+.ia-afrofuturism .ia-appbar nav a { padding: 7px 12px; color: var(--ia-text-muted); font: 600 12px var(--ia-font-body); text-transform: uppercase; letter-spacing: .14em; text-decoration: none; border-bottom: 2px solid transparent; }
+.ia-afrofuturism .ia-appbar nav a:hover { color: var(--ia-text); }
+.ia-afrofuturism .ia-appbar nav a[aria-current] { color: #f6dd8f; border-image: var(--ia-gold-line) 1; border-bottom-style: solid; }
+
+/* window: an indigo panel, gold title caps, a kente band under the bar */
+.ia-afrofuturism .ia-window { border: 1px solid #5a4a2a; border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-afrofuturism .ia-window__bar { min-height: 50px; padding: 0 14px 5px 18px; background: var(--ia-kente) bottom / 100% 5px no-repeat, linear-gradient(180deg, #2a2352, #1d1838); }
+.ia-afrofuturism .ia-window__title { font: 400 13px var(--ia-font-display); text-transform: uppercase; letter-spacing: .14em; color: #f6dd8f; }
+.ia-afrofuturism .ia-window__controls { gap: 8px; }
+.ia-afrofuturism .ia-window__controls button { width: 12px; height: 12px; padding: 0; border: 1px solid #f6dd8f; border-radius: 0; rotate: 45deg; background: transparent; box-shadow: none; }
+.ia-afrofuturism .ia-window__controls button:nth-child(3) { background: var(--ia-gold); }
+.ia-afrofuturism .ia-window__controls button:hover { background: #f6dd8f; box-shadow: 0 0 10px rgb(246 221 143 / .7); }
+.ia-afrofuturism .ia-window__body { padding: 20px; }
+.ia-afrofuturism .ia-window__status { padding: 9px 20px; border-top: 1px solid #3a3260; color: var(--ia-text-muted); font: 500 12px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; }
+
+/* card: gold-trimmed with a kente crown */
+.ia-afrofuturism .ia-card { padding: 24px 22px 22px; border: 1px solid #5a4a2a; border-radius: var(--ia-radius); background: var(--ia-kente) top / 100% 4px no-repeat, linear-gradient(180deg, #1d1838, #151230); box-shadow: var(--ia-shadow); outline: 1px solid rgb(212 175 55 / .22); outline-offset: -7px; }
+
+/* hero: a cosmic panel with gold leaf at the edge */
+.ia-afrofuturism .ia-hero { border: 1px solid #8a6d2a; border-radius: var(--ia-radius); background: radial-gradient(60% 90% at 90% 0%, rgb(94 44 165 / .55), transparent 70%), radial-gradient(40% 60% at 100% 100%, rgb(0 168 168 / .18), transparent 70%), linear-gradient(180deg, #1b1638, #110e24); box-shadow: var(--ia-shadow), inset 0 5px 0 -1px #d4af37; }
+
+/* tabs: spaced caps with a gold underline */
+.ia-afrofuturism [role=tablist] { gap: 4px; border-bottom: 1px solid #3a3260; }
+.ia-afrofuturism [role=tab] { height: 38px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; box-shadow: none; color: var(--ia-text-muted); font-size: 12px; margin-bottom: -1px; }
+.ia-afrofuturism [role=tab]:hover { color: var(--ia-text); border-color: #5a4a2a; box-shadow: none; }
+.ia-afrofuturism [role=tab][aria-selected=true] { color: #f6dd8f; border-color: #d4af37; }
+
+/* table: a gold rule over the head */
+.ia-afrofuturism table { font-size: 14px; }
+.ia-afrofuturism th { padding: 9px 12px; font: 600 11px var(--ia-font-body); text-transform: uppercase; letter-spacing: .16em; color: #e9c868; border-bottom: 2px solid; border-image: var(--ia-gold-line) 1; }
+.ia-afrofuturism td { padding: 10px 12px; border-bottom: 1px solid #2a2350; }
+.ia-afrofuturism tbody tr:hover td { background: rgb(94 44 165 / .18); }
+
+/* badges: outlined tags in the palette's jewel tones */
+.ia-afrofuturism .ia-badge { height: 22px; padding: 0 10px; border: 1px solid #00a8a8; border-radius: 2px; color: #7fe6e6; background: rgb(0 168 168 / .12); font: 600 10.5px var(--ia-font-body); text-transform: uppercase; letter-spacing: .14em; }
+.ia-afrofuturism .ia-badge[data-tone=success] { border-color: #3fbf7f; color: #8ee6b4; background: rgb(63 191 127 / .12); }
+.ia-afrofuturism .ia-badge[data-tone=warning] { border-color: #d4af37; color: #f6dd8f; background: rgb(212 175 55 / .14); }
+.ia-afrofuturism .ia-badge[data-tone=danger] { border-color: #e0604a; color: #ffab98; background: rgb(224 96 74 / .14); }
+
+/* alerts: a kente edge and a gold triangle mark */
+.ia-afrofuturism .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #3a3260; border-left: 4px solid; border-image: linear-gradient(180deg, #d4af37 0 34%, #1f8a4c 34% 67%, #00a8a8 67%) 1; background: #1a1534; color: var(--ia-text); }
+.ia-afrofuturism .ia-alert::before { content: ""; flex: none; width: 12px; height: 11px; background: var(--ia-gold); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ia-afrofuturism .ia-alert[data-tone=danger] { border-image: linear-gradient(180deg, #c0392b 0 50%, #b5651d 50%) 1; background: #24121d; }
+.ia-afrofuturism .ia-alert[data-tone=danger]::before { background: #e0604a; }
+
+/* menu */
+.ia-afrofuturism .ia-menu { padding: 6px; border: 1px solid #8a6d2a; border-radius: var(--ia-radius); background: #151230; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-afrofuturism .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 2px; }
+.ia-afrofuturism .ia-menu [role=menuitem]:hover { background: rgb(94 44 165 / .35); color: #f6dd8f; }
+.ia-afrofuturism .ia-menu [aria-disabled=true] { color: #6f6590; }
+.ia-afrofuturism .ia-menu [aria-disabled=true]:hover { background: none; color: #6f6590; }
+.ia-afrofuturism .ia-menu [role=separator] { height: 3px; margin: 5px 6px; background: var(--ia-kente); }
+
+/* tooltip */
+.ia-afrofuturism [role=tooltip] { padding: 6px 12px; border-radius: 2px; background: var(--ia-gold); color: #1b1b3a; font: 600 12px var(--ia-font-body); letter-spacing: .04em; box-shadow: 0 8px 20px -10px rgb(0 0 0 / .8); }
+
+/* disclosure */
+.ia-afrofuturism details { border: 1px solid #3a3260; border-radius: var(--ia-radius); background: #151230; }
+.ia-afrofuturism details + details { margin-top: 8px; }
+.ia-afrofuturism summary { padding: 11px 16px; list-style: none; display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.ia-afrofuturism summary::-webkit-details-marker { display: none; }
+.ia-afrofuturism summary::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--ia-gold); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: rotate .2s; }
+.ia-afrofuturism details[open] summary::before { rotate: 90deg; }
+.ia-afrofuturism details p { margin: 0; padding: 0 18px 14px 38px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-afrofuturism h1 { font-size: 24px; letter-spacing: .03em; }
+  .ia-afrofuturism h2 { font-size: 17px; }
+  .ia-afrofuturism .ia-appbar { gap: 8px; padding-left: 14px; }
+  .ia-afrofuturism .ia-brand { font-size: 14px; letter-spacing: .14em; }
+  .ia-afrofuturism .ia-appbar button { padding-inline: 12px; }
+  .ia-afrofuturism [role=tablist] { flex-wrap: wrap; }
+}

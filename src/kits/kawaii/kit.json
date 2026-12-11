@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Sniglet", "weights": "400;800" },
+    { "family": "M PLUS Rounded 1c", "weights": "400;700" }
+  ],
+  "notes": [
+    "Outline every shape in plum #5b3448 at 2.5px, never black, and give raised panels a white sticker ring: box-shadow 0 0 0 4px #fff, 0 6px 0 4px rgb(91 52 72 / .16).",
+    "Use candy pastels as flat fills: pink #ff8db8 for the main action, butter #fff1a8 for hover, mint #b5ead7 for checks, lilac #c7ceea for table heads, sky #a8dcff for info; text stays plum on every fill.",
+    "Stitch the stationery: a 2px dashed #ff9cc2 line inset 8 to 12px inside windows, cards and the hero; dotted pink rules and separators.",
+    "Keep gingham and polka dots to small areas: a gingham window title band, a white dot grid on the #ffe3ee page, nothing larger.",
+    "Make controls chunky and round: 42px pill buttons with a 4px plum lip that collapses on press, 22px candy checkboxes and radios, a striped candy range track.",
+    "Set headings in Sniglet 800 with a plum stroke and a butter offset on the biggest; text in M PLUS Rounded 1c 15px. No characters, faces or animals: the stationery, not the cast."
+  ]
+}

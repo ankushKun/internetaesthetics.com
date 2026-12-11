@@ -1,0 +1,180 @@
+/* Diner kitsch: the 1950s diner as a product. Cream laminate with a boomerang print, chrome trim on every panel,
+   tuck-and-roll red vinyl for bars and the main action, mint laminate, a checkerboard strip, jukebox-button controls. */
+.ia-diner-kitsch {
+  --ia-bg: #f6eedb;
+  --ia-boomerang: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='140'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='5'%3E%3Cpath d='M18 30 Q40 6 58 34' stroke='%23a8dadc' stroke-opacity='.28'/%3E%3Cpath d='M112 92 Q134 64 152 96' stroke='%23e63946' stroke-opacity='.13'/%3E%3Cpath d='M96 22 Q108 40 130 30' stroke='%23ffd166' stroke-opacity='.32'/%3E%3Cpath d='M28 104 Q46 122 68 110' stroke='%23111111' stroke-opacity='.06'/%3E%3C/g%3E%3Cg fill='%23111111' fill-opacity='.12'%3E%3Ccircle cx='80' cy='66' r='2.5'/%3E%3Ccircle cx='160' cy='20' r='2'/%3E%3Ccircle cx='10' cy='70' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  --ia-bg-image: var(--ia-boomerang), radial-gradient(70% 50% at 50% 0%, rgb(255 255 255 / .6), transparent 70%), linear-gradient(180deg, #f8f1e0, #f1e7cf);
+  --ia-surface: #fffaf0;
+  --ia-surface-2: #e2f3f2;
+  --ia-text: #1a1a1a;
+  --ia-text-muted: #4f4a43;
+  --ia-border: #b7bdc4;
+  --ia-accent: #c81d2e;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #1f6f8b;
+  --ia-success: #2a7d52;
+  --ia-warning: #9a6a00;
+  --ia-danger: #c81d2e;
+  --ia-red: #e63946;
+  --ia-mint: #a8dadc;
+  --ia-yellow: #ffd166;
+  --ia-radius: 12px;
+  --ia-shadow: 0 3px 0 rgb(60 50 40 / .15), 0 16px 30px -18px rgb(60 40 20 / .5);
+  --ia-chrome: linear-gradient(180deg, #ffffff 0%, #d9dde2 30%, #8e959d 52%, #e9ecef 70%, #b7bdc4 100%);
+  --ia-chrome-x: linear-gradient(90deg, #b7bdc4, #ffffff 30%, #8e959d 55%, #e9ecef 80%, #b7bdc4);
+  --ia-vinyl: repeating-linear-gradient(90deg, rgb(0 0 0 / .13) 0 2px, rgb(255 255 255 / .06) 2px 4px, transparent 4px 22px), linear-gradient(180deg, #e2374a, #c81d2e 55%, #a3151f);
+  --ia-check: conic-gradient(#111 25%, #f6eedb 0 50%, #111 0 75%, #f6eedb 0);
+  --ia-jewel-red: radial-gradient(circle at 38% 32%, #ffb3ba 0 12%, #e63946 45%, #8f101c 100%);
+  --ia-font-body: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+  --ia-font-display: "Jost", "Futura", system-ui, sans-serif;
+  --ia-font-mono: ui-monospace, Menlo, monospace;
+  --ia-font-script: "Lobster", "Brush Script MT", cursive;
+  color: var(--ia-text);
+  font: 15px/1.5 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: one neon script, the rest menu board */
+.ia-diner-kitsch :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-text); }
+.ia-diner-kitsch h1 { font: 400 50px/1.05 var(--ia-font-script); color: var(--ia-accent); text-shadow: 2px 2px 0 #fffaf0, 4px 4px 0 rgb(17 17 17 / .85); }
+.ia-diner-kitsch h2 { font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.ia-diner-kitsch h3 { font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.ia-diner-kitsch a { color: #b0182a; font-weight: 500; text-decoration: underline; text-decoration-color: var(--ia-yellow); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.ia-diner-kitsch a:hover { color: #1a1a1a; background: var(--ia-yellow); }
+.ia-diner-kitsch small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-diner-kitsch code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 5px; background: var(--ia-surface-2); }
+.ia-diner-kitsch kbd { font: 600 12px var(--ia-font-body); padding: 1px 7px; border-radius: 6px; background: var(--ia-chrome); border: 1px solid #8e959d; }
+.ia-diner-kitsch blockquote { margin: 0; padding: 10px 16px; border-left: 6px solid var(--ia-red); border-radius: 0 10px 10px 0; background: var(--ia-surface-2); font-style: italic; }
+.ia-diner-kitsch hr { border: 0; height: 8px; width: 100%; background: var(--ia-check) 0 0 / 16px 16px; border-radius: 2px; }
+.ia-diner-kitsch :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: chrome-rimmed laminate; the main action is red vinyl */
+.ia-diner-kitsch button { min-height: 40px; padding: 0 18px; border: 3px solid transparent; border-radius: 999px; cursor: pointer; color: var(--ia-text); font: 600 14px var(--ia-font-body); text-transform: uppercase; letter-spacing: .06em; background: linear-gradient(180deg, #ecf8f7, #bfe3e4) padding-box, var(--ia-chrome) border-box; box-shadow: 0 3px 0 rgb(60 50 40 / .2); transition: filter .15s, transform .1s, box-shadow .1s; }
+.ia-diner-kitsch button:hover { filter: brightness(1.05) saturate(1.1); }
+.ia-diner-kitsch button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(60 50 40 / .2); }
+.ia-diner-kitsch button.ia-primary { color: #fff; text-shadow: 0 1px 0 rgb(80 0 10 / .5); background: var(--ia-vinyl) padding-box, var(--ia-chrome) border-box; }
+.ia-diner-kitsch button:disabled { cursor: default; color: #8e8a83; background: linear-gradient(#ece6d8, #ece6d8) padding-box, linear-gradient(#d4d0c8, #d4d0c8) border-box; box-shadow: none; transform: none; filter: none; }
+
+/* fields: white laminate with a chrome edge */
+.ia-diner-kitsch label { font-size: 14px; font-weight: 500; color: var(--ia-text); }
+.ia-diner-kitsch :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 6px 14px; border: 2px solid #b7bdc4; border-radius: 10px; background-color: #ffffff; color: var(--ia-text); font: 15px var(--ia-font-body); box-shadow: inset 0 2px 3px rgb(60 50 40 / .1); transition: border-color .15s, box-shadow .15s; }
+.ia-diner-kitsch :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #7ec3c6; }
+.ia-diner-kitsch :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-focus); box-shadow: inset 0 2px 3px rgb(60 50 40 / .1), 0 0 0 3px rgb(168 218 220 / .7); }
+.ia-diner-kitsch select:not([multiple]) { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), radial-gradient(circle at 38% 32%, #ffb3ba 0 12%, #e63946 45%, #8f101c 100%); background-repeat: no-repeat; background-position: right 15px center, right 8px center; background-size: 12px 8px, 26px 26px; }
+.ia-diner-kitsch input[type=search] { padding-left: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%231a1a1a' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='4.8'/%3E%3Cpath d='M10.2 10.2 14 14' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; }
+.ia-diner-kitsch [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fff0f1 !important; }
+.ia-diner-kitsch .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 600; }
+.ia-diner-kitsch :is(input, select, textarea):disabled { background-color: #eee8dc; color: #8e8a83; border-color: #d4d0c8; box-shadow: none; }
+.ia-diner-kitsch fieldset { padding: 10px 16px 14px; border: 2px solid var(--ia-mint); border-radius: 14px; background: rgb(226 243 242 / .5); }
+.ia-diner-kitsch legend { padding: 2px 12px; border-radius: 999px; background: var(--ia-yellow); font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; }
+
+/* checkbox and radio: chrome rims, red jewels */
+.ia-diner-kitsch :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: 3px solid transparent; background: linear-gradient(#ffffff, #ffffff) padding-box, var(--ia-chrome) border-box; cursor: pointer; display: grid; place-content: center; }
+.ia-diner-kitsch input[type=checkbox] { border-radius: 6px; }
+.ia-diner-kitsch input[type=radio] { border-radius: 50%; }
+.ia-diner-kitsch input[type=checkbox]:checked { background: linear-gradient(180deg, #e2374a, #b81c2e) padding-box, var(--ia-chrome) border-box; }
+.ia-diner-kitsch input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-diner-kitsch input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-jewel-red); }
+
+/* switch: a chrome slider in a mint or red slot */
+.ia-diner-kitsch input[type=checkbox][role=switch] { width: 50px; height: 28px; padding: 0 3px; border: 3px solid transparent; border-radius: 999px; background: linear-gradient(#d6efee, #d6efee) padding-box, var(--ia-chrome) border-box; place-content: center start; transition: background-color .2s; }
+.ia-diner-kitsch input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; rotate: 0deg; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #ffffff, #cfd4d9 50%, #8e959d); box-shadow: 0 1px 2px rgb(0 0 0 / .35); transition: translate .2s; }
+.ia-diner-kitsch input[type=checkbox][role=switch]:checked { background: linear-gradient(180deg, #e2374a, #b81c2e) padding-box, var(--ia-chrome) border-box; }
+.ia-diner-kitsch input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a chrome rail and a red jukebox button */
+.ia-diner-kitsch input[type=range] { appearance: none; height: 28px; background: transparent; }
+.ia-diner-kitsch input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ia-chrome-x); box-shadow: 0 1px 0 rgb(0 0 0 / .15); }
+.ia-diner-kitsch input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; border: 3px solid transparent; background: var(--ia-jewel-red) padding-box, var(--ia-chrome) border-box; box-shadow: 0 2px 3px rgb(0 0 0 / .35); }
+.ia-diner-kitsch input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--ia-chrome-x); }
+.ia-diner-kitsch input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #b7bdc4; background: var(--ia-jewel-red); }
+
+/* progress: red vinyl in a chrome rail */
+.ia-diner-kitsch progress { appearance: none; height: 16px; border: 3px solid transparent; border-radius: 999px; background: linear-gradient(#ffffff, #ffffff) padding-box, var(--ia-chrome) border-box; overflow: hidden; }
+.ia-diner-kitsch progress::-webkit-progress-bar { background: #ffffff; }
+.ia-diner-kitsch progress::-webkit-progress-value { background: var(--ia-vinyl); border-radius: 999px; }
+.ia-diner-kitsch progress::-moz-progress-bar { background: var(--ia-vinyl); }
+
+/* app bar: red vinyl, chrome trim, a checkerboard strip */
+.ia-diner-kitsch .ia-appbar { min-height: 68px; padding: 0 12px 8px 20px; border: 4px solid transparent; border-bottom-width: 0; border-radius: 16px 16px 4px 4px; background: var(--ia-vinyl) top / 100% calc(100% - 8px) no-repeat padding-box, var(--ia-check) 0 100% / 16px 16px repeat-x padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); color: #fff; }
+.ia-diner-kitsch .ia-brand { color: #fffbea; font: 34px/1 var(--ia-font-script); text-decoration: none; text-shadow: 0 0 3px #fff, 0 0 10px #7fe7ff, 0 0 20px #2ec4ff; }
+.ia-diner-kitsch .ia-brand:hover { color: #fff; background: none; }
+.ia-diner-kitsch .ia-appbar nav { margin-left: 20px; gap: 6px; }
+.ia-diner-kitsch .ia-appbar nav a { padding: 6px 14px; border-radius: 999px; color: #fff; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; }
+.ia-diner-kitsch .ia-appbar nav a:hover { background: rgb(255 255 255 / .16); color: #fff; }
+.ia-diner-kitsch .ia-appbar nav a[aria-current] { color: #1a1a1a; background: var(--ia-yellow); box-shadow: 0 2px 0 rgb(80 0 10 / .4); }
+.ia-diner-kitsch .ia-appbar input[type=search] { border-color: #8e959d; }
+.ia-diner-kitsch .ia-appbar button.ia-primary { color: #1a1a1a; text-shadow: none; background: linear-gradient(180deg, #ffe39a, #ffd166 55%, #f0b93a) padding-box, var(--ia-chrome) border-box; }
+
+/* window: a chrome-trimmed booth with a vinyl header */
+.ia-diner-kitsch .ia-window { overflow: hidden; border: 5px solid transparent; border-radius: 18px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+.ia-diner-kitsch .ia-window__bar { min-height: 46px; padding: 0 12px 0 18px; background: var(--ia-vinyl); color: #fff; }
+.ia-diner-kitsch .ia-window__title { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #fff; }
+.ia-diner-kitsch .ia-window__controls { gap: 6px; }
+.ia-diner-kitsch .ia-window__controls button { width: 20px; height: 20px; min-height: 0; padding: 0; border: 3px solid transparent; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff6d8 0 12%, #ffd166 45%, #b98a1c) padding-box, var(--ia-chrome) border-box; box-shadow: 0 1px 2px rgb(0 0 0 / .35); }
+.ia-diner-kitsch .ia-window__controls button:nth-child(2) { background: radial-gradient(circle at 38% 32%, #f2fbfb 0 12%, #a8dadc 45%, #4f9ea2) padding-box, var(--ia-chrome) border-box; }
+.ia-diner-kitsch .ia-window__controls button:last-child { background: radial-gradient(circle at 38% 32%, #ffd0d4 0 12%, #ff6b78 45%, #b81c2e) padding-box, var(--ia-chrome) border-box; }
+.ia-diner-kitsch .ia-window__body { padding: 18px; }
+.ia-diner-kitsch .ia-window__status { padding: 8px 18px; background: var(--ia-surface-2); color: var(--ia-text-muted); font-size: 13px; font-weight: 500; }
+
+/* card and hero: laminate in chrome */
+.ia-diner-kitsch .ia-card { padding: 20px; border: 5px solid transparent; border-radius: 18px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+.ia-diner-kitsch .ia-hero { border: 5px solid transparent; border-radius: 22px; background: radial-gradient(60% 80% at 92% 10%, rgb(168 218 220 / .55), transparent 70%) padding-box, linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); }
+
+/* tabs: chrome pills, the chosen one in vinyl */
+.ia-diner-kitsch [role=tablist] { gap: 8px; flex-wrap: wrap; }
+.ia-diner-kitsch [role=tab] { min-height: 36px; padding: 0 16px; font-size: 13px; }
+.ia-diner-kitsch [role=tab][aria-selected=true] { color: #fff; text-shadow: 0 1px 0 rgb(80 0 10 / .5); background: var(--ia-vinyl) padding-box, var(--ia-chrome) border-box; }
+
+/* table: menu board head, zebra laminate */
+.ia-diner-kitsch table { font-size: 14.5px; border-radius: 12px; overflow: hidden; }
+.ia-diner-kitsch th { padding: 9px 12px; background: #1a1a1a; color: #fffaf0; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.ia-diner-kitsch td { padding: 9px 12px; }
+.ia-diner-kitsch tbody tr:nth-child(even) td { background: var(--ia-surface-2); }
+.ia-diner-kitsch tbody tr:hover td { background: #fff1c9; }
+
+/* badges: today's specials */
+.ia-diner-kitsch .ia-badge { height: 24px; padding: 0 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #1a1a1a; background: var(--ia-mint); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .12); }
+.ia-diner-kitsch .ia-badge[data-tone=success] { background: #9fdcb9; color: #10351f; }
+.ia-diner-kitsch .ia-badge[data-tone=warning] { background: var(--ia-yellow); color: #3a2a00; }
+.ia-diner-kitsch .ia-badge[data-tone=danger] { background: var(--ia-accent); color: #fff; }
+
+/* alerts: order tickets */
+.ia-diner-kitsch .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border: 2px solid #7ec3c6; border-radius: 12px; background: var(--ia-surface-2); color: #12393b; font-weight: 500; }
+.ia-diner-kitsch .ia-alert::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #b7bdc4; background: radial-gradient(circle at 38% 32%, #f2fbfb 0 12%, #a8dadc 45%, #4f9ea2); }
+.ia-diner-kitsch .ia-alert[data-tone=danger] { border-color: var(--ia-red); background: #ffe8ea; color: #7a0d18; }
+.ia-diner-kitsch .ia-alert[data-tone=danger]::before { background: var(--ia-jewel-red); }
+
+/* menu */
+.ia-diner-kitsch .ia-menu { padding: 6px; border: 3px solid transparent; border-radius: 14px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); font-size: 14.5px; }
+.ia-diner-kitsch .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 9px; font-weight: 500; }
+.ia-diner-kitsch .ia-menu [role=menuitem]:hover { background: var(--ia-accent); color: #fff; }
+.ia-diner-kitsch .ia-menu [role=menuitem]:hover kbd { color: #fff; }
+.ia-diner-kitsch .ia-menu [aria-disabled=true] { color: #9a958d; }
+.ia-diner-kitsch .ia-menu [aria-disabled=true]:hover { background: none; color: #9a958d; }
+.ia-diner-kitsch .ia-menu [role=separator] { height: 6px; margin: 4px 8px; background: var(--ia-check) 0 0 / 12px 12px; border-radius: 2px; opacity: .8; }
+.ia-diner-kitsch .ia-menu kbd { border: 0; background: none; color: var(--ia-text-muted); }
+
+/* tooltip */
+.ia-diner-kitsch [role=tooltip] { padding: 5px 12px; border-radius: 999px; background: #1a1a1a; color: var(--ia-yellow); font-size: 13px; font-weight: 600; box-shadow: 0 4px 10px rgb(0 0 0 / .25); }
+
+/* disclosure */
+.ia-diner-kitsch details { border: 2px solid #d4d0c8; border-radius: 14px; background: #ffffff; }
+.ia-diner-kitsch details + details { margin-top: 8px; }
+.ia-diner-kitsch summary { padding: 10px 16px; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.ia-diner-kitsch summary::-webkit-details-marker { display: none; }
+.ia-diner-kitsch summary::before { content: ""; width: 0; height: 0; border: 6px solid transparent; border-left: 8px solid var(--ia-accent); translate: 3px 0; transition: rotate .15s; }
+.ia-diner-kitsch details[open] summary::before { rotate: 90deg; }
+.ia-diner-kitsch summary:hover { background: #fff1c9; border-radius: 12px; }
+.ia-diner-kitsch details p { margin: 0; padding: 0 16px 12px 38px; color: var(--ia-text-muted); }
+
+/* pricing */
+.ia-diner-kitsch .ia-price { font-weight: 700; color: var(--ia-accent); }
+
+@media (max-width: 480px) {
+  .ia-diner-kitsch h1 { font-size: 40px; }
+  .ia-diner-kitsch .ia-appbar { gap: 8px; padding-inline: 12px 6px; }
+  .ia-diner-kitsch .ia-brand { font-size: 28px; }
+  .ia-diner-kitsch .ia-appbar button { padding-inline: 12px; }
+  .ia-diner-kitsch .ia-card { padding: 16px; }
+}
