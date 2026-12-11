@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import Win from "../../components/Win.astro";
+import { get } from "../../lib/data";
+import { hasPreview, kits } from "../../lib/kits";
+import { crumbs, graph, page } from "../../lib/seo";
+
+const list = [...kits.values()].filter(hasPreview).map((k) => ({ k, a: get(k.id) }));
+const title = "UI kits: internet aesthetics as ready stylesheets";
+const description = `${list.length} internet aesthetics as UI kits: one stylesheet each with tokens, fonts and styled components, from ${list.slice(0, 3).map(({ a }) => a.name).join(", ")} on. Link one, or let an agent read it over the MCP server.`;
+const jsonld = graph(
+  page("CollectionPage", "/kits/", title, description, {
+    mainEntity: { "@type": "ItemList", itemListElement: list.map(({ a }, i) => ({ "@type": "ListItem", position: i + 1, name: `${a.name} UI kit`, url: `https://internetaesthetics.com/kits/${a.id}/` })) },
+  }),
+  crumbs([["UI kits", "/kits/"]]),
+);
+const use = `<link rel="stylesheet" href="https://internetaesthetics.com/kits/{id}.css">
+<body class="ia-{id}">`;
+---
+<Base title={title} description={description} path="/kits/" nav="/kits/" jsonld={jsonld}>
+  <div class="wrap">
+    <div class="head"><h1>ui kits</h1><p class="lede">each look as one stylesheet. the class names are shared, so switching looks means switching one link.</p></div>
+    <div class="kgrid">
+      {list.map(({ a }) => (
+        <a class="winlink" href={`/aesthetics/${a.id}/#kit`}>
+          <Win sm title={`ia-${a.id}`}><img src={`/kits/${a.id}.jpg`} width="1200" height="600" alt={`The ${a.name} UI kit`} loading="lazy" decoding="async" /></Win>
+          <span class="cap lc">{a.name}</span>
+        </a>
+      ))}
+    </div>
+    <div class="kuse">
+      <Win term title="use one">
+        <button slot="tools" class="copy" type="button" data-copy-from="kituse">copy</button>
+        <pre id="kituse">{use}</pre>
+      </Win>
+      <p class="sub">agents get the stylesheet, the component html and a picture of each kit from <code>get_kit</code> on the <a href="/agents/#mcp">mcp server</a>.</p>
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:30px 22px}
+.kgrid img{display:block;width:100%;height:auto}
+.kuse{display:grid;gap:12px;max-width:720px;margin-top:56px}
+</style>
