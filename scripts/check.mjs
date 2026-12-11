@@ -14,6 +14,8 @@ for (const r of inspiration) ALLOWED.add(new URL(r.url).hostname);
 ALLOWED.add("web.archive.org");
 ALLOWED.add("github.com"); // the site's own repository and its sponsors page
 for (const h of ["ko-fi.com", "buymeacoffee.com"]) ALLOWED.add(h); // support links on the about page
+// one-click mcp installs on the agents page, and the skills schema named in the discovery index
+for (const h of ["cursor.com", "vscode.dev", "insiders.vscode.dev", "kiro.dev", "lmstudio.ai", "block.github.io", "schemas.agentskills.io"]) ALLOWED.add(h);
 // the analytics proxy and dashboard named in the PostHog loader: endpoints, not links to anyone's content
 const { POSTHOG_HOST, POSTHOG_UI } = await import("../src/lib/analytics.ts");
 for (const u of [POSTHOG_HOST, POSTHOG_UI]) ALLOWED.add(new URL(u).hostname);

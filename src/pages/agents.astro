@@ -4,10 +4,9 @@ import Win from "../components/Win.astro";
 import { all, allFamilies, compactJson, get } from "../lib/data";
 import { entry } from "../lib/entry";
 import { graph, page } from "../lib/seo";
+import Snip from "../components/Snip.astro";
 import { TOOLS } from "../../worker/mcp.ts";
-
-const MCP = "https://internetaesthetics.com/mcp";
-const mcpJson = JSON.stringify({ mcpServers: { "internet-aesthetics": { url: MCP } } }, null, 2);
+import { CLIENTS, GROUPS, MCP_CMD, MCP_URL, ONE_CLICK, PROMPT, SKILL_CMD, SKILL_GITHUB, SKILL_URL } from "../lib/agents";
 const FILES = [
   ["/llms.txt", "the collection as an index for language models, one line per entry"],
   ["/llms-full.txt", "every entry in one markdown file"],
@@ -25,26 +24,62 @@ https://internetaesthetics.com/aesthetics/{id}.md
 (find the id in https://internetaesthetics.com/llms.txt).
 Use its palette and type, include its markers and motifs,
 and stay away from everything under "Not this".`;
-const title = "Internet aesthetics API and MCP server for agents";
-const description = `Every internet aesthetic as JSON, Markdown and a remote MCP server: ${all.length} entries with palettes, type, public domain references and prompt templates. Free to read, no key.`;
+const title = "Internet Aesthetics for agents: skill, MCP server and API";
+const description = `Set up Claude Code, Codex, Cursor, OpenCode, Hermes, Grok, Construct and ${CLIENTS.length - 7} more with one prompt: an Agent Skill and a remote MCP server for ${all.length} internet aesthetics, plus JSON and Markdown. Free, no key.`;
 const jsonld = graph(page("TechArticle", "/agents/", title, description, { headline: title }));
 ---
 <Base title={title} description={description} path="/agents/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>api and agent files</h1><p class="lede">every entry, palette, typeface and prompt as json, markdown and mcp. free to read, no key. <a href="/about/#support" data-support="about">support it</a> to keep it that way.</p></div>
+    <div class="head"><h1>for agents</h1><p class="lede">teach any agent every look the internet has a name for: a skill that knows when to reach for the guide, an mcp server with seven tools, and plain json and markdown. free to read, no key. <a href="/about/#support" data-support="about">support it</a> to keep it that way.</p></div>
     <div class="col">
+      <section class="ds" id="setup">
+        <h2>set up any agent</h2>
+        <p class="lede">paste this into claude code, codex, opencode, cursor, hermes, grok, construct or any other agent. it installs the skill and connects the mcp server for itself.</p>
+        <Win term title="prompt">
+          <button slot="tools" class="copy" type="button" data-copy-from="agent-prompt">copy</button>
+          <pre id="agent-prompt" class="wrapped">{PROMPT}</pre>
+        </Win>
+        <p class="also">or run the two commands yourself</p>
+        <Win term title="terminal">
+          <button slot="tools" class="copy" type="button" data-copy-from="two-cmds">copy</button>
+          <pre id="two-cmds">{`${SKILL_CMD}\n${MCP_CMD}`}</pre>
+        </Win>
+        <p class="also">or install the server in one click</p>
+        <div class="oneclick">{ONE_CLICK.map((o) => <a class="chip" href={o.href} data-install={o.id}>{o.name}</a>)}</div>
+      </section>
+      <section class="ds" id="clients">
+        <h2>by agent</h2>
+        <p class="lede">the exact command or config for each client, and where its skills go.</p>
+        <Win title="agents">
+          <div class="clients">
+            {GROUPS.map(([g, label]) => (
+              <div class="cgroup">
+                <p class="gh">{label}</p>
+                {CLIENTS.filter((c) => c.group === g).map((c) => (
+                  <details class="client" name="client" id={`c-${c.id}`}>
+                    <summary><span>{c.name}</span>{c.was && <em>{c.was}</em>}<i aria-hidden="true"></i></summary>
+                    <div class="cbody">
+                      {c.steps && <p>{c.steps}</p>}
+                      {c.cmd && <Snip id={`${c.id}-mcp`} label="connect the server" text={c.cmd} />}
+                      {c.config && <Snip id={`${c.id}-config`} label={c.file ?? "config"} text={c.config} />}
+                      {c.skill && <Snip id={`${c.id}-skill`} label="install the skill" text={c.skill} />}
+                      {c.skillDir && <p class="skilldir">skill: save <a href={SKILL_URL}>SKILL.md</a> as <code>{c.skillDir}internet-aesthetics/SKILL.md</code></p>}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            ))}
+          </div>
+        </Win>
+      </section>
+      <section class="ds" id="skill">
+        <h2>the skill</h2>
+        <p class="lede">one SKILL.md that tells an agent when to reach for the guide and how to use an entry: the palette as given, the type, the markers, motifs and light, and nothing it lists to avoid. <a href={SKILL_URL}>read it</a> or <a href={SKILL_GITHUB}>see it on github</a>.</p>
+      </section>
       <section class="ds" id="mcp">
-        <h2>connect over mcp</h2>
-        <p class="lede">a remote mcp server at <code>{MCP}</code>. read only, no key. in claude.ai, add it as a custom connector with that url.</p>
-        <Win term title="claude code">
-          <button slot="tools" class="copy" type="button" data-copy-from="mcp-cli">copy</button>
-          <pre id="mcp-cli">claude mcp add --transport http internet-aesthetics {MCP}</pre>
-        </Win>
-        <Win term title="cursor, windsurf and other clients" class="mt">
-          <button slot="tools" class="copy" type="button" data-copy-from="mcp-json">copy</button>
-          <pre id="mcp-json">{mcpJson}</pre>
-        </Win>
-        <Win title="tools" class="mt"><div class="scroll"><table><tbody>{TOOLS.map((t) => <tr><td><code>{t.name}</code></td><td class="sub lc">{t.description}</td></tr>)}</tbody></table></div></Win>
+        <h2>the mcp server</h2>
+        <p class="lede"><code>{MCP_URL}</code>. streamable http, read only, no key.</p>
+        <Win title="tools"><div class="scroll"><table><tbody>{TOOLS.map((t) => <tr><td><code>{t.name}</code></td><td class="sub lc">{t.description}</td></tr>)}</tbody></table></div></Win>
       </section>
       <section class="ds" id="files">
         <h2>files</h2>
@@ -52,8 +87,8 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
         <Win title="endpoints"><div class="scroll"><table><tbody>{FILES.map(([p, d]) => <tr><td><code>{p.includes("{id}") ? p : <a href={p}>{p}</a>}</code></td><td class="sub">{d}</td></tr>)}</tbody></table></div></Win>
       </section>
       <section class="ds" id="prompt">
-        <h2>put it in a prompt</h2>
-        <p class="lede">paste this into your agent's instructions and it will look entries up before it designs.</p>
+        <h2>no install</h2>
+        <p class="lede">paste this into your agent's instructions instead, and it will read entries over plain https before it designs.</p>
         <Win term title="instructions">
           <button slot="tools" class="copy" type="button" data-copy-from="instr">copy</button>
           <pre id="instr">{instruction}</pre>
@@ -80,5 +115,24 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
 td code{white-space:nowrap}
 .resp{max-height:420px;overflow:auto}
 .ds .mt{margin-top:14px}
+.ds .wrapped{white-space:pre-wrap}
+.ds .also{text-align:center;margin:22px 0 10px;font-size:14px;color:var(--faint)}
+.oneclick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+/* the client list: a finder list view, one row open at a time */
+.clients{padding:6px 18px 14px}
+.cgroup .gh{margin:16px 0 4px;font-size:11.5px;font-weight:500;color:var(--faint)}
+.client{border-top:1px solid var(--line)}
+.client summary{list-style:none;display:flex;align-items:baseline;gap:10px;padding:11px 2px;cursor:pointer;font-size:16px}
+.client summary::-webkit-details-marker{display:none}
+.client summary em{font-style:normal;font-size:13px;color:var(--faint)}
+.client summary i{align-self:center;margin-left:auto;border-left:6px solid var(--faint);border-block:4.5px solid transparent;transition:rotate .15s var(--ease)}
+.client[open] summary i{rotate:90deg}
+@media(hover:hover) and (pointer:fine){.client summary:hover span{color:var(--blue)}}
+.cbody{padding:0 2px 16px}
+.cbody>p{font-size:14.5px;color:var(--sub)}
+.cbody .skilldir{margin-top:12px;font-size:13.5px}
+.snip{margin-top:12px;border-radius:8px;overflow:hidden;background:#141414;color:#e9e9e6;box-shadow:0 0 0 1px light-dark(rgb(0 0 0 / .24),rgb(0 0 0 / .7))}
+.snip .sh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 6px 14px;border-bottom:1px solid rgb(255 255 255 / .08);font-size:12px;color:#a8a8a5}
+.snip pre{padding:12px 14px;font:12.5px/1.65 var(--mono);overflow-x:auto;white-space:pre}
 .foot{max-width:52ch;margin:0 auto 40px}
 </style>

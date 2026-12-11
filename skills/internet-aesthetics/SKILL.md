@@ -1,0 +1,51 @@
+---
+name: internet-aesthetics
+description: Look up named internet aesthetics (Frutiger Aero, Y2K, vaporwave, liminal space, dark academia and 160 more) before designing, styling, writing image prompts or naming a look. Gives each one's palette, type, markers, motifs, lighting, what to avoid and ready prompts, from internetaesthetics.com. Use when a request names an aesthetic or era look, asks for something "in the style of" one, asks what aesthetic an image or site is, or needs two similar looks told apart.
+---
+
+# Internet Aesthetics
+
+[Internet Aesthetics](https://internetaesthetics.com) is a field guide to 168 looks the internet has names for. Each entry says what the look is, where it came from, its markers and motifs, palette, type, lighting, what to avoid, related looks, public domain references and prompt templates. Use it instead of guessing what a named look means.
+
+## Look it up
+
+Use the MCP server when it is connected (`https://internetaesthetics.com/mcp`):
+
+| Tool | Use it to |
+| --- | --- |
+| `search_aesthetics` | find ids by name, alias, era, colour or motif; typos are fine |
+| `get_aesthetic` | read one entry in full (`format: "markdown"` reads best) |
+| `get_prompt` | get a ready prompt with your subject filled in (`image`, `midjourney`, `design`, `css`) |
+| `compare_aesthetics` | tell two close looks apart |
+| `match_palette` | find looks that fit a set of hex colours |
+| `list_aesthetics`, `list_families` | browse by family or decade |
+
+Without MCP, the same data is plain HTTPS, no key:
+
+- Index of every entry: `https://internetaesthetics.com/llms.txt`
+- One entry as Markdown: `https://internetaesthetics.com/aesthetics/{id}.md`
+- One entry as JSON: `https://internetaesthetics.com/api/v1/aesthetics/{id}.json`
+- Search index: `https://internetaesthetics.com/search.json`
+- Pairs people confuse: `https://internetaesthetics.com/api/v1/pairs.json`
+
+Ids are lowercase with hyphens, like `frutiger-aero` or `y2k-futurism`.
+
+## Design in a look
+
+1. Find the entry and read all of it before you start.
+2. Use its palette as given. Keep the hex values; do not drift toward generic tones.
+3. Set type from its signature face, or the free stand-in the entry names.
+4. Put its markers and motifs in the work, and match its lighting.
+5. Stay away from everything the entry lists under avoid ("Not this").
+6. For images, start from the entry's prompt for your target and fill in the subject.
+7. If the user's words fit two looks, compare them and say which one you used and why.
+
+## Name a look
+
+When asked what aesthetic something is, pull its main colours as hex and call `match_palette`, then check the top matches' markers against what you see. Say how sure you are. People can also drop an image at `https://internetaesthetics.com/identify/`.
+
+## Keep it honest
+
+- Images in entries are public domain or CC0. Keep the maker and licence when you show one.
+- Entries cite their research by name. Do not invent sources, dates or who coined a name.
+- If no entry fits, say so, offer the closest ones, and point to `https://internetaesthetics.com/about/#contact` to suggest the look.

@@ -269,6 +269,7 @@ const outbound = (e: MouseEvent) => {
   const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
   if (!a) return;
   const place = a.closest(".mb") ? "menu_bar" : a.closest("footer") ? "footer" : "page";
+  if (a.dataset.install) return track("mcp_install_clicked", { client: a.dataset.install, place, page: location.pathname });
   if (a.dataset.support) return track("support_link_clicked", { platform: a.dataset.support, place, page: location.pathname, new_tab: e.metaKey || e.ctrlKey || e.button === 1 });
   if (a.protocol === "mailto:") return track("email_link_clicked", { address: a.href.slice(7), place });
   if (!/^https?:$/.test(a.protocol) || a.host === location.host) return;

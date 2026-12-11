@@ -16,6 +16,8 @@ ${fams}
 
 ## API
 
+- [Set up an agent](${SITE}/agents/#setup): one prompt that installs the skill and connects the MCP server, with the command for each client
+- [Agent Skill](${SITE}/skills/internet-aesthetics/SKILL.md): when to use the guide and how to apply an entry. Install with \`npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics\`
 - [MCP server](${SITE}/agents/#mcp): remote MCP at ${SITE}/mcp (Streamable HTTP, no key, read only). Tools: search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_prompt, match_palette, compare_aesthetics
 - [All entries as JSON](${SITE}/api/v1/aesthetics.json): short form of every entry
 - [Families as JSON](${SITE}/api/v1/families.json): the families and the entries in each

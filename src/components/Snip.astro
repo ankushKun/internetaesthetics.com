@@ -1,0 +1,6 @@
+---
+// A labelled command or config with a copy button, for the agent setup list.
+interface Props { id: string; label: string; text: string }
+const { id, label, text } = Astro.props;
+---
+<div class="snip"><div class="sh"><span>{label}</span><button class="copy" type="button" data-copy-from={id}>copy</button></div><pre id={id}>{text}</pre></div>
