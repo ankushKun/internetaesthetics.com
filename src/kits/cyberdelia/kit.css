@@ -1,0 +1,183 @@
+/* Cyberdelia, the psychedelic side of early cyberculture: blacklight colour washes, a kaleidoscope behind the content,
+   acid rims, video-feedback trails, early 3D extruded type and bitmap labels. Fluorescent magenta, cyan, yellow, violet
+   and green on black. Rave flyer and Mondo 2000 energy, built from colour and geometry only. */
+.ia-cyberdelia {
+  --ia-bg: #07020f;
+  --ia-bg-image: radial-gradient(520px 380px at 6% 80px, rgb(255 0 255 / .32), transparent 70%), radial-gradient(560px 420px at 96% 260px, rgb(0 255 255 / .22), transparent 70%), radial-gradient(640px 460px at 50% 900px, rgb(122 0 255 / .35), transparent 70%), radial-gradient(520px 400px at 8% 1500px, rgb(0 255 102 / .16), transparent 70%), radial-gradient(560px 420px at 92% 2100px, rgb(255 0 255 / .22), transparent 70%), repeating-conic-gradient(from 0deg at 82% 220px, rgb(255 0 255 / .09) 0deg 7.5deg, rgb(255 255 0 / .06) 7.5deg 15deg, rgb(0 255 255 / .09) 15deg 22.5deg, rgb(122 0 255 / .1) 22.5deg 30deg), linear-gradient(180deg, #0a0316, #07020f 40%, #0b0419);
+  --ia-surface: #0e0620;
+  --ia-surface-2: #160a2e;
+  --ia-text: #f3ecff;
+  --ia-text-muted: #c4b6e6;
+  --ia-border: #3c2470;
+  --ia-accent: #ff00ff;
+  --ia-accent-text: #000000;
+  --ia-focus: #00ffff;
+  --ia-success: #00ff66;
+  --ia-warning: #ffff00;
+  --ia-danger: #ff4fa0;
+  --ia-radius: 10px;
+  --ia-shadow: 6px 6px 0 -2px #ff00ff, 12px 12px 0 -4px #00ffff;
+  --ia-font-body: "Exo 2", "Trebuchet MS", system-ui, sans-serif;
+  --ia-font-display: "Syne", "Exo 2", system-ui, sans-serif;
+  --ia-font-mono: "Silkscreen", ui-monospace, monospace;
+  --ia-acid: linear-gradient(135deg, #ff00ff, #ffff00 33%, #00ff66 66%, #00ffff);
+  --ia-kaleido: repeating-linear-gradient(115deg, #ff00ff 0 10px, #ffff00 10px 20px, #00ff66 20px 30px, #00ffff 30px 40px);
+  --ia-extrude: 1px 1px 0 #ff00ff, 2px 2px 0 #ff00ff, 3px 3px 0 #b400ff, 4px 4px 0 #7a00ff, 5px 5px 0 #5a00c0, 0 0 22px rgb(255 0 255 / .55);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: wide expressive headings in early 3D extrusion; bitmap caps for labels */
+.ia-cyberdelia :is(h1, h2, h3) { font-family: var(--ia-font-display); letter-spacing: -.01em; }
+.ia-cyberdelia h1 { font-size: 44px; font-weight: 800; line-height: 1.02; color: #ffff00; text-shadow: var(--ia-extrude); }
+.ia-cyberdelia h2 { font-size: 24px; font-weight: 800; line-height: 1.1; color: #00ffff; text-shadow: 1px 1px 0 #7a00ff, 2px 2px 0 #7a00ff, 3px 3px 0 #ff00ff, 0 0 14px rgb(0 255 255 / .45); }
+.ia-cyberdelia h3 { font-size: 15px; font-weight: 700; color: #ffff00; }
+.ia-cyberdelia a { color: #00ffff; text-decoration: underline; text-decoration-color: #ff00ff; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-cyberdelia a:hover { color: #ffff00; text-shadow: 0 0 8px rgb(255 255 0 / .6); }
+.ia-cyberdelia small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-cyberdelia code { font: 11px var(--ia-font-mono); padding: 2px 6px; border-radius: 4px; background: #1d0f3d; color: #00ff66; border: 1px solid #3c2470; }
+.ia-cyberdelia kbd { font: 10px var(--ia-font-mono); padding: 2px 6px; border-radius: 4px; color: #000; background: #00ffff; box-shadow: 2px 2px 0 #ff00ff; }
+.ia-cyberdelia blockquote { margin: 0; padding: 12px 16px; border-left: 4px solid transparent; border-image: linear-gradient(180deg, #ff00ff, #ffff00, #00ff66, #00ffff) 1; background: linear-gradient(90deg, rgb(122 0 255 / .25), transparent); color: #efe4ff; font-style: italic; }
+.ia-cyberdelia hr { border: 0; height: 4px; width: 100%; background: var(--ia-kaleido); box-shadow: 0 0 10px rgb(255 0 255 / .5); }
+.ia-cyberdelia :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; box-shadow: 0 0 0 5px rgb(0 255 255 / .25); }
+
+/* buttons: dark chips with an acid rim; the main action is fluorescent magenta with a cyan feedback trail */
+.ia-cyberdelia button { height: 40px; padding: 0 18px; border: 2px solid transparent; border-radius: 8px; cursor: pointer; color: var(--ia-text); font: 10.5px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(#160a2e, #160a2e) padding-box, var(--ia-acid) border-box; box-shadow: 3px 3px 0 #7a00ff; transition: transform .1s, box-shadow .1s, filter .15s; }
+.ia-cyberdelia button:hover { filter: brightness(1.2); box-shadow: 3px 3px 0 #7a00ff, 0 0 14px rgb(255 0 255 / .45); }
+.ia-cyberdelia button:active { transform: translate(3px, 3px); box-shadow: none; }
+.ia-cyberdelia button.ia-primary { color: #000; background: linear-gradient(180deg, #ff66ff, #ff00ff) padding-box, linear-gradient(#ff00ff, #ff00ff) border-box; box-shadow: 4px 4px 0 -1px #00ffff, 8px 8px 0 -3px #7a00ff, 0 0 18px rgb(255 0 255 / .55); }
+.ia-cyberdelia button.ia-primary:active { box-shadow: 0 0 12px rgb(255 0 255 / .5); }
+.ia-cyberdelia button:disabled { cursor: default; color: #7f72a0; background: #120a22; border-color: #2c1d4f; box-shadow: none; filter: none; transform: none; }
+
+/* fields: deep wells with a violet rim that lights cyan */
+.ia-cyberdelia label { font-size: 14px; font-weight: 600; color: var(--ia-text); }
+.ia-cyberdelia :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea) { min-height: 40px; padding: 8px 14px; border: 2px solid #4a2c8a; border-radius: 8px; background-color: #07020f; color: var(--ia-text); font-size: 15px; transition: border-color .15s, box-shadow .15s; }
+.ia-cyberdelia :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea)::placeholder { color: #9b8cc4; }
+.ia-cyberdelia :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):hover { border-color: #ff00ff; }
+.ia-cyberdelia :is(input:not([type=checkbox], [type=radio], [type=range]), select:not([multiple]), textarea):focus { outline: none; border-color: #00ffff; box-shadow: 0 0 0 3px rgb(0 255 255 / .2), 0 0 14px rgb(0 255 255 / .35); }
+.ia-cyberdelia select:not([multiple]) { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M4 7h12v2H4zM6 9h8v2H6zM8 11h4v2H8z' fill='%23ffff00'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.ia-cyberdelia input[type=search] { padding-left: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2300ffff' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 13px center; }
+.ia-cyberdelia [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: 0 0 0 3px rgb(255 79 160 / .25) !important; }
+.ia-cyberdelia .ia-error { color: var(--ia-danger); font: 10px var(--ia-font-mono); letter-spacing: .05em; text-transform: uppercase; }
+.ia-cyberdelia .ia-error::before { content: "!! "; }
+.ia-cyberdelia :is(input, select, textarea):disabled { background-color: #120a22; color: #7f72a0; border-color: #2c1d4f; }
+.ia-cyberdelia fieldset { padding: 12px 16px 16px; border: 2px dashed #4a2c8a; border-radius: 10px; background: rgb(122 0 255 / .08); }
+.ia-cyberdelia legend { padding: 0 6px; font: 10px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; color: #ffff00; }
+
+/* checkbox and radio: acid-rimmed chips that fill fluorescent */
+.ia-cyberdelia :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid #ff00ff; background: #07020f; cursor: pointer; display: grid; place-content: center; box-shadow: 2px 2px 0 #00ffff; }
+.ia-cyberdelia input[type=checkbox] { border-radius: 4px; }
+.ia-cyberdelia input[type=radio] { border-radius: 50%; }
+.ia-cyberdelia :is(input[type=checkbox], input[type=radio]):hover { border-color: #00ffff; }
+.ia-cyberdelia input[type=checkbox]:checked { background: #00ff66; border-color: #00ff66; }
+.ia-cyberdelia input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 3px solid #000; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-cyberdelia input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: conic-gradient(#ff00ff, #ffff00, #00ff66, #00ffff, #ff00ff); box-shadow: 0 0 8px rgb(255 0 255 / .8); }
+
+/* switch: a dark slot that fills with the kaleidoscope stripe */
+.ia-cyberdelia input[type=checkbox][role=switch] { width: 48px; height: 26px; border-radius: 13px; place-content: center start; padding: 0 3px; border-color: #4a2c8a; background: #07020f; }
+.ia-cyberdelia input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #c4b6e6; transition: translate .2s; }
+.ia-cyberdelia input[type=checkbox][role=switch]:checked { border-color: #ffff00; background: var(--ia-kaleido); }
+.ia-cyberdelia input[type=checkbox][role=switch]:checked::before { translate: 22px 0; background: #000; box-shadow: 0 0 0 2px #ffff00; }
+
+/* range: a kaleidoscope rail and a fluorescent disc */
+.ia-cyberdelia input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-cyberdelia input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ia-kaleido); box-shadow: 0 0 10px rgb(255 0 255 / .4); }
+.ia-cyberdelia input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; border: 2px solid #000; background: #ffff00; box-shadow: 0 0 0 2px #ff00ff, 0 0 12px rgb(255 255 0 / .7); }
+.ia-cyberdelia input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--ia-kaleido); }
+.ia-cyberdelia input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid #000; border-radius: 50%; background: #ffff00; }
+
+/* progress: a kaleidoscope stripe in a dark slot */
+.ia-cyberdelia progress { appearance: none; height: 14px; border: 2px solid #4a2c8a; border-radius: 7px; background: #07020f; overflow: hidden; }
+.ia-cyberdelia progress::-webkit-progress-bar { background: #07020f; }
+.ia-cyberdelia progress::-webkit-progress-value { background: var(--ia-kaleido); box-shadow: 0 0 10px rgb(255 0 255 / .6); }
+.ia-cyberdelia progress::-moz-progress-bar { background: var(--ia-kaleido); }
+
+/* app bar: a black strip with an acid rim and a feedback trail */
+.ia-cyberdelia .ia-appbar { min-height: 64px; padding: 0 12px 0 18px; border: 2px solid transparent; border-radius: 12px; background: linear-gradient(#0b0419, #0b0419) padding-box, var(--ia-acid) border-box; box-shadow: var(--ia-shadow); }
+.ia-cyberdelia .ia-brand { display: flex; align-items: center; gap: 10px; color: #ffff00; font: 800 22px var(--ia-font-display); text-decoration: none; text-shadow: 1px 1px 0 #ff00ff, 2px 2px 0 #7a00ff, 0 0 12px rgb(255 0 255 / .5); }
+.ia-cyberdelia .ia-brand::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: repeating-conic-gradient(#ff00ff 0 30deg, #ffff00 30deg 60deg, #00ff66 60deg 90deg, #00ffff 90deg 120deg); box-shadow: 0 0 12px rgb(255 0 255 / .7); }
+.ia-cyberdelia .ia-appbar nav { margin-left: 12px; }
+.ia-cyberdelia .ia-appbar nav a { padding: 8px 12px; border-radius: 6px; color: var(--ia-text-muted); font: 10.5px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.ia-cyberdelia .ia-appbar nav a:hover { color: #00ffff; text-shadow: 0 0 8px rgb(0 255 255 / .6); }
+.ia-cyberdelia .ia-appbar nav a[aria-current] { color: #000; background: #ffff00; box-shadow: 3px 3px 0 #ff00ff; }
+.ia-cyberdelia .ia-appbar input[type=search] { min-height: 38px; }
+
+/* window: a deep panel in an acid rim; the title band is an acid gradient with black bitmap caps */
+.ia-cyberdelia .ia-window { border: 2px solid transparent; border-radius: 12px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-acid) border-box; box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-cyberdelia .ia-window__bar { min-height: 44px; padding: 0 12px 0 16px; background: linear-gradient(90deg, #ff00ff, #ffff00 45%, #00ff66 75%, #00ffff); }
+.ia-cyberdelia .ia-window__title { font: 11px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; color: #000; }
+.ia-cyberdelia .ia-window__controls { gap: 6px; }
+.ia-cyberdelia .ia-window__controls button { width: 18px; height: 18px; padding: 0; border: 2px solid #000; border-radius: 50%; background: #000; box-shadow: none; }
+.ia-cyberdelia .ia-window__controls button:nth-child(1) { background: #00ffff; }
+.ia-cyberdelia .ia-window__controls button:nth-child(2) { background: #ffff00; }
+.ia-cyberdelia .ia-window__controls button:nth-child(3) { background: #ff00ff; }
+.ia-cyberdelia .ia-window__body { padding: 20px; }
+.ia-cyberdelia .ia-window__status { padding: 9px 16px; border-top: 2px solid #2c1d4f; background: #07020f; color: #00ff66; font: 10px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* card and hero: deep panels with feedback trails; the hero carries the kaleidoscope behind a scrim */
+.ia-cyberdelia .ia-card { padding: 22px; border: 2px solid transparent; border-radius: 12px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-acid) border-box; box-shadow: var(--ia-shadow); }
+.ia-cyberdelia .ia-hero { border: 2px solid transparent; border-radius: 14px; background: linear-gradient(90deg, #0e0620 0%, #0e0620 46%, rgb(14 6 32 / .7) 66%, rgb(14 6 32 / .35) 100%) padding-box, radial-gradient(circle at 86% 50%, transparent 0 40px, rgb(7 2 15 / .35) 260px) padding-box, repeating-conic-gradient(from 10deg at 86% 50%, #ff00ff 0deg 10deg, #7a00ff 10deg 20deg, #00ffff 20deg 30deg, #ffff00 30deg 40deg, #00ff66 40deg 50deg, #7a00ff 50deg 60deg) padding-box, var(--ia-acid) border-box; box-shadow: var(--ia-shadow); }
+.ia-cyberdelia .ia-hero h1 { max-width: 16ch; font-size: clamp(30px, 5vw, 54px); }
+.ia-cyberdelia .ia-hero p { color: #e6dcff; font-size: 17px; }
+
+/* tabs: bitmap chips; the chosen tab is acid yellow */
+.ia-cyberdelia [role=tablist] { gap: 6px; border-bottom: 2px solid #3c2470; padding-bottom: 8px; }
+.ia-cyberdelia [role=tab] { height: 34px; padding: 0 14px; border: 2px solid #3c2470; border-radius: 6px; background: #120a22; box-shadow: none; color: var(--ia-text-muted); }
+.ia-cyberdelia [role=tab]:hover { color: #00ffff; border-color: #00ffff; filter: none; box-shadow: none; }
+.ia-cyberdelia [role=tab][aria-selected=true] { color: #000; background: #ffff00; border-color: #ffff00; box-shadow: 3px 3px 0 #ff00ff; }
+
+/* table: a violet head band with acid-yellow bitmap caps */
+.ia-cyberdelia table { font-size: 14px; }
+.ia-cyberdelia th { padding: 10px 12px; font: 10px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; color: #ffff00; background: #2a0a5e; border-bottom: 2px solid #ff00ff; }
+.ia-cyberdelia td { padding: 10px 12px; border-bottom: 1px solid #241444; }
+.ia-cyberdelia tbody tr:hover td { background: rgb(255 0 255 / .1); color: #fff; }
+
+/* badges: fluorescent tags with black bitmap text */
+.ia-cyberdelia .ia-badge { height: 22px; padding: 0 9px; border-radius: 4px; font: 9px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; color: #000; background: #00ffff; box-shadow: 2px 2px 0 #7a00ff; }
+.ia-cyberdelia .ia-badge[data-tone=success] { background: #00ff66; }
+.ia-cyberdelia .ia-badge[data-tone=warning] { background: #ffff00; }
+.ia-cyberdelia .ia-badge[data-tone=danger] { background: #ff00ff; }
+
+/* alerts: dark panels with a kaleidoscope edge */
+.ia-cyberdelia .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; border-left: 6px solid transparent; border-image: linear-gradient(180deg, #00ffff, #00ff66) 1; background: rgb(0 255 255 / .08); color: #e6fbff; }
+.ia-cyberdelia .ia-alert::before { content: "++"; flex: none; font: 11px var(--ia-font-mono); color: #00ffff; }
+.ia-cyberdelia .ia-alert[data-tone=danger] { border-image: linear-gradient(180deg, #ff00ff, #ff4fa0) 1; background: rgb(255 0 255 / .1); color: #ffe6f6; }
+.ia-cyberdelia .ia-alert[data-tone=danger]::before { content: "!!"; color: #ff4fa0; }
+
+/* menu: a deep popover with a feedback trail */
+.ia-cyberdelia .ia-menu { padding: 6px; border: 2px solid #ff00ff; border-radius: 10px; background: #0e0620; box-shadow: 5px 5px 0 -1px #00ffff, 0 0 20px rgb(255 0 255 / .3); font-size: 14px; }
+.ia-cyberdelia .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 6px; }
+.ia-cyberdelia .ia-menu [role=menuitem]:hover { background: #ff00ff; color: #000; }
+.ia-cyberdelia .ia-menu [aria-disabled=true] { color: #7f72a0; }
+.ia-cyberdelia .ia-menu [aria-disabled=true]:hover { background: none; color: #7f72a0; }
+.ia-cyberdelia .ia-menu [role=separator] { height: 3px; margin: 5px 6px; background: var(--ia-kaleido); }
+.ia-cyberdelia .ia-menu kbd { box-shadow: none; background: #2a0a5e; color: #00ffff; }
+
+/* tooltip: a yellow bitmap tag */
+.ia-cyberdelia [role=tooltip] { padding: 6px 10px; border-radius: 4px; background: #ffff00; color: #000; font: 10px var(--ia-font-mono); letter-spacing: .05em; text-transform: uppercase; box-shadow: 3px 3px 0 #ff00ff; }
+
+/* disclosure: dark rows with a fluorescent plus */
+.ia-cyberdelia details { border: 2px solid #3c2470; border-radius: 10px; background: #0e0620; }
+.ia-cyberdelia details + details { margin-top: 8px; }
+.ia-cyberdelia summary { padding: 12px 16px; font-weight: 600; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ia-cyberdelia summary::-webkit-details-marker { display: none; }
+.ia-cyberdelia summary::after { content: "+"; flex: none; font: 800 20px/1 var(--ia-font-display); color: #ffff00; text-shadow: 1px 1px 0 #ff00ff; }
+.ia-cyberdelia details[open] summary::after { content: "\2212"; color: #00ffff; }
+.ia-cyberdelia summary:hover { color: #00ffff; }
+.ia-cyberdelia details p { margin: 0; padding: 0 16px 14px; color: var(--ia-text-muted); }
+
+/* pricing */
+.ia-cyberdelia .ia-price { font-weight: 800; color: #ffff00; text-shadow: 1px 1px 0 #ff00ff, 2px 2px 0 #7a00ff; }
+.ia-cyberdelia .ia-price small { text-shadow: none; color: var(--ia-text-muted); font-weight: 400; }
+
+@media (max-width: 480px) {
+  .ia-cyberdelia .ia-appbar { padding: 0 8px 0 12px; gap: 8px; }
+  .ia-cyberdelia .ia-appbar button { padding: 0 12px; }
+  .ia-cyberdelia .ia-brand { font-size: 18px; }
+  .ia-cyberdelia [role=tablist] { flex-wrap: wrap; }
+  .ia-cyberdelia th, .ia-cyberdelia td { padding: 8px 6px; }
+  .ia-cyberdelia th { letter-spacing: 0; }
+  .ia-cyberdelia h1, .ia-cyberdelia .ia-hero h1 { font-size: clamp(24px, 7.6vw, 30px); }
+  .ia-cyberdelia .ia-hero { background: linear-gradient(#0e0620, #0e0620) padding-box, var(--ia-acid) border-box; }
+}

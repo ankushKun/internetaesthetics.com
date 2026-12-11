@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Baloo 2", "weights": "600;700;800" },
+    { "family": "Caveat Brush", "weights": "400" },
+    { "family": "Nunito", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Saturated tropical colour, never grey: a blue #0077c8 page with big cut-paper shapes in green #00a86b, orange #ff7f11 and yellow #ffd100 at the edges; panels are warm paper #fff8e7 with ink #1b1446 text.",
+    "Chunky cut-paper is the material: every panel has an uneven scissor-cut radius (22px 8px 26px 12px / 12px 24px 10px 20px) and sits on a hard, flat offset sheet of another colour (6px 7px 0), never a blur.",
+    "Abstract leaf-like shapes appear only as small border accents: a pair of pointed ovals tucked on a card corner and the hero edge. No parrots, fish, fruit, palms or suns drawn.",
+    "Type: Baloo 2 800 for chunky freeform headings and prices, Caveat Brush for the brand and small brush labels, Nunito 15px for reading.",
+    "Freeform and full: shapes tilt a degree or two (buttons, tabs, badges), colour blocks fill the hero and title bars, nothing is left as quiet whitespace.",
+    "The main action is red #e4002b paper with white type; other buttons are yellow paper with ink. Hover lifts the sheet, press flattens it; focus is a 3px ink ring.",
+    "Avoid grey palettes, grunge texture, chrome and pastel deco glass; keep the colour flat and bright like cut gouache paper."
+  ]
+}

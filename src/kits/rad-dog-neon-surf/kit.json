@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Anton", "weights": "400" },
+    { "family": "Kaushan Script", "weights": "400" },
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Barlow", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Black and neon contrast: a #050505 page under hard beach sun (a white-yellow glare at the top), panels #111111, and the palette at full voltage: pink #ff00a8, cyan #00f5ff, yellow #fff500 and lime #39ff14, always with black text on the neon.",
+    "Hypercolour is the signature: a heat-shift gradient (#ff00a8 to #fff500 to #39ff14 to #00f5ff) runs as the 3px rim of every panel, fills the main action, the progress bar, the on switch and the slider rail.",
+    "Neon paint splatter only as small accents: one splat with drips in a card corner and the hero corner, a few flicks on the page; never behind reading text.",
+    "Type leans forward: Anton caps stretched wide and slanted (skewX -12deg, scaleX 1.12) for headings and prices, Kaushan Script brush lettering for the brand only, Barlow Semi Condensed 700 italic caps for labels and buttons, Barlow 15px for reading.",
+    "Shapes are fast and abstract: speed slashes and a zigzag wave edge, slanted badges and tabs; no tribal shapes, boards, sunglasses or photographs.",
+    "Buttons are slanted neon slabs that flash to the next hypercolour on hover and drop 2px on press; focus is a 3px cyan ring.",
+    "Avoid muted tones, formal serif type and anything indoor or quiet."
+  ]
+}

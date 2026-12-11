@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Syne", "weights": "700;800" },
+    { "family": "Exo 2", "weights": "400;600" },
+    { "family": "Silkscreen", "weights": "400" }
+  ],
+  "notes": [
+    "Light everything like a blacklight room: a near-black #07020f ground with magenta #ff00ff, cyan #00ffff and violet #7a00ff colour washes and one faint kaleidoscope (a repeating conic gradient at about 10%) behind the content. Never daylight, never muted neutrals.",
+    "Panels are deep violet-black #0e0620 with a 2px acid rim that runs magenta, yellow #ffff00, green #00ff66 and cyan around the edge. Echo each panel with stepped video-feedback trails: hard offset copies of its outline in magenta then cyan, 6 and 12px out, no blur.",
+    "Headings use early 3D extruded type: a wide expressive sans (Syne 800) in acid yellow or cyan, extruded with 4 to 6 stacked hard text-shadows stepping into violet, then a soft magenta glow. Body stays clean: Exo 2 at 15px in #f3ecff.",
+    "Labels, tabs, table heads, badges and status lines are bitmap caps (Silkscreen) at 9 to 11px, tracked .06em.",
+    "The main action is fluorescent magenta #ff00ff with black text and a cyan feedback trail. Cyan #00ffff is focus and links; yellow #ffff00 marks the current item and the chosen tab, always with black text.",
+    "Fills that move (progress, the range rail, the on switch) use a kaleidoscopic stripe of magenta, yellow, green and cyan. The kaleidoscope also fills the right side of the hero behind a dark scrim so the headline stays readable.",
+    "No eyes, smileys, VR headsets or Mandelbrot drawings; colour, kaleidoscope geometry, extrusion and feedback trails carry the look."
+  ]
+}

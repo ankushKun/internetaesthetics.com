@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    { "family": "Titan One", "weights": "400" },
+    { "family": "UnifrakturMaguntia", "weights": "400" },
+    { "family": "Pinyon Script", "weights": "400" },
+    { "family": "Nunito", "weights": "400;600;700" },
+    { "family": "DM Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Light it like a glossy product render: an airbrushed ground that drifts between bubblegum #ffc6e7, ice #b7f2ff and lilac #e7d6ff, with a faint holographic sheen on top. No earthy tones, no grain, no grit.",
+    "Panels are translucent plastic: white at about 62% over a 14px backdrop blur, a 1.5px iridescent rim that turns pink, ice, lilac and chrome #c9c9d9 around the edge, a white gloss line along the top and a soft pink glow under it.",
+    "Headings are chrome bubble lettering: Titan One filled with a banded chrome gradient (white, #c9c9d9, a dark #6d6a8a horizon line, white again) and outlined in deep plum so they read on pastel. Second-level headings get the same treatment in glossy bubblegum pink.",
+    "Script and blackletter are accents only: UnifrakturMaguntia for the wordmark, like a tattoo, and Pinyon Script for small third-level headings and the legend. Body is Nunito 15px in deep plum #3b0a2e; labels and badges are DM Mono.",
+    "The main action is a puffy bubblegum gel #ff5fb4 with plum text, a white highlight across its top half and a pink glow. Secondary buttons are clear jelly with an iridescent rim. Violet #7b2ff7 is focus.",
+    "Fills that move (progress, the range rail, the on switch) are pink gel with a gloss stripe; the range thumb and window buttons are chrome or gel beads. The hero is its own airbrushed holographic surface with a few rhinestone glints.",
+    "No drawn hearts, butterflies, phones or lips. The only mark is a tiny four-point chrome star beside the wordmark; gloss, chrome and iridescence carry the look."
+  ]
+}
