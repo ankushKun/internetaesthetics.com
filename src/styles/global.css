@@ -142,7 +142,8 @@ mark{background:#fff3a6;color:#0a0a0a;padding:0 2px}
 .th picture{display:contents}
 .th img{width:100%;height:100%;object-fit:cover}
 .poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:9% 9% 8%;container-type:inline-size}
-.poster b{font-weight:500;line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:balance}
+.poster b{font-weight:500;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.poster b span{white-space:nowrap}
 .poster i{display:flex;gap:3.5cqw}
 .poster i s{width:6.5cqw;height:6.5cqw;border-radius:50%;box-shadow:0 0 0 .6cqw rgb(255 255 255 / .55)}
 

@@ -1,10 +1,15 @@
 ---
 // Stands in for an entry with no public domain image yet: its name in its own typeface on its own palette.
-import { fontStack, posterInk, type Aesthetic } from "../lib/data";
+import { fontName, fontStack, posterInk, type Aesthetic } from "../lib/data";
 interface Props { a: Aesthetic }
 const { a } = Astro.props;
 const p = a.palette;
 const n = a.name.length;
-const fs = n <= 7 ? 21 : n <= 11 ? 16.5 : n <= 17 ? 13 : n <= 24 ? 11 : 9.5;
+// words never break, so the longest one must fit the 82cqw inside the padding. Average Inter letter is about .6em;
+// faces measured wider than Inter on their own names are listed with how much wider.
+const WIDE: Record<string, number> = { "Press Start 2P": 2.14, Silkscreen: 1.33, "IBM Plex Mono": 1.24, Bungee: 1.23, Audiowide: 1.2, "Mochiy Pop One": 1.19, Cinzel: 1.17, "Kiwi Maru": 1.09, Poppins: 1.05 };
+const longest = Math.max(...a.name.split(/\s+/).map((w) => w.length));
+const fit = 82 / (longest * 0.62 * (WIDE[fontName(a) ?? ""] ?? 1));
+const fs = Math.min(n <= 7 ? 21 : n <= 11 ? 16.5 : n <= 17 ? 13 : n <= 24 ? 11 : 9.5, fit).toFixed(1);
 ---
-<span class="poster" style={`background:linear-gradient(165deg,${p[0]},${p[1] ?? p[0]});color:${posterInk(p)};font-family:${fontStack(a)}`} aria-hidden="true"><b style={`font-size:${fs}cqw`}>{a.name}</b><i>{p.slice(0, 6).map((c) => <s style={`background:${c}`}></s>)}</i></span>
+<span class="poster" style={`background:linear-gradient(165deg,${p[0]},${p[1] ?? p[0]});color:${posterInk(p)};font-family:${fontStack(a)}`} aria-hidden="true"><b style={`font-size:${fs}cqw`}>{a.name.split(" ").map((w, i) => <>{i > 0 && " "}<span>{w}</span></>)}</b><i>{p.slice(0, 6).map((c) => <s style={`background:${c}`}></s>)}</i></span>
