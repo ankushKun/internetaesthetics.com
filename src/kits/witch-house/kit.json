@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "UnifrakturMaguntia", "weights": "400" },
+    { "family": "Inter Tight", "weights": "400;500;600" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Keep it dim and underexposed: black #0b0b0b under a heavy white film grain at 11%, a purple #3a2e5c haze from the top, a blood red #5c0a0a glow from below and a dark vignette. Panels are #121212 with 1px #262626 to #333333 edges and square corners.",
+    "Colour stays desaturated: light #e0e0e0 and grey #8c8c8c for text and lines, purple #3a2e5c and blood red #5c0a0a only as dim fills (the window title band, the on switch, progress, warning and danger). No bright or saturated hue anywhere.",
+    "Inversion is the chosen state: the primary button, the current nav item, the selected tab, checked boxes, hover in menus and the tooltip turn light #e0e0e0 with black text.",
+    "Triangles and Unicode glyphs are the only marks: a glyph-wrapped name (a solid and an open triangle around spaced letters), triangle radios and a falling triangle slider thumb, a row of small triangles as the rule, triangle prefixes on titles, alerts and errors, a hairline inverted triangle in the hero. No crosses or religious symbols.",
+    "Type splits in two: UnifrakturMaguntia blackletter for h1, h3 and prices with a soft purple haze, and tiny Inter Tight capitals spaced .26 to .5em for headings, labels, tabs, table heads, buttons and badges. Reading text is Inter Tight 15px #d6d6d6; the status line and code are IBM Plex Mono.",
+    "Thin 1px hairlines and grain carry the surfaces; no gloss, no rounded corners, no cheerful colour."
+  ]
+}

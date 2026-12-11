@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Oswald", "weights": "500;700" },
+    { "family": "Saira Stencil One", "weights": "400" },
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Barlow", "weights": "400;500" }
+  ],
+  "notes": [
+    "Keep it melancholic, never neon: a faded dusk sky from navy #1f2a44 down through #4c4258 to a dull red horizon #7a5452, with 1px VHS scanlines and a faint grid of panel-block windows in cream at 5%.",
+    "Poster colour carries the interface: red #b22222 and cream #f2e6c9 with navy #1f2a44 ink, gold #e3b23c for highlights and slate #545a66 for quiet text. Cream text on red holds 5.4:1.",
+    "Constructivist geometry, not decoration: a red wedge behind the brand, title bands and card strips that break from red into navy on a 105 degree diagonal, and one gold disc behind a red band in the hero.",
+    "Square corners everywhere (radius 0) with 2px navy rules; panels are grainy cream poster paper with a soft dusk shadow.",
+    "Type is poster capitals: Oswald 700 for headings, Saira Stencil One for the brand and window titles, Barlow Semi Condensed 700 tracked .12 to .14em for labels and buttons, Barlow 15px for reading. A small Cyrillic tag may sit beside the brand.",
+    "Red is the one action and every on state (primary button, checked box, on switch, progress); gold marks the current nav item and hover.",
+    "No stars, flags, hammers, sickles, cosmonauts or cars; the nostalgia comes from colour, grain and geometry only."
+  ]
+}

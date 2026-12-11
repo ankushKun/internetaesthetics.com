@@ -1,0 +1,195 @@
+/* Sovietwave: synthwave remembered through Soviet nostalgia, melancholic rather than neon-bright. A faded dusk sky
+   over a faint grid of panel-block windows, grainy VHS haze, poster panels in red and cream, constructivist diagonals
+   and condensed and stencil capitals. Dusk light, never Western neon. */
+.ia-sovietwave {
+  --ia-bg: #252338;
+  --ia-bg-image: repeating-linear-gradient(0deg, rgb(242 230 201 / .035) 0 1px, transparent 1px 3px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='38'%3E%3Crect x='8' y='8' width='16' height='12' fill='%23f2e6c9' fill-opacity='.05'/%3E%3C/svg%3E"), radial-gradient(60% 260px at 70% 820px, rgb(227 178 60 / .22), transparent 70%), linear-gradient(180deg, #1f2a44 0, #2c3452 280px, #4c4258 560px, #7a5452 780px, #4a3a48 980px, #2e2a40 1240px, #252338 1600px);
+  --ia-surface: #f2e6c9;
+  --ia-surface-2: #e8d9b4;
+  --ia-text: #1f2a44;
+  --ia-text-muted: #545a66;
+  --ia-heading: #1f2a44;
+  --ia-border: #1f2a44;
+  --ia-accent: #b22222;
+  --ia-accent-text: #f2e6c9;
+  --ia-focus: #b22222;
+  --ia-success: #44603f;
+  --ia-warning: #e3b23c;
+  --ia-danger: #b22222;
+  --ia-radius: 0px;
+  --ia-shadow: 0 22px 44px -22px rgb(8 10 22 / .8);
+  --ia-font-body: "Barlow", "Arial Narrow", Arial, sans-serif;
+  --ia-font-display: "Oswald", "Bebas Neue", "Arial Narrow", sans-serif;
+  --ia-font-mono: "Saira Stencil One", "Oswald", sans-serif;
+  --ia-label: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-split: linear-gradient(105deg, #b22222 0 64%, transparent 64% 66%, #1f2a44 66%);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: condensed poster capitals, stencil for marks, a plain condensed text face */
+.ia-sovietwave :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); text-transform: uppercase; letter-spacing: .02em; }
+.ia-sovietwave h1 { font-size: 58px; font-weight: 700; line-height: .95; }
+.ia-sovietwave h2 { font-size: 26px; font-weight: 700; line-height: 1.05; }
+.ia-sovietwave h3 { font-size: 17px; font-weight: 500; letter-spacing: .06em; }
+.ia-sovietwave a { color: #9a1c1c; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-sovietwave a:hover { color: #1f2a44; }
+.ia-sovietwave small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-sovietwave code { font: 500 13px var(--ia-label); padding: 1px 6px; background: #1f2a44; color: #f2e6c9; letter-spacing: .04em; }
+.ia-sovietwave kbd { font: 700 11px var(--ia-label); padding: 1px 6px; border: 2px solid #1f2a44; background: #f8f0dc; color: #1f2a44; }
+.ia-sovietwave blockquote { margin: 0; padding: 8px 14px; border-left: 6px solid #b22222; background: rgb(227 178 60 / .18); color: #1f2a44; font-style: italic; }
+.ia-sovietwave hr { border: 0; height: 6px; width: 100%; background: var(--ia-split); }
+.ia-sovietwave :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: square poster blocks in condensed capitals; the one action is red */
+.ia-sovietwave button { min-height: 40px; padding: 0 18px; border: 2px solid #1f2a44; border-radius: 0; cursor: pointer; color: #1f2a44; font: 700 13.5px var(--ia-label); letter-spacing: .12em; text-transform: uppercase; background: #f2e6c9; transition: background-color .15s, color .15s, translate .1s; }
+.ia-sovietwave button:hover { background: #e3b23c; }
+.ia-sovietwave button:active { translate: 0 1px; background: #d4a12d; }
+.ia-sovietwave button.ia-primary { color: #f2e6c9; border-color: #7d1414; background: #b22222; }
+.ia-sovietwave button.ia-primary:hover { background: #941b1b; }
+.ia-sovietwave button.ia-primary:active { background: #7d1414; }
+.ia-sovietwave button:disabled { cursor: default; color: #8a8478; border-color: #b5ab95; background: #dfd4ba; }
+
+/* fields: printed boxes with a navy rule */
+.ia-sovietwave label { font: 500 13.5px var(--ia-label); letter-spacing: .04em; color: #1f2a44; }
+.ia-sovietwave :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 6px 12px; border: 2px solid #1f2a44; border-radius: 0; background-color: #faf3e0; color: #1f2a44; font: 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-sovietwave :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { box-shadow: inset 0 0 0 1px #1f2a44; }
+.ia-sovietwave :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #b22222; box-shadow: inset 0 0 0 1px #b22222; }
+.ia-sovietwave input::placeholder { color: #7b7a74; }
+.ia-sovietwave select:not([multiple]) { appearance: none; padding-right: 40px; background-image: linear-gradient(#1f2a44, #1f2a44), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%231f2a44'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 2px 100%, 12px 8px; background-position: right 34px center, right 12px center; }
+.ia-sovietwave input[type=search] { padding-left: 36px; background: #faf3e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%231f2a44' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-sovietwave [aria-invalid=true] { border-color: #b22222 !important; background-color: #f8e1d9 !important; }
+.ia-sovietwave .ia-error { color: #9a1c1c; font: 700 12.5px var(--ia-label); letter-spacing: .06em; text-transform: uppercase; }
+.ia-sovietwave :is(input, select, textarea):disabled { background: #e6dcc3; color: #8a8478; border-color: #b5ab95; }
+.ia-sovietwave fieldset { padding: 12px 16px 14px; border: 2px solid #1f2a44; }
+.ia-sovietwave legend { padding: 0 8px; font: 700 12px var(--ia-label); letter-spacing: .14em; text-transform: uppercase; color: #b22222; }
+
+/* checkbox and radio: a square that fills red, a circle with a red disc */
+.ia-sovietwave :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 2px solid #1f2a44; background: #faf3e0; cursor: pointer; display: grid; place-content: center; }
+.ia-sovietwave input[type=radio] { border-radius: 50%; }
+.ia-sovietwave :is(input[type=checkbox], input[type=radio]):hover { background: #f0dfb1; }
+.ia-sovietwave input[type=checkbox]:checked { background: #b22222; border-color: #7d1414; }
+.ia-sovietwave input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #f2e6c9; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-sovietwave input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #b22222; }
+
+/* switch: a square slot with a navy block that turns the track red */
+.ia-sovietwave input[type=checkbox][role=switch] { width: 44px; height: 22px; border: 2px solid #1f2a44; background: #e8d9b4; place-content: center start; padding: 0 2px; transition: background .2s; }
+.ia-sovietwave input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 14px; margin: 0; border: 0; rotate: 0deg; background: #1f2a44; transition: translate .2s, background .2s; }
+.ia-sovietwave input[type=checkbox][role=switch]:checked { background: #b22222; border-color: #7d1414; }
+.ia-sovietwave input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: #f2e6c9; }
+
+/* range: a navy rule with a red disc */
+.ia-sovietwave input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-sovietwave input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #1f2a44; }
+.ia-sovietwave input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 2px solid #1f2a44; background: #b22222; }
+.ia-sovietwave input[type=range]::-moz-range-track { height: 4px; background: #1f2a44; }
+.ia-sovietwave input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #1f2a44; background: #b22222; }
+
+/* progress: a red bar in a navy frame, cut on a diagonal */
+.ia-sovietwave progress { appearance: none; height: 12px; border: 2px solid #1f2a44; background: #faf3e0; }
+.ia-sovietwave progress::-webkit-progress-bar { background: #faf3e0; }
+.ia-sovietwave progress::-webkit-progress-value { background: repeating-linear-gradient(115deg, #b22222 0 12px, #9a1c1c 12px 16px); }
+.ia-sovietwave progress::-moz-progress-bar { background: repeating-linear-gradient(115deg, #b22222 0 12px, #9a1c1c 12px 16px); }
+
+/* app bar: navy with a red constructivist wedge behind the brand */
+.ia-sovietwave .ia-appbar { height: 62px; padding: 0 12px 0 0; background: linear-gradient(105deg, #b22222 0 172px, #1f2a44 172px), #1f2a44; box-shadow: inset 0 -3px 0 #e3b23c, var(--ia-shadow); }
+.ia-sovietwave .ia-brand { display: flex; align-items: baseline; gap: 8px; padding-left: 20px; color: #f2e6c9; font: 30px/1 var(--ia-font-mono); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
+.ia-sovietwave .ia-brand::after { content: "Орбита"; font: 500 11px var(--ia-label); letter-spacing: .14em; text-transform: uppercase; color: #e3b23c; }
+.ia-sovietwave .ia-brand:hover { color: #ffffff; }
+.ia-sovietwave .ia-appbar nav { margin-left: 34px; gap: 2px; }
+.ia-sovietwave .ia-appbar nav a { padding: 6px 12px; color: #f2e6c9; font: 700 13px var(--ia-label); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.ia-sovietwave .ia-appbar nav a:hover { color: #e3b23c; }
+.ia-sovietwave .ia-appbar nav a[aria-current] { color: #1f2a44; background: #e3b23c; }
+.ia-sovietwave .ia-appbar input[type=search] { border-color: #f2e6c9; }
+.ia-sovietwave .ia-appbar button.ia-primary { border-color: #f2e6c9; }
+
+/* window: a poster panel under a red title band that breaks into navy on a diagonal */
+.ia-sovietwave .ia-window { border: 2px solid #1f2a44; background: var(--ia-grain), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-sovietwave .ia-window__bar { min-height: 44px; padding: 0 10px 0 16px; background: linear-gradient(105deg, #b22222 0 74%, #1f2a44 74%); }
+.ia-sovietwave .ia-window__title { font: 17px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; color: #f2e6c9; }
+.ia-sovietwave .ia-window__controls { gap: 4px; }
+.ia-sovietwave .ia-window__controls button { width: 20px; height: 20px; min-height: 0; padding: 0; border: 2px solid #f2e6c9; background: transparent; display: grid; place-items: center; }
+.ia-sovietwave .ia-window__controls button:hover { background: #e3b23c; border-color: #e3b23c; }
+.ia-sovietwave .ia-window__controls button::before { content: ""; }
+.ia-sovietwave .ia-window__controls button:nth-child(1)::before { width: 8px; height: 2px; margin-top: 6px; background: #f2e6c9; }
+.ia-sovietwave .ia-window__controls button:nth-child(2)::before { width: 8px; height: 7px; border: 2px solid #f2e6c9; }
+.ia-sovietwave .ia-window__controls button:last-child { background: #e3b23c; border-color: #e3b23c; }
+.ia-sovietwave .ia-window__controls button:last-child::before { content: "\2715"; font: 700 10px/1 var(--ia-label); color: #1f2a44; }
+.ia-sovietwave .ia-window__body { padding: 20px; }
+.ia-sovietwave .ia-window__status { padding: 7px 16px; background: #1f2a44; color: #f2e6c9; font: 500 12px var(--ia-label); letter-spacing: .12em; text-transform: uppercase; }
+
+/* card: grainy poster paper crowned by a red and navy strip */
+.ia-sovietwave .ia-card { position: relative; padding: 30px 22px 22px; border: 2px solid #1f2a44; background: var(--ia-grain), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-sovietwave .ia-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--ia-split); }
+
+/* hero: a dusk poster with a red diagonal band across a setting gold disc */
+.ia-sovietwave .ia-hero { position: relative; overflow: hidden; border: 2px solid #1f2a44; background: linear-gradient(118deg, transparent 0 66%, #b22222 66% 76%, transparent 76%), radial-gradient(circle at 87% 58%, #e3b23c 0 70px, transparent 71px), var(--ia-grain), linear-gradient(180deg, #1f2a44 0%, #3a3a56 62%, #6b4a50 100%); box-shadow: var(--ia-shadow); color: #f2e6c9; }
+.ia-sovietwave .ia-hero h1 { color: #f2e6c9; max-width: 13ch; }
+.ia-sovietwave .ia-hero > p { color: #ddd0b2; font-size: 16px; }
+.ia-sovietwave .ia-hero button:not(.ia-primary) { background: transparent; color: #f2e6c9; border-color: #f2e6c9; }
+.ia-sovietwave .ia-hero button:not(.ia-primary):hover { background: #e3b23c; color: #1f2a44; border-color: #e3b23c; }
+.ia-sovietwave .ia-price { font-family: var(--ia-font-display); font-weight: 700; color: #b22222; }
+.ia-sovietwave .ia-price small { font: 500 12px var(--ia-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-sovietwave .ia-pricing .ia-card:nth-child(2) { outline: 3px solid #b22222; outline-offset: -8px; }
+
+/* tabs: printed labels; the chosen one is navy */
+.ia-sovietwave [role=tablist] { gap: 0; border-bottom: 2px solid #1f2a44; }
+.ia-sovietwave [role=tab] { min-height: 34px; padding: 0 16px; margin-bottom: -2px; border: 2px solid #1f2a44; border-left-width: 0; background: #f2e6c9; color: #1f2a44; font: 700 12.5px var(--ia-label); letter-spacing: .12em; }
+.ia-sovietwave [role=tab]:first-child { border-left-width: 2px; }
+.ia-sovietwave [role=tab]:hover { background: #e3b23c; }
+.ia-sovietwave [role=tab][aria-selected=true] { background: #1f2a44; color: #f2e6c9; }
+
+/* table: a navy head band over printed rows */
+.ia-sovietwave table { font-size: 14.5px; background: #faf3e0; border: 2px solid #1f2a44; }
+.ia-sovietwave th { padding: 8px 12px; background: #1f2a44; color: #f2e6c9; font: 700 12px var(--ia-label); letter-spacing: .14em; text-transform: uppercase; }
+.ia-sovietwave td { padding: 8px 12px; border-top: 1px solid #cdbf9e; }
+.ia-sovietwave tbody tr:hover td { background: #efe0b8; }
+
+/* badges: square printed tags */
+.ia-sovietwave .ia-badge { height: 20px; padding: 0 8px; font: 700 11px var(--ia-label); letter-spacing: .12em; text-transform: uppercase; color: #f2e6c9; background: #1f2a44; }
+.ia-sovietwave .ia-badge[data-tone=success] { background: #44603f; }
+.ia-sovietwave .ia-badge[data-tone=warning] { color: #1f2a44; background: #e3b23c; }
+.ia-sovietwave .ia-badge[data-tone=danger] { background: #b22222; }
+
+/* alert: a printed notice with a constructivist disc */
+.ia-sovietwave .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px solid #1f2a44; border-left-width: 8px; background: #faf3e0; color: #1f2a44; }
+.ia-sovietwave .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #e3b23c; box-shadow: 0 0 0 2px #1f2a44; }
+.ia-sovietwave .ia-alert[data-tone=danger] { border-color: #b22222; background: #f8e1d9; color: #7d1414; }
+.ia-sovietwave .ia-alert[data-tone=danger]::before { background: #b22222; box-shadow: 0 0 0 2px #7d1414; }
+
+/* menu */
+.ia-sovietwave .ia-menu { padding: 4px; border: 2px solid #1f2a44; background: var(--ia-surface); box-shadow: 6px 6px 0 rgb(31 42 68 / .35); }
+.ia-sovietwave .ia-menu [role=menuitem] { padding: 6px 12px; }
+.ia-sovietwave .ia-menu [role=menuitem]:hover { background: #1f2a44; color: #f2e6c9; }
+.ia-sovietwave .ia-menu [role=menuitem]:hover kbd { background: #1f2a44; color: #f2e6c9; border-color: #f2e6c9; }
+.ia-sovietwave .ia-menu [aria-disabled=true] { color: #8a8478; }
+.ia-sovietwave .ia-menu [aria-disabled=true]:hover { background: none; color: #8a8478; }
+.ia-sovietwave .ia-menu [role=separator] { height: 4px; margin: 4px 6px; background: var(--ia-split); }
+
+/* tooltip */
+.ia-sovietwave [role=tooltip] { padding: 5px 10px; background: #1f2a44; color: #f2e6c9; font: 700 11.5px var(--ia-label); letter-spacing: .1em; text-transform: uppercase; }
+
+/* disclosure: a red triangle that turns */
+.ia-sovietwave details { border: 2px solid #1f2a44; background: #faf3e0; }
+.ia-sovietwave details + details { margin-top: 6px; }
+.ia-sovietwave summary { padding: 9px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font: 700 13.5px var(--ia-label); letter-spacing: .08em; text-transform: uppercase; color: #1f2a44; }
+.ia-sovietwave summary::-webkit-details-marker { display: none; }
+.ia-sovietwave summary::before { content: ""; width: 0; height: 0; border: 6px solid transparent; border-left: 9px solid #b22222; border-right-width: 0; transition: rotate .15s; }
+.ia-sovietwave details[open] summary::before { rotate: 90deg; }
+.ia-sovietwave summary:hover { background: #efe0b8; }
+.ia-sovietwave details p { margin: 0; padding: 0 14px 12px 33px; color: var(--ia-text-muted); }
+
+/* narrow screens: the poster geometry gives way to the text */
+@media (max-width: 760px) {
+  .ia-sovietwave .ia-hero { background: var(--ia-grain), linear-gradient(180deg, #1f2a44 0%, #3a3a56 70%, #6b4a50 100%); }
+}
+@media (max-width: 480px) {
+  .ia-sovietwave .ia-appbar { background: linear-gradient(105deg, #b22222 0 118px, #1f2a44 118px), #1f2a44; gap: 8px; }
+  .ia-sovietwave .ia-brand { padding-left: 12px; font-size: 24px; }
+  .ia-sovietwave .ia-brand::after { display: none; }
+  .ia-sovietwave .ia-appbar button { padding: 0 12px; }
+  .ia-sovietwave h1 { font-size: 40px; }
+  .ia-sovietwave [role=tab] { padding: 0 10px; }
+}

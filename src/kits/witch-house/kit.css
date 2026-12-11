@@ -1,0 +1,191 @@
+/* Witch house: occult lo-fi club visuals. A dim, grainy, underexposed black with a purple haze above and a blood red
+   glow below, triangles and Unicode glyphs as the only marks, tiny widely spaced capitals, blackletter for the big
+   words, and inversion (light on dark turned dark on light) for every chosen state. Cold, quiet, never cheerful. */
+.ia-witch-house {
+  --ia-bg: #0b0b0b;
+  --ia-bg-image: var(--ia-noise), radial-gradient(70% 420px at 30% -60px, rgb(58 46 92 / .55), transparent 70%), radial-gradient(60% 380px at 80% 1100px, rgb(92 10 10 / .4), transparent 70%), radial-gradient(130% 100% at 50% 40%, transparent 50%, rgb(0 0 0 / .7) 100%);
+  --ia-surface: #121212;
+  --ia-surface-2: #1a1a1a;
+  --ia-text: #d6d6d6;
+  --ia-text-muted: #8c8c8c;
+  --ia-heading: #e0e0e0;
+  --ia-border: #2e2e2e;
+  --ia-accent: #e0e0e0;
+  --ia-accent-text: #0b0b0b;
+  --ia-focus: #e0e0e0;
+  --ia-success: #e0e0e0;
+  --ia-warning: #3a2e5c;
+  --ia-danger: #5c0a0a;
+  --ia-radius: 0px;
+  --ia-shadow: 0 24px 50px -24px rgb(0 0 0 / .95);
+  --ia-font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --ia-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ia-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-triangles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6'%3E%3Cpath d='M0 6 7 0 14 6z' fill='%238c8c8c'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: blackletter for the big words, tiny spaced capitals for everything that names a part */
+.ia-witch-house :is(h1, h2, h3) { color: var(--ia-heading); font-weight: 400; }
+.ia-witch-house h1 { font: 56px/1 var(--ia-font-display); letter-spacing: .01em; text-shadow: 0 0 22px rgb(58 46 92 / .9); }
+.ia-witch-house h2 { font: 500 14px/1.3 var(--ia-font-body); letter-spacing: .5em; text-transform: uppercase; }
+.ia-witch-house h3 { font: 24px/1.1 var(--ia-font-display); }
+.ia-witch-house a { color: #e0e0e0; text-decoration: underline; text-decoration-color: #5a5a5a; text-underline-offset: 3px; }
+.ia-witch-house a:hover { text-decoration-color: #e0e0e0; }
+.ia-witch-house small { color: var(--ia-text-muted); font-size: 12px; }
+.ia-witch-house code { font: 12.5px var(--ia-font-mono); padding: 1px 5px; background: #1a1a1a; border: 1px solid #333333; color: #d6d6d6; }
+.ia-witch-house kbd { font: 500 11px var(--ia-font-mono); padding: 1px 6px; border: 1px solid #5a5a5a; background: #0b0b0b; color: #d6d6d6; }
+.ia-witch-house blockquote { margin: 0; padding: 6px 14px; border-left: 1px solid #e0e0e0; color: #a8a8a8; font-style: italic; }
+.ia-witch-house hr { border: 0; height: 6px; width: 100%; background: var(--ia-triangles) 0 0 / 14px 6px repeat-x; opacity: .7; }
+.ia-witch-house :focus-visible { outline: 1px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: thin outlines in tiny capitals; the one action is inverted */
+.ia-witch-house button { min-height: 38px; padding: 0 18px; border: 1px solid #8c8c8c; border-radius: 0; cursor: pointer; color: #e0e0e0; font: 500 11px var(--ia-font-body); letter-spacing: .32em; text-transform: uppercase; background: transparent; transition: background-color .15s, color .15s, border-color .15s; }
+.ia-witch-house button:hover { background: #e0e0e0; color: #0b0b0b; border-color: #e0e0e0; }
+.ia-witch-house button:active { background: #a8a8a8; border-color: #a8a8a8; }
+.ia-witch-house button.ia-primary { color: #0b0b0b; border-color: #e0e0e0; background: #e0e0e0; }
+.ia-witch-house button.ia-primary:hover { background: #5c0a0a; color: #e0e0e0; border-color: #e0e0e0; }
+.ia-witch-house button.ia-primary:active { background: #3a2e5c; }
+.ia-witch-house button:disabled { cursor: default; color: #555555; border-color: #2a2a2a; background: transparent; }
+
+/* fields: black wells with a hairline that turns light */
+.ia-witch-house label { font-size: 13px; color: #a8a8a8; }
+.ia-witch-house :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 12px; border: 1px solid #3a3a3a; border-radius: 0; background-color: #070707; color: #e0e0e0; font: 15px var(--ia-font-body); transition: border-color .15s; }
+.ia-witch-house :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #6a6a6a; }
+.ia-witch-house :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #e0e0e0; }
+.ia-witch-house input::placeholder { color: #6a6a6a; }
+.ia-witch-house select:not([multiple]) { appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M0 0h10L5 8z' fill='%23e0e0e0'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
+.ia-witch-house input[type=search] { padding-left: 34px; background: #070707 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%238c8c8c' stroke-width='1.4'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-witch-house [aria-invalid=true] { border-color: #8a2424 !important; background-color: #160909 !important; }
+.ia-witch-house .ia-error { color: #c97c7c; font: 500 11px var(--ia-font-body); letter-spacing: .24em; text-transform: uppercase; }
+.ia-witch-house .ia-error::before { content: "\25BC  "; }
+.ia-witch-house :is(input, select, textarea):disabled { background: #0e0e0e; color: #555555; border-color: #222222; }
+.ia-witch-house fieldset { padding: 12px 16px 14px; border: 1px solid #333333; }
+.ia-witch-house legend { padding: 0 8px; font: 500 10.5px var(--ia-font-body); letter-spacing: .36em; text-transform: uppercase; color: #8c8c8c; }
+
+/* checkbox: a hairline square that inverts; radio: a triangle that fills */
+.ia-witch-house :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; cursor: pointer; display: grid; place-content: center; }
+.ia-witch-house input[type=checkbox] { width: 16px; height: 16px; border: 1px solid #8c8c8c; background: #070707; }
+.ia-witch-house input[type=checkbox]:hover { border-color: #e0e0e0; }
+.ia-witch-house input[type=checkbox]:checked { background: #e0e0e0; border-color: #e0e0e0; }
+.ia-witch-house input[type=checkbox]:checked::before { content: ""; width: 0; height: 0; margin-top: 2px; border: 4px solid transparent; border-top: 6px solid #0b0b0b; border-bottom-width: 0; }
+.ia-witch-house input[type=radio] { width: 18px; height: 16px; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16'%3E%3Cpath d='M9 1.5 16.5 15h-15z' fill='%23070707' stroke='%238c8c8c' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat center; }
+.ia-witch-house input[type=radio]:hover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16'%3E%3Cpath d='M9 1.5 16.5 15h-15z' fill='%23070707' stroke='%23e0e0e0' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.ia-witch-house input[type=radio]:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16'%3E%3Cpath d='M9 1.5 16.5 15h-15z' fill='%23e0e0e0' stroke='%23e0e0e0' stroke-width='1.2'/%3E%3C/svg%3E"); }
+
+/* switch: a black slot that floods blood red, with a light block */
+.ia-witch-house input[type=checkbox][role=switch] { width: 40px; height: 20px; border: 1px solid #8c8c8c; background: #070707; place-content: center start; padding: 0 3px; transition: background .2s; }
+.ia-witch-house input[type=checkbox][role=switch]::before { content: ""; width: 12px; height: 12px; margin: 0; border: 0; background: #8c8c8c; transition: translate .2s, background .2s; }
+.ia-witch-house input[type=checkbox][role=switch]:checked { background: #5c0a0a; border-color: #e0e0e0; }
+.ia-witch-house input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: #e0e0e0; }
+
+/* range: a hairline with a falling triangle */
+.ia-witch-house input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-witch-house input[type=range]::-webkit-slider-runnable-track { height: 1px; background: #6a6a6a; }
+.ia-witch-house input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 14px; margin-top: -13px; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 0h16L8 14z' fill='%23e0e0e0'/%3E%3C/svg%3E") no-repeat center; }
+.ia-witch-house input[type=range]::-moz-range-track { height: 1px; background: #6a6a6a; }
+.ia-witch-house input[type=range]::-moz-range-thumb { width: 16px; height: 14px; border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 0h16L8 14z' fill='%23e0e0e0'/%3E%3C/svg%3E") no-repeat center; }
+
+/* progress: a dim purple to blood red smear in a hairline frame */
+.ia-witch-house progress { appearance: none; height: 8px; border: 1px solid #3a3a3a; background: #070707; }
+.ia-witch-house progress::-webkit-progress-bar { background: #070707; }
+.ia-witch-house progress::-webkit-progress-value { background: var(--ia-noise), linear-gradient(90deg, #3a2e5c, #6b1414); }
+.ia-witch-house progress::-moz-progress-bar { background: linear-gradient(90deg, #3a2e5c, #6b1414); }
+
+/* app bar: black with a glyph name and inverted current item */
+.ia-witch-house .ia-appbar { height: 58px; padding: 0 10px 0 18px; background: var(--ia-noise), #070707; border-bottom: 1px solid #262626; box-shadow: var(--ia-shadow); }
+.ia-witch-house .ia-brand { display: flex; align-items: center; gap: 10px; color: #e0e0e0; font: 600 13px var(--ia-font-body); letter-spacing: .5em; text-transform: uppercase; text-decoration: none; }
+.ia-witch-house .ia-brand::before { content: "\25B2"; font-size: 11px; letter-spacing: 0; }
+.ia-witch-house .ia-brand::after { content: "\25BD"; font-size: 11px; letter-spacing: 0; color: #8c8c8c; }
+.ia-witch-house .ia-brand:hover { color: #ffffff; }
+.ia-witch-house .ia-appbar nav { margin-left: 20px; gap: 2px; }
+.ia-witch-house .ia-appbar nav a { padding: 6px 12px; color: #8c8c8c; font: 500 10.5px var(--ia-font-body); letter-spacing: .34em; text-transform: uppercase; text-decoration: none; }
+.ia-witch-house .ia-appbar nav a:hover { color: #e0e0e0; }
+.ia-witch-house .ia-appbar nav a[aria-current] { color: #0b0b0b; background: #e0e0e0; }
+
+/* window: an underexposed panel under a blood red band */
+.ia-witch-house .ia-window { border: 1px solid #2e2e2e; background: var(--ia-noise), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-witch-house .ia-window__bar { min-height: 40px; padding: 0 10px 0 16px; background: var(--ia-noise), #5c0a0a; border-bottom: 1px solid #2a0505; }
+.ia-witch-house .ia-window__title { font: 500 11px var(--ia-font-body); letter-spacing: .4em; text-transform: uppercase; color: #e0e0e0; }
+.ia-witch-house .ia-window__title::before { content: "\25BC"; margin-right: 12px; letter-spacing: 0; }
+.ia-witch-house .ia-window__controls { gap: 4px; }
+.ia-witch-house .ia-window__controls button { width: 18px; height: 18px; min-height: 0; padding: 0; border: 1px solid #e0e0e0; display: grid; place-items: center; letter-spacing: 0; }
+.ia-witch-house .ia-window__controls button::before { font: 9px/1 var(--ia-font-body); color: #e0e0e0; }
+.ia-witch-house .ia-window__controls button:hover::before { color: #0b0b0b; }
+.ia-witch-house .ia-window__controls button:nth-child(1)::before { content: "\25BD"; }
+.ia-witch-house .ia-window__controls button:nth-child(2)::before { content: "\25B3"; }
+.ia-witch-house .ia-window__controls button:last-child::before { content: "\00D7"; font-size: 13px; }
+.ia-witch-house .ia-window__body { padding: 20px; }
+.ia-witch-house .ia-window__status { padding: 7px 16px; border-top: 1px solid #222222; background: #070707; color: #8c8c8c; font: 400 11px var(--ia-font-mono); letter-spacing: .2em; text-transform: uppercase; }
+
+/* card: a dim panel with a purple haze at the top */
+.ia-witch-house .ia-card { padding: 22px; border: 1px solid #262626; background: var(--ia-noise), radial-gradient(90% 120px at 50% 0, rgb(58 46 92 / .35), transparent 70%), var(--ia-surface); box-shadow: var(--ia-shadow); }
+
+/* hero: black under a purple haze with a hairline inverted triangle */
+.ia-witch-house .ia-hero { position: relative; border: 1px solid #262626; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='226'%3E%3Cpath d='M2 2h256L130 224z' fill='none' stroke='%23e0e0e0' stroke-opacity='.22' stroke-width='1.2'/%3E%3Cpath d='M58 34h144L130 158z' fill='none' stroke='%23e0e0e0' stroke-opacity='.14'/%3E%3C/svg%3E") no-repeat right 6% center / 190px auto, var(--ia-noise), radial-gradient(70% 140% at 80% 30%, rgb(58 46 92 / .55), transparent 70%), radial-gradient(60% 90% at 10% 110%, rgb(92 10 10 / .35), transparent 70%), #0e0e0e; box-shadow: var(--ia-shadow); }
+.ia-witch-house .ia-hero > p { color: #a8a8a8; font-size: 15.5px; }
+.ia-witch-house .ia-price { font-family: var(--ia-font-display); font-weight: 400; color: #e0e0e0; }
+.ia-witch-house .ia-price small { font: 500 10.5px var(--ia-font-body); letter-spacing: .3em; text-transform: uppercase; }
+.ia-witch-house .ia-pricing .ia-card:nth-child(2) { border-color: #e0e0e0; }
+
+/* tabs: spaced words; the chosen one is inverted */
+.ia-witch-house [role=tablist] { gap: 2px; border-bottom: 1px solid #333333; }
+.ia-witch-house [role=tab] { min-height: 32px; padding: 0 14px; border: 0; background: none; color: #8c8c8c; font: 500 10.5px var(--ia-font-body); letter-spacing: .32em; }
+.ia-witch-house [role=tab]:hover { color: #e0e0e0; background: #1a1a1a; }
+.ia-witch-house [role=tab][aria-selected=true] { background: #e0e0e0; color: #0b0b0b; }
+
+/* table: rows in the dark, spaced heads */
+.ia-witch-house table { font-size: 14px; background: #0e0e0e; border: 1px solid #262626; }
+.ia-witch-house th { padding: 8px 12px; font: 500 10px var(--ia-font-body); letter-spacing: .32em; text-transform: uppercase; color: #8c8c8c; border-bottom: 1px solid #5a5a5a; }
+.ia-witch-house td { padding: 8px 12px; border-top: 1px solid #1e1e1e; }
+.ia-witch-house tbody tr:hover td { background: #1a1726; }
+
+/* badges: tiny spaced tags; tone by inversion, purple and blood red */
+.ia-witch-house .ia-badge { height: 20px; padding: 0 8px; border: 1px solid #8c8c8c; font: 500 9.5px var(--ia-font-body); letter-spacing: .26em; text-transform: uppercase; color: #e0e0e0; background: transparent; }
+.ia-witch-house .ia-badge[data-tone=success] { border-color: #e0e0e0; color: #0b0b0b; background: #e0e0e0; }
+.ia-witch-house .ia-badge[data-tone=warning] { border-color: #6a5a9c; background: #3a2e5c; }
+.ia-witch-house .ia-badge[data-tone=danger] { border-color: #8a2424; background: #5c0a0a; }
+
+/* alert: a dim panel marked with a triangle */
+.ia-witch-house .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid #333333; background: #101010; color: #d6d6d6; }
+.ia-witch-house .ia-alert::before { content: "\25B2"; flex: none; font-size: 11px; color: #e0e0e0; }
+.ia-witch-house .ia-alert[data-tone=danger] { border-color: #6b1414; background: #160909; color: #e8c4c4; }
+.ia-witch-house .ia-alert[data-tone=danger]::before { content: "\25BC"; color: #c97c7c; }
+
+/* menu: hover inverts */
+.ia-witch-house .ia-menu { padding: 4px; border: 1px solid #333333; background: #0e0e0e; box-shadow: 0 18px 34px -12px rgb(0 0 0 / .95); }
+.ia-witch-house .ia-menu [role=menuitem] { padding: 6px 12px; }
+.ia-witch-house .ia-menu [role=menuitem]:hover { background: #e0e0e0; color: #0b0b0b; }
+.ia-witch-house .ia-menu [role=menuitem]:hover kbd { background: #e0e0e0; color: #0b0b0b; border-color: #0b0b0b; }
+.ia-witch-house .ia-menu [aria-disabled=true] { color: #555555; }
+.ia-witch-house .ia-menu [aria-disabled=true]:hover { background: none; color: #555555; }
+.ia-witch-house .ia-menu [role=separator] { height: 6px; margin: 4px 8px; background: var(--ia-triangles) 0 0 / 14px 6px repeat-x; opacity: .45; }
+
+/* tooltip: inverted */
+.ia-witch-house [role=tooltip] { padding: 5px 10px; background: #e0e0e0; color: #0b0b0b; font: 500 10px var(--ia-font-body); letter-spacing: .26em; text-transform: uppercase; }
+
+/* disclosure: an open triangle that falls */
+.ia-witch-house details { border: 1px solid #262626; background: #0e0e0e; }
+.ia-witch-house details + details { margin-top: 6px; }
+.ia-witch-house summary { padding: 10px 14px; list-style: none; display: flex; align-items: center; gap: 12px; font: 500 11px var(--ia-font-body); letter-spacing: .26em; text-transform: uppercase; color: #e0e0e0; }
+.ia-witch-house summary::-webkit-details-marker { display: none; }
+.ia-witch-house summary::before { content: "\25B7"; width: 12px; letter-spacing: 0; color: #8c8c8c; }
+.ia-witch-house details[open] summary::before { content: "\25BD"; color: #e0e0e0; }
+.ia-witch-house summary:hover { background: #161616; }
+.ia-witch-house details p { margin: 0; padding: 0 14px 12px 38px; color: #a8a8a8; }
+
+/* narrow screens */
+@media (max-width: 760px) {
+  .ia-witch-house .ia-hero { background-size: 150px auto, auto, auto, auto, auto; background-position: right 4% top 12px, 0 0, 0 0, 0 0, 0 0; }
+}
+@media (max-width: 480px) {
+  .ia-witch-house .ia-appbar { padding: 0 8px 0 12px; gap: 8px; }
+  .ia-witch-house .ia-brand { letter-spacing: .3em; gap: 6px; }
+  .ia-witch-house .ia-appbar button { padding: 0 10px; letter-spacing: .2em; }
+  .ia-witch-house h1 { font-size: 40px; }
+  .ia-witch-house h2 { letter-spacing: .36em; }
+  .ia-witch-house [role=tab] { padding: 0 9px; letter-spacing: .2em; }
+}
