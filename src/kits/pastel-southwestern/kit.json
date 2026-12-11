@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Josefin Sans", "weights": "600;700" },
+    { "family": "Rye", "weights": "400" },
+    { "family": "Work Sans", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Build on sand stucco under a bleached desert sun: a #f4e3c1 wall with a soft lumpy speckle, a pale sun glow from the top right, and rounded adobe sheets #fcf5e6 with 10 to 16px corners and a warm soft shadow. Never dark rust, neon or heavy iron.",
+    "Keep the palette pastel and from the entry: turquoise #7fd1c7, peach #f6c1a6, lilac #c8a2c8, sand #f4e3c1 and a soft terracotta #d9825b used only in small doses. Text is warm brown #4a3a2e, titles deep turquoise #2c6660.",
+    "The one pattern is an abstract stepped textile band (an upright turquoise step pyramid locked into a hanging terracotta one on peach, 12px tall). Use it as a hem under the app bar and window title, under card titles, as the rule, the menu separator and the progress fill. Keep it abstract; never copy specific Indigenous sacred or cultural symbols.",
+    "Light pine wood carries the app bar: #ecd2a8 with long soft grain. The window title band is flat peach; pricing plans wear peach, turquoise and lilac tiles across their tops.",
+    "Set titles in wide geometric caps (Josefin Sans 700, tracked .08 to .14em, the Lithos role), the brand and prices in Southwestern woodtype (Rye), and reading text in Work Sans 15px.",
+    "The main action is pastel turquoise #7fd1c7 with deep teal #1d4a46 text and a #3f9d92 lip; other buttons are plaster tiles with a pine lip. Lilac marks the chosen tab and current nav item; the chosen radio and slider are diamonds.",
+    "Do not draw the entry's motifs (cacti, Kokopelli, coyotes, pottery); stucco, pine, pastels and the stepped band carry the look."
+  ]
+}

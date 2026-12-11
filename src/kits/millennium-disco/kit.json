@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Righteous", "weights": "400" },
+    { "family": "Poppins", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Set it in warm club dark, never cold industrial grey: a #2a0c22 to #1d0819 ground lit by burgundy, purple and gold glows, with faint mirror-ball glints (small white and gold four-point sparkles) scattered across it.",
+    "Use the entry palette: burgundy #7a1e2c (wine #9b2a3c), purple #6a2c91, gold #d4af37, silver #c0c0c0 and white. Text is #fbf2f5 on plum #2c1230 panels; muted text #d9c2d3.",
+    "The signature is the supergraphic stripe band of wine, purple, gold and silver in equal stripes: under the app bar, across card tops, along the hero foot, as the rule, the switch fill and the range rail.",
+    "Make it shine: the main action is gold glitter (a #f8e39a to #c9a032 metal gradient sprinkled with bright flecks) with dark #26091f text; other buttons, the chosen tab and the current nav item are polished chrome pills with dark text. Panels are glossy plum with a silver hairline rim and an 18px corner.",
+    "Set titles in rounded Bauhaus-style display (Righteous, the ITC Bauhaus role) in white, the hero title filled with gold glitter, and text in Poppins 15px (the Avant Garde role); labels, buttons and table heads are Poppins 600 caps tracked .08 to .14em.",
+    "Small mirror balls are the only drawn marks: the brand, the chosen radio, the slider thumb and the alert glint, made from a checker of silver facets with a white highlight.",
+    "Do not draw the entry's other motifs (platform shoes, vinyl, roller skates) or 1970s photos; the warm hero gradient stands in for throwback photography."
+  ]
+}
