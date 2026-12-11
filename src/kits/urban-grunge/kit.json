@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    { "family": "Saira Stencil One", "weights": "400" },
+    { "family": "Permanent Marker", "weights": "400" },
+    { "family": "Roboto Slab", "weights": "700" },
+    { "family": "Barlow", "weights": "400;500;600" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Set it at night on grimy concrete: a #141210 to #1a1a1a ground under fractal grime, with an orange #f28c28 sunset glow rising from below and a red #c0392b haze at the top. Panels are dark concrete #1f1d1b with 2px #4a4541 edges.",
+    "Sepia, orange and red carry the light; text stays light (#ece6dc, muted #b5ada0) on the dark panels. Orange #f28c28 with #1a1a1a text is the one action, with a soft overspray glow; yellow #f4d03f marks the current nav item, the chosen tab and focus.",
+    "The skyline and power lines appear only as a thin silhouetted rule: a 16px sunset band (#f4d03f to #f28c28 to #c0392b) with black rooftops and a sagging wire, under the app bar, along the hero's foot and as the hr.",
+    "Paint splatter is a small accent, never a picture: one orange splat with drips in a card corner and the hero corner.",
+    "Type: Saira Stencil One for headings in orange, Permanent Marker for the brand and legends only, Roboto Slab 700 caps tracked .08em for buttons, tabs, table heads and badges, Barlow 15px for reading.",
+    "The window title band is sprayed orange with black stencil caps; the hero is a sepia sunset with black stencil type.",
+    "No drawn cities, wings, flames or tribal shapes; the street comes from grime, the sunset, the silhouette rule and spray."
+  ]
+}

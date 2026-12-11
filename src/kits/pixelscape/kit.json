@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Silkscreen", "weights": "400" },
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Keep every edge crisp: no anti-aliased curves, no smooth gradients, no photo textures. Shape-rendering crispEdges on SVG, image-rendering pixelated, radius 0, and 2px steps for everything.",
+    "The page is sky #cfe9ff on a faint 2:1 isometric grid (#b3daf8 lines in a 32 by 16 tile). Depth is flat pixel shading from a fixed top-left light: a white 2px highlight top and left, #a9bad3 shade bottom and right.",
+    "Pixel chrome: panels and controls draw a 2px navy #2b2d42 outline with the corner pixels missing (four box-shadow offsets instead of a border), plus a hard 4px 4px shadow at 22%.",
+    "Colour is bright and flat: blue #3a7bd5 (darker #2f64b5 under white text), green #7ed957 for the one action and on states, yellow #f2c14e for the current item and the range block, red #f25f5c for danger and focus, navy #2b2d42 ink on white.",
+    "Dither instead of gradients: 2px checkerboards blend the title bar blues, the app bar foot, the range track and quiet fills.",
+    "Isometric tiles as texture only: a strip of blue diamonds crowns cards and forms the hr, and two rows of green isometric grass tiles make the hero's floor. Never draw buildings, people, cars or trees.",
+    "Type: Silkscreen for headings, labels, buttons, tabs, badges and table heads, with font smoothing off; Arimo (a Verdana and Arial stand-in) at 14.5px for reading."
+  ]
+}
