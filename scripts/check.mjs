@@ -12,6 +12,7 @@ const ALLOWED = new Set(["internetaesthetics.com", "commons.wikimedia.org", "cre
 const inspiration = JSON.parse(await readFile(new URL("../src/data/inspiration.json", import.meta.url), "utf8"));
 for (const r of inspiration) ALLOWED.add(new URL(r.url).hostname);
 ALLOWED.add("web.archive.org");
+ALLOWED.add("www.w3.org"); // xmlns in inline SVG, not a link
 ALLOWED.add("github.com"); // the site's own repository and its sponsors page
 for (const h of ["ko-fi.com", "buymeacoffee.com"]) ALLOWED.add(h); // support links on the about page
 // one-click mcp installs on the agents page, and the skills schema named in the discovery index
