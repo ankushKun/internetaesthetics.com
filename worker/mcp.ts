@@ -180,7 +180,7 @@ export const TOOLS = [
     name: "get_kit",
     title: "Get a UI kit",
     description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for nav, hero, buttons, a window, an input, badges and a list, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered. Only some aesthetics have one; list_aesthetics marks them.",
-    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, part: { type: "string", enum: ["all", "css", "components", "tokens"], default: "all", description: "all: rules, stylesheet and component HTML; tokens: the tokens and a Tailwind v4 @theme" }, image: { type: "boolean", default: true, description: "Include the preview picture (about 1,000 tokens)" } }, required: ["id"] },
+    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, part: { type: "string", enum: ["all", "css", "components", "tokens"], default: "all", description: "all: rules, stylesheet and component HTML; tokens: the tokens and a Tailwind v4 @theme" }, image: { type: "boolean", default: true, description: "Include the preview picture (about 400 tokens)" } }, required: ["id"] },
     annotations: { title: "Get a UI kit", ...ro },
   },
   {
@@ -283,7 +283,7 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
     const show = typeof a.image === "boolean" ? a.image : wants(a, ctx);
     // structured content stays small; the text carries the code
     const data = { id: e.id, name: e.name, page: k.page, stylesheet: k.stylesheet, preview: k.preview, root_class: k.root_class, fonts: k.fonts, rules: k.notes, components: k.components.map((c: Json) => c.name), ...(part === "tokens" ? { tokens: k.tokens } : {}) };
-    return { text, data, images: show && k.preview ? [{ url: `/kits/${e.id}.jpg` }] : [] };
+    return { text, data, images: show && k.preview ? [{ url: `/kits/${e.id}.webp` }] : [] };
   },
   async get_references(a, assets, ctx) {
     const id = a.id === undefined ? undefined : slug(a, "id");
@@ -323,7 +323,7 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
       `## References\n${picks.map(refLine).join("\n\n")}`,
       `More: get_references with id "${e.id}", get_aesthetic with format "design" for a DESIGN.md.`,
     ].join("\n\n");
-    const images: Pic[] = wants(a, ctx) ? [...(e.kit?.preview ? [{ caption: `The ${e.name} UI kit`, url: `/kits/${e.id}.jpg` }] : []), ...picks.map((r, i) => ({ caption: `${i + 1}. ${r.title}`, url: r.thumb }))].slice(0, MAX_PICS) : [];
+    const images: Pic[] = wants(a, ctx) ? [...(e.kit?.preview ? [{ caption: `The ${e.name} UI kit`, url: `/kits/${e.id}.webp` }] : []), ...picks.map((r, i) => ({ caption: `${i + 1}. ${r.title}`, url: r.thumb }))].slice(0, MAX_PICS) : [];
     return { text, data: { id: e.id, name: e.name, brief, also_close: others, palette: e.palette, type: e.type, markers: e.markers, motifs: e.motifs, lighting: e.lighting, avoid: e.avoid, kit: e.kit ? { stylesheet: e.kit.stylesheet, page: e.kit.page, preview: e.kit.preview } : null, design_md: e.design_md, references: picks, url: e.url }, images };
   },
   async get_prompt(a, assets) {
@@ -509,7 +509,7 @@ const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: str
           const data = await file(assets, p.url.replace(ORIGIN, ""), "base64").catch(() => null);
           if (!data) continue; // a missing picture never fails the call; its URL is in the text
           if (p.caption) content.push({ type: "text", text: p.caption });
-          content.push({ type: "image", data, mimeType: "image/jpeg" });
+          content.push({ type: "image", data, mimeType: p.url.endsWith(".webp") ? "image/webp" : "image/jpeg" });
         }
         return done({ content, ...(out.data ? { structuredContent: out.data } : {}) });
       } catch (e) {

@@ -131,8 +131,8 @@ test("get_kit returns the stylesheet, components and a preview image", async () 
   assert.equal(tokens.structuredContent.tokens["--ia-accent"], "#1f6fd1");
   assert.match(r.content[0].text, /```css/);
   const img = r.content.find((c: any) => c.type === "image");
-  assert.equal(img.mimeType, "image/jpeg");
-  assert.equal(Buffer.from(img.data, "base64").subarray(0, 2).toString("hex"), "ffd8");
+  assert.equal(img.mimeType, "image/webp");
+  assert.equal(Buffer.from(img.data, "base64").subarray(8, 12).toString(), "WEBP");
   const plain = await call("get_kit", { id: "frutiger-aero", image: false });
   assert.ok(!plain.content.some((c: any) => c.type === "image"));
 });
