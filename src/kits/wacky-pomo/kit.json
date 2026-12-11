@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Titan One", "weights": "400" },
+    { "family": "Baloo 2", "weights": "600;700;800" },
+    { "family": "Nunito", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Use the entry's clashing brights at full strength, never muted: purple #7b2cbf, green #38b000, orange #ff7b00, yellow #ffd60a and red #d00000, on a yellow #ffd60a page with faint orange spirals.",
+    "Outline everything like a cartoon: 3px dark grape #2a0a45 lines on every panel and control, never black, with a solid offset in a second bright (purple 6px 6px under panels, orange or green under buttons). No blur.",
+    "Make shapes bouncy and a little wrong: uneven blob radii (26px 12px 30px 14px / 16px 28px 12px 24px on panels), cards tilted -1 to 1deg, badges as splat blobs, the app bar and window title with a squiggle edge.",
+    "Type is stretched and zany: Titan One for headings and prices, stretched taller with scaleY 1.12 to 1.18 and a hard 3px offset in a contrasting bright; Baloo 2 800 for labels, buttons and tabs; Nunito 400 to 700 at 15px for reading.",
+    "The main action is an orange #ff7b00 blob with grape ink text and a purple offset; hover wobbles it -2deg, press squashes it to 92% height. Never white text on orange or yellow.",
+    "Spirals and splats are the only marks: a spiral for the brand, radios, the range thumb, alerts and disclosure; splats for badges and the hero corner. No drawn characters, food or scientists.",
+    "Keep reading text calm on white or pale yellow #fff6c2 surfaces at 4.5:1 or better; the wackiness lives in edges, offsets, tilt and type."
+  ]
+}

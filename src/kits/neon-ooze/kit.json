@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Rubik Wet Paint", "weights": "400" },
+    { "family": "Fredoka", "weights": "500;600;700" },
+    { "family": "Nunito", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Set the page in toxic dark: #111111 with a neon green #39ff14 glow rising from the bottom, a purple #7b2cbf glow from the top and faint green bubble rings. Panels are deep sludge #1a0f24 with a 2px neon green edge and a soft green glow.",
+    "Slime drips are the signature, and only as edges: a green drip band hangs from the app bar, the window title band, card crowns and the hero top. Never drip over text.",
+    "Goo is glossy: neon green fills (#7dff5c to #39ff14 to #1fc400) carry a white gloss highlight on the top third, on the main action, checks, the on switch, progress and badges. Text on neon is always #111111.",
+    "Neon green with purple is the pairing: purple #7b2cbf for the window title band, the table head and selection; orange #ff6f00 for warnings and the toxic-drum stripes in progress; red #ff1744 for danger.",
+    "Type is gooey: Rubik Wet Paint, a dripping face, for the big heading, the brand and prices only; Fredoka 600 to 700 for headings, labels and buttons; Nunito 400 to 700 at 15px in mint #eafff0 for reading.",
+    "Everything is rounded and squishy: 18 to 24px panels, pill controls, round bubbles for the radio and the range thumb. No hazard tape, no chrome, no hard edges.",
+    "Draw no barrels, mutants, bugs or slime monsters: the gross-out humour lives in drips, bubbles and glow."
+  ]
+}
