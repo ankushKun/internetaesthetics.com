@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Mochiy Pop One", "weights": "400" },
+    { "family": "Zen Maru Gothic", "weights": "500;700" },
+    { "family": "DM Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "The ground is a dream wash: soft radial blooms of baby pink #f8c8dc, sky #a0d2eb, mint #b6e2d3, butter #fff5ba and lavender #c9b6e4 over #fbf4ff. Washes only, never drawn clouds, unicorns or characters.",
+    "Every control is a puffy pillow: fully rounded, a white top highlight, a faint lavender underside and a soft lavender drop (inset 0 2px 0 white, inset 0 -3px 0 lavender at 18%).",
+    "The main action, the current nav item and window title bands use the dream gradient, pink #f9bfd8 to lavender #dcc4f4 to sky #bfdcf3, with plum #2f2147 lettering; white text never sits on pastel.",
+    "Type is Mochiy Pop One at 400 for the brand, headings and window titles in lavender plum #6a4fb3, and Zen Maru Gothic 500 to 700 at 15px for everything readable; both sit well beside kana.",
+    "Corners are soft: 16 to 18px on fields, 22 to 26px on cards and windows, pills everywhere else. Dividers are dotted pastel lines, not hairlines.",
+    "Stars are tiny accents only: a small four-point star on the brand, before h3, in alerts and as the disclosure marker. Focus is a 3px sky blue #7aa9e8 ring.",
+    "Keep body text in deep lavender #45365f on white so it reads at 4.5:1 or better; pastel is for surfaces and fills, not for text."
+  ]
+}

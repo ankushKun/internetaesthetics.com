@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Baloo 2", "weights": "500;600;700;800" },
+    { "family": "Great Vibes", "weights": "400" },
+    { "family": "DM Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Ground is velour pink #f9c3dd with glitter in it: three fine dot layers (white, gold #d4af37, silver) at 13, 23 and 31px, plus a soft sheen toward baby blue #9fd5ff. Glitter stays a texture, never drawn hearts or butterflies.",
+    "Set the main surfaces in rhinestones: a 3 to 4px border filled with a repeating 7px silver gem dot (white core, #a7afbd rim) around the app bar, windows, cards and the main button.",
+    "Chrome is the second material: #ffffff to #b3b9c3 to #f7f8fa with a hard break at 50% on the app bar, window title bar, ordinary buttons, tabs, summaries and checkbox rings.",
+    "The main action is a juicy gel pill, #f24fab to #c8147a to #a30d63 under a white gloss, white text with a dark pink shadow; the current nav item and selected tab use the same gel.",
+    "Type is chunky rounded Baloo 2 (500 to 800) for everything readable, a curly script (Great Vibes) only for the brand word, and DM Mono for status lines. Headings are hot magenta #c8147a.",
+    "Keep text readable on the shine: plum #4a1036 on white and satin, white only on the deep gel; focus is a 3px baby blue #2f8fe0 ring.",
+    "Sparkle marks are tiny and few: a gold four-point star after card titles and in alerts. No brand logos, monograms or fashion labels."
+  ]
+}
