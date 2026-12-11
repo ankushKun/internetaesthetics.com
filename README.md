@@ -478,6 +478,22 @@ Pass the server as a tool to the Responses API:
 
 <!-- agents:end -->
 
+## UI kits
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/kits-dark.webp">
+  <img alt="Twelve of the UI kits side by side: the same music app in Frutiger Aero, vaporwave, skeuomorphism, dark academia, Y2K futurism, synthwave, cyberpunk, 8-bit, webcore, cottagecore, Bauhaus and cassette futurism" src=".github/readme/kits-light.webp" width="100%">
+</picture>
+
+27 looks as one stylesheet each, every one styling the same plain HTML: buttons, fields, selects, checkboxes, switches, sliders, tables, tabs, windows, cards, alerts, menus and tooltips. The token names are the same in every kit, so switching looks means switching one link.
+
+```html
+<link rel="stylesheet" href="https://internetaesthetics.com/kits/frutiger-aero.css">
+<body class="ia-frutiger-aero">
+```
+
+Browse them at [internetaesthetics.com/kits](https://internetaesthetics.com/kits/). Agents get the stylesheet, the component HTML and a picture of each kit from `get_kit`.
+
 ## What's in an entry
 
 <p align="center">
