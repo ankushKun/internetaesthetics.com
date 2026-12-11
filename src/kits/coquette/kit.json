@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Bodoni Moda", "weights": "400;500" },
+    { "family": "Lora", "weights": "400;500" },
+    { "family": "Pinyon Script", "weights": "400" }
+  ],
+  "notes": [
+    "Keep it soft: blush #f8e6ea to cream #f4e4dc behind everything, cream paper #fffdfb panels, rose-brown ink #4a2c35, and a whisper of film grain at 5%.",
+    "Corners are generous (14px fields, 18px panels, pills for buttons and tabs), shadows are long and rosy, never grey or hard.",
+    "Trim with lace and ribbon as edges only: a 7px scalloped band under title bars and on card crowns, a satin ribbon (#f9d3df to #e49ab2) under the app bar and as progress. Nothing is drawn.",
+    "Pearls are the controls: radio dots, slider thumbs, switch knobs and window controls use the pearl gradient (#ffffff to #d7b0bd).",
+    "The main action is deep rose #b4476c with white text; ordinary buttons are white satin pills with a #e6b8c6 edge.",
+    "Display type is a Didone (Bodoni Moda 400) in #6b3346; reading text is Lora 15px; labels are 12px caps tracked .16em in rose. Script (Pinyon Script) is for the brand word only.",
+    "One tiny bow on the brand is the only motif. No hearts, cherries or bows anywhere else."
+  ]
+}

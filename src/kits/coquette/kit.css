@@ -1,0 +1,185 @@
+/* Coquette: soft romantic femininity as a modern product. Blush and ballet pink on cream, satin ribbon bands,
+   scalloped lace edges, pearl controls, a Didone serif for display, one tiny bow on the brand. Hazy daylight and a
+   whisper of film grain carry the mood; nothing is drawn. */
+.ia-coquette {
+  --ia-bg: #f8e6ea;
+  --ia-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .25 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(90% 60% at 15% 0%, rgb(255 255 255 / .75), transparent 70%), radial-gradient(70% 50% at 100% 100%, rgb(242 230 216 / .9), transparent 70%), linear-gradient(180deg, #fbeef1 0%, #f7e1e7 55%, #f4e4dc 100%);
+  --ia-surface: #fffdfb;
+  --ia-surface-2: #fbeff2;
+  --ia-text: #4a2c35;
+  --ia-text-muted: #85596a;
+  --ia-heading: #6b3346;
+  --ia-border: #ecc9d3;
+  --ia-accent: #b4476c;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #d9708f;
+  --ia-success: #5e8a6a;
+  --ia-warning: #b07a3a;
+  --ia-danger: #b3262f;
+  --ia-radius: 14px;
+  --ia-shadow: 0 18px 40px -22px rgb(120 50 75 / .35), 0 2px 6px -2px rgb(120 50 75 / .12);
+  --ia-font-body: "Lora", Georgia, serif;
+  --ia-font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --ia-font-mono: "Courier Prime", ui-monospace, monospace;
+  --ia-font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --ia-satin: linear-gradient(180deg, #f9d3df 0%, #efb3c6 45%, #e49ab2 55%, #f1bccc 100%);
+  --ia-pearl: radial-gradient(circle at 35% 30%, #ffffff 0 16%, #fdf1f4 34%, #f0d5de 66%, #d7b0bd 100%);
+  --ia-lace: radial-gradient(circle at 50% 50%, #fffdfb 0 1.1px, transparent 1.5px) 0 -2px / 12px 7px repeat-x, radial-gradient(circle at 50% 0, #f8e1e8 0 5px, #ecc9d3 5px 5.7px, transparent 6.2px) 0 0 / 12px 7px repeat-x;
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type */
+.ia-coquette :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); font-weight: 400; letter-spacing: -.005em; }
+.ia-coquette h1 { font-size: 46px; line-height: 1.08; }
+.ia-coquette h2 { font-size: 26px; line-height: 1.2; }
+.ia-coquette h3 { font-size: 13px; font-family: var(--ia-font-body); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ia-accent); }
+.ia-coquette a { color: var(--ia-accent); text-decoration: underline; text-decoration-color: #ecc9d3; text-underline-offset: 3px; }
+.ia-coquette a:hover { text-decoration-color: var(--ia-accent); }
+.ia-coquette small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-coquette code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 6px; background: var(--ia-surface-2); border: 1px solid var(--ia-border); color: var(--ia-heading); }
+.ia-coquette kbd { font: 500 12px var(--ia-font-body); padding: 1px 7px; border-radius: 8px; border: 1px solid #e2b8c5; background: var(--ia-pearl); color: var(--ia-heading); box-shadow: 0 1px 0 #d9aab9; }
+.ia-coquette blockquote { margin: 0; padding: 4px 0 4px 18px; border-left: 2px solid #e8a0b4; font: italic 400 19px/1.45 var(--ia-font-display); color: var(--ia-heading); }
+.ia-coquette hr { border: 0; height: 7px; width: 100%; background: radial-gradient(circle at 50% 50%, #e8a0b4 0 1.6px, transparent 2px) 0 0 / 14px 7px repeat-x; }
+.ia-coquette :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: satin pills; the main action is deep rose with a pearl sheen */
+.ia-coquette button { height: 38px; padding: 0 20px; border: 1px solid #e6b8c6; border-radius: 999px; cursor: pointer; color: var(--ia-heading); font: 500 14px var(--ia-font-body); letter-spacing: .02em; background: linear-gradient(180deg, #ffffff, #fbeef2); box-shadow: 0 1px 0 #fff inset, 0 2px 6px -2px rgb(150 70 100 / .25); transition: background-color .15s, box-shadow .15s, border-color .15s, transform .1s; }
+.ia-coquette button:hover { border-color: #d98aa3; background: linear-gradient(180deg, #fff6f8, #f8dfe7); }
+.ia-coquette button:active { transform: translateY(1px); box-shadow: 0 1px 2px rgb(150 70 100 / .25) inset; }
+.ia-coquette button.ia-primary { color: #fff; border-color: #9c3a5c; background: linear-gradient(180deg, rgb(255 255 255 / .28), rgb(255 255 255 / 0) 55%), linear-gradient(180deg, #c45a7e, #a83f62); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25), 0 6px 14px -8px rgb(150 50 85 / .7); }
+.ia-coquette button.ia-primary:hover { background: linear-gradient(180deg, rgb(255 255 255 / .32), rgb(255 255 255 / 0) 55%), linear-gradient(180deg, #cf6b8d, #b34a6d); }
+.ia-coquette button:disabled { cursor: default; color: #b896a3; border-color: #efd9e0; background: #fbf3f5; box-shadow: none; transform: none; }
+
+/* fields: soft rounded wells on cream */
+.ia-coquette label { font-size: 14px; color: var(--ia-text); }
+.ia-coquette :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 14px; border: 1px solid var(--ia-border); border-radius: 12px; background-color: #fffdfb; color: var(--ia-text); font: 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-coquette :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #dfa7b9; }
+.ia-coquette :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-focus); box-shadow: 0 0 0 4px rgb(217 112 143 / .18); }
+.ia-coquette select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23b4476c' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+.ia-coquette input[type=search] { padding-left: 38px; background: #fffdfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%23b4476c' stroke-width='1.6'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E") no-repeat 14px center; border-radius: 999px; }
+.ia-coquette [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fff6f6 !important; }
+.ia-coquette .ia-error { color: var(--ia-danger); font-size: 13px; font-style: italic; }
+.ia-coquette :is(input, select, textarea):disabled { background: #fbf3f5; color: #b896a3; border-color: #f1dee4; }
+.ia-coquette fieldset { padding: 12px 18px 16px; border: 1px solid var(--ia-border); border-radius: 14px; }
+.ia-coquette legend { padding: 0 8px; font: 500 12px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-accent); }
+
+/* checkbox and radio: pearl buttons */
+.ia-coquette :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1px solid #d9a7b7; background: #fffdfb; cursor: pointer; display: grid; place-content: center; transition: background .15s, border-color .15s; }
+.ia-coquette input[type=checkbox] { border-radius: 6px; }
+.ia-coquette input[type=radio] { border-radius: 50%; }
+.ia-coquette :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-accent); }
+.ia-coquette input[type=checkbox]:checked { border-color: #a83f62; background: linear-gradient(180deg, #c45a7e, #a83f62); }
+.ia-coquette input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-coquette input[type=radio]:checked { border-color: #c98aa0; }
+.ia-coquette input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-pearl); box-shadow: 0 0 0 1px #c98aa0, 0 1px 2px rgb(150 70 100 / .4); }
+
+/* switch: a satin ribbon track with a pearl */
+.ia-coquette input[type=checkbox][role=switch] { width: 42px; height: 24px; border-radius: 12px; border-color: #e3bcc8; background: #f6e4ea; place-content: center start; padding: 0 2px; }
+.ia-coquette input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; rotate: 0deg; border-radius: 50%; background: var(--ia-pearl); box-shadow: 0 1px 3px rgb(150 70 100 / .4); transition: translate .2s; }
+.ia-coquette input[type=checkbox][role=switch]:checked { border-color: #a83f62; background: linear-gradient(180deg, #c45a7e, #a83f62); }
+.ia-coquette input[type=checkbox][role=switch]:checked::before { translate: 18px 0; }
+
+/* range: a ribbon with a pearl */
+.ia-coquette input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-coquette input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ia-satin); box-shadow: inset 0 0 0 1px rgb(180 71 108 / .2); }
+.ia-coquette input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--ia-pearl); box-shadow: 0 0 0 1px #c98aa0, 0 2px 5px rgb(150 70 100 / .35); }
+.ia-coquette input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--ia-satin); }
+.ia-coquette input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ia-pearl); box-shadow: 0 0 0 1px #c98aa0; }
+
+/* progress: a string of satin ribbon */
+.ia-coquette progress { appearance: none; height: 10px; border: 1px solid var(--ia-border); border-radius: 5px; background: #fbeff2; overflow: hidden; }
+.ia-coquette progress::-webkit-progress-bar { background: #fbeff2; }
+.ia-coquette progress::-webkit-progress-value { background: var(--ia-satin); border-radius: 5px; }
+.ia-coquette progress::-moz-progress-bar { background: var(--ia-satin); border-radius: 5px; }
+
+/* app bar: a cream card tied with a satin ribbon, lace below */
+.ia-coquette .ia-appbar { position: relative; min-height: 60px; padding: 0 12px 0 20px; border: 1px solid var(--ia-border); border-radius: 18px; background: linear-gradient(180deg, #fffdfb, #fdf6f3); box-shadow: var(--ia-shadow); }
+.ia-coquette .ia-appbar::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: -5px; height: 5px; border-radius: 0 0 4px 4px; background: var(--ia-satin); }
+.ia-coquette .ia-brand { display: flex; align-items: center; gap: 8px; color: var(--ia-heading); font: 400 30px/1 var(--ia-font-script); text-decoration: none; }
+.ia-coquette .ia-brand::before { content: ""; width: 20px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 13'%3E%3Cpath d='M10 6.5C7 3 2 1 1.2 3.2.5 5.4 5 8.6 10 6.5ZM10 6.5c3-3.5 8-5.5 8.8-3.3.7 2.2-3.8 5.4-8.8 3.3Z' fill='%23e8a0b4' stroke='%23b4476c' stroke-width='.8'/%3E%3Cpath d='M9.2 6.8 7.6 12.4M10.8 6.8l1.6 5.6' stroke='%23b4476c' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='6.6' r='1.5' fill='%23b4476c'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-coquette .ia-brand:hover { text-decoration: none; }
+.ia-coquette .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-coquette .ia-appbar nav a { padding: 6px 14px; border-radius: 999px; color: var(--ia-text); text-decoration: none; font-size: 14px; letter-spacing: .02em; }
+.ia-coquette .ia-appbar nav a:hover { background: var(--ia-surface-2); }
+.ia-coquette .ia-appbar nav a[aria-current] { color: var(--ia-heading); background: linear-gradient(180deg, #fbe2ea, #f6d0dc); box-shadow: inset 0 0 0 1px #ecc0ce; }
+.ia-coquette .ia-appbar input[type=search] { background-color: #fff8f9; }
+
+/* window: a lace-trimmed card with a satin title band */
+.ia-coquette .ia-window { overflow: hidden; border: 1px solid var(--ia-border); border-radius: 18px; background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-coquette .ia-window__bar { position: relative; min-height: 48px; padding: 0 14px 0 20px; background: linear-gradient(180deg, #fdf0f4, #f8e1e8); }
+.ia-coquette .ia-window__bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px; background: var(--ia-lace); z-index: 1; }
+.ia-coquette .ia-window__title { font: 400 21px var(--ia-font-display); color: var(--ia-heading); }
+.ia-coquette .ia-window__controls { gap: 7px; }
+.ia-coquette .ia-window__controls button { width: 13px; height: 13px; padding: 0; border: 0; border-radius: 50%; background: var(--ia-pearl); box-shadow: 0 0 0 1px #d6a9b8, 0 1px 2px rgb(150 70 100 / .3); }
+.ia-coquette .ia-window__controls button:last-child { background: radial-gradient(circle at 35% 30%, #fff 0 14%, #f4b9c9 40%, #d97890 80%); box-shadow: 0 0 0 1px #c26582; }
+.ia-coquette .ia-window__controls button:hover { filter: brightness(1.05); }
+.ia-coquette .ia-window__controls button::before { content: none; }
+.ia-coquette .ia-window__body { padding: 22px 20px 18px; background: var(--ia-surface); }
+.ia-coquette .ia-window__status { padding: 8px 20px; border-top: 1px dashed var(--ia-border); background: #fdf7f6; color: var(--ia-text-muted); font-size: 12.5px; font-style: italic; }
+
+/* card: cream paper with a scalloped lace crown */
+.ia-coquette .ia-card { position: relative; padding: 26px 22px 22px; border: 1px solid var(--ia-border); border-radius: 18px; background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-coquette .ia-card::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 7px; background: radial-gradient(circle at 50% 0, #f4d3de 0 5px, transparent 5.6px) 0 0 / 12px 7px repeat-x; }
+.ia-coquette .ia-card > h2 { font-size: 26px; }
+
+/* tabs: ribbon pills */
+.ia-coquette [role=tablist] { gap: 6px; padding: 4px; width: fit-content; border: 1px solid var(--ia-border); border-radius: 999px; background: #fdf4f6; }
+.ia-coquette [role=tab] { height: 32px; padding: 0 16px; border: 0; background: transparent; box-shadow: none; font-size: 14px; }
+.ia-coquette [role=tab]:hover { background: #f8e3ea; }
+.ia-coquette [role=tab][aria-selected=true] { color: #fff; background: linear-gradient(180deg, #c45a7e, #a83f62); }
+
+/* table: quiet ruled rows */
+.ia-coquette table { font-size: 14.5px; }
+.ia-coquette th { padding: 8px 10px; font: 500 11.5px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-accent); border-bottom: 1px solid #e8a0b4; }
+.ia-coquette td { padding: 9px 10px; border-bottom: 1px solid #f4e3e8; }
+.ia-coquette tbody tr:hover td { background: #fdf2f5; }
+
+/* badges: satin ribbon tags */
+.ia-coquette .ia-badge { height: 22px; padding: 0 10px; border-radius: 999px; font: 500 11.5px var(--ia-font-body); letter-spacing: .04em; color: #7a2d48; border: 1px solid #ecbfcd; background: #fbe4eb; }
+.ia-coquette .ia-badge[data-tone=success] { color: #35593f; border-color: #c4dccb; background: #eaf4ec; }
+.ia-coquette .ia-badge[data-tone=warning] { color: #7a5121; border-color: #ead3b4; background: #f8eedf; }
+.ia-coquette .ia-badge[data-tone=danger] { color: #fff; border-color: #a01f28; background: var(--ia-danger); }
+
+/* alert: a note with a pearl pin */
+.ia-coquette .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--ia-border); border-radius: 14px; background: #fdf4f6; color: var(--ia-text); }
+.ia-coquette .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ia-pearl); box-shadow: 0 0 0 1px #d6a9b8; }
+.ia-coquette .ia-alert[data-tone=danger] { border-color: #e7b3b6; background: #fff3f3; color: #7d1a21; }
+.ia-coquette .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 35% 30%, #fff 0 14%, #e98b90 45%, #b3262f); box-shadow: none; }
+
+/* menu */
+.ia-coquette .ia-menu { padding: 8px; border: 1px solid var(--ia-border); border-radius: 16px; background: var(--ia-surface); box-shadow: var(--ia-shadow); font-size: 14.5px; }
+.ia-coquette .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 10px; }
+.ia-coquette .ia-menu [role=menuitem]:hover { background: #fbe9ef; color: var(--ia-heading); }
+.ia-coquette .ia-menu [aria-disabled=true] { color: #c2a1ad; }
+.ia-coquette .ia-menu [aria-disabled=true]:hover { background: none; color: #c2a1ad; }
+.ia-coquette .ia-menu [role=separator] { height: 7px; margin: 4px 8px; background: radial-gradient(circle at 50% 50%, #e8a0b4 0 1.4px, transparent 1.8px) 0 0 / 12px 7px repeat-x; }
+.ia-coquette .ia-menu kbd { border: 0; background: none; box-shadow: none; color: var(--ia-text-muted); }
+
+/* tooltip */
+.ia-coquette [role=tooltip] { padding: 6px 12px; border-radius: 10px; background: #6b3346; color: #fff; font-size: 12.5px; box-shadow: 0 6px 14px -6px rgb(100 30 55 / .6); }
+
+/* disclosure */
+.ia-coquette details { border-bottom: 1px solid var(--ia-border); }
+.ia-coquette details + details { margin-top: 0; }
+.ia-coquette summary { padding: 11px 4px; display: flex; align-items: center; gap: 10px; font: 400 18px var(--ia-font-display); color: var(--ia-heading); list-style: none; }
+.ia-coquette summary::-webkit-details-marker { display: none; }
+.ia-coquette summary::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ia-pearl); box-shadow: 0 0 0 1px #d6a9b8; transition: background .15s; }
+.ia-coquette details[open] summary::before { background: linear-gradient(180deg, #c45a7e, #a83f62); box-shadow: none; }
+.ia-coquette summary:hover { color: var(--ia-accent); }
+.ia-coquette details p { margin: 0; padding: 0 4px 14px 23px; color: var(--ia-text-muted); }
+
+/* hero: cream paper with a lace crown; pricing: the brand's ribbon on the chosen plan */
+.ia-coquette .ia-hero { position: relative; border: 1px solid var(--ia-border); border-radius: 22px; box-shadow: var(--ia-shadow); }
+.ia-coquette .ia-hero::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 7px; background: radial-gradient(circle at 50% 0, #f4d3de 0 5px, transparent 5.6px) 0 0 / 12px 7px repeat-x; }
+.ia-coquette .ia-price { color: var(--ia-heading); font-weight: 400; }
+
+@media (max-width: 480px) {
+  .ia-coquette h1 { font-size: 34px; }
+  .ia-coquette .ia-appbar { padding: 0 8px 0 14px; gap: 8px; }
+  .ia-coquette .ia-brand { font-size: 24px; }
+  .ia-coquette .ia-appbar button { padding: 0 14px; }
+  .ia-coquette [role=tablist] { flex-wrap: wrap; border-radius: 18px; }
+  .ia-coquette .ia-card, .ia-coquette .ia-window__body { padding-inline: 16px; }
+}

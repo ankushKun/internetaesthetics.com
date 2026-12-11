@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Libre Caslon Display", "weights": "400" },
+    { "family": "Libre Caslon Text", "weights": "400;700" }
+  ],
+  "notes": [
+    "Keep everything quiet: cream linen #f1ebdf with a fine 3px weave behind, paper #fbf8f1 panels, navy #1f2a44 ink. Nothing glossy, nothing loud, no logos.",
+    "Navy #1f2a44 with a fine cream pinstripe (1px every 10px at 7%) carries the app bar, closed by a 3px double camel rule #c8b79e.",
+    "Panels are paper with a double hairline frame (1px border plus a 1px outline 6px inside, #d6cab3) and 2px corners; window title bands are herringbone tweed on #e8dfcc.",
+    "The one decisive action is forest green #2f4f3a with cream text and a camel hairline 3px inside; every other button is a navy-outlined paper label.",
+    "Set Caslon: Libre Caslon Display 400 for headings (48px h1), Libre Caslon Text 15px for reading, and all-small-caps tracked .12em to .16em for labels, tabs, buttons and table heads.",
+    "Burgundy #7a1f2b is for danger only; camel is for rules and hairlines; the monogram in a double ring is the only mark.",
+    "No crests, horses, tennis rackets or sailboats; the wealth is in restraint, paper and type."
+  ]
+}
