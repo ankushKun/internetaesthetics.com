@@ -1,0 +1,183 @@
+/* Witchcore: practical, earthy witchcraft as a working product. A dark forest ground lit by one candle, parchment and
+   linen surfaces set like apothecary labels (ruled frames, small capitals), forest green, mushroom brown, dried-herb
+   sage and burgundy, a wax-seal main action and a pressed-herb ribbon as the only ornament. */
+.ia-witchcore {
+  --ia-bg: #19211c;
+  --ia-bg-image: radial-gradient(46% 40% at 12% 0%, rgb(192 122 44 / .22), transparent 70%), radial-gradient(40% 36% at 92% 100%, rgb(91 58 107 / .28), transparent 72%), repeating-linear-gradient(0deg, rgb(255 255 255 / .018) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .05) 0 1px, transparent 1px 3px), linear-gradient(180deg, #1f2b23 0%, #171e19 100%);
+  --ia-surface: #efe5cc;
+  --ia-surface-2: #e4d7b5;
+  --ia-linen: repeating-linear-gradient(0deg, rgb(94 78 60 / .05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(94 78 60 / .04) 0 1px, transparent 1px 3px);
+  --ia-text: #2b221a;
+  --ia-text-muted: #5e4e3c;
+  --ia-border: #7f6a4f;
+  --ia-hairline: #cdbd97;
+  --ia-accent: #6e1e2a;
+  --ia-accent-text: #f4ead2;
+  --ia-forest: #2f4f3a;
+  --ia-sage: #8a9a6b;
+  --ia-mushroom: #7a5c45;
+  --ia-amber: #c07a2c;
+  --ia-wax: radial-gradient(circle at 42% 34%, #a8394a 0%, #7d2331 48%, #5c1620 100%);
+  --ia-ribbon: repeating-linear-gradient(90deg, #8a9a6b 0 14px, #6f7f52 14px 16px, #a98d5f 16px 26px, #7a5c45 26px 28px, #8a9a6b 28px 40px, #6e1e2a 40px 43px);
+  --ia-focus: #c07a2c;
+  --ia-success: #3f6b47;
+  --ia-warning: #95601c;
+  --ia-danger: #8e2430;
+  --ia-radius: 4px;
+  --ia-shadow: 0 16px 34px -16px rgb(0 0 0 / .75);
+  --ia-font-body: "Vollkorn", Georgia, serif;
+  --ia-font-display: "Vollkorn SC", "Vollkorn", Georgia, serif;
+  --ia-font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  color: var(--ia-text);
+  font: 400 16px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: apothecary labels in true small capitals; reading text in an old-style serif */
+.ia-witchcore :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 700; color: var(--ia-forest); letter-spacing: .04em; }
+.ia-witchcore h1 { font-size: 46px; line-height: 1.05; }
+.ia-witchcore h2 { font-size: 26px; line-height: 1.15; }
+.ia-witchcore h3 { font-size: 18px; font-weight: 600; color: var(--ia-text); }
+.ia-witchcore :is(legend, th, .ia-window__title, .ia-badge, [role=tab], summary, label) { font-family: var(--ia-font-display); letter-spacing: .06em; }
+.ia-witchcore a { color: var(--ia-accent); text-decoration: underline; text-decoration-color: rgb(110 30 42 / .45); text-underline-offset: 3px; }
+.ia-witchcore a:hover { color: #4e1019; text-decoration-color: currentColor; }
+.ia-witchcore small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-witchcore code { font: 13.5px var(--ia-font-mono); padding: 1px 6px; border-radius: 2px; background: var(--ia-surface-2); color: #4a3a2a; }
+.ia-witchcore kbd { font: 600 12.5px var(--ia-font-display); padding: 0 6px; border: 1px solid var(--ia-border); border-radius: 3px; background: #f7f0dc; color: var(--ia-text); box-shadow: 0 1px 0 var(--ia-border); }
+.ia-witchcore blockquote { margin: 0; padding: 8px 16px; border-left: 3px solid var(--ia-sage); background: rgb(138 154 107 / .14); color: #3e3326; font-style: italic; }
+.ia-witchcore hr { border: 0; height: 5px; width: 100%; background: var(--ia-ribbon); border-radius: 1px; opacity: .9; }
+.ia-witchcore :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: label buttons ruled in ink; the main action is a wax seal */
+.ia-witchcore button { height: 40px; padding: 0 18px; border: 1px solid var(--ia-border); border-radius: 3px; cursor: pointer; color: var(--ia-text); font: 600 15px var(--ia-font-display); letter-spacing: .06em; background: var(--ia-linen), #f7f0dc; box-shadow: inset 0 0 0 3px #f7f0dc, inset 0 0 0 4px rgb(127 106 79 / .35), 0 2px 0 rgb(43 34 26 / .25); transition: background-color .15s, box-shadow .15s, transform .1s; }
+.ia-witchcore button:hover { background: var(--ia-linen), #fbf5e5; border-color: #5e4e3c; }
+.ia-witchcore button:active { transform: translateY(1px); box-shadow: inset 0 0 0 3px #f7f0dc, inset 0 0 0 4px rgb(127 106 79 / .35); }
+.ia-witchcore button.ia-primary { color: var(--ia-accent-text); border: 1px solid #4a0f18; border-radius: 22px; background: var(--ia-wax); box-shadow: inset 0 0 0 3px rgb(255 220 200 / .12), inset 0 -3px 6px rgb(40 5 10 / .45), 0 3px 8px -2px rgb(40 5 10 / .55); text-shadow: 0 -1px 0 rgb(40 5 10 / .6); }
+.ia-witchcore button.ia-primary:hover { background: radial-gradient(circle at 42% 34%, #b8475a 0%, #8a2a3a 48%, #661a25 100%); }
+.ia-witchcore button:disabled { cursor: default; color: #a3937a; border-color: var(--ia-hairline); background: #efe7d2; box-shadow: none; text-shadow: none; transform: none; }
+
+/* fields: lighter parchment wells with an ink rule, amber on focus */
+.ia-witchcore label { font-size: 14.5px; font-weight: 600; color: var(--ia-text); }
+.ia-witchcore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1px solid var(--ia-border); border-radius: 3px; background-color: #f8f2df; color: var(--ia-text); font: 400 16px var(--ia-font-body); box-shadow: inset 0 1px 3px rgb(43 34 26 / .12); transition: border-color .15s, box-shadow .15s; }
+.ia-witchcore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #5e4e3c; }
+.ia-witchcore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-amber); box-shadow: 0 0 0 3px rgb(192 122 44 / .3); }
+.ia-witchcore select:not([multiple]) { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%232f4f3a'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.ia-witchcore input[type=search] { padding-left: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%235e4e3c' stroke-width='1.6'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='m10.2 10.2 3.8 3.8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.ia-witchcore [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #f6e4dc !important; }
+.ia-witchcore .ia-error { color: var(--ia-danger); font-size: 14px; font-style: italic; }
+.ia-witchcore :is(input, select, textarea):disabled { color: #9c8d74; background-color: #ece3cb; border-color: var(--ia-hairline); box-shadow: none; }
+.ia-witchcore fieldset { padding: 10px 16px 14px; border: 1px solid var(--ia-border); border-radius: 3px; box-shadow: inset 0 0 0 3px var(--ia-surface), inset 0 0 0 4px rgb(127 106 79 / .3); }
+.ia-witchcore legend { padding: 0 8px; font-weight: 700; font-size: 15px; color: var(--ia-forest); }
+
+/* checkbox and radio: ink boxes; forest fills the check, a wax drop marks the radio */
+.ia-witchcore :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid var(--ia-border); background: #f8f2df; cursor: pointer; display: grid; place-content: center; }
+.ia-witchcore input[type=checkbox] { border-radius: 2px; }
+.ia-witchcore input[type=radio] { border-radius: 50%; }
+.ia-witchcore :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-forest); }
+.ia-witchcore input[type=checkbox]:checked { border-color: var(--ia-forest); background: var(--ia-forest); }
+.ia-witchcore input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2px solid #f4ead2; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-witchcore input[type=radio]:checked { border-color: #5c1620; }
+.ia-witchcore input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-wax); box-shadow: inset 0 -1px 2px rgb(40 5 10 / .5); }
+
+/* switch: a linen slot that turns forest, with a brass knob */
+.ia-witchcore input[type=checkbox][role=switch] { width: 42px; height: 22px; border-radius: 11px; border-color: var(--ia-border); background: var(--ia-surface-2); box-shadow: inset 0 1px 3px rgb(43 34 26 / .25); place-content: center start; padding: 0 2px; }
+.ia-witchcore input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 1px solid #7a5a22; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle at 40% 35%, #f2d49a, #c49a4e 60%, #8a6526); box-shadow: 0 1px 2px rgb(0 0 0 / .35); transition: translate .2s; }
+.ia-witchcore input[type=checkbox][role=switch]:checked { border-color: #1e3526; background: var(--ia-forest); }
+.ia-witchcore input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: an inked rule that fills with sage, a wax-seal knob */
+.ia-witchcore input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-witchcore input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ia-sage), var(--ia-forest)); box-shadow: 0 0 0 1px rgb(43 34 26 / .25); }
+.ia-witchcore input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; border: 1px solid #4a0f18; background: var(--ia-wax); box-shadow: 0 2px 4px rgb(40 5 10 / .5); }
+.ia-witchcore input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ia-sage), var(--ia-forest)); }
+.ia-witchcore input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #4a0f18; background: var(--ia-wax); }
+
+/* progress: a sage-to-forest fill in an inked tube */
+.ia-witchcore progress { appearance: none; height: 12px; border: 1px solid var(--ia-border); border-radius: 2px; background: var(--ia-surface-2); overflow: hidden; }
+.ia-witchcore progress::-webkit-progress-bar { background: var(--ia-surface-2); }
+.ia-witchcore progress::-webkit-progress-value { background: linear-gradient(90deg, var(--ia-sage), var(--ia-forest)); }
+.ia-witchcore progress::-moz-progress-bar { background: linear-gradient(90deg, var(--ia-sage), var(--ia-forest)); }
+
+/* app bar: a forest board edged with the herb ribbon */
+.ia-witchcore .ia-appbar { position: relative; min-height: 60px; padding: 0 12px 0 18px; border: 1px solid #0f1712; border-radius: 4px; background: linear-gradient(180deg, #355a42, #2a4734); box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), var(--ia-shadow); color: #efe5cc; }
+.ia-witchcore .ia-appbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 5px; background: var(--ia-ribbon); border-radius: 0 0 2px 2px; }
+.ia-witchcore .ia-brand { display: flex; align-items: center; gap: 10px; color: #f4ead2; font: 700 21px var(--ia-font-display); letter-spacing: .08em; text-decoration: none; }
+.ia-witchcore .ia-brand::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--ia-wax); box-shadow: 0 0 0 2px rgb(244 234 210 / .25); }
+.ia-witchcore .ia-appbar nav { margin-left: 16px; gap: 4px; }
+.ia-witchcore .ia-appbar nav a { padding: 6px 12px; color: #d9cba3; font: 600 15px var(--ia-font-display); letter-spacing: .06em; text-decoration: none; border-bottom: 2px solid transparent; }
+.ia-witchcore .ia-appbar nav a:hover { color: #f4ead2; }
+.ia-witchcore .ia-appbar nav a[aria-current] { color: #f4ead2; border-bottom-color: var(--ia-amber); }
+.ia-witchcore .ia-appbar input[type=search] { border-color: #1e3526; }
+
+/* window: a parchment leaf under a forest title band */
+.ia-witchcore .ia-window { border: 1px solid #0f1712; border-radius: 4px; background: var(--ia-linen), var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-witchcore .ia-window__bar { min-height: 44px; padding: 0 12px 0 18px; background: linear-gradient(180deg, #355a42, #2a4734); border-bottom: 3px solid var(--ia-mushroom); }
+.ia-witchcore .ia-window__title { font-weight: 700; font-size: 16px; color: #f4ead2; }
+.ia-witchcore .ia-window__controls { gap: 6px; }
+.ia-witchcore .ia-window__controls button { width: 14px; height: 14px; padding: 0; border: 1px solid rgb(0 0 0 / .45); border-radius: 50%; box-shadow: inset 0 -1px 2px rgb(0 0 0 / .35); }
+.ia-witchcore .ia-window__controls button:nth-child(1) { background: var(--ia-sage); }
+.ia-witchcore .ia-window__controls button:nth-child(2) { background: var(--ia-amber); }
+.ia-witchcore .ia-window__controls button:nth-child(3) { background: var(--ia-wax); }
+.ia-witchcore .ia-window__controls button:hover { filter: brightness(1.15); }
+.ia-witchcore .ia-window__body { padding: 20px 20px 22px; }
+.ia-witchcore .ia-window__status { padding: 8px 20px; border-top: 1px solid var(--ia-hairline); color: var(--ia-text-muted); font-size: 13.5px; font-style: italic; background: var(--ia-surface-2); }
+
+/* card and hero: apothecary labels: an ink frame, an inner rule and the herb ribbon across the top */
+.ia-witchcore .ia-card, .ia-witchcore .ia-hero { position: relative; border: 1px solid #0f1712; border-radius: 4px; background: var(--ia-linen), var(--ia-surface); box-shadow: inset 0 0 0 6px var(--ia-surface), inset 0 0 0 7px rgb(127 106 79 / .5), var(--ia-shadow); }
+.ia-witchcore .ia-card { padding: 26px 24px 24px; }
+.ia-witchcore .ia-card::before, .ia-witchcore .ia-hero::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 5px; background: var(--ia-ribbon); }
+.ia-witchcore .ia-hero h1 { color: var(--ia-forest); }
+
+/* tabs: small label tabs; the chosen one is forest */
+.ia-witchcore [role=tablist] { gap: 4px; border-bottom: 1px solid var(--ia-border); }
+.ia-witchcore [role=tab] { height: 34px; margin-bottom: -1px; padding: 0 14px; border: 1px solid var(--ia-border); border-radius: 3px 3px 0 0; background: var(--ia-surface-2); box-shadow: none; color: var(--ia-text-muted); font-size: 14.5px; }
+.ia-witchcore [role=tab]:hover { color: var(--ia-text); background: #f7f0dc; box-shadow: none; }
+.ia-witchcore [role=tab][aria-selected=true] { color: #f4ead2; border-color: var(--ia-forest); background: var(--ia-forest); }
+
+/* table: a ledger; forest head, ruled rows, sage on hover */
+.ia-witchcore table { font-size: 15px; border: 1px solid var(--ia-border); }
+.ia-witchcore th { padding: 8px 12px; font-weight: 700; font-size: 14px; color: #f4ead2; background: var(--ia-forest); }
+.ia-witchcore td { padding: 9px 12px; border-bottom: 1px solid var(--ia-hairline); }
+.ia-witchcore tbody tr:hover td { background: rgb(138 154 107 / .2); }
+
+/* badges: small apothecary labels */
+.ia-witchcore .ia-badge { height: 22px; padding: 0 8px; border: 1px solid #4a3a2a; border-radius: 2px; font-size: 13px; font-weight: 700; color: var(--ia-text); background: #f7f0dc; box-shadow: inset 0 0 0 2px #f7f0dc, inset 0 0 0 3px rgb(74 58 42 / .3); }
+.ia-witchcore .ia-badge[data-tone=success] { color: #f4ead2; border-color: #1e3526; background: var(--ia-forest); box-shadow: inset 0 0 0 2px var(--ia-forest), inset 0 0 0 3px rgb(244 234 210 / .35); }
+.ia-witchcore .ia-badge[data-tone=warning] { color: #2b221a; border-color: #7a4a10; background: #e0a85a; box-shadow: inset 0 0 0 2px #e0a85a, inset 0 0 0 3px rgb(43 34 26 / .3); }
+.ia-witchcore .ia-badge[data-tone=danger] { color: #f4ead2; border-color: #4a0f18; background: var(--ia-accent); box-shadow: inset 0 0 0 2px var(--ia-accent), inset 0 0 0 3px rgb(244 234 210 / .35); }
+
+/* alerts: parchment slips with a sage or burgundy edge */
+.ia-witchcore .ia-alert { padding: 10px 14px 10px 16px; border: 1px solid var(--ia-border); border-left: 5px solid var(--ia-sage); border-radius: 3px; background: var(--ia-linen), #f3ead2; color: var(--ia-text); }
+.ia-witchcore .ia-alert[data-tone=danger] { border-left-color: var(--ia-accent); background: var(--ia-linen), #f4e1d8; color: #5c1620; }
+
+/* menu: a parchment card; hover is a sage wash */
+.ia-witchcore .ia-menu { padding: 5px; border: 1px solid #4a3a2a; border-radius: 3px; background: var(--ia-linen), var(--ia-surface); box-shadow: var(--ia-shadow); font-size: 15px; }
+.ia-witchcore .ia-menu [role=menuitem] { padding: 6px 12px; border-radius: 2px; }
+.ia-witchcore .ia-menu [role=menuitem]:hover { background: rgb(138 154 107 / .28); }
+.ia-witchcore .ia-menu [aria-disabled=true] { color: #9c8d74; }
+.ia-witchcore .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-witchcore .ia-menu [role=separator] { height: 3px; margin: 5px 8px; background: var(--ia-ribbon); opacity: .7; }
+.ia-witchcore .ia-menu kbd { border: 0; box-shadow: none; background: none; padding: 0; color: var(--ia-text-muted); }
+
+/* tooltip */
+.ia-witchcore [role=tooltip] { padding: 5px 10px; border: 1px solid #0f1712; border-radius: 3px; background: var(--ia-forest); color: #f4ead2; font: italic 14px var(--ia-font-body); box-shadow: 0 6px 14px -6px rgb(0 0 0 / .6); }
+
+/* disclosure: ruled entries with an amber marker */
+.ia-witchcore details { border-bottom: 1px solid var(--ia-hairline); }
+.ia-witchcore details:first-of-type { border-top: 1px solid var(--ia-hairline); }
+.ia-witchcore summary { padding: 10px 2px; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--ia-forest); }
+.ia-witchcore summary::-webkit-details-marker { display: none; }
+.ia-witchcore summary::before { content: ""; width: 0; height: 0; border: 5px solid transparent; border-left: 7px solid var(--ia-amber); translate: 2px 0; transition: rotate .15s; }
+.ia-witchcore details[open] summary::before { rotate: 90deg; }
+.ia-witchcore details p { margin: 0; padding: 0 2px 12px 24px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-witchcore h1 { font-size: 36px; }
+  .ia-witchcore .ia-appbar { padding: 0 8px 0 12px; gap: 10px; }
+  .ia-witchcore .ia-brand { font-size: 18px; }
+  .ia-witchcore .ia-window__body, .ia-witchcore .ia-card { padding: 20px 16px 18px; }
+  .ia-witchcore [role=tablist] { flex-wrap: wrap; }
+}
+
+/* choice labels read as text, not as labels */
+.ia-witchcore label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15.5px var(--ia-font-body); letter-spacing: 0; }

@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Varela Round", "weights": "400" },
+    { "family": "Tinos", "weights": "400;700" },
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Light the page like a half-remembered afternoon: a saturated sky (#4fb5f5 to #8fd6ff) running down to a grass horizon (#b8f28a to #8fd96a), soft white and pink blooms, a dark blue vignette, and one line of faint repeated italic text floating over it. The page is a backdrop; text sits on misty panels.",
+    "Panels are mist, not glass: white at 74% with a 16px backdrop blur, a 1px white edge, 18 to 26px corners and an inner white glow (inset 0 0 40px).",
+    "Keep text calm and readable: slate #34405a on white, headings #2c3a58 with a soft white glow. Contrast never drops for the mood.",
+    "Set it like a cheap early-2000s edit: Times New Roman (Tinos) for headings with a white glow, Arial (Arimo) for body text at 15px, Trebuchet MS (Varela Round) for buttons, tabs and labels. No condensed type, nothing above 700.",
+    "Allow one thing to be a little off: the hero heading runs a size too large (60px) and focus is a pink haze (#e0559a ring with a #ffb3d9 glow) where every other state is sky blue.",
+    "The main action is a sky gel (#5aa6ec to #2a6fbd) with white text and a soft blue bloom; ordinary buttons are white mist pills.",
+    "Badges are stickers: pastel fills, a 2px white outline, a small drop shadow and a 2 to 3 degree tilt. Fills come from the palette: grass for checks, butter for the chosen radio, a pastel rainbow in progress."
+  ]
+}

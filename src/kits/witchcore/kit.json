@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Vollkorn", "weights": "400;600" },
+    { "family": "Vollkorn SC", "weights": "600;700" }
+  ],
+  "notes": [
+    "Set the page on a dark forest ground (#1f2b23 to #171e19) with a fine linen weave, warmed by one candle glow (#c07a2c at 22%) in a top corner and a faint purple shadow (#5b3a6b) in the opposite one. The ground is a backdrop; text lives on parchment.",
+    "Surfaces are parchment #efe5cc with a linen weave, framed like apothecary labels: a 1px dark ink edge, then an inner rule 6px in (rgb(127 106 79) at 50%). Corners stay at 3 to 4px.",
+    "Use forest #2f4f3a for structure (app bar, window bars, table heads, the chosen tab), mushroom #7a5c45 for rules, dried-herb sage #8a9a6b for fills and hover, burgundy #6e1e2a for the main action and danger, candle amber #c07a2c only for focus and markers.",
+    "The main action is a wax seal: a burgundy radial (#a8394a to #5c1620), rounded, with cream text and a dark inner shadow at the bottom. Radios and the slider knob share the wax.",
+    "Set labels, headings, legends, tabs, badges and table heads in true small capitals (Vollkorn SC 600 to 700, tracked .04 to .08em); reading text in Vollkorn 16px. Italics for notes and the status line.",
+    "The only ornament is a pressed-herb ribbon: a 5px band of sage, olive, straw, mushroom and a burgundy thread, across the top of cards and under the app bar, and as the rule. Never draw herbs, crystals, cauldrons or moons."
+  ]
+}
