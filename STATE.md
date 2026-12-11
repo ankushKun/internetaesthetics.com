@@ -176,4 +176,4 @@ Next candidates: kits for light-academia, atompunk, cassette-futurism, miami-vic
 - Standalone test (scratchpad tools/standalone.mjs): a blank page with only the live kit CSS and get_kit component HTML renders correctly with fonts. It caught the hero being unreadable on dark backdrops; the hero now carries its own surface, and docs say text belongs on surfaces.
 - Skill refined: triggers for retro interface and kit requests, "modern product, not a poster" rule, a check-your-work step.
 - 2026-12-12 later: kits dreamcore, witchcore, early-cyber, clean-girl, coquette, old-money (45 total; all 320/390 clean live).
-- 2026-12-12 later: kits cybercore, corporate-memphis, indie-sleaze, cybersigilism, mallgoth, metalheart (51 total; all 320/390 clean live). README kit count made count-free.
+- 2026-12-12 later: kits cybercore, corporate-memphis, indie-sleaze, cybersigilism, mallgoth, metalheart (50 total; all 320/390 clean live. Earlier counts in this log were one too high from the solarpunk rework round on: 26, 32, 38, 44, not 27, 33, 39, 45). README kit count made count-free.

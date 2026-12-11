@@ -94,7 +94,7 @@ const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description,
       <div class="center"><h2>ui kits</h2><p class="lede">a look as one stylesheet, every component styled. link it, or let an agent build from it.</p></div>
       <div class="kits">
         {kitList.map((a) => (
-          <a class="winlink" href={`/aesthetics/${a.id}/#kit`}><Win sm title={`ia-${a.id}`}><img src={`/kits/${a.id}.jpg`} {...previewSize(kits.get(a.id)!)} alt={`The ${a.name} UI kit`} loading="lazy" decoding="async" /></Win><span class="cap lc">{a.name}</span></a>
+          <a class="winlink" href={`/aesthetics/${a.id}/#kit`}><Win sm title={`ia-${a.id}`}><img src={`/kits/${a.id}.webp`} srcset={`/kits/${a.id}.webp 720w, /kits/${a.id}.jpg 1200w`} sizes="(max-width: 760px) 92vw, 340px" {...previewSize(kits.get(a.id)!)} alt={`The ${a.name} UI kit`} loading="lazy" decoding="async" /></Win><span class="cap lc">{a.name}</span></a>
         ))}
       </div>
       <div class="actions center-row"><a class="gel sm" href="/kits/">all ui kits</a></div>

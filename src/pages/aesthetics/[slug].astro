@@ -89,7 +89,7 @@ const jsonld = graph(
     <section class="sec" id="kit"><div class="wrap">
       <div><h2>ui kit</h2><p class="note">tokens and components in one stylesheet. link it or copy it, and agents get the same through the api and mcp</p></div>
       <div class="kit">
-        <a class="winlink" href={`/kits/${kit.id}/`}><Win sm title={`ia-${kit.id}`}>{hasPreview(kit) ? <img src={`/kits/${kit.id}.jpg`} {...previewSize(kit)} alt={`The ${a.name} UI kit applied to a music app: an app bar, a settings window with fields and switches, a library table with tabs and badges, and a storage card`} loading="lazy" decoding="async" /> : <span class="th"><Poster a={a} /></span>}</Win><span class="cap">open the live kit</span></a>
+        <a class="winlink" href={`/kits/${kit.id}/`}><Win sm title={`ia-${kit.id}`}>{hasPreview(kit) ? <img src={`/kits/${kit.id}.webp`} srcset={`/kits/${kit.id}.webp 720w, /kits/${kit.id}.jpg 1200w`} sizes="(max-width: 760px) 92vw, 790px" {...previewSize(kit)} alt={`The ${a.name} UI kit applied to a music app: an app bar, a settings window with fields and switches, a library table with tabs and badges, and a storage card`} loading="lazy" decoding="async" /> : <span class="th"><Poster a={a} /></span>}</Win><span class="cap">open the live kit</span></a>
         <Win term title="use it">
           <button slot="tools" class="copy" type="button" data-copy-from="kit-use">copy</button>
           <pre id="kit-use">{kitUse}</pre>
