@@ -70,6 +70,8 @@ for (const f of files) {
   for (const [img] of text.matchAll(/<img\b[^>]*>/g)) {
     for (const attr of ["width", "height", "alt"]) if (!new RegExp(`\\s${attr}(=|\\s|>|/)`).test(img)) fail(rel, `img without ${attr}: ${img.slice(0, 80)}`);
   }
+  // self-hosted fonts named by inline @font-face rules (kit pages) must exist
+  for (const [, url] of text.matchAll(/url\((\/fonts\/[^)"']+)\)/g)) if (!(await resolves(url))) fail(rel, `missing font ${url}`);
   for (const [, href] of text.matchAll(/\shref="(\/[^"]*)"/g)) {
     if (href.startsWith("//")) continue;
     if (!(await resolves(href))) fail(rel, `broken link ${href}`);

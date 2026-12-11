@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Nunito", "weights": "300;400;600;700;800" }
+  ],
+  "notes": [
+    "Colour comes in four flat inks on white or black: cyan #00aeef, magenta #ec008c, lime #8dc63f and orange #f7941d. No gradients between surfaces and no glass; the only blends are along progress and slider tracks.",
+    "Set headings in big, light, lowercase type in the Metro style (Segoe UI Light, or Nunito 300 where it is missing): h1 46px, h2 30px, tracked -.02em. Labels and badges are the same family at 700 to 800.",
+    "Corners are square everywhere (radius 0), except the radio ring and the striped-circle brand mark.",
+    "The app bar is black with the Metro pivot: nav items at 22px light, the current one white and the rest #8a8a8a, over a 6px four-ink strip.",
+    "The main action is a magenta #ec008c tile with white text. Other buttons are a 2px black outline that inverts to black on hover and tilts in to 97% on press.",
+    "Mark structure with the four-ink strip (6px) on top of cards and as the rule; window title bars are a solid cyan tile with light lowercase white type.",
+    "Texture stays small: a faint cyan halftone dot field (12px grid) and soft magenta and lime blooms in the page corners. No drawn vines, splats, dancers or cityscapes."
+  ]
+}
