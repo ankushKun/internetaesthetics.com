@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Grenze Gotisch", "weights": "600;700" },
+    { "family": "Alegreya", "weights": "400;600;700" }
+  ],
+  "notes": [
+    "Light it like a tavern: dark oak #2e2117 with plank grain, one warm torch glow from the top left and a dim vignette. Text never sits on the wood; it sits on parchment #efe4cc in a 2px #1d140c frame.",
+    "Half-timbering is the only pattern: cream plaster #e8dcc2 between dark #5a3e2b beams and braces, as a 14px band on the app bar hem, card crowns, the rule and menu separators.",
+    "Heraldry as plain shapes only: crimson #8c1c13 and gold #c9a227 banners, swallowtail pennant badges and small shields. Never draw a real coat of arms, knights or castles.",
+    "The main action is a crimson banner (#a3271d to #7a1810) with cream #f5ead2 text and a gold hairline 3px inside; plain buttons are parchment in an oak frame with uppercase labels tracked .1em.",
+    "Forest green #2f4f3a marks checks, success and the table head, which carries gold capitals over a gold rule. Iron is for studs and rails; gold is for coins, knobs and the current nav item.",
+    "Titles are blackletter (Grenze Gotisch 700, standing in for Old English) in crimson; reading text is Alegreya at 16px in ink #2a1c12. Keep blackletter for titles, legends and prices only.",
+    "Keep it warm and analogue: no neon, no plastic gloss, no flat modern minimalism; corners stay 3px."
+  ]
+}

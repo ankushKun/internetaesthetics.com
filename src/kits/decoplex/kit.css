@@ -1,0 +1,212 @@
+/* Decoplex: the 1990s third wave of Art Deco, playful and exaggerated rather than luxurious. Golden-age Hollywood
+   cinema fronts, WPA posters and early air travel: navy night skies swept by searchlights, cream panels, red marquees
+   with gold bulbs, stepped setbacks and vertical fins, triple speed lines, a Broadway-style display face with a neon
+   glow. */
+.ia-decoplex {
+  --ia-bg: #0d3b66;
+  --ia-surface: #f4f1de;
+  --ia-surface-2: #fbf9ef;
+  --ia-text: #0d3b66;
+  --ia-text-muted: #3f5a78;
+  --ia-border: #0d3b66;
+  --ia-accent: #c8102e;
+  --ia-accent-text: #f4f1de;
+  --ia-focus: #c8102e;
+  --ia-success: #0d3b66;
+  --ia-warning: #f2b705;
+  --ia-danger: #c8102e;
+  --ia-radius: 0px;
+  --ia-shadow: 0 18px 36px -18px rgb(0 10 30 / .8);
+  --ia-font-body: "Jost", "Futura", system-ui, sans-serif;
+  --ia-font-display: "Fascinate", "Broadway", "Limelight", serif;
+  --ia-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ia-font-caps: "Big Shoulders Display", "Oswald", "Arial Narrow", sans-serif;
+  --ia-font-script: "Yellowtail", "Brush Script MT", cursive;
+  --ia-red: #c8102e;
+  --ia-gold: #f2b705;
+  --ia-navy: #0d3b66;
+  --ia-night: #071f38;
+  --ia-ink: #111111;
+  --ia-cream: #f4f1de;
+  /* three parallel speed lines: red, gold, navy, each 3px with 2px gaps */
+  --ia-speed: linear-gradient(180deg, #c8102e 0 3px, transparent 3px 5px, #f2b705 5px 8px, transparent 8px 10px, #0d3b66 10px 13px);
+  /* a row of marquee bulbs */
+  --ia-bulbs: radial-gradient(circle, #fff6c2 0 2.5px, #f2b705 3px 4px, rgb(242 183 5 / .35) 4.5px 6px, transparent 6.5px);
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background-color: var(--ia-night);
+  background-image:
+    conic-gradient(from 18deg at 6% 100%, transparent 0deg, rgb(244 241 222 / .16) 4deg, rgb(244 241 222 / .05) 9deg, transparent 12deg),
+    conic-gradient(from -30deg at 94% 100%, transparent 0deg, rgb(244 241 222 / .05) 3deg, rgb(244 241 222 / .15) 8deg, transparent 12deg),
+    radial-gradient(70% 40% at 50% 100%, rgb(242 183 5 / .18), transparent 70%),
+    radial-gradient(60% 50% at 50% 0, rgb(200 16 46 / .16), transparent 70%),
+    linear-gradient(180deg, #0d3b66, #071f38 70%);
+}
+
+/* type */
+.ia-decoplex :is(h1, h2, h3) { color: var(--ia-red); line-height: 1.05; letter-spacing: .01em; }
+.ia-decoplex h1 { font: 44px/1.05 var(--ia-font-display); }
+.ia-decoplex h2 { font: 26px/1.1 var(--ia-font-display); }
+.ia-decoplex h3 { font: 800 18px/1.2 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .1em; color: var(--ia-navy); }
+.ia-decoplex a { color: var(--ia-red); text-decoration: underline; text-decoration-color: var(--ia-gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-decoplex a:hover { background: var(--ia-gold); color: var(--ia-navy); text-decoration-color: var(--ia-navy); }
+.ia-decoplex small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-decoplex code { font: 13px var(--ia-font-mono); padding: 1px 6px; background: #e6e2c8; color: var(--ia-navy); }
+.ia-decoplex kbd { font: 800 12px var(--ia-font-caps); letter-spacing: .08em; padding: 1px 6px; border: 2px solid var(--ia-navy); background: var(--ia-surface-2); box-shadow: 0 2px 0 var(--ia-navy); }
+.ia-decoplex blockquote { margin: 0; padding: 8px 0 8px 26px; background: linear-gradient(90deg, #c8102e 0 3px, transparent 3px 5px, #f2b705 5px 8px, transparent 8px 10px, #0d3b66 10px 13px) 0 0 / 13px 100% no-repeat; font: italic 500 16px/1.5 var(--ia-font-body); color: var(--ia-navy); }
+.ia-decoplex hr { width: 100%; height: 13px; border: 0; background: var(--ia-speed); }
+.ia-decoplex :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: cinema tickets in cream and navy; the main action is the red marquee */
+.ia-decoplex button { min-height: 40px; padding: 0 20px; border: 2px solid var(--ia-navy); border-radius: 0; cursor: pointer; color: var(--ia-navy); background: var(--ia-surface-2); font: 800 15px/1 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .12em; box-shadow: 0 4px 0 var(--ia-navy); transition: background-color .15s, color .15s, translate .1s, box-shadow .1s; }
+.ia-decoplex button:hover { background: var(--ia-gold); }
+.ia-decoplex button:active { translate: 0 3px; box-shadow: 0 1px 0 var(--ia-navy); }
+.ia-decoplex button.ia-primary { color: var(--ia-cream); background: var(--ia-red); border-color: var(--ia-ink); box-shadow: inset 0 0 0 2px var(--ia-red), inset 0 0 0 3px var(--ia-gold), 0 4px 0 var(--ia-ink); }
+.ia-decoplex button.ia-primary:hover { background: #a50d25; }
+.ia-decoplex button:disabled { cursor: default; color: #8a8f99; border-color: #b9b8a8; background: #ebe8d6; box-shadow: none; translate: 0 0; }
+
+/* fields */
+.ia-decoplex label { font: 500 14px var(--ia-font-body); color: var(--ia-navy); }
+.ia-decoplex :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 2px solid var(--ia-navy); border-radius: 0; background-color: var(--ia-surface-2); color: var(--ia-navy); font: 15px var(--ia-font-body); transition: box-shadow .15s, border-color .15s; }
+.ia-decoplex :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-red); }
+.ia-decoplex :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-navy); box-shadow: 0 0 0 3px var(--ia-gold); }
+.ia-decoplex select:not([multiple]) { appearance: none; padding-right: 52px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%230d3b66'/%3E%3C/svg%3E"), linear-gradient(var(--ia-gold), var(--ia-gold)); background-repeat: no-repeat; background-position: right 13px center, right 0 top 0; background-size: 12px 8px, 38px 100%; }
+.ia-decoplex input[type=search] { padding-left: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%230d3b66' stroke-width='2.2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.ia-decoplex [aria-invalid=true] { border-color: var(--ia-red) !important; background-color: #fbe7e1 !important; }
+.ia-decoplex .ia-error { color: #a50d25; font: 600 13px var(--ia-font-body); }
+.ia-decoplex .ia-error::before { content: "\25B2  "; font-size: 10px; }
+.ia-decoplex :is(input, select, textarea):disabled { background-color: #ebe8d6; color: #8a8f99; border-color: #b9b8a8; }
+.ia-decoplex fieldset { padding: 12px 16px 16px; border: 2px solid var(--ia-navy); border-radius: 0; }
+.ia-decoplex legend { padding: 0 8px; font: 800 14px var(--ia-font-caps); text-transform: uppercase; letter-spacing: .14em; color: var(--ia-red); }
+
+/* checkbox and radio: a ticket box and a marquee bulb */
+.ia-decoplex :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid var(--ia-navy); background: var(--ia-surface-2); cursor: pointer; display: grid; place-content: center; }
+.ia-decoplex input[type=checkbox] { border-radius: 0; }
+.ia-decoplex input[type=radio] { border-radius: 50%; }
+.ia-decoplex :is(input[type=checkbox], input[type=radio]):hover { background: #fbe9a6; }
+.ia-decoplex input[type=checkbox]:checked { background: var(--ia-red); border-color: var(--ia-red); }
+.ia-decoplex input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -3px; border: 3px solid var(--ia-cream); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-decoplex input[type=radio]:checked { border-color: var(--ia-navy); }
+.ia-decoplex input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6c2 0 25%, #f2b705 60%); box-shadow: 0 0 6px rgb(242 183 5 / .9); }
+
+/* switch: a navy slot with a gold bulb; on, the slot turns red */
+.ia-decoplex input[type=checkbox][role=switch] { width: 44px; height: 24px; border-radius: 12px; background: var(--ia-navy); border-color: var(--ia-navy); place-content: center start; padding: 0 3px; }
+.ia-decoplex input[type=checkbox][role=switch]::before { content: ""; width: 14px; height: 14px; margin: 0; border: 0; rotate: 0deg; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6c2 0 25%, #f2b705 65%); box-shadow: 0 0 6px rgb(242 183 5 / .8); transition: translate .2s; }
+.ia-decoplex input[type=checkbox][role=switch]:checked { background: var(--ia-red); border-color: var(--ia-red); }
+.ia-decoplex input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a speed-line rail and a gold bulb */
+.ia-decoplex input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-decoplex input[type=range]::-webkit-slider-runnable-track { height: 8px; background: linear-gradient(180deg, #c8102e 0 2px, transparent 2px 3px, #f2b705 3px 5px, transparent 5px 6px, #0d3b66 6px 8px); }
+.ia-decoplex input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%; border: 2px solid var(--ia-navy); background: radial-gradient(circle at 40% 35%, #fff6c2 0 25%, #f2b705 65%); box-shadow: 0 0 8px rgb(242 183 5 / .8); }
+.ia-decoplex input[type=range]::-moz-range-track { height: 8px; background: linear-gradient(180deg, #c8102e 0 2px, transparent 2px 3px, #f2b705 3px 5px, transparent 5px 6px, #0d3b66 6px 8px); }
+.ia-decoplex input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ia-navy); background: radial-gradient(circle at 40% 35%, #fff6c2 0 25%, #f2b705 65%); }
+
+/* progress: a marquee strip of lit bulbs on navy */
+.ia-decoplex progress { appearance: none; height: 16px; border: 2px solid var(--ia-navy); border-radius: 0; background: var(--ia-navy); overflow: hidden; }
+.ia-decoplex progress::-webkit-progress-bar { background: var(--ia-navy); }
+.ia-decoplex progress::-webkit-progress-value { background: radial-gradient(circle, #fff6c2 0 2px, transparent 2.5px) 0 0 / 12px 12px, var(--ia-red); }
+.ia-decoplex progress::-moz-progress-bar { background: radial-gradient(circle, #fff6c2 0 2px, transparent 2.5px) 0 0 / 12px 12px, var(--ia-red); }
+
+/* app bar: the marquee, black with gold bulbs along both edges */
+.ia-decoplex .ia-appbar { position: relative; min-height: 64px; padding: 14px 16px 16px; background: var(--ia-bulbs) 0 3px / 18px 12px repeat-x, var(--ia-bulbs) 9px calc(100% - 3px) / 18px 12px repeat-x, var(--ia-ink); color: var(--ia-cream); }
+.ia-decoplex .ia-appbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -17px; height: 13px; background: var(--ia-speed); }
+.ia-decoplex .ia-brand { color: #ffe3e7; font: 36px/1 var(--ia-font-script); text-decoration: none; text-shadow: 0 0 6px #ff3355, 0 0 14px #c8102e, 0 0 24px rgb(200 16 46 / .7); padding: 0 4px; }
+.ia-decoplex .ia-brand:hover { background: none; color: #fff; }
+.ia-decoplex .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-decoplex .ia-appbar nav a { padding: 6px 12px; color: var(--ia-cream); text-decoration: none; font: 800 15px/1 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .14em; }
+.ia-decoplex .ia-appbar nav a:hover { background: none; color: var(--ia-gold); }
+.ia-decoplex .ia-appbar nav a[aria-current] { background: var(--ia-gold); color: var(--ia-navy); }
+.ia-decoplex .ia-appbar :focus-visible { outline-color: var(--ia-gold); }
+.ia-decoplex .ia-appbar input[type=search] { border-color: var(--ia-gold); }
+
+/* window: a cinema front; the title band steps up in the middle like a setback tower */
+.ia-decoplex .ia-window { border: 2px solid var(--ia-navy); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-decoplex .ia-window__bar { min-height: 62px; padding: 24px 14px 8px; background: var(--ia-red); clip-path: polygon(0 18px, 30% 18px, 30% 12px, 38% 12px, 38% 6px, 44% 6px, 44% 0, 56% 0, 56% 6px, 62% 6px, 62% 12px, 70% 12px, 70% 18px, 100% 18px, 100% 100%, 0 100%); border-bottom: 3px solid var(--ia-gold); }
+.ia-decoplex .ia-window__title { font: 800 17px/1 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .16em; color: var(--ia-cream); }
+.ia-decoplex .ia-window__controls { gap: 6px; }
+.ia-decoplex .ia-window__controls button { width: 18px; min-height: 18px; height: 18px; padding: 0; border: 2px solid var(--ia-ink); border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6c2 0 25%, #f2b705 65%); box-shadow: 0 0 6px rgb(242 183 5 / .7); display: grid; place-items: center; }
+.ia-decoplex .ia-window__controls button:last-child { background: radial-gradient(circle at 40% 35%, #ffd3da 0 25%, #f4f1de 70%); }
+.ia-decoplex .ia-window__controls button:hover { filter: brightness(1.1); }
+.ia-decoplex .ia-window__controls button:active { translate: 0 0; box-shadow: none; }
+.ia-decoplex .ia-window__controls button::before { content: ""; }
+.ia-decoplex .ia-window__body { padding: 18px; }
+.ia-decoplex .ia-window__status { padding: 7px 14px; background: var(--ia-navy); color: var(--ia-cream); font: 12px var(--ia-font-mono); letter-spacing: .04em; }
+
+/* card: a cream panel crowned with speed lines; titles trail three parallel lines */
+.ia-decoplex .ia-card { padding: 22px 20px 20px; border: 2px solid var(--ia-navy); border-top-width: 8px; background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-decoplex .ia-card > h2 { display: flex; align-items: center; gap: 14px; }
+.ia-decoplex .ia-card > h2::after { content: ""; flex: 1; height: 13px; min-width: 24px; background: var(--ia-speed); }
+
+/* tabs */
+.ia-decoplex [role=tablist] { gap: 6px; border-bottom: 3px solid var(--ia-navy); padding-bottom: 6px; }
+.ia-decoplex [role=tab] { min-height: 34px; padding: 0 16px; box-shadow: none; font-size: 14px; }
+.ia-decoplex [role=tab]:active { translate: 0 0; box-shadow: none; }
+.ia-decoplex [role=tab][aria-selected=true] { background: var(--ia-navy); color: var(--ia-cream); }
+
+/* table: a billboard listing, navy head with gold caps */
+.ia-decoplex table { font-size: 14.5px; border: 2px solid var(--ia-navy); background: var(--ia-surface-2); }
+.ia-decoplex th { padding: 9px 12px; background: var(--ia-navy); color: var(--ia-gold); font: 800 14px var(--ia-font-caps); text-transform: uppercase; letter-spacing: .14em; }
+.ia-decoplex td { padding: 9px 12px; border-top: 1px solid #d8d3b5; }
+.ia-decoplex tbody tr:hover td { background: #fbe9a6; }
+
+/* badges: ticket stubs */
+.ia-decoplex .ia-badge { height: 22px; padding: 0 9px; border: 2px solid var(--ia-navy); background: var(--ia-surface-2); color: var(--ia-navy); font: 800 12px/1 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .12em; }
+.ia-decoplex .ia-badge[data-tone=success] { background: var(--ia-navy); color: var(--ia-cream); }
+.ia-decoplex .ia-badge[data-tone=warning] { background: var(--ia-gold); color: var(--ia-navy); }
+.ia-decoplex .ia-badge[data-tone=danger] { background: var(--ia-red); color: var(--ia-cream); border-color: var(--ia-red); }
+
+/* alert: a bulletin with a speed-line edge */
+.ia-decoplex .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 30px; border: 2px solid var(--ia-navy); background: linear-gradient(90deg, #c8102e 0 3px, transparent 3px 5px, #f2b705 5px 8px, transparent 8px 10px, #0d3b66 10px 13px) 6px 0 / 13px 100% no-repeat, var(--ia-surface-2); color: var(--ia-navy); font-weight: 500; }
+.ia-decoplex .ia-alert[data-tone=danger] { background: linear-gradient(90deg, #f4f1de 0 3px, transparent 3px 5px, #f2b705 5px 8px, transparent 8px 10px, #111 10px 13px) 6px 0 / 13px 100% no-repeat, var(--ia-red); border-color: var(--ia-ink); color: var(--ia-cream); }
+
+/* menu: the marquee board */
+.ia-decoplex .ia-menu { padding: 6px; background: var(--ia-ink); border: 2px solid var(--ia-gold); box-shadow: var(--ia-shadow); color: var(--ia-cream); }
+.ia-decoplex .ia-menu [role=menuitem] { padding: 8px 12px; font: 800 14px var(--ia-font-caps); text-transform: uppercase; letter-spacing: .12em; }
+.ia-decoplex .ia-menu [role=menuitem]:hover { background: var(--ia-gold); color: var(--ia-navy); }
+.ia-decoplex .ia-menu [aria-disabled=true] { color: #7a7a7a; }
+.ia-decoplex .ia-menu [aria-disabled=true]:hover { background: none; color: #7a7a7a; }
+.ia-decoplex .ia-menu [role=separator] { height: 13px; margin: 6px 4px; background: linear-gradient(180deg, #c8102e 0 3px, transparent 3px 5px, #f2b705 5px 8px, transparent 8px 10px, #f4f1de 10px 13px); }
+.ia-decoplex .ia-menu kbd { border-color: var(--ia-gold); background: none; color: var(--ia-gold); box-shadow: none; }
+
+/* tooltip */
+.ia-decoplex [role=tooltip] { padding: 5px 10px; background: var(--ia-navy); color: var(--ia-cream); border-bottom: 3px solid var(--ia-gold); font: 13px var(--ia-font-body); }
+
+/* disclosure: setback steps that turn */
+.ia-decoplex details { border: 2px solid var(--ia-navy); background: var(--ia-surface-2); }
+.ia-decoplex details + details { margin-top: 8px; }
+.ia-decoplex summary { padding: 10px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font: 800 15px var(--ia-font-caps); text-transform: uppercase; letter-spacing: .1em; color: var(--ia-navy); }
+.ia-decoplex summary::-webkit-details-marker { display: none; }
+.ia-decoplex summary::before { content: ""; width: 0; height: 0; border: 6px solid transparent; border-left: 8px solid var(--ia-red); translate: 3px 0; transition: rotate .15s; }
+.ia-decoplex details[open] summary::before { rotate: 90deg; }
+.ia-decoplex summary:hover { background: #fbe9a6; }
+.ia-decoplex details p { margin: 0; padding: 0 14px 12px 34px; color: var(--ia-text-muted); }
+
+/* hero: a night poster lit by searchlights, a neon headline, a column of gold fins */
+.ia-decoplex .ia-hero { position: relative; overflow: hidden; padding: 40px 36px 44px; border: 2px solid var(--ia-ink); background:
+    repeating-linear-gradient(90deg, #f2b705 0 6px, transparent 6px 14px) right 40px top 0 / 62px 100% no-repeat,
+    conic-gradient(from 160deg at 30% 100%, transparent 0deg, rgb(244 241 222 / .14) 6deg, transparent 13deg),
+    conic-gradient(from 195deg at 70% 100%, transparent 0deg, rgb(244 241 222 / .1) 5deg, transparent 11deg),
+    linear-gradient(180deg, #0d3b66, #071f38); color: var(--ia-cream); box-shadow: var(--ia-shadow); }
+.ia-decoplex .ia-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 13px; background: linear-gradient(180deg, #c8102e 0 3px, transparent 3px 5px, #f2b705 5px 8px, transparent 8px 10px, #f4f1de 10px 13px); }
+.ia-decoplex .ia-hero h1 { color: #fff1e8; font-size: 50px; max-width: 14ch; text-shadow: 0 0 4px #ff3355, 0 0 12px #c8102e, 0 0 26px rgb(200 16 46 / .65); }
+.ia-decoplex .ia-hero > p { color: #e4e6f0; font-size: 17px; max-width: 38ch; }
+.ia-decoplex .ia-hero :focus-visible { outline-color: var(--ia-gold); }
+.ia-decoplex .ia-hero button:not(.ia-primary) { background: transparent; color: var(--ia-cream); border-color: var(--ia-cream); box-shadow: 0 4px 0 var(--ia-gold); }
+.ia-decoplex .ia-hero button:not(.ia-primary):hover { background: var(--ia-gold); color: var(--ia-navy); }
+
+/* pricing */
+.ia-decoplex .ia-price { font: 40px/1 var(--ia-font-display); color: var(--ia-red); }
+.ia-decoplex .ia-price small { font: 500 14px var(--ia-font-body); color: var(--ia-text-muted); }
+.ia-decoplex .ia-pricing .ia-card:nth-child(2) { background: linear-gradient(var(--ia-red), var(--ia-red)) 0 0 / 100% 22px no-repeat, var(--ia-surface); border-color: var(--ia-red); }
+
+@media (max-width: 760px) {
+  .ia-decoplex .ia-hero { padding: 32px 22px 36px; background-size: 0 0, auto, auto, auto; }
+}
+@media (max-width: 480px) {
+  .ia-decoplex .ia-appbar { gap: 10px; padding-inline: 10px; }
+  .ia-decoplex .ia-brand { font-size: 28px; }
+  .ia-decoplex h1, .ia-decoplex .ia-hero h1 { font-size: 32px; }
+  .ia-decoplex [role=tablist] { flex-wrap: wrap; }
+  .ia-decoplex button { padding: 0 14px; }
+}

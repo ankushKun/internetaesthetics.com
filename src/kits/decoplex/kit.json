@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Fascinate", "weights": "400" },
+    { "family": "Big Shoulders Display", "weights": "700;800" },
+    { "family": "Jost", "weights": "400;500;600" },
+    { "family": "Yellowtail", "weights": "400" }
+  ],
+  "notes": [
+    "Set the night: a navy (#0d3b66 to #071f38) sky crossed by two pale searchlight beams rising from the bottom corners. Cream (#f4f1de) panels carry navy ink; never use earth tones or grunge.",
+    "Build with setbacks and fins: window title bands step up in the middle like a cinema facade, and the hero carries a column of gold vertical fins. Corners stay square.",
+    "Draw speed lines, three parallel rules in red #c8102e, gold #f2b705 and navy, under the app bar, across card tops, after card titles and as the hr.",
+    "The app bar is a marquee: #111 with a row of glowing gold bulbs along its edges and the brand in a neon red streamline script.",
+    "Red #c8102e with cream text is the one action. Gold with navy text marks the current item and hover; navy marks selection, table heads and tooltips.",
+    "Type: Fascinate (playful Art Deco display) for the big headings and prices, with a red neon glow on the hero; Big Shoulders Display 800 caps tracked .08 to .14em for labels, buttons, tabs and table heads; Jost 15px for reading; Yellowtail script for the brand only."
+  ]
+}

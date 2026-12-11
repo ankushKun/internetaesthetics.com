@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Jost", "weights": "400;500;600" },
+    { "family": "Antonio", "weights": "600;700" },
+    { "family": "Allerta Stencil", "weights": "400" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Work on a cool grey drafting board (#dfe1e1) under a CAD grid: 8px minor lines and 40px major lines in sky #86bbd8. Panels are light grey #f3f4f4 with a 2px slate #2f4858 edge, square corners and a flat 6px sky offset; never pastel, floral or glossy.",
+    "Use muted primaries with grey and give each a job: red #b33a3a is the one action, amber #f6ae2d (slate text) marks the current item and hover, slate is structure (app bar, window bar, table head), sky is the wireframe.",
+    "Cut constructivist diagonals and clean Memphis forms: a red parallelogram flag before every window title, a red triangle in each card's top corner, and a red diagonal band across the hero with a flat amber disc and a sky half-disc.",
+    "Draw CAD marks, not pictures: a wireframe isometric box in the hero, registration crosshairs at hero corners, dimension lines with end ticks as the hr, coordinates in the status bar. Focus is a dashed slate selection box, offset 3px.",
+    "Type: Jost (the Futura role) for headings and 15px reading text; Antonio 700 condensed caps tracked .06 to .1em for labels, buttons, tabs and table heads; Allerta Stencil for the brand, window titles and prices; IBM Plex Mono for readouts."
+  ]
+}

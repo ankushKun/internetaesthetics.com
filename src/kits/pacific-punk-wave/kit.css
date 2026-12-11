@@ -1,0 +1,191 @@
+/* Pacific punk wave: playful 80s New Wave graphics. Bright pastels with black on white grid paper, confetti and
+   floating triangles, squiggles, layered type with colour offsets, and nothing symmetric: panels sit on coloured
+   slabs knocked off at an angle. No palms or pictures; shapes and type carry it. */
+.ia-pacific-punk-wave {
+  --ia-bg: #fbfaf6;
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f3f1ff;
+  --ia-text: #111111;
+  --ia-text-muted: #45434d;
+  --ia-border: #111111;
+  --ia-accent: #ff5da2;
+  --ia-accent-text: #111111;
+  --ia-focus: #a06cd5;
+  --ia-success: #00c2d1;
+  --ia-warning: #ffe156;
+  --ia-danger: #e0245e;
+  --ia-radius: 0px;
+  --ia-shadow: none;
+  --ia-font-body: "Space Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --ia-font-display: "Rubik Mono One", "Futura", "Avant Garde", sans-serif;
+  --ia-font-mono: "Space Mono", ui-monospace, monospace;
+  --ia-pink: #ff5da2;
+  --ia-cyan: #00c2d1;
+  --ia-yellow: #ffe156;
+  --ia-purple: #a06cd5;
+  --ia-line: 2.5px solid #111;
+  /* confetti: triangles, a squiggle, dots and a dash, scattered at an angle */
+  --ia-confetti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='340'%3E%3Cpath d='M38 44l16 5-12 11z' fill='%23ff5da2'/%3E%3Cpath d='M286 30l13 13h-17z' fill='%2300c2d1'/%3E%3Cpath d='M150 210c5-7 10 7 15 0s10 7 15 0' fill='none' stroke='%23a06cd5' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='372' cy='176' r='4' fill='%23111'/%3E%3Ccircle cx='92' cy='300' r='4' fill='%23ffe156' stroke='%23111' stroke-width='1.5'/%3E%3Cpath d='M330 282l20-7' stroke='%23111' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M24 160l11-15 7 18z' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E");
+  --ia-tri: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 12L6 0l6 12z' fill='%23ff5da2'/%3E%3Cpath d='M12 0l6 12 6-12z' fill='%23111'/%3E%3Cpath d='M24 12l6-12 6 12z' fill='%2300c2d1'/%3E%3Cpath d='M36 0l6 12 6-12z' fill='%23ffe156'/%3E%3C/svg%3E");
+  --ia-squig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12'%3E%3Cpath d='M0 6c4-6 8 6 16 0s12 6 16 0' fill='none' stroke='%23ff5da2' stroke-width='3'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 400 15px/1.55 var(--ia-font-body);
+  background-color: var(--ia-bg);
+  background-image: var(--ia-confetti), linear-gradient(rgb(17 17 17 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(17 17 17 / .07) 1px, transparent 1px);
+  background-size: 420px 340px, 24px 24px, 24px 24px;
+}
+
+/* type: chunky geometric caps, layered with offset colour copies */
+.ia-pacific-punk-wave :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.05; }
+.ia-pacific-punk-wave h1 { font-size: 40px; color: #111; text-shadow: 4px 4px 0 var(--ia-cyan), -3px -2px 0 var(--ia-pink); }
+.ia-pacific-punk-wave h2 { font-size: 22px; color: #111; text-shadow: 3px 3px 0 var(--ia-yellow); }
+.ia-pacific-punk-wave h3 { font: 700 17px var(--ia-font-body); }
+.ia-pacific-punk-wave a { color: #111; font-weight: 600; text-decoration: none; background: linear-gradient(var(--ia-cyan), var(--ia-cyan)) 0 100% / 100% 6px no-repeat; }
+.ia-pacific-punk-wave a:hover { background-image: linear-gradient(var(--ia-pink), var(--ia-pink)); }
+.ia-pacific-punk-wave small { color: var(--ia-text-muted); font: 400 12.5px var(--ia-font-mono); }
+.ia-pacific-punk-wave code { font: 13px var(--ia-font-mono); padding: 1px 6px; background: var(--ia-yellow); border: 1.5px solid #111; }
+.ia-pacific-punk-wave kbd { font: 700 12px var(--ia-font-mono); padding: 1px 6px; background: #fff; border: 1.5px solid #111; box-shadow: 2px 2px 0 var(--ia-purple); }
+.ia-pacific-punk-wave blockquote { margin: 0; padding: 12px 16px; border: var(--ia-line); background: #fff; box-shadow: -8px 8px 0 var(--ia-cyan); font-weight: 500; transform: rotate(-.6deg); }
+.ia-pacific-punk-wave hr { border: 0; height: 12px; width: 100%; background: var(--ia-squig) 0 0 / 32px 12px repeat-x; }
+.ia-pacific-punk-wave :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: black-edged blocks with a sliced corner; hover swaps the fill */
+.ia-pacific-punk-wave button { height: 40px; padding: 0 18px; border: var(--ia-line); border-radius: 0; background: #fff; color: #111; font: 700 13px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); transition: background-color .12s, translate .12s; }
+.ia-pacific-punk-wave button:hover { background: var(--ia-yellow); }
+.ia-pacific-punk-wave button:active { translate: 1px 1px; }
+.ia-pacific-punk-wave button.ia-primary { background: var(--ia-pink); }
+.ia-pacific-punk-wave button.ia-primary:hover { background: var(--ia-cyan); }
+.ia-pacific-punk-wave button:disabled { cursor: default; color: #8d8a95; border-color: #b8b5c0; border-style: dashed; background: #fff; translate: none; }
+
+/* fields */
+.ia-pacific-punk-wave label { font: 700 12.5px var(--ia-font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.ia-pacific-punk-wave label:has(> input[type=checkbox], > input[type=radio]) { font: 500 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; }
+.ia-pacific-punk-wave :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 12px; border: var(--ia-line); border-radius: 0; background-color: #fff; color: #111; font: 400 15px var(--ia-font-body); text-transform: none; letter-spacing: 0; }
+.ia-pacific-punk-wave :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: 3px solid var(--ia-focus); outline-offset: 2px; box-shadow: 5px 5px 0 var(--ia-yellow); }
+.ia-pacific-punk-wave select:not([multiple]) { appearance: none; padding-right: 48px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M0 0h14L7 10z' fill='%23111'/%3E%3C/svg%3E") right 12px center no-repeat, linear-gradient(#111, #111) right 38px top / 2.5px 100% no-repeat, linear-gradient(var(--ia-yellow), var(--ia-yellow)) right / 38px 100% no-repeat, #fff; }
+.ia-pacific-punk-wave input[type=search] { padding-left: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='2.5'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-pacific-punk-wave [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #ffe8f1 !important; box-shadow: 5px 5px 0 var(--ia-pink); }
+.ia-pacific-punk-wave .ia-error { color: #b0103f; font: 700 12.5px var(--ia-font-mono); text-transform: uppercase; }
+.ia-pacific-punk-wave :is(input, select, textarea):disabled { color: #8d8a95; border-style: dashed; border-color: #9c99a6; background: #f6f5f9; }
+.ia-pacific-punk-wave fieldset { padding: 12px 16px 16px; border: var(--ia-line); background: #fff; }
+.ia-pacific-punk-wave legend { padding: 2px 10px; background: #111; color: var(--ia-yellow); font: 700 12px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-2deg); }
+
+/* checkbox, radio, switch */
+.ia-pacific-punk-wave :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: var(--ia-line); background: #fff; display: grid; place-content: center; cursor: pointer; }
+.ia-pacific-punk-wave input[type=radio] { border-radius: 50%; }
+.ia-pacific-punk-wave input[type=checkbox]:checked { background: var(--ia-yellow); box-shadow: 3px 3px 0 var(--ia-pink); }
+.ia-pacific-punk-wave input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 3px solid #111; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-pacific-punk-wave input[type=radio]:checked { box-shadow: 3px 3px 0 var(--ia-cyan); }
+.ia-pacific-punk-wave input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-pink); }
+.ia-pacific-punk-wave input[type=checkbox][role=switch] { width: 48px; height: 24px; border-radius: 0; place-content: center start; padding: 0 3px; background: repeating-linear-gradient(-45deg, #fff 0 4px, #e7e4ef 4px 8px); box-shadow: none; transition: background-color .15s; }
+.ia-pacific-punk-wave input[type=checkbox][role=switch]::before { content: ""; width: 14px; height: 14px; margin: 0; border: 0; rotate: 0deg; background: #111; transition: translate .15s; }
+.ia-pacific-punk-wave input[type=checkbox][role=switch]:checked { background: var(--ia-cyan); }
+.ia-pacific-punk-wave input[type=checkbox][role=switch]:checked::before { translate: 24px 0; background: var(--ia-pink); box-shadow: 0 0 0 2px #111; }
+
+/* range and progress: a black rail with a yellow triangle, striped pink and purple fill */
+.ia-pacific-punk-wave input[type=range] { appearance: none; height: 28px; background: transparent; }
+.ia-pacific-punk-wave input[type=range]::-webkit-slider-runnable-track { height: 3px; background: #111; }
+.ia-pacific-punk-wave input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 22px; margin-top: -11px; background: var(--ia-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: inset 0 -3px 0 #111; filter: drop-shadow(0 0 0 #111); }
+.ia-pacific-punk-wave input[type=range]::-moz-range-track { height: 3px; background: #111; }
+.ia-pacific-punk-wave input[type=range]::-moz-range-thumb { width: 22px; height: 20px; border: 0; border-radius: 0; background: var(--ia-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ia-pacific-punk-wave progress { appearance: none; height: 16px; border: var(--ia-line); border-radius: 0; background: #fff; overflow: hidden; }
+.ia-pacific-punk-wave progress::-webkit-progress-bar { background: #fff; }
+.ia-pacific-punk-wave progress::-webkit-progress-value { background: repeating-linear-gradient(-55deg, var(--ia-pink) 0 7px, var(--ia-purple) 7px 14px); border-right: 2.5px solid #111; }
+.ia-pacific-punk-wave progress::-moz-progress-bar { background: repeating-linear-gradient(-55deg, var(--ia-pink) 0 7px, var(--ia-purple) 7px 14px); }
+
+/* app bar: white on a thick black rule, the brand set with colour offsets */
+.ia-pacific-punk-wave .ia-appbar { min-height: 62px; padding: 0 12px 0 18px; border: var(--ia-line); border-bottom-width: 6px; background: #fff; }
+.ia-pacific-punk-wave .ia-brand { display: flex; align-items: center; gap: 10px; color: #111; font: 400 20px var(--ia-font-display); text-transform: uppercase; text-decoration: none; text-shadow: 2px 2px 0 var(--ia-pink), -2px 1px 0 var(--ia-cyan); }
+.ia-pacific-punk-wave .ia-brand::before { content: ""; width: 22px; height: 20px; background: var(--ia-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(3px 2px 0 var(--ia-purple)); }
+.ia-pacific-punk-wave .ia-appbar nav { margin-left: 18px; gap: 4px; }
+.ia-pacific-punk-wave .ia-appbar nav a { padding: 5px 12px; background: none; font: 700 12.5px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.ia-pacific-punk-wave .ia-appbar nav a:hover { background: var(--ia-cyan); }
+.ia-pacific-punk-wave .ia-appbar nav a[aria-current] { background: var(--ia-yellow); box-shadow: 3px 3px 0 #111; transform: skewX(-8deg); }
+
+/* window: knocked off a purple slab; black title bar with a squiggle */
+.ia-pacific-punk-wave .ia-window { position: relative; border: var(--ia-line); background: #fff; box-shadow: -10px 12px 0 var(--ia-purple); }
+.ia-pacific-punk-wave .ia-window__bar { min-height: 46px; padding: 0 12px 0 16px; background: #111; color: #fff; }
+.ia-pacific-punk-wave .ia-window__title { padding-right: 46px; color: #fff; font: 700 13px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; text-shadow: none; background: var(--ia-squig) right center / 32px 12px no-repeat; }
+.ia-pacific-punk-wave .ia-window__controls { gap: 6px; }
+.ia-pacific-punk-wave .ia-window__controls button { width: 16px; height: 16px; padding: 0; border: 0; clip-path: none; }
+.ia-pacific-punk-wave .ia-window__controls button:nth-child(1) { background: var(--ia-yellow); border-radius: 50%; }
+.ia-pacific-punk-wave .ia-window__controls button:nth-child(2) { background: var(--ia-cyan); }
+.ia-pacific-punk-wave .ia-window__controls button:nth-child(3) { background: var(--ia-pink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ia-pacific-punk-wave .ia-window__controls button:hover { filter: brightness(1.15); }
+.ia-pacific-punk-wave .ia-window__body { padding: 20px 18px 18px; }
+.ia-pacific-punk-wave .ia-window__status { padding: 8px 16px; border-top: var(--ia-line); background: var(--ia-cyan); font: 700 12px var(--ia-font-mono); letter-spacing: .04em; text-transform: uppercase; }
+
+/* cards: white sheets on offset colour slabs, a triangle strip on top; each slab knocked a different way */
+.ia-pacific-punk-wave .ia-card { padding: 28px 20px 20px; border: var(--ia-line); background: var(--ia-tri) 0 0 / 48px 12px repeat-x, #fff; box-shadow: 10px 10px 0 var(--ia-cyan); }
+.ia-pacific-punk-wave .ia-card + .ia-card { box-shadow: -10px 10px 0 var(--ia-yellow); }
+.ia-pacific-punk-wave .ia-card > h2 { position: relative; }
+
+/* hero: floating shapes stacked off to one side */
+.ia-pacific-punk-wave .ia-hero { position: relative; padding: 34px 220px 34px 28px; border: var(--ia-line); background: #fff; box-shadow: 12px -10px 0 var(--ia-pink); overflow: hidden; isolation: isolate; }
+.ia-pacific-punk-wave .ia-hero::before { content: ""; position: absolute; right: 70px; top: 24px; width: 120px; height: 120px; border-radius: 50%; background: var(--ia-cyan); z-index: -1; }
+.ia-pacific-punk-wave .ia-hero::after { content: ""; position: absolute; right: 22px; top: 70px; width: 150px; height: 120px; z-index: -1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='120'%3E%3Cpath d='M20 110L70 20l50 90z' fill='%23ffe156' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M0 40c10-14 20 14 30 0s20 14 30 0 20 14 30 0' fill='none' stroke='%23a06cd5' stroke-width='5' stroke-linecap='round'/%3E%3Cg fill='%23111'%3E%3Ccircle cx='128' cy='18' r='3'/%3E%3Ccircle cx='140' cy='30' r='3'/%3E%3Ccircle cx='128' cy='42' r='3'/%3E%3C/g%3E%3C/svg%3E") no-repeat; }
+
+/* pricing: the featured plan sits on a pink slab */
+.ia-pacific-punk-wave .ia-pricing .ia-card { box-shadow: 8px 8px 0 var(--ia-purple); }
+.ia-pacific-punk-wave .ia-pricing .ia-card:nth-child(2) { box-shadow: -8px 10px 0 var(--ia-pink); }
+.ia-pacific-punk-wave .ia-price { font: 400 34px/1 var(--ia-font-display); text-shadow: 3px 3px 0 var(--ia-cyan); }
+.ia-pacific-punk-wave .ia-price small { font: 700 12px var(--ia-font-mono); text-shadow: none; text-transform: uppercase; }
+
+/* tabs: skewed blocks */
+.ia-pacific-punk-wave [role=tablist] { gap: 6px; }
+.ia-pacific-punk-wave [role=tab] { height: 34px; padding: 0 14px; border: var(--ia-line); clip-path: none; background: #fff; transform: skewX(-10deg); }
+.ia-pacific-punk-wave [role=tab][aria-selected=true] { background: #111; color: var(--ia-yellow); }
+
+/* table */
+.ia-pacific-punk-wave table { border: var(--ia-line); font-size: 14.5px; background: #fff; }
+.ia-pacific-punk-wave th { padding: 9px 12px; background: #111; color: var(--ia-yellow); font: 700 12px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.ia-pacific-punk-wave td { padding: 9px 12px; border-top: 1.5px solid rgb(17 17 17 / .14); }
+.ia-pacific-punk-wave tbody tr:hover td { background: #e9fbfc; }
+
+/* badges: slanted tags */
+.ia-pacific-punk-wave .ia-badge { height: 22px; padding: 0 9px; border: 2px solid #111; background: var(--ia-purple); color: #111; font: 700 11px var(--ia-font-mono); letter-spacing: .04em; text-transform: uppercase; transform: skewX(-12deg); }
+.ia-pacific-punk-wave .ia-badge[data-tone=success] { background: var(--ia-cyan); }
+.ia-pacific-punk-wave .ia-badge[data-tone=warning] { background: var(--ia-yellow); }
+.ia-pacific-punk-wave .ia-badge[data-tone=danger] { background: #111; color: var(--ia-pink); }
+
+/* alerts: a triangle marker, the danger one on pink */
+.ia-pacific-punk-wave .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: var(--ia-line); background: #fff; box-shadow: 6px 6px 0 var(--ia-cyan); }
+.ia-pacific-punk-wave .ia-alert::before { content: ""; flex: none; width: 16px; height: 14px; background: var(--ia-cyan); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ia-pacific-punk-wave .ia-alert[data-tone=danger] { background: #ffe8f1; box-shadow: 6px 6px 0 var(--ia-pink); }
+.ia-pacific-punk-wave .ia-alert[data-tone=danger]::before { background: #111; }
+
+/* menu */
+.ia-pacific-punk-wave .ia-menu { padding: 6px; border: var(--ia-line); background: #fff; box-shadow: 8px 8px 0 var(--ia-yellow); font-size: 14.5px; }
+.ia-pacific-punk-wave .ia-menu [role=menuitem] { padding: 7px 12px; font-weight: 500; }
+.ia-pacific-punk-wave .ia-menu [role=menuitem]:hover { background: var(--ia-pink); }
+.ia-pacific-punk-wave .ia-menu [aria-disabled=true] { color: #8d8a95; }
+.ia-pacific-punk-wave .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-pacific-punk-wave .ia-menu [role=separator] { height: 10px; margin: 6px 4px; background: var(--ia-squig) 0 0 / 26px 10px repeat-x; }
+
+/* tooltip */
+.ia-pacific-punk-wave [role=tooltip] { padding: 6px 10px; background: #111; color: var(--ia-yellow); font: 700 12px var(--ia-font-mono); text-transform: uppercase; box-shadow: 4px 4px 0 var(--ia-pink); }
+
+/* disclosure */
+.ia-pacific-punk-wave details { border: var(--ia-line); background: #fff; }
+.ia-pacific-punk-wave details + details { margin-top: 10px; }
+.ia-pacific-punk-wave summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font: 700 15px var(--ia-font-body); list-style: none; }
+.ia-pacific-punk-wave summary::-webkit-details-marker { display: none; }
+.ia-pacific-punk-wave summary::before { content: ""; width: 14px; height: 12px; background: var(--ia-pink); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: rotate .15s; }
+.ia-pacific-punk-wave details[open] summary::before { rotate: 90deg; background: var(--ia-cyan); }
+.ia-pacific-punk-wave summary:hover { background: #fffbe0; }
+.ia-pacific-punk-wave details p { margin: 0; padding: 0 14px 12px 38px; }
+
+@media (max-width: 760px) {
+  .ia-pacific-punk-wave .ia-hero { padding: 150px 20px 28px; }
+  .ia-pacific-punk-wave .ia-hero::before { right: auto; left: 30px; top: 18px; width: 100px; height: 100px; }
+  .ia-pacific-punk-wave .ia-hero::after { right: auto; left: 90px; top: 30px; }
+}
+@media (max-width: 480px) {
+  .ia-pacific-punk-wave h1 { font-size: 28px; }
+  .ia-pacific-punk-wave .ia-appbar { gap: 8px; padding-inline: 10px; }
+  .ia-pacific-punk-wave .ia-brand { font-size: 16px; }
+  .ia-pacific-punk-wave .ia-appbar button { padding: 0 12px; }
+  .ia-pacific-punk-wave [role=tab] { padding: 0 10px; }
+  .ia-pacific-punk-wave .ia-card { padding: 26px 14px 16px; }
+  .ia-pacific-punk-wave .ia-window__body { padding-left: 14px; padding-right: 14px; }
+}

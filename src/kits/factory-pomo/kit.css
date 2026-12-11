@@ -1,0 +1,216 @@
+/* Factory Pomo: a factory designed by postmodernists, late 1980s to early 1990s. Clean Memphis-like forms meet CAD
+   wireframes and early 20th century industrial vernacular: a grey drafting board under a sky-blue CAD grid,
+   constructivist red diagonals, muted primaries with slate, stencilled labels, condensed grotesques, cool light. */
+.ia-factory-pomo {
+  --ia-bg: #dfe1e1;
+  --ia-surface: #f3f4f4;
+  --ia-surface-2: #fbfbfb;
+  --ia-text: #1f2f39;
+  --ia-text-muted: #4f5f69;
+  --ia-border: #2f4858;
+  --ia-accent: #b33a3a;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #2f4858;
+  --ia-success: #2f6f8f;
+  --ia-warning: #f6ae2d;
+  --ia-danger: #b33a3a;
+  --ia-radius: 0px;
+  --ia-shadow: 6px 6px 0 #86bbd8;
+  --ia-font-body: "Jost", "Futura", system-ui, sans-serif;
+  --ia-font-display: "Jost", "Futura", system-ui, sans-serif;
+  --ia-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ia-font-caps: "Antonio", "Arial Narrow", sans-serif;
+  --ia-font-stencil: "Allerta Stencil", "Stencil", sans-serif;
+  --ia-red: #b33a3a;
+  --ia-slate: #2f4858;
+  --ia-amber: #f6ae2d;
+  --ia-sky: #86bbd8;
+  --ia-grey: #d9d9d9;
+  /* the CAD grid: minor and major lines */
+  --ia-grid: linear-gradient(rgb(134 187 216 / .55) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgb(134 187 216 / .55) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(rgb(134 187 216 / .22) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, rgb(134 187 216 / .22) 1px, transparent 1px) 0 0 / 8px 8px;
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background: radial-gradient(80% 50% at 50% 0, rgb(255 255 255 / .55), transparent 70%), var(--ia-grid), linear-gradient(180deg, #e4e6e6, #d6d9da);
+}
+
+/* type */
+.ia-factory-pomo :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-slate); line-height: 1.1; }
+.ia-factory-pomo h1 { font-size: 42px; font-weight: 600; letter-spacing: -.01em; }
+.ia-factory-pomo h2 { font-size: 24px; font-weight: 600; }
+.ia-factory-pomo h3 { font: 700 17px/1.2 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .08em; }
+.ia-factory-pomo a { color: #2b5f80; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-factory-pomo a:hover { color: var(--ia-red); }
+.ia-factory-pomo small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-factory-pomo code { font: 13px var(--ia-font-mono); padding: 1px 6px; background: #e3edf3; border: 1px solid #b8d3e2; }
+.ia-factory-pomo kbd { font: 500 12px var(--ia-font-mono); padding: 1px 6px; border: 1.5px solid var(--ia-slate); background: var(--ia-surface-2); box-shadow: 2px 2px 0 var(--ia-sky); }
+.ia-factory-pomo blockquote { margin: 0; padding: 8px 14px; border-left: 6px solid var(--ia-amber); background: var(--ia-surface-2); font-style: italic; color: var(--ia-slate); }
+/* hr: a dimension line with end ticks */
+.ia-factory-pomo hr { width: 100%; height: 14px; border: 0; background: linear-gradient(var(--ia-slate), var(--ia-slate)) 0 50% / 100% 1.5px no-repeat, linear-gradient(var(--ia-slate), var(--ia-slate)) 0 0 / 1.5px 100% no-repeat, linear-gradient(var(--ia-slate), var(--ia-slate)) 100% 0 / 1.5px 100% no-repeat; }
+.ia-factory-pomo :focus-visible { outline: 2px dashed var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: stamped plates; the main action is red */
+.ia-factory-pomo button { min-height: 40px; padding: 0 18px; border: 2px solid var(--ia-slate); border-radius: 0; cursor: pointer; color: var(--ia-slate); background: var(--ia-surface-2); font: 700 15px/1 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .08em; box-shadow: 3px 3px 0 var(--ia-slate); transition: background-color .15s, translate .1s, box-shadow .1s; }
+.ia-factory-pomo button:hover { background: var(--ia-amber); }
+.ia-factory-pomo button:active { translate: 3px 3px; box-shadow: none; }
+.ia-factory-pomo button.ia-primary { color: #fff; background: var(--ia-red); border-color: #7d2626; box-shadow: 3px 3px 0 var(--ia-slate); }
+.ia-factory-pomo button.ia-primary:hover { background: #9c3030; }
+.ia-factory-pomo button:disabled { cursor: default; color: #8b949a; border-color: #b6bcc0; background: #eceeee; box-shadow: none; translate: 0 0; }
+
+/* fields */
+.ia-factory-pomo label { font: 500 14px var(--ia-font-body); color: var(--ia-slate); }
+.ia-factory-pomo :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1.5px solid var(--ia-slate); border-radius: 0; background-color: var(--ia-surface-2); color: var(--ia-text); font: 15px var(--ia-font-body); }
+.ia-factory-pomo :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #2b5f80; }
+.ia-factory-pomo :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: 2px dashed var(--ia-slate); outline-offset: 3px; border-color: var(--ia-slate); }
+.ia-factory-pomo select:not([multiple]) { appearance: none; padding-right: 52px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23ffffff'/%3E%3C/svg%3E"), linear-gradient(var(--ia-slate), var(--ia-slate)); background-repeat: no-repeat; background-position: right 13px center, right 0 top 0; background-size: 12px 8px, 38px 100%; }
+.ia-factory-pomo input[type=search] { padding-left: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%232f4858' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.ia-factory-pomo [aria-invalid=true] { border-color: var(--ia-red) !important; background-color: #f8e7e5 !important; }
+.ia-factory-pomo .ia-error { color: #9c3030; font: 500 13px var(--ia-font-mono); }
+.ia-factory-pomo .ia-error::before { content: "ERR / "; }
+.ia-factory-pomo :is(input, select, textarea):disabled { background-color: #eceeee; color: #8b949a; border-color: #b6bcc0; }
+.ia-factory-pomo fieldset { padding: 12px 16px 16px; border: 1.5px solid var(--ia-slate); border-radius: 0; background: var(--ia-surface-2); }
+.ia-factory-pomo legend { padding: 2px 8px; background: var(--ia-slate); color: #fff; font: 700 13px var(--ia-font-caps); text-transform: uppercase; letter-spacing: .1em; }
+
+/* checkbox and radio */
+.ia-factory-pomo :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid var(--ia-slate); background: var(--ia-surface-2); cursor: pointer; display: grid; place-content: center; }
+.ia-factory-pomo input[type=checkbox] { border-radius: 0; }
+.ia-factory-pomo input[type=radio] { border-radius: 50%; }
+.ia-factory-pomo :is(input[type=checkbox], input[type=radio]):hover { background: #fdeac4; }
+.ia-factory-pomo input[type=checkbox]:checked { background: var(--ia-red); border-color: #7d2626; }
+.ia-factory-pomo input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -3px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-factory-pomo input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-slate); }
+
+/* switch: a rectangular toggle that slides into amber */
+.ia-factory-pomo input[type=checkbox][role=switch] { width: 44px; height: 22px; border-radius: 0; background: var(--ia-grey); place-content: center start; padding: 0 2px; }
+.ia-factory-pomo input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 14px; margin: 0; border: 0; rotate: 0deg; background: var(--ia-slate); transition: translate .2s; }
+.ia-factory-pomo input[type=checkbox][role=switch]:checked { background: var(--ia-amber); border-color: var(--ia-slate); }
+.ia-factory-pomo input[type=checkbox][role=switch]:checked::before { translate: 22px 0; background: var(--ia-slate); }
+
+/* range: a ruler with ticks and a red square cursor */
+.ia-factory-pomo input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-factory-pomo input[type=range]::-webkit-slider-runnable-track { height: 10px; background: repeating-linear-gradient(90deg, var(--ia-slate) 0 1.5px, transparent 1.5px 10%) 0 0 / 100% 6px no-repeat, linear-gradient(var(--ia-slate), var(--ia-slate)) 0 100% / 100% 2px no-repeat; }
+.ia-factory-pomo input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 20px; margin-top: -6px; border: 2px solid #7d2626; background: var(--ia-red); }
+.ia-factory-pomo input[type=range]::-moz-range-track { height: 2px; background: var(--ia-slate); }
+.ia-factory-pomo input[type=range]::-moz-range-thumb { width: 14px; height: 18px; border: 2px solid #7d2626; border-radius: 0; background: var(--ia-red); }
+
+/* progress: a slate track filled with a constructivist hatch */
+.ia-factory-pomo progress { appearance: none; height: 14px; border: 1.5px solid var(--ia-slate); border-radius: 0; background: var(--ia-surface-2); overflow: hidden; }
+.ia-factory-pomo progress::-webkit-progress-bar { background: var(--ia-surface-2); }
+.ia-factory-pomo progress::-webkit-progress-value { background: repeating-linear-gradient(-45deg, var(--ia-red) 0 6px, #c95a5a 6px 9px); }
+.ia-factory-pomo progress::-moz-progress-bar { background: repeating-linear-gradient(-45deg, var(--ia-red) 0 6px, #c95a5a 6px 9px); }
+
+/* app bar: a slate strip over a faint grid, an amber rule under it */
+.ia-factory-pomo .ia-appbar { min-height: 60px; padding: 0 14px; border-bottom: 4px solid var(--ia-amber); background: linear-gradient(rgb(134 187 216 / .14) 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, rgb(134 187 216 / .14) 1px, transparent 1px) 0 0 / 10px 10px, var(--ia-slate); color: #fff; }
+.ia-factory-pomo .ia-brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 22px/1 var(--ia-font-stencil); text-decoration: none; letter-spacing: .04em; }
+.ia-factory-pomo .ia-brand::before { content: ""; width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%2386bbd8' stroke-width='1.6'%3E%3Cpath d='M13 2 23 7.5v11L13 24 3 18.5v-11z'/%3E%3Cpath d='M3 7.5 13 13l10-5.5M13 13v11'/%3E%3Cpath d='M13 2v11' stroke-dasharray='2 2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-factory-pomo .ia-brand:hover { color: #fff; }
+.ia-factory-pomo .ia-appbar nav { margin-left: 16px; gap: 4px; }
+.ia-factory-pomo .ia-appbar nav a { padding: 6px 12px; color: #e7eef2; text-decoration: none; font: 700 15px/1 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .1em; }
+.ia-factory-pomo .ia-appbar nav a:hover { color: var(--ia-amber); }
+.ia-factory-pomo .ia-appbar nav a[aria-current] { background: var(--ia-amber); color: var(--ia-slate); }
+.ia-factory-pomo .ia-appbar :focus-visible { outline-color: var(--ia-amber); }
+.ia-factory-pomo .ia-appbar input[type=search] { border-color: #0f2230; }
+
+/* window: a drawing sheet with a slate title strip and a red constructivist flag */
+.ia-factory-pomo .ia-window { border: 2px solid var(--ia-slate); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-factory-pomo .ia-window__bar { min-height: 42px; padding: 0 10px 0 0; background: var(--ia-slate); }
+.ia-factory-pomo .ia-window__title { display: flex; align-items: center; gap: 12px; color: #fff; font: 16px/1 var(--ia-font-stencil); letter-spacing: .06em; text-transform: uppercase; }
+.ia-factory-pomo .ia-window__title::before { content: ""; width: 34px; height: 42px; background: var(--ia-red); clip-path: polygon(0 0, 100% 0, 60% 100%, 0 100%); }
+.ia-factory-pomo .ia-window__controls { gap: 4px; }
+.ia-factory-pomo .ia-window__controls button { width: 22px; height: 22px; min-height: 22px; padding: 0; border: 1.5px solid #c9d6de; background: transparent; box-shadow: none; display: grid; place-items: center; }
+.ia-factory-pomo .ia-window__controls button:hover { background: var(--ia-amber); border-color: var(--ia-amber); }
+.ia-factory-pomo .ia-window__controls button:active { translate: 0 0; }
+.ia-factory-pomo .ia-window__controls button::before { content: ""; }
+.ia-factory-pomo .ia-window__controls button:nth-child(1)::before { width: 10px; height: 2px; margin-top: 6px; background: #fff; }
+.ia-factory-pomo .ia-window__controls button:nth-child(2)::before { width: 10px; height: 9px; border: 1.5px solid #fff; }
+.ia-factory-pomo .ia-window__controls button:last-child { background: var(--ia-red); border-color: var(--ia-red); }
+.ia-factory-pomo .ia-window__controls button:last-child::before { content: "\00D7"; color: #fff; font: 600 16px/1 var(--ia-font-body); }
+.ia-factory-pomo .ia-window__body { padding: 18px; }
+.ia-factory-pomo .ia-window__status { padding: 6px 12px; border-top: 1.5px solid var(--ia-slate); background: #e6ebee; color: var(--ia-slate); font: 12px var(--ia-font-mono); }
+.ia-factory-pomo .ia-window__status span:first-child::before { content: "X 0412  Y 0088  /  "; color: #2b5f80; }
+
+/* card: a light plate with a red triangle in its top corner */
+.ia-factory-pomo .ia-card { padding: 20px; border: 2px solid var(--ia-slate); background: linear-gradient(225deg, var(--ia-red) 0 22px, transparent 22px), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-factory-pomo .ia-card > h2 { display: flex; align-items: center; gap: 10px; }
+.ia-factory-pomo .ia-card > h2::before { content: ""; width: 12px; height: 12px; background: var(--ia-amber); border: 2px solid var(--ia-slate); rotate: 45deg; }
+
+/* tabs */
+.ia-factory-pomo [role=tablist] { gap: 0; border-bottom: 2px solid var(--ia-slate); }
+.ia-factory-pomo [role=tab] { min-height: 34px; padding: 0 16px; margin-bottom: -2px; border-width: 2px; box-shadow: none; font-size: 14px; background: var(--ia-surface); }
+.ia-factory-pomo [role=tab] + [role=tab] { border-left-width: 0; }
+.ia-factory-pomo [role=tab]:active { translate: 0 0; }
+.ia-factory-pomo [role=tab][aria-selected=true] { background: var(--ia-slate); color: #fff; }
+
+/* table: a parts schedule */
+.ia-factory-pomo table { font-size: 14.5px; border: 1.5px solid var(--ia-slate); background: var(--ia-surface-2); }
+.ia-factory-pomo th { padding: 8px 12px; background: var(--ia-slate); color: #fff; font: 700 14px var(--ia-font-caps); text-transform: uppercase; letter-spacing: .1em; }
+.ia-factory-pomo td { padding: 8px 12px; border-top: 1px solid #c9d0d4; }
+.ia-factory-pomo td:nth-child(3) { font: 14px var(--ia-font-mono); }
+.ia-factory-pomo tbody tr:hover td { background: #e6f0f6; }
+
+/* badges: rectangular tags */
+.ia-factory-pomo .ia-badge { height: 22px; padding: 0 8px; border: 1.5px solid var(--ia-slate); background: #e6ebee; color: var(--ia-slate); font: 700 12px/1 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .08em; }
+.ia-factory-pomo .ia-badge[data-tone=success] { background: var(--ia-sky); }
+.ia-factory-pomo .ia-badge[data-tone=warning] { background: var(--ia-amber); }
+.ia-factory-pomo .ia-badge[data-tone=danger] { background: var(--ia-red); color: #fff; border-color: #7d2626; }
+
+/* alert: a notice plate with a mono tag */
+.ia-factory-pomo .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1.5px solid var(--ia-slate); border-left: 8px solid var(--ia-slate); background: var(--ia-surface-2); color: var(--ia-text); }
+.ia-factory-pomo .ia-alert::before { content: "NOTE"; padding: 2px 6px; background: var(--ia-sky); color: var(--ia-slate); font: 500 11px var(--ia-font-mono); letter-spacing: .08em; }
+.ia-factory-pomo .ia-alert[data-tone=danger] { border-left-color: var(--ia-red); background: #fbeceb; }
+.ia-factory-pomo .ia-alert[data-tone=danger]::before { content: "FAULT"; background: var(--ia-red); color: #fff; }
+
+/* menu */
+.ia-factory-pomo .ia-menu { padding: 4px; border: 2px solid var(--ia-slate); background: var(--ia-surface-2); box-shadow: var(--ia-shadow); }
+.ia-factory-pomo .ia-menu [role=menuitem] { padding: 7px 10px; }
+.ia-factory-pomo .ia-menu [role=menuitem]:hover { background: var(--ia-amber); }
+.ia-factory-pomo .ia-menu [aria-disabled=true] { color: #8b949a; }
+.ia-factory-pomo .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-factory-pomo .ia-menu [role=separator] { height: 0; margin: 4px 2px; border-top: 1.5px dashed var(--ia-slate); }
+.ia-factory-pomo .ia-menu kbd { box-shadow: none; }
+
+/* tooltip */
+.ia-factory-pomo [role=tooltip] { padding: 4px 8px; background: var(--ia-slate); color: #fff; font: 12px var(--ia-font-mono); }
+
+/* disclosure */
+.ia-factory-pomo details { border: 1.5px solid var(--ia-slate); background: var(--ia-surface-2); }
+.ia-factory-pomo details + details { margin-top: 6px; }
+.ia-factory-pomo summary { padding: 9px 12px; list-style: none; display: flex; align-items: center; gap: 10px; font: 700 15px var(--ia-font-caps); text-transform: uppercase; letter-spacing: .06em; color: var(--ia-slate); }
+.ia-factory-pomo summary::-webkit-details-marker { display: none; }
+.ia-factory-pomo summary::before { content: "+"; width: 18px; height: 18px; display: grid; place-items: center; background: var(--ia-slate); color: #fff; font: 500 14px/1 var(--ia-font-mono); }
+.ia-factory-pomo details[open] summary::before { content: "\2212"; background: var(--ia-red); }
+.ia-factory-pomo summary:hover { background: #fdeac4; }
+.ia-factory-pomo details p { margin: 0; padding: 0 12px 10px 40px; color: var(--ia-text-muted); }
+
+/* hero: a slate drafting sheet with a wireframe box, crosshairs and a red diagonal band */
+.ia-factory-pomo .ia-hero { position: relative; overflow: hidden; padding: 40px 36px; border: 2px solid var(--ia-slate); color: #fff; box-shadow: var(--ia-shadow); background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%2386bbd8' stroke-width='1.5'%3E%3Cpath d='M100 20 170 60v80l-70 40-70-40V60z'/%3E%3Cpath d='M30 60l70 40 70-40M100 100v80'/%3E%3Cpath d='M100 20v80M30 140l70-40 70 40' stroke-dasharray='4 4' opacity='.6'/%3E%3Cpath d='M18 60h-10M18 140h-10M13 60v80' stroke='%23f6ae2d'/%3E%3C/svg%3E") right 40px center / 200px 200px no-repeat,
+    radial-gradient(circle at 63% 80%, var(--ia-amber) 0 44px, transparent 45px),
+    radial-gradient(circle at 56% 0, var(--ia-sky) 0 38px, transparent 39px),
+    linear-gradient(115deg, transparent 0 66%, var(--ia-red) 66% 72%, transparent 72%),
+    linear-gradient(rgb(134 187 216 / .16) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgb(134 187 216 / .16) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--ia-slate); }
+.ia-factory-pomo .ia-hero::before, .ia-factory-pomo .ia-hero::after { content: ""; position: absolute; width: 18px; height: 18px; background: linear-gradient(var(--ia-sky), var(--ia-sky)) center / 100% 1.5px no-repeat, linear-gradient(var(--ia-sky), var(--ia-sky)) center / 1.5px 100% no-repeat; }
+.ia-factory-pomo .ia-hero::before { top: 10px; left: 10px; }
+.ia-factory-pomo .ia-hero::after { bottom: 10px; right: 10px; }
+.ia-factory-pomo .ia-hero h1 { position: relative; color: #fff; font: 700 50px/.95 var(--ia-font-caps); text-transform: uppercase; letter-spacing: .02em; max-width: 20ch; }
+.ia-factory-pomo .ia-hero > p { position: relative; color: #dde7ec; font-size: 17px; }
+.ia-factory-pomo .ia-hero :focus-visible { outline-color: var(--ia-amber); }
+.ia-factory-pomo .ia-hero button:not(.ia-primary) { background: transparent; color: #fff; border-color: #fff; box-shadow: 3px 3px 0 var(--ia-sky); }
+.ia-factory-pomo .ia-hero button:not(.ia-primary):hover { background: var(--ia-amber); color: var(--ia-slate); border-color: var(--ia-amber); }
+.ia-factory-pomo .ia-hero button.ia-primary { box-shadow: 3px 3px 0 #0f2230; }
+
+/* pricing */
+.ia-factory-pomo .ia-price { font: 40px/1 var(--ia-font-stencil); color: var(--ia-slate); }
+.ia-factory-pomo .ia-price small { font: 500 13px var(--ia-font-mono); color: var(--ia-text-muted); }
+.ia-factory-pomo .ia-pricing .ia-card:nth-child(2) { border-top: 10px solid var(--ia-red); }
+
+@media (max-width: 760px) {
+  .ia-factory-pomo .ia-hero { padding: 30px 22px; background-size: 0 0, 0 0, 0 0, auto, auto, auto, auto; }
+}
+@media (max-width: 480px) {
+  .ia-factory-pomo .ia-appbar { gap: 10px; padding-inline: 10px; }
+  .ia-factory-pomo h1, .ia-factory-pomo .ia-hero h1 { font-size: 34px; }
+  .ia-factory-pomo button { padding: 0 12px; }
+  .ia-factory-pomo [role=tablist] { flex-wrap: wrap; }
+}

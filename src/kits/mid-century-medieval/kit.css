@@ -1,0 +1,188 @@
+/* Mid-century medieval: the kitschy medieval revival of ren faires, Tudor-style suburbs and themed steakhouses.
+   Dark oak and wrought iron under torchlight, parchment panels, crimson heraldic banners with gold, half-timber bands
+   as the only pattern, blackletter for titles. No knights, castles or real coats of arms; banners and shields are
+   plain shapes. */
+.ia-mid-century-medieval {
+  --ia-bg: #2e2117;
+  --ia-surface: #efe4cc;
+  --ia-surface-2: #e3d4b3;
+  --ia-text: #2a1c12;
+  --ia-text-muted: #5e4a37;
+  --ia-border: #5a3e2b;
+  --ia-accent: #8c1c13;
+  --ia-accent-text: #f5ead2;
+  --ia-focus: #8c1c13;
+  --ia-success: #2f4f3a;
+  --ia-warning: #c9a227;
+  --ia-danger: #8c1c13;
+  --ia-radius: 3px;
+  --ia-shadow: 0 2px 0 #1a120b, 0 14px 30px -12px rgb(10 6 2 / .7);
+  --ia-font-body: "Alegreya", "Palatino Linotype", Georgia, serif;
+  --ia-font-display: "Grenze Gotisch", "Old English Text MT", "UnifrakturMaguntia", serif;
+  --ia-font-mono: "Courier New", ui-monospace, monospace;
+  --ia-oak: #5a3e2b;
+  --ia-crimson: #8c1c13;
+  --ia-gold: #c9a227;
+  --ia-forest: #2f4f3a;
+  --ia-iron: #2b2622;
+  --ia-wood: repeating-linear-gradient(90deg, rgb(0 0 0 / .14) 0 1px, transparent 1px 7px, rgb(255 220 170 / .05) 7px 9px, transparent 9px 23px), linear-gradient(180deg, #6b4a33, #4e3524);
+  /* half-timber: plaster panels between dark beams, with braces */
+  --ia-timber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='16'%3E%3Crect width='56' height='16' fill='%23e8dcc2'/%3E%3Cg stroke='%235a3e2b' stroke-width='2.4'%3E%3Cpath d='M4 3l20 10M24 3L4 13'/%3E%3Cpath d='M32 3l20 10M52 3L32 13'/%3E%3C/g%3E%3Cg fill='%235a3e2b'%3E%3Crect width='56' height='3'/%3E%3Crect y='13' width='56' height='3'/%3E%3Crect x='0' width='4' height='16'/%3E%3Crect x='26' width='4' height='16'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 400 16px/1.55 var(--ia-font-body);
+  background-color: var(--ia-bg);
+  background-image: radial-gradient(60% 45% at 8% 0%, rgb(232 160 60 / .24), transparent 70%), radial-gradient(40% 35% at 96% 100%, rgb(201 162 39 / .12), transparent 70%), radial-gradient(130% 100% at 50% 50%, transparent 55%, rgb(0 0 0 / .5)), repeating-linear-gradient(90deg, rgb(0 0 0 / .16) 0 1px, transparent 1px 9px, rgb(255 210 150 / .03) 9px 11px, transparent 11px 31px), linear-gradient(180deg, #3a291c, #261b12);
+}
+
+/* type: blackletter titles in crimson, a gold diamond rule under card titles */
+.ia-mid-century-medieval :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 700; color: var(--ia-crimson); letter-spacing: .005em; line-height: 1.05; }
+.ia-mid-century-medieval h1 { font-size: 48px; }
+.ia-mid-century-medieval h2 { font-size: 30px; }
+.ia-mid-century-medieval h3 { font: 700 18px var(--ia-font-body); color: var(--ia-text); }
+.ia-mid-century-medieval a { color: #7a1810; text-decoration: underline 1.5px; text-underline-offset: 3px; }
+.ia-mid-century-medieval a:hover { color: var(--ia-forest); }
+.ia-mid-century-medieval small { color: var(--ia-text-muted); font-size: 13.5px; font-style: italic; }
+.ia-mid-century-medieval code { font: 14px var(--ia-font-mono); padding: 1px 6px; background: #e3d4b3; border: 1px solid #b8a27c; border-radius: 2px; }
+.ia-mid-century-medieval kbd { font: 600 12.5px var(--ia-font-body); padding: 1px 7px; border: 1px solid #6e5640; border-bottom-width: 3px; border-radius: 3px; background: #f5ead2; }
+.ia-mid-century-medieval blockquote { margin: 0; padding: 12px 18px 12px 22px; border-left: 6px double var(--ia-crimson); background: #e8dbbd; font-style: italic; color: #3d2b1d; }
+.ia-mid-century-medieval hr { border: 0; height: 16px; width: 100%; background: var(--ia-timber) 0 0 / 56px 16px repeat-x; }
+.ia-mid-century-medieval :focus-visible { outline: 2.5px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: crimson banner with a gold hairline, plain buttons are parchment in an oak frame */
+.ia-mid-century-medieval button { height: 40px; padding: 0 18px; border: 2px solid var(--ia-oak); border-radius: 3px; background: linear-gradient(180deg, #f7eed9, #e3d4b3); color: var(--ia-text); font: 600 13px var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; box-shadow: 0 2px 0 #3a2818; transition: background-color .12s, translate .1s, box-shadow .1s; }
+.ia-mid-century-medieval button:hover { background: linear-gradient(180deg, #fbf3e0, #ecdcb8); border-color: #3a2818; }
+.ia-mid-century-medieval button:active { translate: 0 2px; box-shadow: none; }
+.ia-mid-century-medieval button.ia-primary { border-color: #4f0e09; background: linear-gradient(180deg, #a3271d, #7a1810); color: #f5ead2; box-shadow: inset 0 0 0 1px #4f0e09, inset 0 0 0 3px var(--ia-gold), 0 2px 0 #3a0a06; }
+.ia-mid-century-medieval button.ia-primary:hover { background: linear-gradient(180deg, #b32e22, #8c1c13); }
+.ia-mid-century-medieval button:disabled { cursor: default; color: #8f7f6b; border-color: #b8a88d; background: #e9dfca; box-shadow: none; translate: none; }
+
+/* fields */
+.ia-mid-century-medieval label { font: 600 14px var(--ia-font-body); color: var(--ia-text); }
+.ia-mid-century-medieval :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 12px; border: 1.5px solid #7a6048; border-radius: 3px; background-color: #fbf5e6; color: var(--ia-text); font: 400 16px var(--ia-font-body); box-shadow: inset 0 1px 3px rgb(60 40 20 / .18); }
+.ia-mid-century-medieval :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: 2.5px solid var(--ia-focus); outline-offset: 1px; border-color: var(--ia-oak); }
+.ia-mid-century-medieval select:not([multiple]) { appearance: none; padding-right: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23c9a227'/%3E%3C/svg%3E") right 13px center no-repeat, linear-gradient(var(--ia-oak), var(--ia-oak)) right / 38px 100% no-repeat, #fbf5e6; }
+.ia-mid-century-medieval input[type=search] { padding-left: 36px; background: #fbf5e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235a3e2b' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 11px center; }
+.ia-mid-century-medieval [aria-invalid=true] { border-color: var(--ia-crimson) !important; background-color: #f6e2da !important; }
+.ia-mid-century-medieval .ia-error { color: #7a1810; font: italic 600 14px var(--ia-font-body); }
+.ia-mid-century-medieval :is(input, select, textarea):disabled { color: #8f7f6b; border-color: #c4b496; background: #ece3cf; box-shadow: none; }
+.ia-mid-century-medieval fieldset { padding: 12px 16px 16px; border: 1.5px solid #7a6048; border-radius: 3px; background: #f3e9d2; }
+.ia-mid-century-medieval legend { padding: 0 8px; color: var(--ia-crimson); font: 700 20px var(--ia-font-display); }
+
+/* checkbox, radio, switch: iron-ringed, forest green when set, a gold coin knob */
+.ia-mid-century-medieval :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 19px; height: 19px; border: 2px solid var(--ia-iron); border-radius: 2px; background: #fbf5e6; display: grid; place-content: center; cursor: pointer; }
+.ia-mid-century-medieval input[type=radio] { border-radius: 50%; }
+.ia-mid-century-medieval input[type=checkbox]:checked { background: var(--ia-forest); border-color: #1c3324; }
+.ia-mid-century-medieval input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: 2.5px solid var(--ia-gold); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-mid-century-medieval input[type=radio]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f0d36a, #a8841c); box-shadow: 0 0 0 1px #6e5410; }
+.ia-mid-century-medieval input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; place-content: center start; padding: 0 3px; background: var(--ia-wood); border-color: var(--ia-iron); transition: background-color .15s; }
+.ia-mid-century-medieval input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle at 35% 30%, #f3db7d, #a8841c); box-shadow: 0 0 0 1px #6e5410; transition: translate .15s; }
+.ia-mid-century-medieval input[type=checkbox][role=switch]:checked { background: var(--ia-forest); }
+.ia-mid-century-medieval input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range and progress: an iron rail with a gold coin, gold filling a wooden trough */
+.ia-mid-century-medieval input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-mid-century-medieval input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(180deg, #4a423b, #1f1a16); }
+.ia-mid-century-medieval input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3db7d, #a8841c 70%); box-shadow: 0 0 0 1.5px #6e5410, 0 2px 3px rgb(0 0 0 / .4); }
+.ia-mid-century-medieval input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(180deg, #4a423b, #1f1a16); }
+.ia-mid-century-medieval input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3db7d, #a8841c 70%); box-shadow: 0 0 0 1.5px #6e5410; }
+.ia-mid-century-medieval progress { appearance: none; height: 14px; border: 1.5px solid var(--ia-oak); border-radius: 3px; background: #4e3524; overflow: hidden; }
+.ia-mid-century-medieval progress::-webkit-progress-bar { background: var(--ia-wood); }
+.ia-mid-century-medieval progress::-webkit-progress-value { background: linear-gradient(180deg, #f0d36a, #b08a1f); }
+.ia-mid-century-medieval progress::-moz-progress-bar { background: linear-gradient(180deg, #f0d36a, #b08a1f); }
+
+/* app bar: dark oak beam with a gold hairline, half-timber hem */
+.ia-mid-century-medieval .ia-appbar { min-height: 64px; padding: 0 12px 16px 16px; border: 2px solid #1d140c; border-radius: 3px; background: var(--ia-timber) left bottom / 56px 16px repeat-x, var(--ia-wood); box-shadow: var(--ia-shadow); color: #f5ead2; }
+.ia-mid-century-medieval .ia-brand { display: flex; align-items: center; gap: 10px; color: #f3db7d; font: 700 26px var(--ia-font-display); text-decoration: none; text-shadow: 0 1px 0 #1d140c; }
+.ia-mid-century-medieval .ia-brand::before { content: ""; width: 18px; height: 22px; background: linear-gradient(90deg, var(--ia-crimson) 50%, var(--ia-gold) 50%); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); box-shadow: inset 0 0 0 2px #1d140c; }
+.ia-mid-century-medieval .ia-appbar nav { margin-left: 18px; gap: 4px; }
+.ia-mid-century-medieval .ia-appbar nav a { padding: 6px 12px; border-radius: 2px; color: #eadfc4; font: 600 13px var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.ia-mid-century-medieval .ia-appbar nav a:hover { color: #fff3cf; background: rgb(255 230 180 / .1); }
+.ia-mid-century-medieval .ia-appbar nav a[aria-current] { color: #2a1c12; background: linear-gradient(180deg, #f0d36a, #c9a227); }
+.ia-mid-century-medieval .ia-appbar :focus-visible { outline-color: #f3db7d; }
+.ia-mid-century-medieval .ia-appbar input[type=search] { border-color: #1d140c; }
+
+/* window: a parchment leaf under a crimson banner with a gold rule and iron studs */
+.ia-mid-century-medieval .ia-window { border: 2px solid #1d140c; border-radius: 3px; background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-mid-century-medieval .ia-window__bar { min-height: 50px; padding: 0 12px 0 18px; background: linear-gradient(180deg, #9e241a, #7a1810); border-bottom: 3px solid var(--ia-gold); box-shadow: inset 0 -5px 0 -2px #4f0e09; }
+.ia-mid-century-medieval .ia-window__title { color: #f5ead2; font: 700 22px var(--ia-font-display); letter-spacing: .01em; }
+.ia-mid-century-medieval .ia-window__controls { gap: 7px; }
+.ia-mid-century-medieval .ia-window__controls button { width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8d8379, #2b2622 70%); box-shadow: 0 0 0 1.5px #1d140c; }
+.ia-mid-century-medieval .ia-window__controls button:last-child { background: radial-gradient(circle at 35% 30%, #f3db7d, #a8841c 70%); }
+.ia-mid-century-medieval .ia-window__controls button:hover { filter: brightness(1.2); }
+.ia-mid-century-medieval .ia-window__body { padding: 20px 18px 18px; }
+.ia-mid-century-medieval .ia-window__status { padding: 8px 18px; background: var(--ia-wood); color: #eadfc4; font: italic 400 14px var(--ia-font-body); }
+
+/* card: parchment in an oak frame, crowned with a half-timber band */
+.ia-mid-century-medieval .ia-card { padding: 36px 20px 20px; border: 2px solid #1d140c; border-radius: 3px; background: var(--ia-timber) 0 0 / 56px 16px repeat-x, var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-mid-century-medieval .ia-card > h2 { display: flex; align-items: center; gap: 12px; }
+.ia-mid-century-medieval .ia-card > h2::after { content: ""; flex: 1; height: 8px; max-width: 120px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M0 4h52M68 4h52' stroke='%23c9a227' stroke-width='1.5'/%3E%3Cpath d='M60 0l4 4-4 4-4-4z' fill='%23c9a227'/%3E%3C/svg%3E") left center / 120px 8px no-repeat; }
+
+/* hero: a heraldic banner hung at the right, parchment field */
+.ia-mid-century-medieval .ia-hero { position: relative; padding: 36px 150px 36px 32px; border: 2px solid #1d140c; border-radius: 3px; background: linear-gradient(180deg, #f3e9d2, #e6d7b5); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-mid-century-medieval .ia-hero::after { content: ""; position: absolute; top: 0; right: 40px; width: 74px; height: 150px; background: linear-gradient(90deg, var(--ia-crimson) 50%, var(--ia-forest) 50%), var(--ia-crimson); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); box-shadow: inset 0 0 0 3px var(--ia-gold); }
+.ia-mid-century-medieval .ia-hero::before { content: ""; position: absolute; top: 46px; right: 63px; width: 28px; height: 34px; z-index: 1; background: var(--ia-gold); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+
+/* pricing: the featured plan gets the crimson banner crown */
+.ia-mid-century-medieval .ia-pricing .ia-card:nth-child(2) { background: linear-gradient(var(--ia-gold), var(--ia-gold)) 0 16px / 100% 3px no-repeat, linear-gradient(var(--ia-crimson), var(--ia-crimson)) 0 0 / 100% 16px no-repeat, var(--ia-surface); }
+.ia-mid-century-medieval .ia-price { color: var(--ia-crimson); font: 700 40px/1 var(--ia-font-display); }
+.ia-mid-century-medieval .ia-price small { font-family: var(--ia-font-body); color: var(--ia-text-muted); }
+
+/* tabs: parchment tabs, the chosen one a crimson banner */
+.ia-mid-century-medieval [role=tablist] { gap: 4px; border-bottom: 2px solid var(--ia-oak); }
+.ia-mid-century-medieval [role=tab] { height: 36px; margin-bottom: -2px; padding: 0 16px; border: 2px solid var(--ia-oak); border-radius: 3px 3px 0 0; background: #e3d4b3; color: var(--ia-text); box-shadow: none; font: 600 13px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; }
+.ia-mid-century-medieval [role=tab][aria-selected=true] { background: var(--ia-crimson); border-color: #4f0e09; color: #f5ead2; box-shadow: inset 0 -3px 0 var(--ia-gold); }
+
+/* table: a forest green head with gold capitals */
+.ia-mid-century-medieval table { font-size: 15px; background: #f7efdb; border: 1.5px solid var(--ia-oak); }
+.ia-mid-century-medieval th { padding: 9px 12px; background: var(--ia-forest); color: #f0d36a; font: 700 12.5px var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; border-bottom: 2px solid var(--ia-gold); }
+.ia-mid-century-medieval td { padding: 9px 12px; border-top: 1px solid #d6c39e; }
+.ia-mid-century-medieval tbody tr:hover td { background: #ecdcb5; }
+
+/* badges: swallowtail pennants */
+.ia-mid-century-medieval .ia-badge { height: 22px; padding: 0 16px 0 9px; background: var(--ia-oak); color: #f5ead2; font: 700 11.5px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%); }
+.ia-mid-century-medieval .ia-badge[data-tone=success] { background: var(--ia-forest); color: #f3e9d2; }
+.ia-mid-century-medieval .ia-badge[data-tone=warning] { background: var(--ia-gold); color: #2a1c12; }
+.ia-mid-century-medieval .ia-badge[data-tone=danger] { background: var(--ia-crimson); color: #f5ead2; }
+
+/* alerts: proclamations with a small shield */
+.ia-mid-century-medieval .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1.5px solid var(--ia-oak); border-left: 6px solid var(--ia-forest); border-radius: 3px; background: #efe4cc; }
+.ia-mid-century-medieval .ia-alert::before { content: ""; flex: none; width: 14px; height: 17px; background: var(--ia-forest); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+.ia-mid-century-medieval .ia-alert[data-tone=danger] { border-left-color: var(--ia-crimson); background: #f4dfd4; color: #5a110b; }
+.ia-mid-century-medieval .ia-alert[data-tone=danger]::before { background: var(--ia-crimson); }
+
+/* menu */
+.ia-mid-century-medieval .ia-menu { padding: 6px; border: 2px solid #1d140c; border-radius: 3px; background: var(--ia-surface); box-shadow: var(--ia-shadow); font-size: 15px; }
+.ia-mid-century-medieval .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 2px; }
+.ia-mid-century-medieval .ia-menu [role=menuitem]:hover { background: var(--ia-crimson); color: #f5ead2; }
+.ia-mid-century-medieval .ia-menu [role=menuitem]:hover kbd { color: #2a1c12; }
+.ia-mid-century-medieval .ia-menu [aria-disabled=true] { color: #9a8a74; }
+.ia-mid-century-medieval .ia-menu [aria-disabled=true]:hover { background: none; color: #9a8a74; }
+.ia-mid-century-medieval .ia-menu [role=separator] { height: 8px; margin: 6px 4px; background: var(--ia-timber) 0 0 / 28px 8px repeat-x; }
+
+/* tooltip */
+.ia-mid-century-medieval [role=tooltip] { padding: 6px 10px; border: 1px solid #1d140c; border-radius: 3px; background: #3a2818; color: #f5ead2; font: italic 400 14px var(--ia-font-body); box-shadow: 0 6px 14px -6px rgb(0 0 0 / .6); }
+
+/* disclosure */
+.ia-mid-century-medieval details { border: 1.5px solid var(--ia-oak); border-radius: 3px; background: #f3e9d2; }
+.ia-mid-century-medieval details + details { margin-top: 8px; }
+.ia-mid-century-medieval summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font: 700 16px var(--ia-font-body); color: var(--ia-text); list-style: none; }
+.ia-mid-century-medieval summary::-webkit-details-marker { display: none; }
+.ia-mid-century-medieval summary::before { content: ""; width: 0; height: 0; border: 6px solid transparent; border-left: 9px solid var(--ia-crimson); translate: 3px 0; transition: rotate .15s; }
+.ia-mid-century-medieval details[open] summary::before { rotate: 90deg; }
+.ia-mid-century-medieval summary:hover { background: #ecdcb5; }
+.ia-mid-century-medieval details p { margin: 0; padding: 0 14px 12px 36px; }
+
+@media (max-width: 760px) {
+  .ia-mid-century-medieval .ia-hero { padding-right: 24px; padding-top: 120px; }
+  .ia-mid-century-medieval .ia-hero::after { right: auto; left: 24px; height: 96px; width: 58px; }
+  .ia-mid-century-medieval .ia-hero::before { right: auto; left: 39px; top: 24px; width: 28px; height: 34px; }
+}
+@media (max-width: 480px) {
+  .ia-mid-century-medieval h1 { font-size: 38px; }
+  .ia-mid-century-medieval .ia-appbar { gap: 8px; padding-left: 10px; }
+  .ia-mid-century-medieval .ia-brand { font-size: 22px; }
+  .ia-mid-century-medieval .ia-appbar button { padding: 0 12px; }
+  .ia-mid-century-medieval [role=tab] { padding: 0 10px; }
+  .ia-mid-century-medieval .ia-card { padding: 32px 14px 16px; }
+  .ia-mid-century-medieval .ia-window__body { padding-left: 14px; padding-right: 14px; }
+}

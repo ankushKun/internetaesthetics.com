@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Rubik Mono One", "weights": "400" },
+    { "family": "Space Grotesk", "weights": "400;500;700" },
+    { "family": "Space Mono", "weights": "400;700" }
+  ],
+  "notes": [
+    "Lay everything on white grid paper (#fbfaf6 with a 24px black grid at 7%) scattered with confetti: small pink, cyan and yellow triangles, a purple squiggle, black dots and dashes.",
+    "Bright pastels with black: pink #ff5da2, cyan #00c2d1, yellow #ffe156 and purple #a06cd5, always with #111 text on them, and 2.5px black edges on every panel and control.",
+    "Break the symmetry: each panel sits on a solid colour slab knocked off in a different direction (10px offsets, no blur), and tabs, badges and the current nav item lean at -8 to -12 degrees.",
+    "Triangles and squiggles are the vocabulary: a four-colour triangle strip crowns cards, a pink squiggle is the rule, the slider thumb, alerts and the brand mark are triangles.",
+    "Layer the type: headings in Rubik Mono One caps with colour copies offset behind (h1 cyan 4px and pink -3px); labels, buttons and tags in Space Mono caps; reading text in Space Grotesk 15px.",
+    "The main action is a pink block with black text and one sliced corner; hover swaps any button to yellow or cyan.",
+    "No earth tones, no gradients for shading, no realism: shapes float flat, and nothing is centred if it can sit off to one side."
+  ]
+}
