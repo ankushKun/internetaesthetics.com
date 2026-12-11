@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Barlow Semi Condensed", "weights": "500;700" },
+    { "family": "Inter Tight", "weights": "400;500;700" },
+    { "family": "IBM Plex Mono", "weights": "400;500" }
+  ],
+  "notes": [
+    "Black, white and grey only: page #000000 under cold studio light from the top, panels #141414 to #181818, edges #2e2e2e to #3a3a3a, text #f2f2f2 and #a8a8a8. Never add a hue, not even for errors.",
+    "Mesh is the texture: a 1px white dot every 4 to 5px at 7 to 14%, on the page, the window bar, the hero and the switch track.",
+    "A 3px reflective silver strip (#f4f4f4 to #8e8e8e to #ffffff) runs under the app bar, across card tops and as the rule, like 3M trim on sportswear.",
+    "White is the one action and every on state: the primary pill (#ffffff with black text), the current nav item, the chosen tab, checked boxes, the on switch and progress.",
+    "Display is condensed grotesque capitals (Barlow Semi Condensed 700); the brand is set italic like a sportswear logotype. Text is Inter Tight 15px; labels, table heads, legends, badges and the status line are IBM Plex Mono capitals tracked .1em.",
+    "Status is shown by fill and pattern: success is solid white, warning is a grey stripe, danger is a dashed white outline with an ALERT tag and a ! prefix on errors.",
+    "Buttons and tabs are pills; panels keep 4px corners. No ornament, no vintage texture, no colour."
+  ]
+}

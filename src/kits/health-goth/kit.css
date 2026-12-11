@@ -1,0 +1,185 @@
+/* Health goth: monochrome technical sportswear meets clean futurist graphics. Black, white and grey only: a gym-black
+   ground with a fine mesh, matte black panels, 3M-style reflective silver strips, white for the one action and
+   every on state, condensed grotesque capitals and a lab mono. Cold clinical light, no colour, no ornament. */
+.ia-health-goth {
+  --ia-bg: #000000;
+  --ia-bg-image: radial-gradient(80% 50% at 50% -10%, rgb(255 255 255 / .1), transparent 70%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .07) 1px, transparent 1.4px) 0 0 / 5px 5px, linear-gradient(180deg, #0d0d0d, #000000);
+  --ia-surface: #141414;
+  --ia-surface-2: #1e1e1e;
+  --ia-text: #f2f2f2;
+  --ia-text-muted: #a8a8a8;
+  --ia-heading: #ffffff;
+  --ia-border: #3a3a3a;
+  --ia-accent: #ffffff;
+  --ia-accent-text: #000000;
+  --ia-focus: #ffffff;
+  --ia-success: #ffffff;
+  --ia-warning: #c8c8c8;
+  --ia-danger: #ffffff;
+  --ia-radius: 4px;
+  --ia-shadow: 0 0 0 1px #2a2a2a, 0 18px 40px -20px rgb(0 0 0 / .9);
+  --ia-font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ia-font-display: "Barlow Semi Condensed", "Helvetica Neue Condensed", "Arial Narrow", sans-serif;
+  --ia-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ia-mesh: radial-gradient(circle at 2px 2px, rgb(255 255 255 / .14) 1.1px, transparent 1.6px) 0 0 / 4px 4px;
+  --ia-reflective: linear-gradient(180deg, #f4f4f4 0%, #cfcfcf 40%, #8e8e8e 52%, #d9d9d9 70%, #ffffff 100%);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: condensed grotesque capitals for display, Helvetica-style text, a lab mono for data */
+.ia-health-goth :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); text-transform: uppercase; }
+.ia-health-goth h1 { font-size: 54px; font-weight: 700; line-height: .92; letter-spacing: -.01em; }
+.ia-health-goth h2 { font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: .01em; }
+.ia-health-goth h3 { font-size: 17px; font-weight: 700; letter-spacing: .04em; }
+.ia-health-goth a { color: #ffffff; text-decoration: underline; text-decoration-color: #7a7a7a; text-underline-offset: 3px; }
+.ia-health-goth a:hover { text-decoration-color: #ffffff; }
+.ia-health-goth small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-health-goth code { font: 13px var(--ia-font-mono); padding: 1px 5px; border-radius: 2px; background: #1e1e1e; border: 1px solid #3a3a3a; color: #e8e8e8; }
+.ia-health-goth kbd { font: 500 11px var(--ia-font-mono); padding: 1px 6px; border-radius: 3px; border: 1px solid #7a7a7a; background: #0a0a0a; color: #e8e8e8; }
+.ia-health-goth blockquote { margin: 0; padding: 6px 14px; border-left: 3px solid #c8c8c8; color: #c8c8c8; }
+.ia-health-goth hr { border: 0; height: 3px; width: 100%; background: var(--ia-reflective); }
+.ia-health-goth :focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+/* buttons: pills in condensed capitals; the one action is solid white */
+.ia-health-goth button { min-height: 40px; padding: 0 20px; border: 1px solid #7a7a7a; border-radius: 999px; cursor: pointer; color: #f2f2f2; font: 700 13px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; background: #0a0a0a; transition: background-color .15s, border-color .15s, color .15s; }
+.ia-health-goth button:hover { border-color: #ffffff; background: #1e1e1e; }
+.ia-health-goth button:active { background: #2a2a2a; }
+.ia-health-goth button.ia-primary { color: #000000; border-color: #ffffff; background: #ffffff; }
+.ia-health-goth button.ia-primary:hover { background: #c8c8c8; border-color: #c8c8c8; }
+.ia-health-goth button.ia-primary:active { background: #a8a8a8; }
+.ia-health-goth button:disabled { cursor: default; color: #6a6a6a; border-color: #2a2a2a; background: #111111; }
+
+/* fields: matte black wells with a grey edge that turns white */
+.ia-health-goth label { font-size: 13px; color: #c8c8c8; }
+.ia-health-goth :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 6px 12px; border: 1px solid #4a4a4a; border-radius: var(--ia-radius); background-color: #0a0a0a; color: #f2f2f2; font: 15px var(--ia-font-body); transition: border-color .15s; }
+.ia-health-goth :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #7a7a7a; }
+.ia-health-goth :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #ffffff; box-shadow: 0 0 0 1px #ffffff; }
+.ia-health-goth input::placeholder { color: #7a7a7a; }
+.ia-health-goth select { appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffffff' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
+.ia-health-goth input[type=search] { padding-left: 34px; background: #0a0a0a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23c8c8c8' stroke-width='1.6'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-health-goth [aria-invalid=true] { border-color: #ffffff !important; border-style: dashed !important; background-color: #1a1a1a !important; }
+.ia-health-goth .ia-error { color: #ffffff; font: 500 12px var(--ia-font-mono); text-transform: uppercase; letter-spacing: .06em; }
+.ia-health-goth .ia-error::before { content: "! "; }
+.ia-health-goth :is(input, select, textarea):disabled { background: #111111; color: #6a6a6a; border-color: #2a2a2a; }
+.ia-health-goth fieldset { padding: 12px 16px 14px; border: 1px solid #3a3a3a; border-radius: var(--ia-radius); }
+.ia-health-goth legend { padding: 0 6px; font: 500 11px var(--ia-font-mono); letter-spacing: .12em; text-transform: uppercase; color: #a8a8a8; }
+
+/* checkbox and radio */
+.ia-health-goth :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid #7a7a7a; background: #0a0a0a; cursor: pointer; display: grid; place-content: center; }
+.ia-health-goth input[type=checkbox] { border-radius: 3px; }
+.ia-health-goth input[type=radio] { border-radius: 50%; }
+.ia-health-goth :is(input[type=checkbox], input[type=radio]):hover { border-color: #ffffff; }
+.ia-health-goth input[type=checkbox]:checked { background: #ffffff; border-color: #ffffff; }
+.ia-health-goth input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2px solid #000000; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-health-goth input[type=radio]:checked { border-color: #ffffff; }
+.ia-health-goth input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; }
+
+/* switch: a mesh slot that floods white */
+.ia-health-goth input[type=checkbox][role=switch] { width: 42px; height: 22px; border-radius: 11px; border: 1px solid #7a7a7a; background: var(--ia-mesh), #0a0a0a; place-content: center start; padding: 0 2px; transition: background .2s; }
+.ia-health-goth input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: #7a7a7a; transition: translate .2s, background .2s; }
+.ia-health-goth input[type=checkbox][role=switch]:checked { background: #ffffff; border-color: #ffffff; }
+.ia-health-goth input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: #000000; }
+
+/* range: a hairline with a reflective bead */
+.ia-health-goth input[type=range] { appearance: none; height: 22px; background: transparent; }
+.ia-health-goth input[type=range]::-webkit-slider-runnable-track { height: 2px; background: #5a5a5a; }
+.ia-health-goth input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -8px; border-radius: 50%; border: 1px solid #ffffff; background: var(--ia-reflective); }
+.ia-health-goth input[type=range]::-moz-range-track { height: 2px; background: #5a5a5a; }
+.ia-health-goth input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ffffff; background: #d9d9d9; }
+
+/* progress: a white bar on a mesh track */
+.ia-health-goth progress { appearance: none; height: 6px; border: 0; border-radius: 3px; background: #2a2a2a; overflow: hidden; }
+.ia-health-goth progress::-webkit-progress-bar { background: #2a2a2a; }
+.ia-health-goth progress::-webkit-progress-value { background: #ffffff; }
+.ia-health-goth progress::-moz-progress-bar { background: #ffffff; }
+
+/* app bar: matte black under a reflective strip */
+.ia-health-goth .ia-appbar { height: 60px; padding: 0 10px 0 20px; border-radius: var(--ia-radius); background: linear-gradient(180deg, #161616, #0a0a0a); box-shadow: inset 0 -3px 0 #2a2a2a, var(--ia-shadow); position: relative; }
+.ia-health-goth .ia-appbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ia-reflective); }
+.ia-health-goth .ia-brand { color: #ffffff; font: italic 700 26px/1 var(--ia-font-display); letter-spacing: -.02em; text-transform: uppercase; text-decoration: none; }
+.ia-health-goth .ia-brand:hover { color: #ffffff; }
+.ia-health-goth .ia-appbar nav { margin-left: 18px; gap: 4px; }
+.ia-health-goth .ia-appbar nav a { padding: 6px 12px; border-radius: 999px; color: #a8a8a8; font: 700 13px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.ia-health-goth .ia-appbar nav a:hover { color: #ffffff; }
+.ia-health-goth .ia-appbar nav a[aria-current] { color: #000000; background: #ffffff; }
+.ia-health-goth .ia-appbar input[type=search] { border-radius: 999px; }
+
+/* window: a matte panel under a mesh bar with a lab readout */
+.ia-health-goth .ia-window { border: 1px solid #3a3a3a; border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-health-goth .ia-window__bar { min-height: 42px; padding: 0 12px 0 16px; background: var(--ia-mesh), #1e1e1e; border-bottom: 1px solid #3a3a3a; }
+.ia-health-goth .ia-window__title { font: 500 12px var(--ia-font-mono); letter-spacing: .14em; text-transform: uppercase; color: #f2f2f2; }
+.ia-health-goth .ia-window__title::before { content: "// "; color: #7a7a7a; }
+.ia-health-goth .ia-window__controls { gap: 6px; }
+.ia-health-goth .ia-window__controls button { width: 12px; height: 12px; min-height: 0; padding: 0; border: 1px solid #a8a8a8; border-radius: 50%; background: transparent; }
+.ia-health-goth .ia-window__controls button:hover { background: #ffffff; border-color: #ffffff; }
+.ia-health-goth .ia-window__controls button:last-child { background: #ffffff; border-color: #ffffff; }
+.ia-health-goth .ia-window__body { padding: 20px; }
+.ia-health-goth .ia-window__status { padding: 7px 16px; border-top: 1px solid #2a2a2a; background: #0a0a0a; color: #a8a8a8; font: 500 11.5px var(--ia-font-mono); letter-spacing: .1em; text-transform: uppercase; }
+
+/* card: matte panel crowned by a reflective strip */
+.ia-health-goth .ia-card { padding: 22px; border: 1px solid #2e2e2e; border-radius: var(--ia-radius); background: linear-gradient(180deg, #181818, #121212); box-shadow: var(--ia-shadow); position: relative; overflow: hidden; }
+.ia-health-goth .ia-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ia-reflective); }
+
+/* hero: cold studio light on black */
+.ia-health-goth .ia-hero { border: 1px solid #2e2e2e; background: radial-gradient(70% 90% at 80% 0%, rgb(255 255 255 / .16), transparent 60%), var(--ia-mesh), linear-gradient(180deg, #1a1a1a, #0a0a0a); box-shadow: var(--ia-shadow); }
+.ia-health-goth .ia-hero > p { color: #c8c8c8; font-size: 16px; }
+.ia-health-goth .ia-price { font-family: var(--ia-font-display); font-weight: 700; color: #ffffff; }
+.ia-health-goth .ia-price small { font: 500 11px var(--ia-font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.ia-health-goth .ia-pricing .ia-card:nth-child(2) { border-color: #ffffff; }
+
+/* tabs: a segmented pill track */
+.ia-health-goth [role=tablist] { gap: 2px; width: fit-content; padding: 3px; border: 1px solid #3a3a3a; border-radius: 999px; background: #0a0a0a; }
+.ia-health-goth [role=tab] { min-height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: #a8a8a8; font: 700 12px var(--ia-font-display); letter-spacing: .12em; }
+.ia-health-goth [role=tab]:hover { background: #1e1e1e; color: #ffffff; }
+.ia-health-goth [role=tab][aria-selected=true] { background: #ffffff; color: #000000; }
+
+/* table: a spec sheet with mono heads */
+.ia-health-goth table { font-size: 14px; background: #0f0f0f; border: 1px solid #2e2e2e; }
+.ia-health-goth th { padding: 8px 12px; font: 500 11px var(--ia-font-mono); letter-spacing: .12em; text-transform: uppercase; color: #a8a8a8; border-bottom: 1px solid #5a5a5a; }
+.ia-health-goth td { padding: 8px 12px; border-top: 1px solid #222222; }
+.ia-health-goth tbody tr:hover td { background: #1c1c1c; }
+
+/* badges: tone shown by fill and pattern, never colour */
+.ia-health-goth .ia-badge { height: 20px; padding: 0 8px; border: 1px solid #7a7a7a; border-radius: 999px; font: 500 10px var(--ia-font-mono); letter-spacing: .1em; text-transform: uppercase; color: #e8e8e8; background: #0a0a0a; }
+.ia-health-goth .ia-badge[data-tone=success] { border-color: #ffffff; color: #000000; background: #ffffff; }
+.ia-health-goth .ia-badge[data-tone=warning] { border-color: #c8c8c8; color: #000000; background: repeating-linear-gradient(135deg, #d4d4d4 0 4px, #bdbdbd 4px 8px); }
+.ia-health-goth .ia-badge[data-tone=danger] { border: 1.5px dashed #ffffff; color: #ffffff; background: #000000; }
+
+/* alert: a panel with a mono tag; danger is dashed */
+.ia-health-goth .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid #3a3a3a; border-radius: var(--ia-radius); background: #141414; color: #f2f2f2; }
+.ia-health-goth .ia-alert::before { content: "INFO"; flex: none; padding: 1px 6px; border-radius: 2px; background: #ffffff; color: #000000; font: 500 10px var(--ia-font-mono); letter-spacing: .1em; }
+.ia-health-goth .ia-alert[data-tone=danger] { border: 1.5px dashed #ffffff; }
+.ia-health-goth .ia-alert[data-tone=danger]::before { content: "ALERT"; background: #000000; color: #ffffff; border: 1px solid #ffffff; }
+
+/* menu */
+.ia-health-goth .ia-menu { padding: 6px; border: 1px solid #3a3a3a; border-radius: var(--ia-radius); background: #141414; box-shadow: 0 16px 30px -12px rgb(0 0 0 / .9); }
+.ia-health-goth .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 3px; }
+.ia-health-goth .ia-menu [role=menuitem]:hover { background: #ffffff; color: #000000; }
+.ia-health-goth .ia-menu [role=menuitem]:hover kbd { color: #000000; border-color: #000000; }
+.ia-health-goth .ia-menu [aria-disabled=true] { color: #6a6a6a; }
+.ia-health-goth .ia-menu [aria-disabled=true]:hover { background: none; color: #6a6a6a; }
+.ia-health-goth .ia-menu [role=separator] { height: 1px; margin: 5px 6px; background: #2e2e2e; }
+
+/* tooltip */
+.ia-health-goth [role=tooltip] { padding: 5px 10px; border-radius: 3px; background: #ffffff; color: #000000; font: 500 11px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* disclosure */
+.ia-health-goth details { border: 1px solid #2e2e2e; border-radius: var(--ia-radius); background: #111111; }
+.ia-health-goth details + details { margin-top: 6px; }
+.ia-health-goth summary { padding: 10px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font: 700 14px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; color: #f2f2f2; }
+.ia-health-goth summary::-webkit-details-marker { display: none; }
+.ia-health-goth summary::before { content: "+"; width: 12px; font: 500 15px var(--ia-font-mono); color: #a8a8a8; }
+.ia-health-goth details[open] summary::before { content: "-"; color: #ffffff; }
+.ia-health-goth summary:hover { background: #1a1a1a; }
+.ia-health-goth details p { margin: 0; padding: 0 14px 12px 36px; color: #a8a8a8; }
+
+/* small phones */
+@media (max-width: 480px) {
+  .ia-health-goth .ia-appbar { padding: 0 8px 0 12px; gap: 8px; }
+  .ia-health-goth .ia-brand { font-size: 22px; }
+  .ia-health-goth .ia-appbar button { padding: 0 12px; }
+  .ia-health-goth h1 { font-size: 40px; }
+  .ia-health-goth [role=tab] { padding: 0 10px; }
+}

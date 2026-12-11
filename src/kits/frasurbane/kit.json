@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "EB Garamond", "weights": "400;500;600" },
+    { "family": "Cinzel", "weights": "400;600" }
+  ],
+  "notes": [
+    "Set the room in lamp light: beige #c8b79e under a warm glow from the top left (#ffecc4 at 60%) and a sepia vignette at the edges; panels are cream paper #f6f1e4.",
+    "Headings are Garamond (EB Garamond 500) in italic and underlined: h1 46px with a 1.5px oxblood #7a1f2b underline 9px below, h2 27px with a 1px one. The underline is the signature; never drop it.",
+    "Small labels, buttons, table heads and the window title are Copperplate-style capitals (Cinzel 600, 11 to 12px, tracked .12em to .16em). Reading text is EB Garamond at 17px in #2b2219.",
+    "Walnut veneer #6b4f3a with a cream inlay line carries the app bar and the table head; forest green #2f4a3a carries the window title band, checked boxes and progress.",
+    "The one decisive action is oxblood leather (#8a2a36 to #66161f) with cream text and a cream hairline 4px inside; every other button is a cream label with a brown edge.",
+    "Tabs and the current nav item are italic words with an underline, never pills. Corners stay at 3px.",
+    "No neon, no chrome, no plastic sheen and no cartoon illustration. The warmth comes from wood, leather, lamp light and type."
+  ]
+}
