@@ -184,3 +184,4 @@ Next candidates: kits for light-academia, atompunk, cassette-futurism, miami-vic
 - Sweep: all 168 entry pages 390/320 clean live; all 168 DESIGN.md lint with 0 errors and 0 warnings; contact sheet of all 68 kits reviewed (no redo needed; the soft light kits cluster at thumbnail size by register only).
 - 2026-12-12 later: kits glassmorphism, neumorphism, danish-pastel, pc-98, punk-zine, glitchcore (74 total, counted; all 320/390 clean live).
 - 2026-12-12 later: kits neo-y2k, nu-brutalism, old-web, googie-kitsch, pastel-goth, psx-horror (80 total, counted; all 320/390 clean live).
+- 2026-12-12 later: kits risograph, rave-flyer, boho-chic, nightcore, soft-grunge, vectorheart (86 total, counted; all 320/390 clean live). Lesson: brief from the entry, not memory (vectorheart and nightcore entries differ from popular descriptions; forks rightly followed the entries).
