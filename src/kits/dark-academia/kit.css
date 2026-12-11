@@ -1,0 +1,157 @@
+/* Dark Academia, as an antiquarian catalogue and a college reading room: a walnut and leather ground lit by
+   candlelight, parchment pages with grain, bottle green bindings tooled in gilt, oxblood seals, and Garamond set
+   with care: letterspaced roman capitals for labels, old-style figures, hairline and double rules. */
+.ia-dark-academia {
+  --ia-bg: #1a130d;
+  --ia-bg-image: radial-gradient(60% 70% at 82% 18%, rgb(214 158 78 / .22), transparent 70%), radial-gradient(40% 50% at 84% 22%, rgb(255 196 112 / .12), transparent 60%), radial-gradient(120% 90% at 50% 120%, rgb(0 0 0 / .55), transparent 60%), radial-gradient(90% 70% at 0% 0%, rgb(0 0 0 / .35), transparent 70%), linear-gradient(180deg, #241a12, #1a130d 60%, #120d09);
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .16 0 0 0 0 .07 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='11'%3E%3Cg fill='none' stroke='%23b39058'%3E%3Cpath d='M0 5.5h104M136 5.5h104'/%3E%3Cpath d='M120 .8l4.7 4.7-4.7 4.7-4.7-4.7z'/%3E%3Ccircle cx='109' cy='5.5' r='1.2' fill='%23b39058'/%3E%3Ccircle cx='131' cy='5.5' r='1.2' fill='%23b39058'/%3E%3C/g%3E%3C/svg%3E");
+  --ia-parchment: #e9dcbf;
+  --ia-parchment-2: #d8c49c;
+  --ia-ink: #2a1d14;
+  --ia-ink-muted: #6b5640;
+  --ia-text-on-dark: #eadfc6;
+  --ia-text-on-dark-muted: #b3a283;
+  --ia-green: #1f3328;
+  --ia-green-2: #2a4334;
+  --ia-oxblood: #6e2420;
+  --ia-oxblood-2: #8a2f28;
+  --ia-gilt: #b39058;
+  --ia-gilt-bright: #d9b97a;
+  --ia-rule: #8c6f4a;
+  --ia-radius: 0px;
+  --ia-shadow: 0 30px 60px -20px rgb(0 0 0 / .75), 0 2px 6px rgb(0 0 0 / .4);
+  --ia-font-display: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
+  --ia-font-body: "EB Garamond", Garamond, Baskerville, "Times New Roman", serif;
+  color: var(--ia-text-on-dark);
+  font: 17px/1.5 var(--ia-font-body);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  background: var(--ia-grain), var(--ia-bg-image), var(--ia-bg);
+  background-attachment: fixed;
+}
+
+/* buttons: letterspaced roman capitals. The primary is an oxblood seal with a gilt hairline set inside it;
+   the secondary is a thin gilt outline, as on antiquarian booksellers' pages */
+.ia-dark-academia .ia-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 22px 0 calc(22px + .2em);
+  border: 1px solid var(--ia-gilt); border-radius: var(--ia-radius); cursor: pointer;
+  font: 500 12.5px/1 var(--ia-font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--ia-text-on-dark);
+  background: transparent; transition: background-color .2s, color .2s, border-color .2s;
+}
+.ia-dark-academia .ia-btn:hover { background: rgb(179 144 88 / .14); border-color: var(--ia-gilt-bright); }
+.ia-dark-academia .ia-btn--primary {
+  border-color: #4a1714; color: #f3e6c8;
+  background: linear-gradient(180deg, var(--ia-oxblood-2), var(--ia-oxblood));
+  box-shadow: inset 0 0 0 3px var(--ia-oxblood), inset 0 0 0 4px rgb(217 185 122 / .75), 0 6px 16px -6px rgb(0 0 0 / .7);
+}
+.ia-dark-academia .ia-btn--primary:hover { background: linear-gradient(180deg, #9b3a31, #7a2a24); border-color: #4a1714; }
+.ia-dark-academia .ia-btn:active { transform: translateY(1px); }
+
+/* the nav: a bottle green binding with a gilt double rule along its foot */
+.ia-dark-academia .ia-nav {
+  display: flex; align-items: center; gap: 34px; height: 56px; padding: 0 12px 0 26px;
+  background: var(--ia-grain), linear-gradient(180deg, var(--ia-green-2), var(--ia-green));
+  border-top: 1px solid rgb(217 185 122 / .35); border-bottom: 3px double var(--ia-gilt);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / .8);
+}
+.ia-dark-academia .ia-brand {
+  display: flex; align-items: center; gap: 12px; margin-right: auto;
+  font: 500 23px/1 var(--ia-font-display); letter-spacing: .26em; text-transform: uppercase; color: var(--ia-gilt-bright);
+}
+.ia-dark-academia .ia-brand::before { content: ""; width: 9px; height: 9px; border: 1px solid var(--ia-gilt-bright); transform: rotate(45deg); box-shadow: inset 0 0 0 2px var(--ia-green), inset 0 0 0 4px var(--ia-gilt-bright); }
+.ia-dark-academia .ia-nav a { position: relative; padding: 6px 0; font: 17px var(--ia-font-body); color: var(--ia-text-on-dark); text-decoration: none; }
+.ia-dark-academia .ia-nav a:first-of-type::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ia-gilt-bright); }
+.ia-dark-academia .ia-nav a:hover { color: var(--ia-gilt-bright); }
+.ia-dark-academia .ia-nav .ia-btn { height: 38px; margin-left: 6px; }
+
+/* the hero: a light Cormorant headline in parchment, a gilt rule with a lozenge beneath it */
+.ia-dark-academia .ia-hero { position: relative; }
+.ia-dark-academia .ia-hero h1 { position: relative; z-index: 1; margin: 0; font: 300 clamp(40px, 6vw + 10px, 58px)/1.04 var(--ia-font-display); letter-spacing: -.005em; color: #f1e6cd; text-shadow: 0 2px 18px rgb(0 0 0 / .5); }
+.ia-dark-academia .ia-hero h1::after { content: ""; display: block; width: 240px; height: 11px; margin-top: 14px; background: var(--ia-divider); }
+.ia-dark-academia .ia-hero p { position: relative; z-index: 1; max-width: 640px; margin: 12px 0 0; font: 19px/1.5 var(--ia-font-body); color: var(--ia-text-on-dark-muted); }
+.ia-dark-academia .ia-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ia-dark-academia .ia-hero .ia-row { position: relative; z-index: 1; gap: 14px; }
+
+/* a pillar candle on a brass dish at the hero's right, the source of the page's warm light */
+.ia-dark-academia .ia-hero::before, .ia-dark-academia .ia-hero::after { content: ""; position: absolute; pointer-events: none; }
+.ia-dark-academia .ia-hero::before {
+  right: 11%; bottom: 0; width: 150px; height: 190px;
+  background:
+    radial-gradient(22px 5px at 50% 6px, #cdb68a 0 35%, #f7eed8 70%, transparent 76%),
+    radial-gradient(3px 30px at 64px 14px, #fbf4e2 55%, transparent 70%),
+    radial-gradient(5px 18px at 84px 12px, #f4e9cf 55%, transparent 70%),
+    linear-gradient(90deg, transparent 49px, #a08860 49px, #ddcba6 58px, #f6ecd5 70px, #ecdcb9 86px, #b0976d 98px, #8f7853 101px, transparent 101px) 0 4px / 100% 158px no-repeat,
+    radial-gradient(70px 12px at 50% 162px, #f0cf86 0, #b38a45 45%, #6d4e22 85%, transparent 90%),
+    radial-gradient(64px 9px at 50% 170px, #3a2a14 40%, transparent 85%);
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / .6));
+}
+.ia-dark-academia .ia-hero::after {
+  right: calc(11% + 75px - 90px); bottom: 142px; width: 180px; height: 180px;
+  background:
+    linear-gradient(#2a1d14, #2a1d14) 50% 132px / 2px 10px no-repeat,
+    radial-gradient(9px 22px at 50% 116px, #fffdf3 0, #ffe9a8 35%, #f6a94a 70%, rgb(222 120 40 / 0) 100%),
+    radial-gradient(50% 50% at 50% 60%, rgb(255 205 120 / .38), rgb(255 170 80 / .12) 45%, transparent 70%);
+}
+
+
+/* the window: a parchment leaf with grain, browned edges and a ruled border, headed like a catalogue entry */
+.ia-dark-academia .ia-window {
+  position: relative; padding: 18px 30px 22px; color: var(--ia-ink);
+  background: var(--ia-grain), radial-gradient(120% 100% at 50% 40%, var(--ia-parchment) 55%, var(--ia-parchment-2) 100%);
+  outline: 1px solid rgb(107 86 64 / .6); outline-offset: -8px;
+  box-shadow: inset 0 0 60px rgb(120 80 30 / .32), var(--ia-shadow);
+}
+.ia-dark-academia .ia-window__bar { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 3px double var(--ia-rule); }
+.ia-dark-academia .ia-window__title { font: 500 13px var(--ia-font-body); letter-spacing: .32em; text-transform: uppercase; color: var(--ia-oxblood); padding-left: .32em; }
+.ia-dark-academia .ia-window__controls { display: none; }
+.ia-dark-academia .ia-window__body { display: grid; gap: 11px; justify-items: start; }
+.ia-dark-academia .ia-window__body > .ia-field { justify-self: stretch; }
+
+/* fields: a ledger line to write on, labelled in small spaced capitals */
+.ia-dark-academia .ia-field { display: grid; gap: 4px; }
+.ia-dark-academia .ia-field span { font: 500 11px var(--ia-font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--ia-ink-muted); }
+.ia-dark-academia .ia-input {
+  height: 34px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--ia-ink); border-radius: 0;
+  font: 400 22px var(--ia-font-display); color: var(--ia-ink); background: transparent; outline: none;
+}
+.ia-dark-academia .ia-input:focus { border-bottom-color: var(--ia-oxblood); box-shadow: 0 1px 0 var(--ia-oxblood); }
+.ia-dark-academia .ia-check { display: flex; align-items: center; gap: 10px; font: 16px var(--ia-font-body); color: var(--ia-ink); cursor: pointer; }
+.ia-dark-academia .ia-check input {
+  appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 15px; height: 15px; margin: 0;
+  border: 1px solid var(--ia-ink); background: transparent; cursor: pointer;
+}
+.ia-dark-academia .ia-check input:checked::before { content: ""; width: 7px; height: 7px; background: var(--ia-oxblood); }
+
+/* badges: library stamps, inked in one colour with a double border */
+.ia-dark-academia .ia-badge {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 9px 0 calc(9px + .18em);
+  border: 1px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; margin: 3px 4px 3px 3px;
+  font: 500 10.5px/1 var(--ia-font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--ia-green-2);
+}
+.ia-dark-academia .ia-badge:nth-child(2) { color: var(--ia-oxblood); }
+.ia-dark-academia .ia-window__body > .ia-btn { margin-top: 2px; }
+
+/* the panel: a green cloth binding tooled with a gilt frame; the list is its contents page */
+.ia-dark-academia .ia-panel {
+  padding: 20px 30px 14px;
+  background: var(--ia-grain), radial-gradient(120% 100% at 30% 0%, var(--ia-green-2), var(--ia-green) 70%, #17261d);
+  position: relative; outline: 1px solid rgb(217 185 122 / .6); outline-offset: -8px;
+  box-shadow: inset 0 0 0 12px transparent, var(--ia-shadow);
+}
+.ia-dark-academia .ia-panel::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgb(217 185 122 / .28); pointer-events: none; }
+.ia-dark-academia .ia-panel::before { content: "Contents"; display: block; margin: 4px 0 6px; text-align: center; font: 500 12px var(--ia-font-body); letter-spacing: .32em; text-transform: uppercase; color: var(--ia-gilt-bright); }
+.ia-dark-academia .ia-list { list-style: none; margin: 0; padding: 0; counter-reset: entry; }
+.ia-dark-academia .ia-list li {
+  display: grid; grid-template-columns: 38px 1fr; column-gap: 8px; padding: 10px 4px;
+  border-bottom: 1px solid rgb(217 185 122 / .22); counter-increment: entry;
+}
+.ia-dark-academia .ia-list li:last-child { border-bottom: 0; }
+.ia-dark-academia .ia-list li::before { content: counter(entry, upper-roman) "."; grid-row: span 2; padding-top: 3px; font: 500 17px var(--ia-font-display); color: var(--ia-gilt); }
+.ia-dark-academia .ia-list b { font: 500 22px/1.15 var(--ia-font-display); color: var(--ia-text-on-dark); }
+.ia-dark-academia .ia-list span { font: 15px var(--ia-font-body); color: var(--ia-text-on-dark-muted); }
+.ia-dark-academia .ia-list li:hover b { color: var(--ia-gilt-bright); }
+
+/* small screens: the candle would sit on the copy, so it goes */
+@media (max-width: 760px) {
+  .ia-dark-academia .ia-hero::before, .ia-dark-academia .ia-hero::after { display: none; }
+}

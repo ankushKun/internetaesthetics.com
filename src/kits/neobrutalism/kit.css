@@ -1,0 +1,160 @@
+/* Neobrutalism, after Gumroad's 2021 redesign, neobrutalism.dev, Panda CSS and their kin: flat saturated fills,
+   3px black outlines on everything, hard offset shadows with zero blur, chunky grotesk type, sticker shapes.
+   Buttons press down into their own shadow. No gradients, no blur, no hairlines. */
+.ia-neobrutalism {
+  --ia-bg: #ffe45e;
+  --ia-surface: #ffffff;
+  --ia-ink: #000000;
+  --ia-text: #000000;
+  --ia-text-muted: #2b2b2b;
+  --ia-primary: #ff6b6b;
+  --ia-mint: #7ae7c7;
+  --ia-violet: #a388ee;
+  --ia-blue: #69a3ff;
+  --ia-yellow: #ffe45e;
+  --ia-grid: rgb(0 0 0 / .075);
+  --ia-border: 3px solid #000;
+  --ia-radius: 8px;
+  --ia-radius-card: 12px;
+  --ia-radius-pill: 999px;
+  --ia-shadow-sm: 3px 3px 0 #000;
+  --ia-shadow: 5px 5px 0 #000;
+  --ia-shadow-lg: 8px 8px 0 #000;
+  --ia-font-display: "Archivo", "Arial Black", Impact, sans-serif;
+  --ia-font-body: "Space Grotesk", "Arial", system-ui, sans-serif;
+  color: var(--ia-text);
+  font: 500 16px/1.45 var(--ia-font-body);
+  background-color: var(--ia-bg);
+  background-image: linear-gradient(var(--ia-grid) 2px, transparent 2px), linear-gradient(90deg, var(--ia-grid) 2px, transparent 2px);
+  background-size: 48px 48px;
+}
+
+/* buttons: a flat slab with a hard shadow; hover lifts it, press drops it into the shadow */
+.ia-neobrutalism .ia-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 22px;
+  border: var(--ia-border); border-radius: var(--ia-radius); cursor: pointer;
+  font: 700 16px var(--ia-font-body); color: #000; background: var(--ia-surface); box-shadow: var(--ia-shadow);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.ia-neobrutalism .ia-btn--primary { background: var(--ia-primary); }
+.ia-neobrutalism .ia-btn--primary::after {
+  content: ""; width: 16px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M3 13 13 3M5 3h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ia-neobrutalism .ia-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #000; }
+.ia-neobrutalism .ia-btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 #000; }
+.ia-neobrutalism .ia-btn:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+
+/* the nav: a white slab floating on the grid */
+.ia-neobrutalism .ia-nav {
+  display: flex; align-items: center; gap: 6px; height: 58px; padding: 0 8px 0 16px;
+  border: var(--ia-border); border-radius: var(--ia-radius-card); background: var(--ia-surface); box-shadow: var(--ia-shadow);
+}
+.ia-neobrutalism .ia-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 900 24px/1 var(--ia-font-display); letter-spacing: -.03em; }
+.ia-neobrutalism .ia-brand::before { content: ""; width: 26px; height: 26px; border: var(--ia-border); border-radius: 6px; background: var(--ia-violet); box-shadow: var(--ia-shadow-sm); transform: rotate(-8deg); }
+.ia-neobrutalism .ia-nav a { padding: 7px 14px; border: 3px solid transparent; border-radius: var(--ia-radius); font-weight: 700; font-size: 15px; color: #000; text-decoration: none; }
+.ia-neobrutalism .ia-nav a:first-of-type { border-color: #000; background: var(--ia-mint); }
+.ia-neobrutalism .ia-nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.ia-neobrutalism .ia-nav .ia-btn { height: 42px; margin-left: 10px; padding: 0 16px; box-shadow: var(--ia-shadow-sm); }
+.ia-neobrutalism .ia-nav .ia-btn:hover { box-shadow: 5px 5px 0 #000; }
+.ia-neobrutalism .ia-nav .ia-btn::after { display: none; }
+
+/* the hero: heavy tight type, sticker shapes stuck on around it */
+.ia-neobrutalism .ia-hero { position: relative; padding: 2px 0 0; }
+.ia-neobrutalism .ia-hero h1 { margin: 0; font: 900 66px/.95 var(--ia-font-display); letter-spacing: -.045em; }
+.ia-neobrutalism .ia-hero p { max-width: 66ch; margin: 12px 0 0; font-size: 19px; font-weight: 500; }
+.ia-neobrutalism .ia-hero::before, .ia-neobrutalism .ia-hero::after { content: ""; position: absolute; pointer-events: none; }
+.ia-neobrutalism .ia-hero::before {
+  right: 7%; top: -10px; width: 150px; height: 150px; transform: rotate(10deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,3 58.8,17.2 73.5,9.3 74,26 90.7,26.5 82.8,41.2 97,50 82.8,58.8 90.7,73.5 74,74 73.5,90.7 58.8,82.8 50,97 41.2,82.8 26.5,90.7 26,74 9.3,73.5 17.2,58.8 3,50 17.2,41.2 9.3,26.5 26,26 26.5,9.3 41.2,17.2' fill='%237ae7c7' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(5px 5px 0 #000);
+}
+.ia-neobrutalism .ia-hero::after {
+  content: "NEW!"; right: calc(7% + 29px); top: 47px; width: 92px; transform: rotate(10deg);
+  font: 900 24px/1 var(--ia-font-display); letter-spacing: -.02em; text-align: center; color: #000;
+}
+.ia-neobrutalism .ia-hero .ia-row { gap: 16px; }
+/* a hand-drawn arrow pointing at the main action, and a four-point sparkle */
+.ia-neobrutalism .ia-hero .ia-row::before {
+  content: ""; position: absolute; left: 404px; bottom: 4px; width: 92px; height: 56px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 56' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M88 8C70 2 44 4 34 18s4 26 12 20S40 18 22 26 6 44 4 50'/%3E%3Cpath d='M2 38l2 13 12-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ia-neobrutalism .ia-hero .ia-row::after {
+  content: ""; position: absolute; right: 28%; bottom: 0; width: 66px; height: 66px; transform: rotate(-8deg); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,3 59.9,40.1 97,50 59.9,59.9 50,97 40.1,59.9 3,50 40.1,40.1' fill='%23a388ee' stroke='%23000' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(4px 4px 0 #000);
+}
+
+/* windows: a white card, a coloured title bar ruled off in black, square controls */
+.ia-neobrutalism .ia-window { overflow: hidden; border: var(--ia-border); border-radius: var(--ia-radius-card); background: var(--ia-surface); box-shadow: var(--ia-shadow-lg); }
+.ia-neobrutalism .ia-window__bar { display: flex; align-items: center; height: 42px; padding: 0 12px 0 16px; border-bottom: var(--ia-border); background: var(--ia-violet); }
+.ia-neobrutalism .ia-window__title { margin-right: auto; font: 900 18px var(--ia-font-display); letter-spacing: -.02em; }
+.ia-neobrutalism .ia-window__controls { display: flex; gap: 7px; }
+.ia-neobrutalism .ia-window__controls i { display: grid; place-items: center; width: 22px; height: 22px; border: 2.5px solid #000; border-radius: 5px; background: var(--ia-surface); box-shadow: 2px 2px 0 #000; }
+.ia-neobrutalism .ia-window__controls i:nth-child(1) { background: var(--ia-yellow); }
+.ia-neobrutalism .ia-window__controls i:nth-child(2) { background: var(--ia-mint); }
+.ia-neobrutalism .ia-window__controls i:last-child { background: var(--ia-primary); }
+.ia-neobrutalism .ia-window__controls i::before { content: ""; width: 10px; height: 10px; background: center / contain no-repeat; }
+.ia-neobrutalism .ia-window__controls i:nth-child(1)::before { height: 3px; margin-top: 5px; background: #000; }
+.ia-neobrutalism .ia-window__controls i:nth-child(2)::before { border: 2.5px solid #000; box-sizing: border-box; }
+.ia-neobrutalism .ia-window__controls i:last-child::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='%23000' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7'/%3E%3C/svg%3E"); }
+.ia-neobrutalism .ia-window__body { display: grid; gap: 12px; justify-items: start; padding: 14px 20px 18px; }
+.ia-neobrutalism .ia-window__body > .ia-field { justify-self: stretch; }
+.ia-neobrutalism .ia-window__body > .ia-btn { height: 42px; }
+
+/* fields: thick outline, a hard shadow appears on focus */
+.ia-neobrutalism .ia-field { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.ia-neobrutalism .ia-input {
+  height: 42px; padding: 0 14px; border: var(--ia-border); border-radius: var(--ia-radius); outline: none;
+  font: 500 17px var(--ia-font-body); color: #000; background: var(--ia-surface); transition: box-shadow .12s, transform .12s;
+}
+.ia-neobrutalism .ia-input:focus { background: #fffbe0; box-shadow: var(--ia-shadow); transform: translate(-2px, -2px); }
+.ia-neobrutalism .ia-check { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.ia-neobrutalism .ia-check input {
+  appearance: none; -webkit-appearance: none; display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0;
+  border: var(--ia-border); border-radius: 5px; background: var(--ia-surface); box-shadow: 2px 2px 0 #000; cursor: pointer;
+}
+.ia-neobrutalism .ia-check input:checked {
+  background: var(--ia-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+/* badges: tilted sticker pills */
+.ia-neobrutalism .ia-badge {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border: 2.5px solid #000; border-radius: var(--ia-radius-pill);
+  font: 700 13px var(--ia-font-body); letter-spacing: .06em; text-transform: uppercase; background: var(--ia-yellow); box-shadow: 2px 2px 0 #000; transform: rotate(-3deg);
+}
+.ia-neobrutalism .ia-badge:nth-child(2) { background: var(--ia-mint); transform: rotate(2deg); }
+.ia-neobrutalism .ia-badge:nth-child(3) { background: var(--ia-blue); transform: rotate(-1.5deg); }
+
+/* the panel: a white card, rows ruled in black, flat colour tiles for icons */
+.ia-neobrutalism .ia-panel { overflow: hidden; border: var(--ia-border); border-radius: var(--ia-radius-card); background: var(--ia-surface); box-shadow: var(--ia-shadow-lg); }
+.ia-neobrutalism .ia-list { list-style: none; margin: 0; padding: 0; }
+.ia-neobrutalism .ia-list li { position: relative; display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; align-items: center; padding: 14px 44px 14px 16px; cursor: pointer; }
+.ia-neobrutalism .ia-list li + li { border-top: var(--ia-border); }
+.ia-neobrutalism .ia-list li::before {
+  content: ""; grid-row: span 2; width: 46px; height: 46px; border: var(--ia-border); border-radius: 10px; box-shadow: 3px 3px 0 #000;
+  background: var(--tile, var(--ia-blue)) var(--icon) center / 24px no-repeat;
+}
+.ia-neobrutalism .ia-list li:nth-child(1) { --tile: var(--ia-yellow); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6'%3E%3Cpath d='M3 3h7v18H3zM14 3h7v10h-7z'/%3E%3C/svg%3E"); }
+.ia-neobrutalism .ia-list li:nth-child(2) { --tile: var(--ia-mint); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M5 2h10l4 4v16H5zM9 11h6M9 16h6'/%3E%3C/svg%3E"); }
+.ia-neobrutalism .ia-list li:nth-child(3) { --tile: var(--ia-primary); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='round'%3E%3Cpath d='M2 5h20v14H2zM2 5l10 8 10-8'/%3E%3C/svg%3E"); }
+.ia-neobrutalism .ia-list li::after {
+  content: ""; position: absolute; right: 16px; top: 50%; width: 18px; height: 18px; margin-top: -9px; transition: transform .12s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='square'%3E%3Cpath d='M2 8h11M8 3l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ia-neobrutalism .ia-list li:hover { background: #fff6c2; }
+.ia-neobrutalism .ia-list li:hover::after { transform: translateX(4px); }
+.ia-neobrutalism .ia-list b { font: 900 19px/1.1 var(--ia-font-display); letter-spacing: -.02em; }
+.ia-neobrutalism .ia-list span { font-size: 14.5px; color: var(--ia-text-muted); }
+.ia-neobrutalism .ia-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+@media (max-width: 760px) {
+  .ia-neobrutalism .ia-hero { padding-top: 34px; }
+  .ia-neobrutalism .ia-hero h1 { max-width: 6.2em; font-size: 46px; }
+  .ia-neobrutalism .ia-hero::before { right: 0; top: -18px; width: 84px; height: 84px; }
+  .ia-neobrutalism .ia-hero::after { right: 4px; top: 13px; width: 76px; font-size: 16px; }
+  .ia-neobrutalism .ia-hero .ia-row::before, .ia-neobrutalism .ia-hero .ia-row::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ia-neobrutalism .ia-btn, .ia-neobrutalism .ia-input, .ia-neobrutalism .ia-list li::after { transition: none; }
+}

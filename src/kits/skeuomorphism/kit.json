@@ -1,0 +1,54 @@
+{
+  "fonts": [
+    {
+      "family": "Arimo",
+      "weights": "400;700"
+    }
+  ],
+  "copy": {
+    "brand": "Ledger",
+    "nav": [
+      "Today",
+      "Notes",
+      "Contacts"
+    ],
+    "cta": "Done",
+    "h1": "Everything in its place.",
+    "lede": "Stitched leather, real paper and buttons you can almost press.",
+    "primary": "Download Free",
+    "secondary": "Watch the Tour",
+    "window": "Preferences",
+    "label": "Notebook Name",
+    "value": "Kitchen Recipes",
+    "check": "Sync over Wi-Fi",
+    "badges": [
+      "Synced",
+      "3",
+      "Shared"
+    ],
+    "action": "Save",
+    "list": [
+      [
+        "Journal",
+        "Last entry yesterday"
+      ],
+      [
+        "Recipe Cards",
+        "24 cards, 3 favorites"
+      ],
+      [
+        "Tape Deck",
+        "Side A, 12:04"
+      ]
+    ]
+  },
+  "notes": [
+    "Put everything on dark linen (#3c3f46 with fine horizontal and vertical thread noise), never on a flat colour field.",
+    "Make bars from stitched leather (#b08454 to #7a4d24 with grain noise) and run a 1px dashed stitch line (#ecd9b4, 6px on, 4px off) 5px inside the top and bottom edges.",
+    "Light comes from the top: every button is a rounded rectangle (6px) with a gradient that breaks hard at 50%, a 1px white inner highlight on top and a 1px drop shadow below. The main action is glossy blue (#6f9ff0 to #2a62d4), the rest are white to #d3d4d6.",
+    "Emboss labels on light surfaces with a 1px white shadow below (0 1px 0 #fff) and deboss text on dark ones with a 1px black shadow above (0 -1px 0 rgb(0 0 0 / .55)).",
+    "Group lists as white cells with 10px corners, 1px #a9abae borders and #e0e0e0 separators on a pinstripe ground (#c5ccd4 and #cbd2d9, 5px and 2px), with 30px glossy icons on the left, blue (#385487) detail text and a grey chevron on the right.",
+    "Use real objects as metaphors: ruled legal paper (#fcf6c8, blue rules every 22px, a double red margin), on/off switches with a gel knob, red count bubbles with a white rim.",
+    "Set type in Helvetica Neue (Arimo is the free stand-in), bold for titles and buttons. No thin-line icons and no flat shapes."
+  ]
+}
