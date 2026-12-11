@@ -167,3 +167,12 @@
 .ia-8-bit details[open] summary { color: var(--ia-accent); }
 .ia-8-bit details[open] summary::before { rotate: 90deg; }
 .ia-8-bit details p { margin: 0; padding: 0 16px 12px 36px; color: var(--ia-text-muted); }
+
+/* small phones: pixel type is wide, so controls tighten and rows wrap */
+@media (max-width: 480px) {
+  .ia-8-bit .ia-appbar { padding: 0 4px 0 12px; gap: 8px; }
+  .ia-8-bit .ia-brand { font-size: 12px; gap: 10px; }
+  .ia-8-bit button { padding: 0 10px; font-size: 11px; }
+  .ia-8-bit [role=tablist] { flex-wrap: wrap; }
+  .ia-8-bit .ia-card { padding: 16px 12px; }
+}
