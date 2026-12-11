@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Jost", "weights": "400;500;600;700" },
+    { "family": "IBM Plex Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Build every surface from a few flat facets: hard-stop gradients at one angle (118deg or 150deg) with three or four shades of the same colour, never a smooth blend.",
+    "Light comes from one direction, the top left: the lightest facet is always top left, the darkest bottom right.",
+    "Use the entry's jewel tones as flat inks: cerulean #2e86ab for structure, orange #f18f01 for the main action with dark text #2b1a22, plum #a23b72 for selection, rust #c73e1d for danger, over a dark aubergine #2a1620 faceted field.",
+    "Keep edges angular: cut corners with clip-path (12px on panels, 7px on controls), diamonds for radios, knobs and markers, hexagons for badges and the switch; no rounded corners.",
+    "Use a triangle strip in orange, plum, cerulean and rust as the one pattern: under the app bar, across card tops, as the rule and in progress fills.",
+    "Set type in a geometric sans (Futura, or Jost as the free stand-in): uppercase headings and labels tracked .05em to .12em, 15px body text.",
+    "Depth is a hard dark drop shadow offset down and right, never a blur. Facets are material only: no drawn mountains, animals or islands."
+  ]
+}

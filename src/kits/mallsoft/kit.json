@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Quicksand", "weights": "500;600;700" },
+    { "family": "Michroma", "weights": "400" },
+    { "family": "Yellowtail", "weights": "400" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Light the page like a skylit atrium: cream #fbf8f3 at the top fading through pink #f4e6ec and lavender #e8e0f1 to mint #dcefe9, with a faint skylight grid of white lines every 72px across the top.",
+    "Panels are frosted glass balustrades: white at 70 to 82% over the atrium, 14px backdrop blur, a white edge and 18 to 22px corners. The hero is terrazzo: cream #fbf5f1 with pink, teal, lavender and brass chips.",
+    "Use the entry's pastels as soft fills: teal #7fd6c2 for the main action and selection with dark text #1f3a36, pink #f7c6d9 and lavender #b5a8e0 for glows and tones. Brass #d4af37 is the trim: hairlines, rings and rules.",
+    "The app bar is a dark storefront fascia (#54476f to #40355a) with a neon script name in Yellowtail, glowing pink, over a 3px brass line.",
+    "Labels, tabs, table heads, badges and window titles are store directory placards: Michroma (the Eurostile stand-in) uppercase at 9 to 11px, tracked .12 to .18em. Body text is Quicksand 500 at 15px.",
+    "Keep everything soft and hazy: pills, gentle glows and no harsh contrast or hard shadows. No Win95 chrome and no hot pink with cyan, which belong to vaporwave.",
+    "No drawn fountains, palms, escalators or shoppers; the mall lives in the light, the glass, the terrazzo and the signage."
+  ]
+}
