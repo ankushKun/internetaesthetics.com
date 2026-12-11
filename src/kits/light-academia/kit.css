@@ -1,0 +1,169 @@
+/* Light Academia as a working product: a reading room in diffused daylight. Cream laid paper and linen, ink in warm
+   umber, brass hairlines tooled around leaves and under headings, a sage cloth binding for the main action, pale sky
+   blue for selection. Cormorant set large and light for display, Crimson Pro for reading. Airy margins, near-square
+   corners, soft long shadows from a high window. */
+.ia-light-academia {
+  --ia-bg: #f1ebdf;
+  --ia-bg-image: radial-gradient(90% 70% at 12% -10%, rgb(255 251 240 / .95), transparent 62%), radial-gradient(70% 60% at 100% 0%, rgb(232 222 200 / .5), transparent 70%), linear-gradient(180deg, #f4efe4, #eee6d6 70%, #e9e0cd);
+  --ia-linen: repeating-linear-gradient(0deg, rgb(140 115 80 / .035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(140 115 80 / .03) 0 1px, transparent 1px 4px);
+  --ia-surface: #fffcf5;
+  --ia-surface-2: #f3ecdd;
+  --ia-text: #3a3027;
+  --ia-text-muted: #6b5d4e;
+  --ia-heading: #2f2620;
+  --ia-border: #d8cbb0;
+  --ia-brass: #b08d57;
+  --ia-brass-soft: #d6c09a;
+  --ia-accent: #4e6a52;
+  --ia-accent-text: #fffcf5;
+  --ia-sky: #dfe9f0;
+  --ia-sky-ink: #3e5a70;
+  --ia-focus: #6f93b0;
+  --ia-success: #4e6a52;
+  --ia-warning: #94681f;
+  --ia-danger: #9b3b32;
+  --ia-radius: 3px;
+  --ia-shadow: 0 22px 40px -26px rgb(110 85 50 / .45), 0 1px 2px rgb(110 85 50 / .12);
+  --ia-font-body: "Crimson Pro", "Iowan Old Style", Garamond, Georgia, serif;
+  --ia-font-display: "Cormorant", "Cormorant Garamond", Garamond, serif;
+  --ia-font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  color: var(--ia-text);
+  font: 17px/1.55 var(--ia-font-body);
+  background: var(--ia-linen), var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: light display capitals and lower case, reading serif, brass rules */
+.ia-light-academia :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); letter-spacing: .01em; }
+.ia-light-academia h1 { font-size: 46px; font-weight: 300; line-height: 1.05; }
+.ia-light-academia h2 { font-size: 28px; font-weight: 400; line-height: 1.15; }
+.ia-light-academia h3 { font-size: 21px; font-weight: 500; line-height: 1.2; }
+.ia-light-academia a { color: var(--ia-sky-ink); text-decoration: underline; text-decoration-color: var(--ia-brass-soft); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ia-light-academia a:hover { color: var(--ia-heading); text-decoration-color: var(--ia-brass); }
+.ia-light-academia small { color: var(--ia-text-muted); font-size: 14.5px; }
+.ia-light-academia strong { font-weight: 600; color: var(--ia-heading); }
+.ia-light-academia code { font: 14px var(--ia-font-mono); padding: 0 5px; background: var(--ia-surface-2); border: 1px solid var(--ia-border); border-radius: 2px; }
+.ia-light-academia kbd { font: 600 12px var(--ia-font-body); letter-spacing: .06em; padding: 1px 6px; border: 1px solid var(--ia-brass-soft); border-bottom-width: 2px; border-radius: 3px; background: var(--ia-surface); color: var(--ia-text); }
+.ia-light-academia blockquote { margin: 0; padding: 4px 0 4px 18px; border-left: 1px solid var(--ia-brass); font: 300 22px/1.35 var(--ia-font-display); color: var(--ia-heading); }
+.ia-light-academia hr { border: 0; height: 5px; width: 100%; border-top: 1px solid var(--ia-brass); border-bottom: 1px solid var(--ia-brass-soft); }
+.ia-light-academia :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: ivory labels ruled in brass; the main action is sage cloth with a brass hairline */
+.ia-light-academia button { min-height: 38px; padding: 0 20px; border: 1px solid var(--ia-brass-soft); border-radius: var(--ia-radius); cursor: pointer; background: var(--ia-surface); color: var(--ia-text); font: 500 16px var(--ia-font-body); letter-spacing: .02em; box-shadow: 0 1px 0 rgb(110 85 50 / .08); transition: background-color .15s, border-color .15s, color .15s; }
+.ia-light-academia button:hover { border-color: var(--ia-brass); background: #fbf5e8; }
+.ia-light-academia button:active { background: var(--ia-surface-2); }
+.ia-light-academia button.ia-primary { border-color: #3d5640; background: var(--ia-accent); color: var(--ia-accent-text); box-shadow: inset 0 0 0 3px var(--ia-accent), inset 0 0 0 4px rgb(214 192 154 / .7); }
+.ia-light-academia button.ia-primary:hover { background: #445e48; box-shadow: inset 0 0 0 3px #445e48, inset 0 0 0 4px var(--ia-brass-soft); }
+.ia-light-academia button:disabled { cursor: default; color: #a99b88; border-color: #e5dccb; background: #f6f1e6; box-shadow: none; }
+
+/* fields: ivory slips with a brass underline that deepens on focus */
+.ia-light-academia label { font-size: 15.5px; color: var(--ia-text-muted); }
+.ia-light-academia :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 6px 12px; border: 1px solid var(--ia-border); border-bottom-color: var(--ia-brass); border-radius: 2px; background-color: var(--ia-surface); color: var(--ia-text); font: 17px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-light-academia :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-brass-soft); border-bottom-color: var(--ia-brass); }
+.ia-light-academia :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-focus); box-shadow: 0 0 0 3px rgb(111 147 176 / .22); }
+.ia-light-academia ::placeholder { color: #a5978a; }
+.ia-light-academia select { appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23b08d57' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.ia-light-academia input[type=search] { padding-left: 34px; background: var(--ia-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%236b5d4e' stroke-width='1.3'%3E%3Ccircle cx='6' cy='6' r='4.6'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-light-academia [aria-invalid=true] { border-color: #c98a80 !important; border-bottom-color: var(--ia-danger) !important; background-color: #fdf5f1 !important; }
+.ia-light-academia .ia-error { color: var(--ia-danger); font-size: 15px; font-style: normal; }
+.ia-light-academia :is(input, select, textarea):disabled { background-color: #f6f1e6; color: #a99b88; border-color: #e5dccb; }
+.ia-light-academia fieldset { padding: 12px 16px 14px; border: 1px solid var(--ia-border); border-radius: 2px; }
+.ia-light-academia legend { padding: 0 6px; color: var(--ia-heading); font: 500 19px var(--ia-font-display); }
+
+/* checkbox and radio: inked boxes and rings, sage when chosen */
+.ia-light-academia :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1px solid #a8916b; background: var(--ia-surface); cursor: pointer; display: grid; place-content: center; transition: background-color .15s, border-color .15s; }
+.ia-light-academia input[type=checkbox] { border-radius: 2px; }
+.ia-light-academia input[type=radio] { border-radius: 50%; }
+.ia-light-academia :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-accent); }
+.ia-light-academia input[type=checkbox]:checked { border-color: var(--ia-accent); background: var(--ia-accent); }
+.ia-light-academia input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 1.6px solid #fffcf5; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-light-academia input[type=radio]:checked { border-color: var(--ia-accent); }
+.ia-light-academia input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-accent); }
+
+/* switch: a linen track, a brass-ringed ivory knob, sage when on */
+.ia-light-academia input[type=checkbox][role=switch] { width: 40px; height: 22px; border-radius: 11px; border-color: #b9a684; background: var(--ia-surface-2); place-content: center start; padding: 0 2px; }
+.ia-light-academia input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 1px solid var(--ia-brass); border-radius: 50%; rotate: 0deg; background: var(--ia-surface); box-shadow: 0 1px 2px rgb(110 85 50 / .25); transition: translate .2s; }
+.ia-light-academia input[type=checkbox][role=switch]:checked { border-color: #3d5640; background: var(--ia-accent); }
+.ia-light-academia input[type=checkbox][role=switch]:checked::before { translate: 18px 0; border-color: var(--ia-brass-soft); }
+
+/* range: a brass hairline and an ivory bead */
+.ia-light-academia input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-light-academia input[type=range]::-webkit-slider-runnable-track { height: 3px; border-top: 1px solid var(--ia-brass); border-bottom: 1px solid var(--ia-brass-soft); background: transparent; }
+.ia-light-academia input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 1px solid var(--ia-brass); background: var(--ia-surface); box-shadow: inset 0 0 0 3px var(--ia-surface), inset 0 0 0 8px var(--ia-accent), 0 2px 4px rgb(110 85 50 / .25); }
+.ia-light-academia input[type=range]::-moz-range-track { height: 1px; background: var(--ia-brass); }
+.ia-light-academia input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--ia-brass); background: var(--ia-accent); box-shadow: inset 0 0 0 3px var(--ia-surface); }
+
+/* progress: a fine sage line on linen */
+.ia-light-academia progress { appearance: none; height: 6px; border: 0; border-radius: 3px; background: #e7dcc6; overflow: hidden; }
+.ia-light-academia progress::-webkit-progress-bar { background: #e7dcc6; }
+.ia-light-academia progress::-webkit-progress-value { background: var(--ia-accent); }
+.ia-light-academia progress::-moz-progress-bar { background: var(--ia-accent); }
+
+/* app bar: an ivory masthead over a double brass rule */
+.ia-light-academia .ia-appbar { min-height: 64px; padding: 0 18px; background: rgb(255 252 245 / .82); border-bottom: 1px solid var(--ia-brass); box-shadow: 0 3px 0 -2px var(--ia-brass-soft); }
+.ia-light-academia .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-heading); font: 400 26px/1 var(--ia-font-display); letter-spacing: .04em; text-decoration: none; }
+.ia-light-academia .ia-brand::before { content: ""; width: 8px; height: 8px; rotate: 45deg; border: 1px solid var(--ia-brass); background: var(--ia-sky); }
+.ia-light-academia .ia-appbar nav { margin-left: 22px; gap: 6px; }
+.ia-light-academia .ia-appbar nav a { padding: 6px 12px; color: var(--ia-text-muted); font-size: 16.5px; text-decoration: none; border-bottom: 1px solid transparent; }
+.ia-light-academia .ia-appbar nav a:hover { color: var(--ia-heading); }
+.ia-light-academia .ia-appbar nav a[aria-current] { color: var(--ia-heading); border-bottom-color: var(--ia-brass); }
+.ia-light-academia .ia-appbar input[type=search] { min-height: 36px; border-radius: 18px; border-bottom-color: var(--ia-border); }
+
+/* window: a reading-room folio with a linen title strip */
+.ia-light-academia .ia-window { border: 1px solid var(--ia-border); border-top: 2px solid var(--ia-brass); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-light-academia .ia-window__bar { min-height: 46px; padding: 0 16px; background: linear-gradient(180deg, #f7f1e4, #efe6d3); border-bottom: 1px solid var(--ia-brass-soft); }
+.ia-light-academia .ia-window__title { font: 400 21px var(--ia-font-display); color: var(--ia-heading); letter-spacing: .02em; }
+.ia-light-academia .ia-window__controls { gap: 8px; }
+.ia-light-academia .ia-window__controls button { min-height: 0; width: 12px; height: 12px; padding: 0; border: 1px solid var(--ia-brass); border-radius: 50%; background: var(--ia-surface); box-shadow: none; }
+.ia-light-academia .ia-window__controls button:last-child { background: var(--ia-brass-soft); }
+.ia-light-academia .ia-window__controls button:hover { background: var(--ia-brass); }
+.ia-light-academia .ia-window__body { padding: 20px 22px; }
+.ia-light-academia .ia-window__status { padding: 8px 18px; border-top: 1px solid var(--ia-border); background: var(--ia-surface-2); color: var(--ia-text-muted); font-size: 14.5px; }
+
+/* card: a leaf on the desk, brass hairline at the head */
+.ia-light-academia .ia-card { padding: 22px 24px; border: 1px solid var(--ia-border); border-top: 2px solid var(--ia-brass); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-light-academia .ia-card > h2 { font-size: 30px; font-weight: 300; }
+
+/* tabs: an index of titles underlined in brass */
+.ia-light-academia [role=tablist] { gap: 18px; border-bottom: 1px solid var(--ia-border); }
+.ia-light-academia [role=tab] { min-height: 34px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; box-shadow: none; color: var(--ia-text-muted); font-size: 16.5px; }
+.ia-light-academia [role=tab]:hover { background: none; color: var(--ia-heading); }
+.ia-light-academia [role=tab][aria-selected=true] { color: var(--ia-heading); border-bottom-color: var(--ia-brass); }
+
+/* table: a catalogue, small capitals over a brass rule */
+.ia-light-academia table { font-size: 16px; font-variant-numeric: oldstyle-nums tabular-nums; }
+.ia-light-academia th { padding: 8px 10px; font: 500 12.5px var(--ia-font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-text-muted); border-bottom: 1px solid var(--ia-brass); }
+.ia-light-academia td { padding: 9px 10px; border-bottom: 1px solid #ebe2d0; }
+.ia-light-academia tbody tr:hover td { background: #eef3f6; }
+
+/* badges: museum labels, tinted card with a fine border */
+.ia-light-academia .ia-badge { min-height: 22px; padding: 0 9px; border: 1px solid #c9d6e0; border-radius: 2px; background: var(--ia-sky); color: var(--ia-sky-ink); font: 500 13.5px var(--ia-font-body); letter-spacing: .03em; }
+.ia-light-academia .ia-badge[data-tone=success] { border-color: #c4d1bf; background: #e6eee2; color: #3d5640; }
+.ia-light-academia .ia-badge[data-tone=warning] { border-color: #e3cfa3; background: #f6ecd5; color: #7a561a; }
+.ia-light-academia .ia-badge[data-tone=danger] { border-color: #e3bdb5; background: #f7e5e0; color: #8a3229; }
+
+/* alert: a note slipped into the book */
+.ia-light-academia .ia-alert { display: flex; align-items: baseline; gap: 10px; padding: 10px 16px; border: 1px solid #ccd9e3; border-left: 3px solid var(--ia-sky-ink); border-radius: 2px; background: #eef3f6; color: #2f4658; }
+.ia-light-academia .ia-alert::before { content: ""; flex: none; width: 7px; height: 7px; rotate: 45deg; translate: 0 -1px; border: 1px solid currentColor; }
+.ia-light-academia .ia-alert[data-tone=danger] { border-color: #e6c3bb; border-left-color: var(--ia-danger); background: #faefeb; color: #7d2d25; }
+
+/* menu: an ivory slip with brass hairlines */
+.ia-light-academia .ia-menu { padding: 6px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); font-size: 16px; }
+.ia-light-academia .ia-menu [role=menuitem] { padding: 6px 12px; border-radius: 2px; }
+.ia-light-academia .ia-menu [role=menuitem]:hover { background: var(--ia-sky); color: var(--ia-heading); }
+.ia-light-academia .ia-menu [aria-disabled=true] { color: #ab9d8c; }
+.ia-light-academia .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-light-academia .ia-menu [role=separator] { height: 1px; margin: 5px 8px; background: var(--ia-brass-soft); }
+.ia-light-academia .ia-menu kbd { border: 0; background: none; color: var(--ia-text-muted); font-weight: 400; }
+
+/* tooltip: an umber card with ivory ink */
+.ia-light-academia [role=tooltip] { padding: 5px 10px; border-radius: 2px; background: #3a3027; color: #fbf6ea; font-size: 14px; box-shadow: 0 8px 18px -10px rgb(60 45 30 / .6); }
+
+/* disclosure: index entries with a brass lozenge */
+.ia-light-academia details { border-bottom: 1px solid var(--ia-border); }
+.ia-light-academia details:first-of-type { border-top: 1px solid var(--ia-border); }
+.ia-light-academia summary { padding: 10px 2px; list-style: none; display: flex; align-items: center; gap: 12px; color: var(--ia-heading); font: 400 20px var(--ia-font-display); }
+.ia-light-academia summary::-webkit-details-marker { display: none; }
+.ia-light-academia summary::before { content: ""; flex: none; width: 7px; height: 7px; rotate: 45deg; border: 1px solid var(--ia-brass); transition: background-color .15s; }
+.ia-light-academia details[open] summary::before { background: var(--ia-brass); }
+.ia-light-academia summary:hover { color: var(--ia-sky-ink); }
+.ia-light-academia details p { margin: 0; padding: 0 2px 12px 21px; color: var(--ia-text-muted); }

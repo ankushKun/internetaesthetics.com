@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Cormorant", "weights": "300;400;500" },
+    { "family": "Crimson Pro", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Work in daylight: a cream ground (#f1ebdf with a faint linen weave and a soft glow from the top left) under ivory leaves (#fffcf5) with warm umber ink (#3a3027). Never a dark ground.",
+    "Tool edges in brass: 1px hairlines in #b08d57, a double rule under the masthead, a 2px brass head on cards, brass rules under table heads and in hr.",
+    "The main action is sage cloth (#4e6a52, ivory text) with a brass hairline 3px inside; every other button is an ivory label ruled in #d6c09a. Pale sky (#dfe9f0, ink #3e5a70) marks selection, links and notes.",
+    "Set display type in Cormorant at 300 to 400 and large (46px h1, 28px h2), reading text in Crimson Pro at 17px with old-style figures. Table heads are capitals at 12.5px tracked .14em.",
+    "Keep corners nearly square (2 to 3px) and margins airy: 20 to 24px inside leaves. Depth is one long soft shadow from a high window, rgb(110 85 50 / .45).",
+    "Ornament is typographic only: a brass lozenge in the brand, notes and disclosure markers, double hairlines. No busts, books, flowers or cameras drawn into the interface."
+  ]
+}

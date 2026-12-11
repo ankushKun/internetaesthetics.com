@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Oswald", "weights": "500;600" },
+    { "family": "Public Sans", "weights": "400;500;600" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Build a 1950s control room: a hammertone steel ground (#3a4147 with coarse noise), cream enamel panels (#f3ead2) held in steel bezels (1px #4b5258, 4px #a3abb1, 1px #2c3135), and bakelite brown (#4a2a1b with a gloss break at 50%) for the masthead and table heads.",
+    "The main action is the big atomic red push button (#c23b22, cream text, a 3px #6f1d0f travel shadow that drops to 1px when pressed). Every other button is a cream bakelite key with the same 2px travel.",
+    "Controls are instruments: checkboxes are steel keys that fill mint (#3f8f80), radios and disclosure markers are pilot lamps that light amber (#ffc35a to #e0791a with a glow), the switch is a steel toggle in a dark plate, the range is a ticked meter scale with a red pointer, progress is an amber bar meter in a dark window.",
+    "Readouts are amber Share Tech Mono on #1f2427: the window status strip, tooltips and inline code.",
+    "Set panel type in Oswald capitals (500 to 600, tracked .04em to .12em) and reading text in Public Sans at 15px. Mint (#cfe6dc) marks hover, selection and notes; mustard #f2d16b and teal #5fb4a7 appear only in enamel tags.",
+    "Keep it machine, not living room: radii 4 to 12px, steel edges on everything that holds content, no drawn atoms, rockets, starbursts or ray guns."
+  ]
+}

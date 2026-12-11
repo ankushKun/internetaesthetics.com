@@ -1,0 +1,180 @@
+/* Atompunk as a working product: a 1950s control room. Hammertone steel cabinets, cream and mint enamel panels held in
+   steel bezels, bakelite brown for the masthead and table heads, atomic red for the big push button, amber pilot
+   lamps and readouts, toggle switches and meter scales. Condensed industrial capitals for display, a plain grotesk for
+   reading. */
+.ia-atompunk {
+  --ia-bg: #3a4147;
+  --ia-hammer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.18' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-bg-image: linear-gradient(180deg, #4a5259 0%, #3a4147 45%, #31373c 100%);
+  --ia-surface: #f3ead2;
+  --ia-surface-2: #e7dcc0;
+  --ia-mint: #cfe6dc;
+  --ia-mint-strong: #3f8f80;
+  --ia-text: #2b2622;
+  --ia-text-muted: #5d5447;
+  --ia-heading: #2e3a4b;
+  --ia-border: #8d8371;
+  --ia-steel: linear-gradient(180deg, #d4d9dc 0%, #aab2b8 45%, #8c949a 55%, #b7bec3 100%);
+  --ia-steel-edge: #4b5258;
+  --ia-bakelite: linear-gradient(180deg, #6a3d28 0%, #4a2a1b 50%, #38200f 51%, #2f1a10 100%);
+  --ia-accent: #c23b22;
+  --ia-accent-text: #fbf3df;
+  --ia-amber: #f2a33a;
+  --ia-focus: #e0901f;
+  --ia-success: #2f7d6e;
+  --ia-warning: #a8700f;
+  --ia-danger: #b3311c;
+  --ia-radius: 6px;
+  --ia-bezel: 0 0 0 1px var(--ia-steel-edge), 0 0 0 5px #a3abb1, 0 0 0 6px #2c3135;
+  --ia-shadow: 0 16px 30px -14px rgb(0 0 0 / .6);
+  --ia-font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "Oswald", "Franklin Gothic Medium", "Arial Narrow", sans-serif;
+  --ia-font-mono: "Share Tech Mono", "Courier New", ui-monospace, monospace;
+  color: var(--ia-text);
+  font: 15px/1.5 var(--ia-font-body);
+  background: var(--ia-hammer), var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: condensed capitals for the panel, a plain grotesk for reading */
+.ia-atompunk :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-heading); text-transform: uppercase; letter-spacing: .04em; line-height: 1.1; }
+.ia-atompunk h1 { font-size: 40px; font-weight: 600; letter-spacing: .02em; }
+.ia-atompunk h2 { font-size: 24px; font-weight: 600; }
+.ia-atompunk h3 { font-size: 17px; font-weight: 500; letter-spacing: .08em; }
+.ia-atompunk a { color: #a8311b; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ia-atompunk a:hover { color: var(--ia-heading); }
+.ia-atompunk small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-atompunk code { font: 14px var(--ia-font-mono); padding: 1px 5px; border-radius: 3px; background: #1f2427; color: var(--ia-amber); }
+.ia-atompunk kbd { font: 600 11px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border: 1px solid #7d6a4e; border-radius: 3px; background: linear-gradient(180deg, #faf2dc, #e3d6b4); box-shadow: 0 2px 0 #8c7a5c; color: var(--ia-text); }
+.ia-atompunk blockquote { margin: 0; padding: 10px 14px; border-left: 6px solid var(--ia-mint-strong); background: var(--ia-mint); color: #23413b; border-radius: 0 4px 4px 0; }
+.ia-atompunk hr { border: 0; height: 8px; width: 100%; background: repeating-linear-gradient(90deg, #8c949a 0 2px, transparent 2px 10px), linear-gradient(180deg, transparent 6px, #8c949a 6px 8px); }
+.ia-atompunk :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: bakelite keys that travel 2px; the main action is the big atomic red push button */
+.ia-atompunk button { min-height: 38px; padding: 0 18px; border: 1px solid #6f5d41; border-radius: var(--ia-radius); cursor: pointer; color: var(--ia-text); font: 600 14px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(180deg, #fbf4e0 0%, #efe4c6 55%, #e2d4b0 100%); box-shadow: inset 0 1px 0 #fffaf0, 0 3px 0 #8c7a5c, 0 4px 6px rgb(0 0 0 / .25); transition: translate .08s, box-shadow .08s, filter .15s; }
+.ia-atompunk button:hover { filter: brightness(1.04); }
+.ia-atompunk button:active { translate: 0 2px; box-shadow: inset 0 1px 0 #fffaf0, 0 1px 0 #8c7a5c, 0 2px 3px rgb(0 0 0 / .25); }
+.ia-atompunk button.ia-primary { color: var(--ia-accent-text); border-color: #6f1d0f; text-shadow: 0 1px 0 rgb(80 15 5 / .6); background: radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / .3), transparent 55%), linear-gradient(180deg, #d9533a, #c23b22 55%, #a5301b); box-shadow: inset 0 1px 0 rgb(255 220 200 / .45), 0 3px 0 #6f1d0f, 0 4px 8px rgb(0 0 0 / .3); }
+.ia-atompunk button.ia-primary:active { box-shadow: inset 0 1px 0 rgb(255 220 200 / .45), 0 1px 0 #6f1d0f, 0 2px 3px rgb(0 0 0 / .3); }
+.ia-atompunk button:disabled { cursor: default; color: #8f8778; border-color: #b9ae96; background: #e6dfcd; box-shadow: none; translate: none; filter: none; text-shadow: none; }
+
+/* fields: cream enamel set into a steel bevel */
+.ia-atompunk label { font: 500 13px var(--ia-font-display); letter-spacing: .07em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-atompunk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 10px; border: 2px solid #5f676d; border-radius: 4px; background-color: #fffaee; color: var(--ia-text); font: 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; box-shadow: inset 0 2px 3px rgb(0 0 0 / .18); transition: border-color .15s, box-shadow .15s; }
+.ia-atompunk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #3f464b; }
+.ia-atompunk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-focus); box-shadow: inset 0 2px 3px rgb(0 0 0 / .18), 0 0 0 3px rgb(224 144 31 / .3); }
+.ia-atompunk ::placeholder { color: #9a907f; }
+.ia-atompunk select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23f3ead2'/%3E%3C/svg%3E"), linear-gradient(180deg, #5f676d, #3f464b); background-repeat: no-repeat; background-position: right 9px center, right 0 top 0; background-size: 12px 8px, 30px 100%; }
+.ia-atompunk input[type=search] { padding-left: 32px; background: #fffaee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235f676d' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 10px center; }
+.ia-atompunk [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fdeee8 !important; }
+.ia-atompunk .ia-error { color: var(--ia-danger); font: 600 13px var(--ia-font-body); }
+.ia-atompunk :is(input, select, textarea):disabled { background-color: #ebe4d3; color: #8f8778; border-color: #a9a294; box-shadow: none; }
+.ia-atompunk fieldset { padding: 10px 14px 14px; border: 2px solid #9a8f78; border-radius: 6px; }
+.ia-atompunk legend { padding: 0 6px; color: var(--ia-heading); font: 600 14px var(--ia-font-display); letter-spacing: .08em; text-transform: uppercase; }
+.ia-atompunk :is(fieldset, label) :is(label) { text-transform: none; }
+.ia-atompunk label:has(> input[type=checkbox], > input[type=radio]) { font: 500 14.5px var(--ia-font-body); letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+
+/* checkbox: a steel key that fills mint; radio: a pilot lamp that lights amber */
+.ia-atompunk :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; cursor: pointer; display: grid; place-content: center; }
+.ia-atompunk input[type=checkbox] { border: 2px solid #4b5258; border-radius: 4px; background: linear-gradient(180deg, #e9edef, #b9c0c5); box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgb(0 0 0 / .25); }
+.ia-atompunk input[type=checkbox]:checked { background: linear-gradient(180deg, #6fb5a6, #3f8f80); border-color: #275e54; }
+.ia-atompunk input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -3px; border: 3px solid #fbf3df; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-atompunk input[type=radio] { border-radius: 50%; border: 2px solid #4b5258; background: radial-gradient(circle at 40% 35%, #6d5a4c, #2b201a 70%); box-shadow: 0 0 0 2px #b9c0c5, 0 0 0 3px #4b5258; }
+.ia-atompunk input[type=radio]:checked { background: radial-gradient(circle at 40% 35%, #fff3cf 0 15%, #ffc35a 35%, #e0791a 75%); box-shadow: 0 0 0 2px #b9c0c5, 0 0 0 3px #4b5258, 0 0 10px rgb(255 170 60 / .8); }
+
+/* switch: a toggle in a steel plate; on lights the plate mint */
+.ia-atompunk input[type=checkbox][role=switch] { width: 48px; height: 24px; border-radius: 4px; border-color: #2c3135; background: linear-gradient(180deg, #31373c, #4b5258); box-shadow: inset 0 2px 3px rgb(0 0 0 / .5); place-content: center start; padding: 0 3px; }
+.ia-atompunk input[type=checkbox][role=switch]::before { content: ""; width: 20px; height: 16px; margin: 0; border: 1px solid #3f464b; border-radius: 3px; rotate: 0deg; background: var(--ia-steel); box-shadow: inset 0 1px 0 #fff, 0 2px 2px rgb(0 0 0 / .4); transition: translate .15s; }
+.ia-atompunk input[type=checkbox][role=switch]:checked { border-color: #275e54; background: linear-gradient(180deg, #3f8f80, #5fb4a7); }
+.ia-atompunk input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a meter scale with ticks and a red pointer */
+.ia-atompunk input[type=range] { appearance: none; height: 28px; background: transparent; }
+.ia-atompunk input[type=range]::-webkit-slider-runnable-track { height: 10px; border: 2px solid #5f676d; border-radius: 3px; background: repeating-linear-gradient(90deg, #5f676d 0 1px, transparent 1px 10%), #fffaee; }
+.ia-atompunk input[type=range]::-webkit-slider-thumb { appearance: none; width: 12px; height: 24px; margin-top: -9px; border: 1px solid #6f1d0f; border-radius: 3px; background: linear-gradient(90deg, #a5301b, #d9533a 50%, #a5301b); box-shadow: 0 2px 3px rgb(0 0 0 / .4); }
+.ia-atompunk input[type=range]::-moz-range-track { height: 8px; border: 2px solid #5f676d; border-radius: 3px; background: repeating-linear-gradient(90deg, #5f676d 0 1px, transparent 1px 10%), #fffaee; }
+.ia-atompunk input[type=range]::-moz-range-thumb { width: 10px; height: 22px; border: 1px solid #6f1d0f; border-radius: 3px; background: #c23b22; }
+
+/* progress: an amber bar meter in a dark window */
+.ia-atompunk progress { appearance: none; height: 18px; border: 2px solid #5f676d; border-radius: 3px; background: #1f2427; overflow: hidden; }
+.ia-atompunk progress::-webkit-progress-bar { background: repeating-linear-gradient(90deg, transparent 0 9px, rgb(255 255 255 / .06) 9px 10px), #1f2427; }
+.ia-atompunk progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, transparent 0 8px, rgb(0 0 0 / .35) 8px 10px), linear-gradient(180deg, #ffc35a, #e0791a); }
+.ia-atompunk progress::-moz-progress-bar { background: repeating-linear-gradient(90deg, transparent 0 8px, rgb(0 0 0 / .35) 8px 10px), linear-gradient(180deg, #ffc35a, #e0791a); }
+
+/* app bar: a bakelite masthead with a pilot lamp */
+.ia-atompunk .ia-appbar { min-height: 60px; padding: 0 12px 0 18px; border-radius: 10px; background: var(--ia-bakelite); box-shadow: inset 0 1px 0 rgb(255 210 170 / .25), var(--ia-bezel), var(--ia-shadow); color: var(--ia-surface); margin: 6px; }
+.ia-atompunk .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-surface); font: 600 22px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.ia-atompunk .ia-brand::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #b9c0c5; background: radial-gradient(circle at 40% 35%, #ffd9c9 0 15%, #ff6a45 40%, #b3311c 80%); box-shadow: 0 0 10px rgb(255 100 60 / .7); }
+.ia-atompunk .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-atompunk .ia-appbar nav a { padding: 6px 14px; border-radius: 4px; color: #e9dcbd; font: 500 14px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.ia-atompunk .ia-appbar nav a:hover { color: #fff; background: rgb(255 255 255 / .08); }
+.ia-atompunk .ia-appbar nav a[aria-current] { color: #1d2a27; background: linear-gradient(180deg, #d6ece3, #9fcdbf); box-shadow: inset 0 2px 2px rgb(0 0 0 / .25); }
+.ia-atompunk .ia-appbar input[type=search] { min-height: 36px; border-color: #1c1512; }
+
+/* window: a steel instrument panel around a cream enamel face, with a readout strip */
+.ia-atompunk .ia-window { margin: 6px; padding: 0 8px 8px; border-radius: 12px; background: var(--ia-steel); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--ia-steel-edge), var(--ia-shadow); }
+.ia-atompunk .ia-window__bar { min-height: 42px; padding: 0 4px 0 8px; }
+.ia-atompunk .ia-window__title { font: 600 16px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; color: #262c31; text-shadow: 0 1px 0 rgb(255 255 255 / .6); }
+.ia-atompunk .ia-window__controls { gap: 8px; }
+.ia-atompunk .ia-window__controls button { min-height: 0; width: 20px; height: 20px; padding: 0; border: 1px solid #3f464b; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 30%, #fff, #c5ccd1 45%, #7f878d); box-shadow: 0 2px 2px rgb(0 0 0 / .35); }
+.ia-atompunk .ia-window__controls button:last-child { background: radial-gradient(circle at 40% 30%, #ffd9c9, #e0573b 45%, #8f2414); }
+.ia-atompunk .ia-window__controls button::before { content: ""; }
+.ia-atompunk .ia-window__controls button:nth-child(1)::before { width: 8px; height: 2px; background: #2c3135; }
+.ia-atompunk .ia-window__controls button:nth-child(2)::before { width: 8px; height: 8px; border: 2px solid #2c3135; border-radius: 1px; }
+.ia-atompunk .ia-window__controls button:last-child::before { content: "\2715"; font: 700 10px/1 var(--ia-font-body); color: #fff5ea; }
+.ia-atompunk .ia-window__body { padding: 18px; border: 2px solid #5f676d; border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--ia-surface); box-shadow: inset 0 2px 4px rgb(0 0 0 / .12); }
+.ia-atompunk .ia-window__status { padding: 6px 12px; border-radius: 0 0 6px 6px; background: #1f2427; color: var(--ia-amber); font: 13px var(--ia-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* card: a cream enamel panel in a steel bezel */
+.ia-atompunk .ia-card { margin: 6px; padding: 20px; border-radius: 10px; background: var(--ia-surface); box-shadow: inset 0 1px 0 #fffaf0, var(--ia-bezel), var(--ia-shadow); }
+
+/* tabs: a bank of preset keys; the chosen one stays down and lit mint */
+.ia-atompunk [role=tablist] { gap: 0; width: fit-content; max-width: 100%; flex-wrap: wrap; border: 2px solid #4b5258; border-radius: 6px; background: #4b5258; }
+.ia-atompunk [role=tab] { min-height: 34px; padding: 0 16px; border: 0; border-right: 2px solid #4b5258; border-radius: 0; box-shadow: inset 0 1px 0 #fffaf0, 0 3px 0 #8c7a5c; margin-bottom: 3px; }
+.ia-atompunk [role=tab]:last-child { border-right: 0; }
+.ia-atompunk [role=tab][aria-selected=true] { margin: 3px 0 0; background: linear-gradient(180deg, #b9dccf, #d6ece3); color: #1d2a27; box-shadow: inset 0 2px 3px rgb(0 0 0 / .3); }
+
+/* table: a log sheet under a bakelite head */
+.ia-atompunk table { font-size: 14.5px; background: #fffaee; border: 2px solid #5f676d; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.ia-atompunk th { padding: 7px 10px; font: 500 13px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; color: #f1e4c4; background: var(--ia-bakelite); }
+.ia-atompunk td { padding: 8px 10px; border-bottom: 1px solid #e2d6ba; }
+.ia-atompunk tbody tr:hover td { background: var(--ia-mint); }
+
+/* badges: enamel tags with a steel rim */
+.ia-atompunk .ia-badge { min-height: 22px; padding: 0 9px; border: 1px solid #2c3135; border-radius: 4px; background: #2e3a4b; color: #f3ead2; font: 500 12px var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
+.ia-atompunk .ia-badge[data-tone=success] { background: #5fb4a7; color: #12312b; }
+.ia-atompunk .ia-badge[data-tone=warning] { background: #f2d16b; color: #3e2e05; }
+.ia-atompunk .ia-badge[data-tone=danger] { background: #c23b22; color: #fbf3df; }
+
+/* alert: an enamel annunciator plate with a lamp */
+.ia-atompunk .ia-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px solid #3f8f80; border-radius: 6px; background: var(--ia-mint); color: #1d3d37; font-weight: 500; }
+.ia-atompunk .ia-alert::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #4b5258; background: radial-gradient(circle at 40% 35%, #e8fff8 0 15%, #5fd3bd 45%, #2f7d6e); box-shadow: 0 0 8px rgb(95 211 189 / .7); }
+.ia-atompunk .ia-alert[data-tone=danger] { border-color: #8f2414; background: #f8ddd3; color: #6b1d10; }
+.ia-atompunk .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 40% 35%, #ffe0d6 0 15%, #ff6a45 45%, #b3311c); box-shadow: 0 0 8px rgb(255 100 60 / .7); }
+
+/* menu: a cream card in a steel rim */
+.ia-atompunk .ia-menu { padding: 6px; border: 2px solid #4b5258; border-radius: 6px; background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-atompunk .ia-menu [role=menuitem] { padding: 6px 10px; border-radius: 3px; }
+.ia-atompunk .ia-menu [role=menuitem]:hover { background: var(--ia-mint); }
+.ia-atompunk .ia-menu [aria-disabled=true] { color: #9a907f; }
+.ia-atompunk .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-atompunk .ia-menu [role=separator] { height: 2px; margin: 5px 4px; background: #b9ae96; }
+.ia-atompunk .ia-menu kbd { box-shadow: 0 1px 0 #8c7a5c; }
+
+/* tooltip: an amber readout */
+.ia-atompunk [role=tooltip] { padding: 5px 10px; border: 2px solid #5f676d; border-radius: 4px; background: #1f2427; color: var(--ia-amber); font: 13px var(--ia-font-mono); letter-spacing: .04em; box-shadow: 0 6px 12px rgb(0 0 0 / .35); }
+
+/* disclosure: panel rows with a pilot lamp that lights when open */
+.ia-atompunk details { border: 2px solid #9a8f78; border-radius: 6px; background: #fffaee; }
+.ia-atompunk details + details { margin-top: 8px; }
+.ia-atompunk summary { padding: 9px 12px; list-style: none; display: flex; align-items: center; gap: 10px; color: var(--ia-heading); font: 600 14px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; }
+.ia-atompunk summary::-webkit-details-marker { display: none; }
+.ia-atompunk summary::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #4b5258; background: radial-gradient(circle at 40% 35%, #6d5a4c, #2b201a 70%); }
+.ia-atompunk details[open] summary::before { background: radial-gradient(circle at 40% 35%, #fff3cf 0 15%, #ffc35a 35%, #e0791a 75%); box-shadow: 0 0 8px rgb(255 170 60 / .8); }
+.ia-atompunk summary:hover { background: var(--ia-mint); }
+.ia-atompunk details p { margin: 0; padding: 0 12px 12px 34px; color: var(--ia-text-muted); }
+
+@media (max-width: 480px) {
+  .ia-atompunk h1 { font-size: 32px; }
+  .ia-atompunk .ia-card, .ia-atompunk .ia-window__body { padding: 14px; }
+  .ia-atompunk [role=tab] { padding: 0 12px; }
+}
