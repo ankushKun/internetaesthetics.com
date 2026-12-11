@@ -30,6 +30,15 @@
 :where(.ia-ROOT) :where(.ia-tip [role=tooltip]) { position: absolute; left: 0; bottom: calc(100% + 8px); white-space: nowrap; pointer-events: none; }
 :where(.ia-ROOT) :where(.ia-tip:not(:hover, :focus-within) [role=tooltip]) { visibility: hidden; }
 :where(.ia-ROOT) :where(details > summary) { cursor: pointer; }
+:where(.ia-ROOT) :where(.ia-hero) { display: grid; gap: 16px; justify-items: start; }
+:where(.ia-ROOT) :where(.ia-hero > :is(h1, p)) { margin: 0; max-width: 34ch; }
+:where(.ia-ROOT) :where(.ia-pricing) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px; align-items: stretch; }
+:where(.ia-ROOT) :where(.ia-pricing .ia-card) { display: flex; flex-direction: column; gap: 12px; }
+:where(.ia-ROOT) :where(.ia-pricing .ia-card > :is(h3, p, ul)) { margin: 0; }
+:where(.ia-ROOT) :where(.ia-pricing .ia-card > h3) { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+:where(.ia-ROOT) :where(.ia-pricing .ia-card > button) { margin-top: auto; align-self: start; }
+:where(.ia-ROOT) :where(.ia-price) { font: 600 2.25em/1 var(--ia-font-display); }
+:where(.ia-ROOT) :where(.ia-price small) { font: 400 .4em var(--ia-font-body); color: var(--ia-text-muted); }
 @media (max-width: 480px) {
   :where(.ia-ROOT) :where(table) { display: block; overflow-x: auto; max-width: 100%; }
 }
