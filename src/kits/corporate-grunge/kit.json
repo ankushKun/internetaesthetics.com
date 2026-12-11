@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Rubik Dirt", "weights": "400" },
+    { "family": "Special Elite", "weights": "400" },
+    { "family": "Barlow", "weights": "400;500;600" },
+    { "family": "Barlow Semi Condensed", "weights": "500;700" }
+  ],
+  "notes": [
+    "Keep to muddy earth tones from the entry: charcoal #2b2b2b, paper #e6dcc8, kraft brown #6b4f3a, olive #5a6b3b and oxblood #8c1c13. No pastels, no chrome, no glossy gradients.",
+    "Lay photocopy grain over every surface and the page, and add one or two coffee-ring stains (a 2px brown ring at 25%) to the page and the corner of a card. Never put a stain behind body text.",
+    "Collage the layout: each panel is a paper sheet with a 2px charcoal edge and a hard 3px 4px charcoal shadow, sitting on a darker kraft scrap rotated about 1 to 2 degrees behind it.",
+    "Set big headings in a distressed face (Rubik Dirt) in capitals with misprinted overlapping layers: an oxblood copy offset 7px right and 5px up and an olive copy offset 4px left and 6px down, line-height .84 so lines nearly touch.",
+    "Use a distressed typewriter (Special Elite) for labels on tape, nav, tabs, table heads, badges and notes; keep reading text clean in Barlow 15px #2b2b2b and form labels in condensed capitals.",
+    "The main action is an oxblood slab with paper text and grain; other buttons are paper slabs. Pressing a button slides it into its shadow.",
+    "Use the entry's motifs as working parts: label-maker tape for the window title and tooltip, rubber-stamp badges set a little crooked, a barcode in the status bar and hero corner."
+  ]
+}

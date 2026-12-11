@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Rubik Bubbles", "weights": "400" },
+    { "family": "Silkscreen", "weights": "400" },
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Put everything on black #000000 and give each box a neon edge: hot pink #ff1493, electric blue #00bfff or lime #39ff14, 2px, with a soft glow in the same colour (0 0 22px at 35%).",
+    "Use a black and white checkerboard (6px squares) only as a strip: under the app bar, across the top of cards, as rules and menu dividers.",
+    "Keep hot pink leopard print to one small place: the window title band or a thin edge of the hero. Never behind body text.",
+    "Set big headings and the brand in a bubble face (Rubik Bubbles) filled with pink glitter; set labels, tabs, buttons, badges and table heads in a pixel face (Silkscreen) in capitals; set reading text in Verdana or Arial at 15px white.",
+    "The main action is a hot pink pill with black text; other buttons are black pills with an electric blue edge that fill blue on hover. The chosen tab, checked boxes and the on switch are lime with black text.",
+    "Use stars and hearts only as tiny marks: a yellow star for the brand, the slider thumb and alerts, a pink heart for the chosen radio and the close control.",
+    "Keep text at 4.5:1 or better: white or #c9c4cf on near-black, black on pink, blue, lime and yellow fills."
+  ]
+}

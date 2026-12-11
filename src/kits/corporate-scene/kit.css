@@ -1,0 +1,203 @@
+/* Corporate Scene: the MySpace-era scene kid profile as a product UI. Neon pink, electric blue and lime on black,
+   checkerboard strips, hot pink leopard print as one small pattern, bubble type with glitter for big headings,
+   pixel type for labels, stars and hearts as tiny marks only. */
+.ia-corporate-scene {
+  --ia-bg: #000000;
+  --ia-surface: #0b0b0d;
+  --ia-surface-2: #17171b;
+  --ia-text: #ffffff;
+  --ia-text-muted: #c9c4cf;
+  --ia-border: #ff1493;
+  --ia-accent: #ff1493;
+  --ia-accent-text: #000000;
+  --ia-focus: #39ff14;
+  --ia-success: #39ff14;
+  --ia-warning: #ffe600;
+  --ia-danger: #ff3b3b;
+  --ia-radius: 6px;
+  --ia-shadow: 0 0 0 2px #000, 0 0 22px rgb(255 20 147 / .35);
+  --ia-font-body: Verdana, "Arimo", Tahoma, Arial, sans-serif;
+  --ia-font-display: "Rubik Bubbles", "Arimo", sans-serif;
+  --ia-font-mono: "Courier New", ui-monospace, monospace;
+  --ia-font-pixel: "Silkscreen", "Courier New", monospace;
+  --ia-blue: #00bfff;
+  --ia-pink: #ff1493;
+  --ia-lime: #39ff14;
+  --ia-checker: repeating-conic-gradient(#000 0 25%, #fff 0 50%);
+  --ia-leopard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23ff1493'/%3E%3Cg fill='%23b80d68'%3E%3Cellipse cx='13' cy='12' rx='5' ry='4'/%3E%3Cellipse cx='44' cy='18' rx='4.5' ry='3.6'/%3E%3Cellipse cx='26' cy='40' rx='5' ry='4'/%3E%3Cellipse cx='54' cy='50' rx='4.4' ry='3.6'/%3E%3C/g%3E%3Cg fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-dasharray='8 4'%3E%3Cellipse cx='13' cy='12' rx='8' ry='6.5'/%3E%3Cellipse cx='44' cy='18' rx='7.4' ry='6'/%3E%3Cellipse cx='26' cy='40' rx='8' ry='6.5'/%3E%3Cellipse cx='54' cy='50' rx='7.2' ry='5.8'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Ccircle cx='34' cy='6' r='1.8'/%3E%3Ccircle cx='5' cy='30' r='2'/%3E%3Ccircle cx='60' cy='32' r='1.8'/%3E%3Ccircle cx='10' cy='56' r='2'/%3E%3Ccircle cx='38' cy='58' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --ia-glitter: radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1.6px) 0 0 / 7px 7px, radial-gradient(circle at 70% 70%, #ffd0ec 0 1px, transparent 1.6px) 0 0 / 9px 9px, linear-gradient(180deg, #ff7ac4, #ff1493 55%, #00bfff);
+  --ia-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14 1.7 9l7.2-.9z' fill='%23ffe600' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 15px/1.5 var(--ia-font-body);
+  background:
+    radial-gradient(60% 40% at 0% 0%, rgb(255 20 147 / .28), transparent 70%),
+    radial-gradient(55% 40% at 100% 20%, rgb(0 191 255 / .22), transparent 70%),
+    radial-gradient(50% 35% at 50% 100%, rgb(57 255 20 / .12), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ff1493' opacity='.22'%3E%3Cpath d='M18 14l2 4.3 4.7.6-3.4 3.2.9 4.6L18 24.4l-4.2 2.3.9-4.6-3.4-3.2 4.7-.6z'/%3E%3C/g%3E%3Cg fill='%2300bfff' opacity='.2'%3E%3Cpath d='M86 72c-3-4-9-1-6 4l6 6 6-6c3-5-3-8-6-4z'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.25'%3E%3Ccircle cx='60' cy='30' r='1'/%3E%3Ccircle cx='100' cy='108' r='1'/%3E%3Ccircle cx='30' cy='96' r='1'/%3E%3C/g%3E%3C/svg%3E"),
+    #000;
+}
+
+/* type: bubble letters with glitter for the big headings, pixel caps for small labels */
+.ia-corporate-scene :is(h1, h2, h3) { margin: 0; line-height: 1.05; }
+.ia-corporate-scene h1 { font: 400 46px/1 var(--ia-font-display); letter-spacing: .01em; background: var(--ia-glitter); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgb(255 20 147 / .7)); }
+.ia-corporate-scene h2 { font: 400 28px/1.05 var(--ia-font-display); color: var(--ia-blue); text-shadow: 0 0 10px rgb(0 191 255 / .65); }
+.ia-corporate-scene h3 { font: 400 13px/1.2 var(--ia-font-pixel); text-transform: uppercase; color: var(--ia-lime); }
+.ia-corporate-scene a { color: var(--ia-blue); text-decoration: underline; text-decoration-color: rgb(0 191 255 / .5); }
+.ia-corporate-scene a:hover { color: var(--ia-pink); text-decoration-color: currentColor; }
+.ia-corporate-scene small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-corporate-scene strong { color: var(--ia-pink); }
+.ia-corporate-scene code { font: 13px var(--ia-font-mono); color: var(--ia-lime); background: #111; padding: 1px 5px; border: 1px solid #2a2a2a; border-radius: 3px; }
+.ia-corporate-scene kbd { font: 10px var(--ia-font-pixel); text-transform: uppercase; color: var(--ia-lime); background: #000; padding: 2px 6px; border: 1px solid var(--ia-lime); border-radius: 3px; box-shadow: 0 2px 0 #1b7a0b; }
+.ia-corporate-scene blockquote { margin: 0; padding: 8px 14px; border-left: 4px solid var(--ia-pink); background: linear-gradient(90deg, rgb(255 20 147 / .14), transparent); color: #ffd7ec; }
+.ia-corporate-scene ul:not(.ia-menu) { padding-left: 20px; }
+.ia-corporate-scene ul:not(.ia-menu) li::marker { content: "\2605  "; color: var(--ia-pink); }
+.ia-corporate-scene hr { width: 100%; height: 12px; border: 0; background: var(--ia-checker) 0 0 / 12px 12px; opacity: .9; }
+.ia-corporate-scene :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; box-shadow: 0 0 12px rgb(57 255 20 / .6); }
+
+/* buttons: neon outlined pills with pixel caps; the main action is a hot pink fill */
+.ia-corporate-scene button { min-height: 36px; padding: 0 16px; border: 2px solid var(--ia-blue); border-radius: 999px; background: #000; color: #fff; font: 400 11px/1 var(--ia-font-pixel); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; box-shadow: 0 0 10px rgb(0 191 255 / .35); transition: background-color .15s, color .15s, box-shadow .15s, transform .1s; }
+.ia-corporate-scene button:hover { background: var(--ia-blue); color: #000; box-shadow: 0 0 16px rgb(0 191 255 / .7); }
+.ia-corporate-scene button:active { transform: translateY(1px); }
+.ia-corporate-scene button.ia-primary { border-color: var(--ia-pink); background: var(--ia-pink); color: #000; box-shadow: 0 0 14px rgb(255 20 147 / .65); }
+.ia-corporate-scene button.ia-primary:hover { background: #ff5cb4; border-color: #ff5cb4; box-shadow: 0 0 22px rgb(255 20 147 / .9); }
+.ia-corporate-scene button:disabled { cursor: default; border: 2px dashed #555; background: #000; color: #8a8a8a; box-shadow: none; transform: none; }
+
+/* fields: black wells with a neon edge that turns lime on focus */
+.ia-corporate-scene label { font-size: 13px; color: var(--ia-text); }
+.ia-corporate-scene :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 7px 12px; border: 2px solid #4a4a52; border-radius: 6px; background-color: #000; color: #fff; font: 15px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-corporate-scene :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-blue); }
+.ia-corporate-scene :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-lime); box-shadow: 0 0 0 3px rgb(57 255 20 / .25), 0 0 14px rgb(57 255 20 / .35); }
+.ia-corporate-scene ::placeholder { color: #8f8a96; }
+.ia-corporate-scene select:not([multiple]) { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h12v2H0zM2 2h8v2H2zM4 4h4v2H4z' fill='%23ff1493'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.ia-corporate-scene input[type=search] { padding-left: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23ff1493' stroke-width='2.4'%3E%3Ccircle cx='6' cy='6' r='4.4'/%3E%3Cpath d='M9.4 9.4 13 13'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.ia-corporate-scene [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: 0 0 12px rgb(255 59 59 / .45); }
+.ia-corporate-scene .ia-error { color: #ff7a7a; font: 10px var(--ia-font-pixel); text-transform: uppercase; }
+.ia-corporate-scene .ia-error::before { content: "\2665  "; color: var(--ia-pink); }
+.ia-corporate-scene :is(input, select, textarea):disabled { border-style: dashed; border-color: #3a3a40; color: #8a8a8a; background-color: #0b0b0d; }
+.ia-corporate-scene fieldset { padding: 12px 16px 14px; border: 2px dashed var(--ia-blue); border-radius: 8px; }
+.ia-corporate-scene legend { padding: 3px 10px; border-radius: 999px; background: var(--ia-blue); color: #000; font: 10px var(--ia-font-pixel); text-transform: uppercase; }
+
+/* checkbox and radio: a neon box that fills lime, a ring that takes a pink heart */
+.ia-corporate-scene :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; display: grid; place-content: center; border: 2px solid var(--ia-blue); background: #000; cursor: pointer; }
+.ia-corporate-scene input[type=checkbox] { border-radius: 4px; }
+.ia-corporate-scene input[type=radio] { border-radius: 50%; border-color: var(--ia-pink); }
+.ia-corporate-scene :is(input[type=checkbox], input[type=radio]):hover { box-shadow: 0 0 10px rgb(0 191 255 / .6); }
+.ia-corporate-scene input[type=checkbox]:checked { border-color: var(--ia-lime); background: var(--ia-lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' shape-rendering='crispEdges'%3E%3Cpath d='M10 0h2v2h-2zM8 2h2v2H8zM6 4h2v2H6zM0 4h2v2H0zM2 6h2v2H2zM4 6h2v2H4zM4 8h2v2H4z' fill='%23000'/%3E%3C/svg%3E") center / 12px 10px no-repeat; }
+.ia-corporate-scene input[type=radio]:checked::before { content: ""; width: 12px; height: 11px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21 2.6 11.6A5.6 5.6 0 0 1 12 4a5.6 5.6 0 0 1 9.4 7.6z' fill='%23ff1493'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 3px rgb(255 20 147 / .9)); }
+
+/* switch: a black slot that lights lime, a checkerboard knob */
+.ia-corporate-scene input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 999px; border-color: #4a4a52; background: #000; place-content: center start; padding: 0 3px; transition: background-color .2s, border-color .2s; }
+.ia-corporate-scene input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--ia-checker) 0 0 / 8px 8px; border: 2px solid #fff; transition: translate .2s; }
+.ia-corporate-scene input[type=checkbox][role=switch]:checked { border-color: var(--ia-lime); background: var(--ia-lime); box-shadow: 0 0 12px rgb(57 255 20 / .6); }
+.ia-corporate-scene input[type=checkbox][role=switch]:checked::before { translate: 22px 0; border-color: #000; }
+
+/* range: a neon tube and a star thumb */
+.ia-corporate-scene input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-corporate-scene input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ia-pink), var(--ia-blue), var(--ia-lime)); box-shadow: 0 0 10px rgb(255 20 147 / .5); }
+.ia-corporate-scene input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -9px; border: 0; background: var(--ia-star) center / contain no-repeat; filter: drop-shadow(0 0 4px rgb(255 230 0 / .8)); cursor: pointer; }
+.ia-corporate-scene input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ia-pink), var(--ia-blue), var(--ia-lime)); }
+.ia-corporate-scene input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; background: var(--ia-star) center / contain no-repeat; }
+
+/* progress: a glowing neon bar in a black slot */
+.ia-corporate-scene progress { appearance: none; height: 14px; border: 2px solid #3a3a40; border-radius: 999px; background: #000; overflow: hidden; }
+.ia-corporate-scene progress::-webkit-progress-bar { background: #000; }
+.ia-corporate-scene progress::-webkit-progress-value { border-radius: 999px; background: repeating-linear-gradient(-45deg, rgb(0 0 0 / .25) 0 6px, transparent 6px 12px), linear-gradient(90deg, var(--ia-pink), var(--ia-blue)); box-shadow: 0 0 10px rgb(255 20 147 / .7); }
+.ia-corporate-scene progress::-moz-progress-bar { border-radius: 999px; background: repeating-linear-gradient(-45deg, rgb(0 0 0 / .25) 0 6px, transparent 6px 12px), linear-gradient(90deg, var(--ia-pink), var(--ia-blue)); }
+
+/* app bar: a black profile header over a checkerboard strip */
+.ia-corporate-scene .ia-appbar { min-height: 66px; padding: 0 12px 12px 16px; border: 2px solid var(--ia-pink); border-radius: 10px; background: var(--ia-checker) left bottom / 12px 12px repeat-x, linear-gradient(#0b0b0d, #0b0b0d); box-shadow: var(--ia-shadow); }
+.ia-corporate-scene .ia-brand { display: flex; align-items: center; gap: 8px; font: 400 26px/1 var(--ia-font-display); text-decoration: none; background: var(--ia-glitter); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ia-corporate-scene .ia-brand::before { content: ""; width: 22px; height: 22px; background: var(--ia-star) center / contain no-repeat; filter: drop-shadow(0 0 4px rgb(255 230 0 / .7)); }
+.ia-corporate-scene .ia-brand:hover { text-decoration: none; }
+.ia-corporate-scene .ia-appbar nav { margin-left: 10px; }
+.ia-corporate-scene .ia-appbar nav a { padding: 7px 12px; border-radius: 999px; color: #fff; font: 10px var(--ia-font-pixel); text-transform: uppercase; text-decoration: none; }
+.ia-corporate-scene .ia-appbar nav a:hover { color: var(--ia-blue); }
+.ia-corporate-scene .ia-appbar nav a[aria-current] { background: var(--ia-pink); color: #000; box-shadow: 0 0 12px rgb(255 20 147 / .6); }
+.ia-corporate-scene .ia-appbar input[type=search] { border-radius: 999px; }
+
+/* window: a profile box with a hot pink leopard title band */
+.ia-corporate-scene .ia-window { border: 2px solid var(--ia-blue); border-radius: 10px; background: var(--ia-surface); box-shadow: 0 0 0 2px #000, 0 0 22px rgb(0 191 255 / .35); overflow: hidden; }
+.ia-corporate-scene .ia-window__bar { min-height: 46px; padding: 0 10px; background: var(--ia-leopard) 0 0 / 64px 64px, var(--ia-pink); border-bottom: 2px solid #000; }
+.ia-corporate-scene .ia-window__title { padding: 5px 10px; border-radius: 4px; background: #000; color: #fff; font: 400 11px/1.2 var(--ia-font-pixel); text-transform: uppercase; letter-spacing: .03em; }
+.ia-corporate-scene .ia-window__controls { gap: 4px; }
+.ia-corporate-scene .ia-window__controls button { width: 24px; min-height: 22px; height: 22px; padding: 0; border: 2px solid #000; border-radius: 4px; background: #fff; display: grid; place-items: center; box-shadow: none; }
+.ia-corporate-scene .ia-window__controls button:hover { background: var(--ia-lime); }
+.ia-corporate-scene .ia-window__controls button:last-child { background: #000; }
+.ia-corporate-scene .ia-window__controls button:last-child:hover { background: var(--ia-blue); }
+.ia-corporate-scene .ia-window__controls button::before { content: ""; }
+.ia-corporate-scene .ia-window__controls button:nth-child(1)::before { width: 10px; height: 3px; margin-top: 6px; background: #000; }
+.ia-corporate-scene .ia-window__controls button:nth-child(2)::before { width: 10px; height: 9px; border: 2px solid #000; border-top-width: 3px; }
+.ia-corporate-scene .ia-window__controls button:last-child::before { width: 12px; height: 11px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21 2.6 11.6A5.6 5.6 0 0 1 12 4a5.6 5.6 0 0 1 9.4 7.6z' fill='%23ff1493'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-corporate-scene .ia-window__body { padding: 18px; }
+.ia-corporate-scene .ia-window__status { padding: 7px 14px; border-top: 2px dashed #2f2f36; background: #000; color: var(--ia-lime); font: 10px var(--ia-font-pixel); text-transform: uppercase; }
+
+/* card: a profile section with a checkerboard crown */
+.ia-corporate-scene .ia-card { padding: 26px 20px 20px; border: 2px solid var(--ia-pink); border-radius: 10px; background: var(--ia-checker) left top / 12px 12px repeat-x, linear-gradient(var(--ia-surface), var(--ia-surface)); box-shadow: var(--ia-shadow); }
+.ia-corporate-scene .ia-card > p { color: var(--ia-text-muted); }
+
+/* tabs: neon pills; the chosen one is lime */
+.ia-corporate-scene [role=tablist] { gap: 6px; flex-wrap: wrap; }
+.ia-corporate-scene [role=tab] { min-height: 30px; padding: 0 14px; border-color: #4a4a52; box-shadow: none; font-size: 10px; }
+.ia-corporate-scene [role=tab]:hover { border-color: var(--ia-blue); background: #000; color: var(--ia-blue); }
+.ia-corporate-scene [role=tab][aria-selected=true] { border-color: var(--ia-lime); background: var(--ia-lime); color: #000; box-shadow: 0 0 12px rgb(57 255 20 / .5); }
+
+/* table: a top friends list with a hot pink header row */
+.ia-corporate-scene table { font-size: 14px; border-radius: 6px; overflow: hidden; }
+.ia-corporate-scene th { padding: 8px 10px; background: var(--ia-pink); color: #000; font: 10px var(--ia-font-pixel); text-transform: uppercase; }
+.ia-corporate-scene td { padding: 8px 10px; border-bottom: 1px solid #222228; }
+.ia-corporate-scene tbody tr:nth-child(even) td { background: #121216; }
+.ia-corporate-scene tbody tr:hover td { background: #200a17; }
+.ia-corporate-scene tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--ia-pink); }
+
+/* badges: neon stickers with pixel caps */
+.ia-corporate-scene .ia-badge { height: 22px; padding: 0 9px; border-radius: 999px; background: var(--ia-blue); color: #000; font: 9px/1 var(--ia-font-pixel); text-transform: uppercase; box-shadow: 0 0 8px rgb(0 191 255 / .5); }
+.ia-corporate-scene .ia-badge[data-tone=success] { background: var(--ia-lime); box-shadow: 0 0 8px rgb(57 255 20 / .5); }
+.ia-corporate-scene .ia-badge[data-tone=warning] { background: var(--ia-warning); box-shadow: 0 0 8px rgb(255 230 0 / .5); }
+.ia-corporate-scene .ia-badge[data-tone=danger] { background: var(--ia-danger); box-shadow: 0 0 8px rgb(255 59 59 / .5); }
+
+/* alert: a bulletin with a star; danger gets a heart */
+.ia-corporate-scene .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px dashed var(--ia-blue); border-radius: 8px; background: rgb(0 191 255 / .08); color: #fff; }
+.ia-corporate-scene .ia-alert::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--ia-star) center / contain no-repeat; }
+.ia-corporate-scene .ia-alert[data-tone=danger] { border-color: var(--ia-pink); background: rgb(255 20 147 / .1); }
+.ia-corporate-scene .ia-alert[data-tone=danger]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21 2.6 11.6A5.6 5.6 0 0 1 12 4a5.6 5.6 0 0 1 9.4 7.6z' fill='%23ff1493'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* menu: a black dropdown with a checkerboard divider */
+.ia-corporate-scene .ia-menu { padding: 6px; border: 2px solid var(--ia-pink); border-radius: 8px; background: #000; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-corporate-scene .ia-menu [role=menuitem] { padding: 7px 10px; border-radius: 5px; }
+.ia-corporate-scene .ia-menu [role=menuitem]:hover { background: var(--ia-pink); color: #000; }
+.ia-corporate-scene .ia-menu [role=menuitem]:hover kbd { color: #000; border-color: #000; box-shadow: none; }
+.ia-corporate-scene .ia-menu [aria-disabled=true] { color: #77727d; }
+.ia-corporate-scene .ia-menu [aria-disabled=true]:hover { background: none; color: #77727d; }
+.ia-corporate-scene .ia-menu [role=separator] { height: 8px; margin: 6px 4px; background: var(--ia-checker) 0 0 / 8px 8px; opacity: .7; }
+
+/* tooltip: a hot pink pixel note */
+.ia-corporate-scene [role=tooltip] { padding: 5px 9px; border: 2px solid #000; border-radius: 6px; background: var(--ia-pink); color: #000; font: 10px var(--ia-font-pixel); text-transform: uppercase; box-shadow: 0 0 12px rgb(255 20 147 / .6); }
+
+/* disclosure: neon boxes with a pixel plus */
+.ia-corporate-scene details { border: 2px solid #2f2f36; border-radius: 8px; background: var(--ia-surface); }
+.ia-corporate-scene details[open] { border-color: var(--ia-blue); }
+.ia-corporate-scene details + details { margin-top: 8px; }
+.ia-corporate-scene summary { display: flex; align-items: center; gap: 10px; padding: 9px 12px; list-style: none; font: 11px/1.3 var(--ia-font-pixel); text-transform: uppercase; }
+.ia-corporate-scene summary::-webkit-details-marker { display: none; }
+.ia-corporate-scene summary::before { content: "+"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--ia-pink); color: #000; font: 14px/1 var(--ia-font-pixel); }
+.ia-corporate-scene details[open] summary::before { content: "-"; background: var(--ia-lime); }
+.ia-corporate-scene summary:hover { color: var(--ia-blue); }
+.ia-corporate-scene details p { margin: 0; padding: 0 12px 12px 40px; color: var(--ia-text-muted); }
+
+/* hero: a profile header with glitter letters and leopard trim on one edge */
+.ia-corporate-scene .ia-hero { position: relative; border: 2px solid var(--ia-pink); border-radius: 12px; background: var(--ia-leopard) left top / 64px 64px repeat-y, radial-gradient(70% 90% at 100% 0%, rgb(0 191 255 / .22), transparent 70%), linear-gradient(var(--ia-surface), var(--ia-surface)); background-size: 14px 64px, auto, auto; padding-left: clamp(34px, 5vw, 56px); box-shadow: var(--ia-shadow); }
+.ia-corporate-scene .ia-hero > p { color: var(--ia-text-muted); }
+
+/* pricing: prices in lime bubble letters */
+.ia-corporate-scene .ia-price { font: 400 40px/1 var(--ia-font-display); color: var(--ia-lime); text-shadow: 0 0 10px rgb(57 255 20 / .5); }
+.ia-corporate-scene .ia-price small { font: 400 13px var(--ia-font-body); letter-spacing: 0; color: var(--ia-text-muted); text-shadow: none; margin-left: 4px; }
+.ia-corporate-scene .ia-pricing ul { padding-left: 20px; color: var(--ia-text-muted); }
+.ia-corporate-scene .ia-pricing h3 { font-size: 14px; color: #fff; }
+
+@media (max-width: 480px) {
+  .ia-corporate-scene h1 { font-size: 34px; }
+  .ia-corporate-scene .ia-appbar { gap: 8px; padding-right: 8px; }
+  .ia-corporate-scene .ia-brand { font-size: 20px; }
+  .ia-corporate-scene button { padding: 0 12px; }
+  .ia-corporate-scene [role=tab] { padding: 0 10px; }
+}
