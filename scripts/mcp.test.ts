@@ -66,6 +66,22 @@ test("resources: each look's DESIGN.md and each kit's stylesheet can be attached
   assert.equal((await rpc("resources/read", { uri: "aesthetic://nope/DESIGN.md" })).error!.code, -32602);
 });
 
+test("skills over MCP: the Agent Skill is listed with a manifest that matches what resources/read serves", async () => {
+  const d = (await rpc("server/discover", { _meta: meta() })).result;
+  assert.ok(d.capabilities.extensions["io.modelcontextprotocol/skills"]);
+  const { skills } = (await rpc("skills/list")).result;
+  assert.equal(skills.length, 1);
+  const [s] = skills;
+  assert.equal(s.frontmatter.name, "internet-aesthetics");
+  const text = (await rpc("resources/read", { uri: s.uri })).result.contents[0].text;
+  const bytes = new TextEncoder().encode(text);
+  const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  assert.equal(s.resources[0].digest, `sha256:${hex}`);
+  assert.equal(s.resources[0].size, bytes.length);
+  assert.equal((await rpc("skills/get", { uri: s.uri })).result.skill.uri, s.uri);
+  assert.equal((await rpc("skills/get", { uri: "skill://nope/SKILL.md" })).error!.code, -32602);
+});
+
 test("lists ten read-only tools with object schemas", async () => {
   const { result } = await rpc("tools/list");
   assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_kit", "get_moodboard", "get_prompt", "get_references", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);

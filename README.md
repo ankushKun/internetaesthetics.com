@@ -508,7 +508,7 @@ Pass the server as a tool to the Responses API:
 | `list_aesthetics` | Every look in short form, by family or the decade it started. |
 | `list_families` | The 12 families and how many looks each holds. |
 
-Resources: `aesthetic://{id}/DESIGN.md`, `aesthetic://{id}/entry.md` and `kit://{id}.css`. In Claude Code, `@internet-aesthetics:aesthetic://frutiger-aero/DESIGN.md` attaches one to the chat. The server speaks protocol 2026-07-28 (stateless, `server/discover`) and every version back to 2024-11-05.
+Resources: `aesthetic://{id}/DESIGN.md`, `aesthetic://{id}/entry.md` and `kit://{id}.css`. In Claude Code, `@internet-aesthetics:aesthetic://frutiger-aero/DESIGN.md` attaches one to the chat. The server speaks protocol 2026-07-28 (stateless, `server/discover`) and every version back to 2024-11-05, and serves the Agent Skill over the Skills extension (`skills/list`, `skill://internet-aesthetics/SKILL.md`), so hosts that support it load the skill straight from the server.
 
 ## API and files
 

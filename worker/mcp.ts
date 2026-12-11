@@ -13,7 +13,7 @@ const STATELESS = "2026-07-28";
 const LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const VERSIONS = [STATELESS, ...LEGACY];
 const META = { version: "io.modelcontextprotocol/protocolVersion", client: "io.modelcontextprotocol/clientInfo", server: "io.modelcontextprotocol/serverInfo" };
-const CAPS = { tools: { listChanged: false }, resources: {} };
+const CAPS = { tools: { listChanged: false }, resources: {}, extensions: { "io.modelcontextprotocol/skills": {} } };
 const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
 const INSTRUCTIONS =
   "A field guide to internet aesthetics (Frutiger Aero, vaporwave, liminal space and 160 more). To design in a look, start with get_moodboard and a plain brief: " +
@@ -358,8 +358,21 @@ const TEMPLATES = [
   { uriTemplate: "aesthetic://{id}/entry.md", name: "entry", title: "An aesthetic's full entry", description: "What it is, markers, palette, type, references and prompts", mimeType: "text/markdown" },
   { uriTemplate: "kit://{id}.css", name: "kit-css", title: "A UI kit's stylesheet", description: "Tokens, fonts and styled components under .ia-{id}", mimeType: "text/css" },
 ];
+// Skills over MCP (io.modelcontextprotocol/skills): the guide's Agent Skill, with a manifest hosts verify against
+const SKILL_URI = "skill://internet-aesthetics/SKILL.md";
+const skillEntry = async (assets: Assets) => {
+  const text: string = await file(assets, "/skills/internet-aesthetics/SKILL.md", "text");
+  const bytes = new TextEncoder().encode(text);
+  const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const head = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  const frontmatter = Object.fromEntries([...head.matchAll(/^([\w-]+):\s*(.*)$/gm)].map(([, k, v]) => [k, v.trim()]));
+  return { uri: SKILL_URI, frontmatter, resources: [{ uri: SKILL_URI, digest: `sha256:${digest}`, size: bytes.length }] };
+};
+const CACHE = { resultType: "complete", ttlMs: 3_600_000, cacheScope: "public" };
+
 const resolve = (uri: unknown) => {
   const s = typeof uri === "string" ? uri : "";
+  if (s === SKILL_URI) return { path: "/skills/internet-aesthetics/SKILL.md", mimeType: "text/markdown" };
   const a = s.match(/^aesthetic:\/\/([a-z0-9-]+)\/(DESIGN|entry)\.md$/);
   if (a) return { path: a[2] === "DESIGN" ? `/aesthetics/${a[1]}/DESIGN.md` : `/aesthetics/${a[1]}.md`, mimeType: "text/markdown" };
   const k = s.match(/^kit:\/\/([a-z0-9-]+)\.css$/);
@@ -431,6 +444,13 @@ const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: str
     case "tools/list":
       track("mcp_tools_listed", { tool_count: TOOLS.length });
       return done({ tools: TOOLS }, true);
+    case "skills/list":
+      track("mcp_skills_listed");
+      return ok(m.id, { skills: [await skillEntry(assets)], ...CACHE });
+    case "skills/get":
+      if (p.uri !== SKILL_URI) return failed(-32602, `unknown skill ${JSON.stringify(p.uri)}; skills/list names the one this server has`);
+      track("mcp_skill_got");
+      return ok(m.id, { skill: await skillEntry(assets), ...CACHE });
     case "resources/templates/list":
       track("mcp_resources_listed", { kind: "templates" });
       return done({ resourceTemplates: TEMPLATES }, true);
