@@ -144,3 +144,15 @@ Next:
 - More kits at the same bar: vaporwave, y2k-futurism, synthwave, dark-academia, neobrutalism, skeuomorphism, webcore/old-web, 8-bit.
 - A /kits/ index page once there are several.
 - Poster bug (wide display faces breaking mid-word).
+
+## Phase 11: visual references over MCP, more kits, taste and unslop pass (2026-12-12)
+- Kits live: frutiger-aero, vaporwave, skeuomorphism, dark-academia, neobrutalism (/kits/). Built by forks with a strict brief (study real refs, iterate on renders); each reviewed by eye before shipping.
+- MCP now 10 tools. get_moodboard(brief): best look via strict search then weighted any-word search (name hits x3, popularity breaks ties), rules, kit, up to 4 captioned image blocks. get_references(id?, query?, source?, limit, images): real work and public domain images with look_for, thumbs inline. Images default off for text-only clients (opencode, cline, roo, crush, goose, aider, continue, kimi, droid, iflow...) by session client name; `images` arg overrides. Modeled on Nutlope's Inspo (image blocks, never AVIF, captions, lite for text-only).
+- Entry JSON design_references and references carry screenshot + thumb (640px jpg, ~30 KB, ~340 tokens). /api/v1/references.json lists all 210.
+- Taste/unslop audit: site judged light slop (designed, keeps its Aqua brand). Fixed: blue glow under primary gel, markers run-on, identify bars all accent, long agents lede. copy-lint and the taste layout checker found nothing real; their one-section-per-screen rules do not fit a reference site. SKILL.md now says a named look wins over anti-slop rules inside the work.
+- Poster titles never break mid-word (longest word fit by measured face width).
+- Tests: 41.
+
+Next:
+- More kits: y2k-futurism (peer is fetching Wayback refs), synthwave, webcore/old-web, 8-bit, cyberpunk, cottagecore.
+- MCP: resource templates (aesthetic://{id}/DESIGN.md), Skills-over-MCP, protocol 2026-07-28.
