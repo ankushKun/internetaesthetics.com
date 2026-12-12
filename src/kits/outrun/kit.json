@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Racing Sans One", "weights": "400" },
+    { "family": "Monoton", "weights": "400" },
+    { "family": "Saira", "weights": "400;500;600" },
+    { "family": "Share Tech Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set the page in a dusk sky, not a night grid: #120024 at the top through #1b0034 and #3b0754 to a warm #a3255a horizon with an orange glow (rgb(255 107 0 / .28)) low in the centre. No perspective floor, no scanlines, no laser beams.",
+    "Panels are a car's night dashboard: matte violet #1d0838 with a 1px #4a2275 edge and 12px corners. Cards carry a sun-coloured tail-light line along the top (#ffd319 to #ff6b00 to #ff00a0, 3px).",
+    "Use the striped sun only as material: the hero ends in a band of sun stripes that get thicker towards the bottom (#ffd319, #ff9a00, #ff6b00, #ff00a0), and progress fills are the sun gradient cut by dark horizontal slots. Bars and windows carry a tapered livery stripe on their lower edge.",
+    "Road glow lives in dividers: rules, table heads, range tracks and the switch are asphalt #0f0222 with a dashed sun-yellow centre line (14px dash, 10px gap).",
+    "The main action is a sun gel (#ffd319 to #ff6b00) with deep purple #1b0034 text; white fails on it. Other buttons are dark faces in a chrome rim that turns sun-coloured on hover. Do not skew controls.",
+    "Display type is Racing Sans One, a speed italic: the hero headline in caps with a sunset chrome fill (cream to yellow, a hard horizon, then orange to hot pink) and sun-slot cuts on the lower part of each line. Prices are Monoton in sun yellow with a soft glow. Body is Saira 15px on #fbefff, muted #c7a8e0; small labels are Saira 600 caps with wide tracking in yellow.",
+    "Cyan #00f0ff is the signal colour: links, focus rings, the selected tab, tooltips and the odometer status line in Share Tech Mono. Hot pink #ff00a0 marks checks and the featured plan."
+  ]
+}

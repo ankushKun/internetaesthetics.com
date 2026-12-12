@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Courier Prime", "weights": "400;700" },
+    { "family": "Arimo", "weights": "400;700" },
+    { "family": "VT323", "weights": "400" }
+  ],
+  "notes": [
+    "Light everything flat, like an office ceiling of fluorescent tubes: no spotlights, no vignettes, no deep shadows. Panels sit on a 1px contact line (0 1px 0 rgb(80 70 20 / .22)) and nothing floats.",
+    "The page is mono-yellow wallpaper, #e6d78a with faint paired vertical stripes (rgb(120 100 30 / .07)) and a fine grain, as if shot on an early digital camera. Panels are yellowed office white #f4efd3 with a 1px #b5a96f edge and 2px corners.",
+    "Use the indoor pool as the second material: fieldsets and progress tracks are small white tiles (#eef2ef with #cfdad8 grout on a 12px grid) and the main action is pool-tile blue #2f5d6b with #f4efd3 text. Water #9db8c7 tints badges and the featured plan.",
+    "Use carpet only as a strip: the hero ends in a 22px band of speckled carpet (#b8ab72). The app bar is a drop-ceiling tile, #efe9cf with faint 1px seams.",
+    "Keep type quiet. Headings are Courier Prime 400, never bold and never large for effect; captions, labels, table heads and window titles are small Arimo 700 caps with .12em tracking; body is Arimo 14.5px #2b2b2b, muted #5d5a48.",
+    "The only stamp is the camera date: the window status line and a small date in the hero corner are VT323 in date-stamp orange (#9a4a0e on light surfaces, #ff8a1f only as decoration).",
+    "Stay calm and usable: no glitch, no VHS noise, no red horror type, no people. The unease comes from emptiness, flat light and dated materials, never from effects."
+  ]
+}

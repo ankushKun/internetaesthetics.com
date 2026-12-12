@@ -1,0 +1,202 @@
+/* Outrun, the driving strand of synthwave, as a working interface: a dusk sky, night-dashboard panels, speed-italic
+   display type with a sunset chrome fill, the striped sun cut into bands and slots, dashed road lines as dividers.
+   No car, no grid floor, no palms: the drive lives in the materials. */
+.ia-outrun {
+  --ia-bg: #1b0034;
+  --ia-bg-image: radial-gradient(60% 34% at 50% 104%, rgb(255 107 0 / .28), transparent 70%), radial-gradient(90% 40% at 50% 100%, rgb(255 0 160 / .18), transparent 70%), linear-gradient(180deg, #120024 0%, #1b0034 38%, #3b0754 72%, #6e0f5e 90%, #a3255a 100%);
+  --ia-surface: #1d0838;
+  --ia-surface-2: #12042a;
+  --ia-text: #fbefff;
+  --ia-text-muted: #c7a8e0;
+  --ia-heading: #ffffff;
+  --ia-border: #4a2275;
+  --ia-accent: #ff8a00;
+  --ia-accent-text: #1b0034;
+  --ia-focus: #00f0ff;
+  --ia-success: #2dfc9e;
+  --ia-warning: #ffd319;
+  --ia-danger: #ff3d6e;
+  --ia-radius: 12px;
+  --ia-shadow: 0 0 0 1px rgb(0 0 0 / .35), 0 22px 44px -22px rgb(0 0 0 / .85);
+  --ia-font-body: "Saira", "Eurostile", system-ui, sans-serif;
+  --ia-font-display: "Racing Sans One", "Saira", sans-serif;
+  --ia-font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --ia-font-neon: "Monoton", "Racing Sans One", sans-serif;
+  --ia-yellow: #ffd319;
+  --ia-orange: #ff6b00;
+  --ia-pink: #ff00a0;
+  --ia-cyan: #00f0ff;
+  --ia-asphalt: #0f0222;
+  --ia-sun: linear-gradient(180deg, #ffe46b 0%, #ffd319 22%, #ff9a00 58%, #ff6b00 100%);
+  --ia-sunset: linear-gradient(90deg, #ffd319, #ff6b00 50%, #ff00a0);
+  --ia-chrome: linear-gradient(180deg, #f6f1ff 0%, #b3a6cf 46%, #4b3a70 52%, #d9cff0 100%);
+  --ia-slots: linear-gradient(180deg, transparent 0 38%, #1b0034 38% 46%, transparent 46% 60%, #1b0034 60% 70%, transparent 70% 80%, #1b0034 80% 92%, transparent 92%);
+  --ia-livery: linear-gradient(90deg, var(--ia-yellow) 0 30%, rgb(255 211 25 / 0) 92%) 0 calc(100% - 4px) / 100% 3px no-repeat, linear-gradient(90deg, var(--ia-orange) 0 20%, rgb(255 107 0 / 0) 72%) 0 calc(100% - 9px) / 100% 2px no-repeat, linear-gradient(90deg, var(--ia-pink) 0 10%, rgb(255 0 160 / 0) 52%) 0 calc(100% - 13px) / 100% 1px no-repeat;
+  --ia-lane: repeating-linear-gradient(90deg, var(--ia-yellow) 0 14px, transparent 14px 24px);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type */
+.ia-outrun :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-heading); letter-spacing: .01em; }
+.ia-outrun h1 { font-size: 34px; line-height: 1.05; text-transform: uppercase; }
+.ia-outrun h2 { font-size: 23px; line-height: 1.15; }
+.ia-outrun h3 { font: 600 12.5px/1.3 var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-yellow); }
+.ia-outrun a { color: var(--ia-cyan); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ia-outrun a:hover { color: #fff; text-decoration-color: var(--ia-pink); }
+.ia-outrun strong { color: #fff; font-weight: 600; }
+.ia-outrun small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-outrun code { font: 13.5px var(--ia-font-mono); padding: 1px 6px; border-radius: 4px; color: var(--ia-yellow); background: var(--ia-asphalt); border: 1px solid var(--ia-border); }
+.ia-outrun kbd { font: 600 11.5px var(--ia-font-body); padding: 1px 7px; border-radius: 4px; color: var(--ia-text); border: 1px solid #6a4a9a; background: linear-gradient(180deg, #34145a, #22093f); box-shadow: 0 2px 0 var(--ia-asphalt); }
+.ia-outrun blockquote { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--ia-pink); color: #e7d3ff; }
+.ia-outrun ul li::marker { color: var(--ia-pink); }
+.ia-outrun hr { border: 0; height: 2px; width: 100%; background: var(--ia-lane); opacity: .85; filter: drop-shadow(0 0 4px rgb(255 211 25 / .6)); }
+.ia-outrun :focus-visible { outline: 2px solid var(--ia-cyan); outline-offset: 2px; }
+
+/* buttons: a dark face in a chrome rim; the main action is a sun gel */
+.ia-outrun button { min-height: 38px; padding: 0 18px; border: 1.5px solid transparent; border-radius: 8px; cursor: pointer; color: var(--ia-text); font: 600 13px var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; background: linear-gradient(180deg, #2c0f4e, #1a0632) padding-box, var(--ia-chrome) border-box; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .7); transition: box-shadow .15s, filter .15s, translate .1s; }
+.ia-outrun button:hover { color: #fff; background: linear-gradient(180deg, #38135f, #220840) padding-box, var(--ia-sunset) border-box; box-shadow: 0 0 14px rgb(255 0 160 / .35); }
+.ia-outrun button:active { translate: 0 1px; box-shadow: inset 0 2px 6px rgb(0 0 0 / .6); }
+.ia-outrun button.ia-primary { color: #1b0034; background: linear-gradient(180deg, rgb(255 255 255 / .45), rgb(255 255 255 / 0) 45%) padding-box, var(--ia-sun) padding-box, linear-gradient(180deg, #fff3b0, #ff6b00) border-box; box-shadow: inset 0 -2px 0 rgb(160 40 0 / .35), 0 0 18px rgb(255 107 0 / .45); }
+.ia-outrun button.ia-primary:hover { filter: brightness(1.08) saturate(1.1); box-shadow: inset 0 -2px 0 rgb(160 40 0 / .35), 0 0 24px rgb(255 0 160 / .5); }
+.ia-outrun button.ia-primary:active { filter: brightness(.95); box-shadow: inset 0 2px 5px rgb(120 30 0 / .45); }
+.ia-outrun button:disabled { cursor: default; translate: none; filter: none; color: #7d6a96; background: #1a0b2e padding-box, #3a2a55 border-box; box-shadow: none; }
+
+/* fields: asphalt wells that light cyan */
+.ia-outrun label { font-size: 13.5px; font-weight: 500; color: #e7d3ff; }
+.ia-outrun :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 8px 12px; border: 1.5px solid #5a3388; border-radius: 8px; background-color: var(--ia-asphalt); color: var(--ia-text); font-size: 15px; font-weight: 400; transition: border-color .15s, box-shadow .15s; }
+.ia-outrun ::placeholder { color: #9a82b8; }
+.ia-outrun :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #8a5ec0; }
+.ia-outrun :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-cyan); box-shadow: 0 0 0 3px rgb(0 240 255 / .2), 0 0 16px rgb(0 240 255 / .25); }
+.ia-outrun select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffd319' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
+.ia-outrun input[type=search] { padding-left: 36px; background: var(--ia-asphalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%2300f0ff' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-outrun [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #24041f !important; }
+.ia-outrun .ia-error { color: #ff7a9c; font-size: 13px; }
+.ia-outrun :is(input, select, textarea):disabled { color: #7d6a96; border-color: #34204f; background-color: #160830; }
+.ia-outrun fieldset { padding: 12px 16px 14px; border: 1px solid var(--ia-border); border-radius: 10px; }
+.ia-outrun legend { padding: 0 6px; color: var(--ia-yellow); font: 600 11.5px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; }
+
+/* checkbox and radio */
+.ia-outrun :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid #8a5ec0; background: var(--ia-asphalt); cursor: pointer; display: grid; place-content: center; transition: border-color .15s, background-color .15s; }
+.ia-outrun input[type=checkbox] { border-radius: 4px; }
+.ia-outrun input[type=radio] { border-radius: 50%; }
+.ia-outrun :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-cyan); }
+.ia-outrun input[type=checkbox]:checked { border-color: var(--ia-pink); background: var(--ia-pink); box-shadow: 0 0 10px rgb(255 0 160 / .5); }
+.ia-outrun input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #1b0034; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-outrun input[type=radio]:checked { border-color: var(--ia-yellow); }
+.ia-outrun input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-sun); box-shadow: 0 0 8px rgb(255 211 25 / .8); }
+
+/* switch: an asphalt lane with a dashed centre line that fills with sun */
+.ia-outrun input[type=checkbox][role=switch] { width: 44px; height: 24px; border-radius: 12px; border-color: #5a3388; background: linear-gradient(90deg, rgb(255 211 25 / .55) 0 5px, transparent 5px 9px) 22px 50% / 18px 2px repeat-x, var(--ia-asphalt); box-shadow: none; place-content: center start; padding: 0 3px; transition: background .2s, border-color .2s; }
+.ia-outrun input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle at 50% 32%, #fff 0 22%, #c9c0e0 55%, #6d5a92); box-shadow: 0 1px 3px rgb(0 0 0 / .6); transition: translate .2s; }
+.ia-outrun input[type=checkbox][role=switch]:checked { border-color: #ff9a00; background: var(--ia-sun); box-shadow: 0 0 12px rgb(255 107 0 / .45); }
+.ia-outrun input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: radial-gradient(circle at 50% 32%, #fff 0 30%, #f0e6ff 70%, #b8a6d8); }
+
+/* range: a lane with a chrome wheel */
+.ia-outrun input[type=range] { appearance: none; height: 24px; background: transparent; cursor: pointer; }
+.ia-outrun input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; border: 1px solid var(--ia-border); background: var(--ia-lane) 0 50% / 100% 2px no-repeat, var(--ia-asphalt); }
+.ia-outrun input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; border: 2px solid var(--ia-pink); background: radial-gradient(circle at 50% 32%, #fff 0 22%, #c9c0e0 55%, #6d5a92); box-shadow: 0 0 10px rgb(255 0 160 / .6); }
+.ia-outrun input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; border: 1px solid var(--ia-border); background: var(--ia-lane) 0 50% / 100% 2px no-repeat, var(--ia-asphalt); }
+.ia-outrun input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ia-pink); background: radial-gradient(circle at 50% 32%, #fff 0 22%, #c9c0e0 55%, #6d5a92); }
+
+/* progress: the striped sun, cut by dark slots */
+.ia-outrun progress { appearance: none; height: 14px; border: 1px solid var(--ia-border); border-radius: 4px; background: var(--ia-asphalt); overflow: hidden; }
+.ia-outrun progress::-webkit-progress-bar { background: var(--ia-asphalt); }
+.ia-outrun progress::-webkit-progress-value { background: var(--ia-slots), var(--ia-sun); box-shadow: 0 0 10px rgb(255 107 0 / .6); }
+.ia-outrun progress::-moz-progress-bar { background: var(--ia-slots), var(--ia-sun); }
+
+/* app bar: a night dashboard with a tapered livery stripe */
+.ia-outrun .ia-appbar { min-height: 62px; padding: 0 12px 6px 18px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-livery), linear-gradient(180deg, #2a0d4a, #170530); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), var(--ia-shadow); }
+.ia-outrun .ia-brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 400 24px/1 var(--ia-font-display); text-decoration: none; text-shadow: 0 0 12px rgb(255 0 160 / .55); }
+.ia-outrun .ia-brand::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--ia-slots), var(--ia-sun); box-shadow: 0 0 12px rgb(255 107 0 / .6); }
+.ia-outrun .ia-brand:hover { color: #fff; }
+.ia-outrun .ia-appbar nav { margin-left: 18px; gap: 2px; }
+.ia-outrun .ia-appbar nav a { padding: 8px 12px; border-radius: 6px; color: #d9c4f2; font: 500 14px var(--ia-font-body); text-decoration: none; }
+.ia-outrun .ia-appbar nav a:hover { color: #fff; background: rgb(255 255 255 / .06); }
+.ia-outrun .ia-appbar nav a[aria-current] { color: var(--ia-yellow); box-shadow: inset 0 -2px 0 var(--ia-yellow); border-radius: 6px 6px 0 0; }
+
+/* window: a dashboard panel with livery under the bar and lamp controls */
+.ia-outrun .ia-window { border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-outrun .ia-window__bar { min-height: 54px; padding: 0 14px 10px 18px; border-bottom: 1px solid #3a1865; background: var(--ia-livery), linear-gradient(180deg, #2e1052, #1f0839); }
+.ia-outrun .ia-window__title { font: 400 19px/1 var(--ia-font-display); color: #fff; }
+.ia-outrun .ia-window__controls { gap: 6px; }
+.ia-outrun .ia-window__controls button { width: 18px; min-height: 10px; height: 10px; padding: 0; border: 0; border-radius: 3px; box-shadow: none; }
+.ia-outrun .ia-window__controls button:nth-child(1) { background: var(--ia-yellow); box-shadow: 0 0 8px rgb(255 211 25 / .7); }
+.ia-outrun .ia-window__controls button:nth-child(2) { background: var(--ia-orange); box-shadow: 0 0 8px rgb(255 107 0 / .7); }
+.ia-outrun .ia-window__controls button:nth-child(3) { background: var(--ia-pink); box-shadow: 0 0 8px rgb(255 0 160 / .7); }
+.ia-outrun .ia-window__controls button:hover { filter: brightness(1.25); }
+.ia-outrun .ia-window__body { padding: 20px; }
+.ia-outrun .ia-window__status { padding: 8px 18px; border-top: 1px solid #3a1865; background: var(--ia-surface-2); color: var(--ia-cyan); font: 13px var(--ia-font-mono); letter-spacing: .1em; text-transform: uppercase; text-shadow: 0 0 6px rgb(0 240 255 / .5); }
+
+/* card: a dashboard panel with a sun tail-light line on top */
+.ia-outrun .ia-card { padding: 22px; border: 1px solid var(--ia-border); border-radius: var(--ia-radius); background: var(--ia-sunset) 0 0 / 100% 3px no-repeat, var(--ia-surface); box-shadow: var(--ia-shadow); }
+
+/* tabs */
+.ia-outrun [role=tablist] { gap: 6px; flex-wrap: wrap; }
+.ia-outrun [role=tab] { min-height: 32px; padding: 0 14px; font-size: 12px; color: var(--ia-text-muted); background: transparent; border: 1px solid var(--ia-border); box-shadow: none; }
+.ia-outrun [role=tab]:hover { color: #fff; background: rgb(255 255 255 / .05); border-color: #8a5ec0; box-shadow: none; }
+.ia-outrun [role=tab][aria-selected=true] { color: #1b0034; background: var(--ia-cyan); border-color: var(--ia-cyan); box-shadow: 0 0 12px rgb(0 240 255 / .4); }
+
+/* table: road markings under the head */
+.ia-outrun table { font-size: 14.5px; }
+.ia-outrun th { padding: 9px 12px; font: 600 11.5px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-yellow); }
+.ia-outrun thead { background: var(--ia-lane) 0 100% / 100% 2px no-repeat; }
+.ia-outrun td { padding: 10px 12px; border-bottom: 1px solid rgb(74 34 117 / .7); font-variant-numeric: tabular-nums; }
+.ia-outrun tbody tr:hover td { background: rgb(255 0 160 / .1); }
+
+/* badges */
+.ia-outrun .ia-badge { height: 22px; padding: 0 8px; border-radius: 4px; color: #1b0034; background: var(--ia-cyan); font: 600 11px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; }
+.ia-outrun .ia-badge[data-tone=success] { background: var(--ia-success); }
+.ia-outrun .ia-badge[data-tone=warning] { background: var(--ia-yellow); }
+.ia-outrun .ia-badge[data-tone=danger] { background: var(--ia-danger); }
+
+/* alerts: a sun stripe down the left */
+.ia-outrun .ia-alert { padding: 12px 16px 12px 20px; border: 1px solid var(--ia-border); border-radius: 8px; background: linear-gradient(180deg, var(--ia-yellow), var(--ia-orange), var(--ia-pink)) 0 0 / 4px 100% no-repeat, var(--ia-surface-2); color: var(--ia-text); }
+.ia-outrun .ia-alert[data-tone=danger] { border-color: rgb(255 61 110 / .55); background: var(--ia-danger) 0 0 / 4px 100% no-repeat, linear-gradient(rgb(255 61 110 / .1), rgb(255 61 110 / .1)), var(--ia-surface-2); color: #ffd6e0; }
+
+/* menu */
+.ia-outrun .ia-menu { padding: 6px; border: 1px solid var(--ia-border); border-radius: 10px; background: var(--ia-surface); box-shadow: var(--ia-shadow); font-size: 14.5px; }
+.ia-outrun .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 6px; }
+.ia-outrun .ia-menu [role=menuitem]:hover { color: #1b0034; background: var(--ia-sun); }
+.ia-outrun .ia-menu [role=menuitem]:hover kbd { color: #1b0034; }
+.ia-outrun .ia-menu [aria-disabled=true] { color: #7d6a96; }
+.ia-outrun .ia-menu [aria-disabled=true]:hover { color: #7d6a96; background: none; }
+.ia-outrun .ia-menu [role=separator] { height: 1px; margin: 5px 10px; background: var(--ia-lane); opacity: .5; }
+.ia-outrun .ia-menu kbd { border: 0; background: none; box-shadow: none; color: var(--ia-text-muted); }
+
+/* tooltip */
+.ia-outrun [role=tooltip] { padding: 6px 10px; border-radius: 6px; color: #1b0034; background: var(--ia-cyan); font: 600 12.5px var(--ia-font-body); box-shadow: 0 0 14px rgb(0 240 255 / .45); }
+
+/* disclosure */
+.ia-outrun details { border: 1px solid var(--ia-border); border-radius: 10px; background: var(--ia-surface-2); }
+.ia-outrun details + details { margin-top: 8px; }
+.ia-outrun summary { padding: 12px 16px; list-style: none; display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.ia-outrun summary::-webkit-details-marker { display: none; }
+.ia-outrun summary::before { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--ia-yellow); border-bottom: 2px solid var(--ia-yellow); rotate: -45deg; transition: rotate .15s; }
+.ia-outrun details[open] summary::before { rotate: 45deg; }
+.ia-outrun summary:hover { color: #fff; background: rgb(255 255 255 / .04); }
+.ia-outrun details p { margin: 0; padding: 0 18px 14px 36px; color: var(--ia-text-muted); }
+
+/* hero: a dusk panel that ends in a band of sun stripes; the headline in sunset chrome cut by sun slots */
+.ia-outrun .ia-hero { padding: 48px 40px 76px; border: 1px solid var(--ia-border); border-radius: 14px; background: linear-gradient(180deg, var(--ia-yellow) 0 2px, transparent 2px 6px, #ff9a00 6px 9px, transparent 9px 12px, var(--ia-orange) 12px 16px, transparent 16px 19px, var(--ia-pink) 19px 26px) 0 100% / 100% 26px no-repeat, radial-gradient(50% 60% at 50% 110%, rgb(255 107 0 / .45), transparent 70%), linear-gradient(180deg, #120024 0%, #24064a 50%, #5a0c64 82%, #8e1a5e 100%); box-shadow: var(--ia-shadow); }
+.ia-outrun .ia-hero h1 { max-width: 19ch; font-size: clamp(32px, 5vw, 54px); line-height: 1.05; color: transparent; background: linear-gradient(180deg, #fffaf0 0%, #ffe9a8 30%, #ffd319 50%, #ff7a00 51%, #ff3f6a 80%, #ff00a0 100%) 0 0 / 100% 1.05em repeat-y; -webkit-background-clip: text; background-clip: text; -webkit-mask: linear-gradient(180deg, #000 0 62%, transparent 62% 66%, #000 66% 75%, transparent 75% 80%, #000 80%) 0 0 / 100% 1.05em repeat-y; mask: linear-gradient(180deg, #000 0 62%, transparent 62% 66%, #000 66% 75%, transparent 75% 80%, #000 80%) 0 0 / 100% 1.05em repeat-y; }
+.ia-outrun .ia-hero p { max-width: 40ch; font-size: 17px; color: #f0dcff; }
+
+/* pricing: Monoton prices, the featured plan lit pink */
+.ia-outrun .ia-pricing .ia-card:nth-child(2) { border-color: var(--ia-pink); box-shadow: 0 0 0 1px var(--ia-pink), 0 0 30px rgb(255 0 160 / .3), var(--ia-shadow); }
+.ia-outrun .ia-pricing h3 { font-size: 13px; }
+.ia-outrun .ia-price { font: 400 40px/1.1 var(--ia-font-neon); color: var(--ia-yellow); text-shadow: 0 0 14px rgb(255 211 25 / .45); }
+.ia-outrun .ia-price small { margin-left: 6px; font: 400 13px var(--ia-font-body); text-shadow: none; }
+.ia-outrun .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; color: #e7d3ff; }
+.ia-outrun .ia-pricing li { padding-left: 24px; background: linear-gradient(90deg, var(--ia-pink) 0 14px, transparent 14px) 0 .55em / 14px 2px no-repeat, linear-gradient(90deg, var(--ia-orange) 0 10px, transparent 10px) 4px calc(.55em + 4px) / 10px 2px no-repeat, linear-gradient(90deg, var(--ia-yellow) 0 6px, transparent 6px) 8px calc(.55em + 8px) / 6px 2px no-repeat; }
+
+@media (max-width: 480px) {
+  .ia-outrun h2 { font-size: 21px; }
+  .ia-outrun .ia-appbar { gap: 8px; padding-left: 14px; }
+  .ia-outrun .ia-brand { font-size: 20px; }
+  .ia-outrun .ia-appbar button { padding-inline: 12px; }
+  .ia-outrun .ia-window__body { padding: 16px; }
+  .ia-outrun .ia-hero { padding: 36px 20px 64px; }
+  .ia-outrun .ia-hero h1 { font-size: 30px; }
+}
