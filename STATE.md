@@ -219,3 +219,4 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: references 5a: juminocore 3, neo-vectorheart 3, pixelscape 3, pulp-fantasy 3; 471 across 114 entries; 54 without.
 - 2026-12-12 later: references 5b: neon-ooze 3, paperback-chic 4; 478 across 116 entries; 52 without.
 - 2026-12-12 later: references 6a: silicon-dreams 3 (Myst dropped), sovietwave 4, superflat-pop 4, supergraphic-ultramodern 4; 493 across 120 entries; 48 without.
+- 2026-12-12 later: references 6b: shibuya-punk 3, shibuya-kei 3; 499 across 122 entries; 46 without.
