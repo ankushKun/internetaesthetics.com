@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://internetaesthetics.com/agents/#mcp"><img alt="mcp server" src="https://img.shields.io/badge/mcp-internetaesthetics.com%2Fmcp-0a5ce6?style=flat-square&logo=modelcontextprotocol&logoColor=white"></a>
+  <a href="https://internetaesthetics.com/mcp"><img alt="mcp server" src="https://img.shields.io/badge/mcp-internetaesthetics.com%2Fmcp-0a5ce6?style=flat-square&logo=modelcontextprotocol&logoColor=white"></a>
   <a href="skills/internet-aesthetics/SKILL.md"><img alt="agent skill" src="https://img.shields.io/badge/agent_skill-internet--aesthetics-0a5ce6?style=flat-square"></a>
   <a href="https://internetaesthetics.com/llms.txt"><img alt="llms.txt" src="https://img.shields.io/badge/llms.txt-read-0a5ce6?style=flat-square"></a>
   <a href="https://github.com/ankushKun/internetaesthetics.com/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/ankushKun/internetaesthetics.com?style=flat-square&color=0a5ce6"></a>

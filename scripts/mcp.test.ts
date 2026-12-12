@@ -8,7 +8,7 @@ import { handle } from "../worker/mcp.ts";
 // stands in for the Worker's static assets binding, reading the built site
 const assets = {
   fetch: async (input: Request | string) => {
-    const path = new URL(typeof input === "string" ? input : input.url).pathname;
+    const path = new URL(typeof input === "string" ? input : input.url).pathname.replace(/\/$/, "/index.html");
     try {
       return new Response(await readFile(new URL(`../dist${path}`, import.meta.url)));
     } catch {
@@ -186,12 +186,18 @@ test("compare carries the editors' notes for a curated pair", async () => {
   assert.equal(r.structuredContent.a.id, "miami-vice");
 });
 
-test("transport: notifications get 202, GET gets 405, bad JSON and unknown methods are errors", async () => {
+test("transport: notifications get 202, a stream GET gets 405, bad JSON and unknown methods are errors", async () => {
   assert.equal((await post({ jsonrpc: "2.0", method: "notifications/initialized" })).status, 202);
-  assert.equal((await handle(new Request("https://internetaesthetics.com/mcp"), assets)).status, 405);
+  assert.equal((await handle(new Request("https://internetaesthetics.com/mcp", { headers: { accept: "text/event-stream" } }), assets)).status, 405);
   const bad = await handle(new Request("https://internetaesthetics.com/mcp", { method: "POST", body: "{nope" }), assets);
   assert.equal(((await bad.json()) as any).error.code, -32700);
   assert.equal((await rpc("prompts/get")).error!.code, -32601);
+});
+
+test("a browser at /mcp gets the page about the server", async () => {
+  const res = await handle(new Request("https://internetaesthetics.com/mcp", { headers: { accept: "text/html,application/xhtml+xml" } }), assets);
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /<h1>mcp server<\/h1>/);
 });
 
 // analytics: what the server reports about each message, through the track function the Worker passes in
@@ -224,7 +230,7 @@ test("tool errors, protocol errors and refused requests are reported", async () 
   const s = spy();
   await send({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_aesthetic", arguments: { id: "nope-nope" } } }, s.track);
   await send({ jsonrpc: "2.0", id: 2, method: "prompts/get" }, s.track);
-  await handle(new Request("https://internetaesthetics.com/mcp"), assets, s.track);
+  await handle(new Request("https://internetaesthetics.com/mcp", { headers: { accept: "text/event-stream" } }), assets, s.track);
   assert.equal(s.seen[0].props.is_error, true);
   assert.match(String(s.seen[0].props.error), /No aesthetic/);
   assert.deepEqual([s.seen[1].event, s.seen[1].props.code], ["mcp_error", -32601]);

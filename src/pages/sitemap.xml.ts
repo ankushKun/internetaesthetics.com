@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
     ...allPairs.map((p) => ({ path: `/compare/${pairId(p)}/` })),
     { path: "/identify/" },
     { path: "/agents/" },
+    { path: "/mcp/" },
     { path: "/about/" },
   ];
   const urls = pages

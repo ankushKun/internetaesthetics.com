@@ -11,7 +11,7 @@ const ORIGIN = "https://internetaesthetics.com";
 // 2026-07-28 drops initialize: each request carries its version and client in _meta, and server/discover says what we speak
 const STATELESS = "2026-07-28";
 const LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-const VERSIONS = [STATELESS, ...LEGACY];
+export const VERSIONS = [STATELESS, ...LEGACY];
 const META = { version: "io.modelcontextprotocol/protocolVersion", client: "io.modelcontextprotocol/clientInfo", server: "io.modelcontextprotocol/serverInfo" };
 const CAPS = { tools: { listChanged: false }, resources: {}, extensions: { "io.modelcontextprotocol/skills": {} } };
 const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
@@ -331,12 +331,12 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
 const ok = (id: Rpc["id"], result: Json) => ({ jsonrpc: "2.0", id, result });
 
 // resources: an entry's DESIGN.md or Markdown, so clients can attach them (@ in Claude Code)
-const TEMPLATES = [
+export const TEMPLATES = [
   { uriTemplate: "aesthetic://{id}/DESIGN.md", name: "design-md", title: "An aesthetic as a DESIGN.md", description: "Tokens in YAML plus do's and don'ts, the format design agents read", mimeType: "text/markdown" },
   { uriTemplate: "aesthetic://{id}/entry.md", name: "entry", title: "An aesthetic's full entry", description: "What it is, markers, palette, type, references and prompts", mimeType: "text/markdown" },
 ];
 // Skills over MCP (io.modelcontextprotocol/skills): the guide's Agent Skill, with a manifest hosts verify against
-const SKILL_URI = "skill://internet-aesthetics/SKILL.md";
+export const SKILL_URI = "skill://internet-aesthetics/SKILL.md";
 const skillEntry = async (assets: Assets) => {
   const text: string = await file(assets, "/skills/internet-aesthetics/SKILL.md", "text");
   const bytes = new TextEncoder().encode(text);
@@ -488,10 +488,13 @@ export const handle = async (req: Request, assets: Assets, track: Track = () => 
   const who = readSession(req.headers.get("mcp-session-id"));
   const t: Track = (event, props = {}) => track(event, { mcp_protocol_header: req.headers.get("mcp-protocol-version"), ...who, ...props });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  // a browser, curl or a web fetch tool gets the page that documents this server (src/pages/mcp.astro)
+  if ((req.method === "GET" || req.method === "HEAD") && !(req.headers.get("accept") ?? "").includes("text/event-stream"))
+    return assets.fetch(new Request(new URL("/mcp/", req.url), { method: req.method, headers: req.headers }));
   // no server-sent stream to open: every answer comes back on the POST that asked
   if (req.method !== "POST") {
     t("mcp_request_rejected", { http_method: req.method });
-    return new Response("POST JSON-RPC messages to this endpoint. See https://internetaesthetics.com/agents/#mcp\n", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
+    return new Response("POST JSON-RPC messages to this endpoint. See https://internetaesthetics.com/mcp\n", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
   }
   let msg: Rpc | Rpc[];
   try {

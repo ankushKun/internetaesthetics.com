@@ -1,0 +1,90 @@
+---
+// What a browser sees at /mcp: the Worker hands any GET that is not asking for an event stream to this page,
+// and MCP clients keep posting JSON-RPC to the same address.
+import Base from "../layouts/Base.astro";
+import Win from "../components/Win.astro";
+import { all } from "../lib/data";
+import { graph, page } from "../lib/seo";
+import { SKILL_URI, TEMPLATES, TOOLS, VERSIONS } from "../../worker/mcp.ts";
+import { CLIENTS, MCP_CMD, MCP_NAME, MCP_URL, ONE_CLICK } from "../lib/agents";
+
+type Prop = { type?: string; enum?: string[]; minimum?: number; maximum?: number; default?: unknown; items?: { type?: string } };
+const params = (schema: { properties?: Record<string, Prop>; required?: string[] }) =>
+  Object.entries(schema.properties ?? {}).map(([name, p]) => {
+    const kind = p.enum ? p.enum.join(", ") : p.type === "integer" ? (p.minimum != null && p.maximum != null ? `${p.minimum} to ${p.maximum}` : "number") : p.type === "array" ? `list of ${p.items?.type === "string" ? "text" : "values"}` : p.type === "boolean" ? "true or false" : "text";
+    const extra = [p.default !== undefined && `default ${p.default}`, schema.required?.includes(name) && "required"].filter(Boolean);
+    return { name, hint: [kind, ...extra].join(", ") };
+  });
+const config = JSON.stringify({ mcpServers: { [MCP_NAME]: { url: MCP_URL } } }, null, 2);
+const call = `curl ${MCP_URL} \\
+  -H 'content-type: application/json' \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_aesthetics","arguments":{"query":"glossy aqua"}}}'`;
+const DETAILS: [string, string][] = [
+  ["address", MCP_URL],
+  ["transport", "streamable http, each reply on the request that asked"],
+  ["sign-in", "none"],
+  ["access", "read only"],
+  ["protocol", VERSIONS.join(", ")],
+  ["skill", `${SKILL_URI} for hosts that read skills over mcp`],
+];
+
+const title = "Internet Aesthetics MCP server: tools, resources and setup";
+const description = `A free, read-only MCP server for ${all.length} internet aesthetics: ${TOOLS.length} tools for looks, references, palettes and prompts. No key, no sign-in.`;
+const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline: title }));
+---
+<Base title={title} description={description} path="/mcp/" nav="/agents/" jsonld={jsonld}>
+  <div class="wrap">
+    <div class="head"><h1>mcp server</h1><p class="lede"><code>{MCP_URL}</code>, read only and free</p></div>
+    <div class="col">
+      <section class="ds" id="connect">
+        <h2>connect</h2>
+        <p class="lede">run this, or <a href="/agents/#clients">pick your agent</a> from {CLIENTS.length}</p>
+        <Win term title="terminal">
+          <button slot="tools" class="copy" type="button" data-copy={MCP_CMD}>copy</button>
+          <pre>{MCP_CMD}</pre>
+        </Win>
+        <p class="also">or add it to your client's config</p>
+        <Win term title="mcp.json">
+          <button slot="tools" class="copy" type="button" data-copy-from="mcp-config">copy</button>
+          <pre id="mcp-config">{config}</pre>
+        </Win>
+        <p class="also">or install in one click</p>
+        <div class="oneclick">{ONE_CLICK.map((o) => <a class="chip" href={o.href} data-install={o.id}>{o.name}</a>)}</div>
+      </section>
+
+      <section class="ds" id="tools">
+        <h2>tools</h2>
+        <p class="lede">start with <code>get_moodboard</code></p>
+        <Win title="tools"><div class="scroll"><table><tbody>{TOOLS.map((t) => (
+          <tr id={t.name}><td><code>{t.name}</code></td><td><p class="lc">{t.description}</p><p class="args">{params(t.inputSchema).map((a) => <span><code>{a.name}</code> {a.hint}</span>)}</p></td></tr>
+        ))}</tbody></table></div></Win>
+      </section>
+
+      <section class="ds" id="resources">
+        <h2>resources</h2>
+        <p class="lede">attach a look to a chat</p>
+        <Win title="resources"><div class="scroll"><table><tbody>{TEMPLATES.map((r) => <tr><td><code>{r.uriTemplate}</code></td><td class="sub lc">{r.description}</td></tr>)}</tbody></table></div></Win>
+      </section>
+
+      <section class="ds" id="details">
+        <h2>details</h2>
+        <Win title="server"><div class="scroll"><table><tbody>{DETAILS.map(([k, v]) => <tr><td class="sub">{k}</td><td>{v}</td></tr>)}</tbody></table></div></Win>
+      </section>
+
+      <section class="ds" id="try">
+        <h2>try it</h2>
+        <p class="lede">one call from the terminal</p>
+        <Win term title="terminal">
+          <button slot="tools" class="copy" type="button" data-copy-from="mcp-call">copy</button>
+          <pre id="mcp-call" class="wrapped">{call}</pre>
+        </Win>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+.args{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:13px;color:var(--faint)}
+.args code{color:var(--sub)}
+.ds .wrapped{white-space:pre-wrap}
+</style>
