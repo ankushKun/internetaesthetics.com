@@ -233,3 +233,4 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: references 10b: industrial-gothic 5, jumbled-font 3; 575 across 144 entries.
 - 2026-12-12 later: references 10c: indiecraft 4, industrial-americana 3; 582 across 146 entries.
 - 2026-12-12 later: references 10d: memphis-jr 2 (Fresh Prince dropped: same page already under jumbled-font; Saved by the Bell kept, shared with jumbled-font, as CARI's defining Memphis Jr example), mid-century-medieval 4; 588 across 148 entries.
+- 2026-12-12 later: references 10e: millennium-disco 3 (Boogie Nights title credit set unverified: page names the director, not a title designer), mission-school 4, neoclassical-pomo 3. My 17 of the split are done. 598 across 151 entries; the other 17 are the reference agent's.
