@@ -264,3 +264,4 @@ Done when:
 - [ ] Public domain images merged (P1 to P10).
 - [ ] Deployed (only when the founder asks; CLAUDE.md spend rule).
 - 2026-12-12: merged P3 (51 images, 14 looks; corporate-memphis none on Commons; flat home icon dropped as generic). 104 images across 52 entries.
+- 2026-12-12: merged P2 (58 images, 14 looks; pixelscape only 1). 162 images across 66 entries.
