@@ -20,7 +20,7 @@ const onlyA = A.motifs.filter((m) => !sB.has(m.toLowerCase()));
 const onlyB = B.motifs.filter((m) => !sA.has(m.toLowerCase()));
 const title = `${A.name} vs ${B.name}: how to tell them apart`;
 // as many of the editors' notes as fit a results page
-const description = p.notes.reduce((d, n) => (d.length < 110 ? `${d} ${n}` : d), `How to tell ${A.name} from ${B.name}.`).slice(0, 240);
+const description = p.notes.reduce((d, n) => (`${d} ${n}`.length <= 160 ? `${d} ${n}` : d), `How to tell ${A.name} from ${B.name}.`);
 const jsonld = graph(
   page("WebPage", path, title, description, { about: [{ "@id": `https://internetaesthetics.com${url(A)}#term` }, { "@id": `https://internetaesthetics.com${url(B)}#term` }] }),
   term(A),

@@ -7,7 +7,7 @@ import { crumbs, graph, page } from "../../lib/seo";
 
 const pairs = allPairs.map((p) => ({ p, A: get(p.a), B: get(p.b) }));
 const title = "Compare internet aesthetics: the pairs people mix up";
-const description = `${pairs.length} pairs of internet aesthetics that get confused, side by side: ${pairs.slice(0, 3).map(({ A, B }) => `${A.name} vs ${B.name}`).join(", ")} and more.`;
+const description = `${pairs.length} pairs of internet aesthetics that get confused, side by side: ${pairs.slice(0, 2).map(({ A, B }) => `${A.name} vs ${B.name}`).join(", ")} and more.`;
 const jsonld = graph(
   page("CollectionPage", "/compare/", title, description, {
     mainEntity: { "@type": "ItemList", itemListElement: pairs.map(({ p, A, B }, i) => ({ "@type": "ListItem", position: i + 1, name: `${A.name} vs ${B.name}`, url: `https://internetaesthetics.com/compare/${pairId(p)}/` })) },

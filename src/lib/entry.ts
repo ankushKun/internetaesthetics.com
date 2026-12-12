@@ -24,7 +24,7 @@ export const shareCard = async (r: Pick<Ref, "file">) => {
 
 /** First sentence when the summary is long, so descriptions fit a results page. */
 export const shortSummary = (a: Aesthetic) => {
-  if (a.summary.length <= 165) return a.summary;
+  if (a.summary.length <= 160) return a.summary;
   const first = a.summary.match(/^.+?[.!?](\s|$)/)?.[0].trim();
   return first && first.length >= 70 ? first : a.summary;
 };

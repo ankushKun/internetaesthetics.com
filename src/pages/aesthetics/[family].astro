@@ -11,8 +11,8 @@ const { f } = Astro.props;
 const list = inFamily(f.id);
 const path = familyUrl(f);
 const names = list.slice(0, 4).map((a) => a.name);
-const title = `${f.name} aesthetics: ${names.slice(0, 3).join(", ")} and more`;
-const description = `${f.note} ${list.length} aesthetics, including ${names.join(", ")}.`;
+const title = [3, 2, 1].map((k) => `${f.name} aesthetics: ${names.slice(0, k).join(", ")} and more`).find((t) => t.length <= 60) ?? `${f.name} aesthetics`;
+const description = `${list.length} ${f.name[0].toLowerCase()}${f.name.slice(1)} aesthetics, including ${names.slice(0, 3).join(", ")} and ${names[3]}. ${f.note}`;
 const jsonld = graph(
   page("CollectionPage", path, title, description, { mainEntity: { "@id": `https://internetaesthetics.com${path}#list` } }),
   itemList(path, list),

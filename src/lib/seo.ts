@@ -1,5 +1,5 @@
 // Structured data. One @graph per page; ids are absolute URLs so entities link up across pages.
-import { NAME, SITE, UPDATED, familyById, type Aesthetic, type Inspiration, type Ref } from "./data";
+import { DISCORD, NAME, REPO, SITE, UPDATED, familyById, type Aesthetic, type Inspiration, type Ref } from "./data";
 
 export const abs = (path: string) => new URL(path, SITE).href;
 const site = { "@id": `${SITE}/#site` };
@@ -12,6 +12,15 @@ export const LICENCE = {
 } as const;
 /** The licence deed for public domain and CC0 images; other licences have none here and are named in text. */
 export const licenceUrl = (r: Pick<Ref, "licence">): string | undefined => LICENCE[r.licence as keyof typeof LICENCE];
+
+/** At most n characters, ending on a whole sentence when one ends past halfway, else on a whole word: search results
+ * show about 160 characters of a description and cut the rest mid-word. */
+export const fit = (s: string, n = 160) => {
+  if (s.length <= n) return s;
+  const end = Math.max(...[".", "!", "?"].map((c) => s.lastIndexOf(c + " ", n - 1)));
+  if (end >= n / 2) return s.slice(0, end + 1);
+  return s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,;:]$/, "") + "…";
+};
 
 export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
 
@@ -39,6 +48,7 @@ export const websiteNodes = () => [
     logo: abs("/favicon.svg"),
     email: "aesthetics@ankush.one",
     contactPoint: { "@type": "ContactPoint", email: "aesthetics@ankush.one", contactType: "editorial and takedown requests" },
+    sameAs: [REPO, DISCORD.href],
   },
 ];
 

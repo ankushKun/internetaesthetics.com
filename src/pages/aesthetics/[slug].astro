@@ -50,7 +50,8 @@ const ratio = (file: string) => {
 };
 const tall = (file: string) => (image(file).height > image(file).width ? "portrait" : "");
 
-const title = `${a.name} aesthetic: palette, type, references and prompts`;
+// the longest title that search results show whole (about 60 characters)
+const title = ["palette, fonts, examples and prompts", "palette, fonts and examples", "palette and fonts"].map((s) => `${a.name} aesthetic: ${s}`).find((t) => t.length <= 60) ?? `${a.name} aesthetic`;
 const description = shortSummary(a);
 const full = await Promise.all(refs.map(async (r) => ({ r, img: await refImage(r) })));
 const card = lead ? await shareCard(lead) : null;

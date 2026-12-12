@@ -16,6 +16,7 @@ export const GET: APIRoute = async () => {
     { path: "/identify/" },
     { path: "/agents/" },
     { path: "/mcp/" },
+    { path: "/submit/" },
     { path: "/about/" },
   ];
   const urls = pages
