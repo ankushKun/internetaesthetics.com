@@ -78,3 +78,17 @@ test("when GitHub fails, the star count says so and is not cached", async () => 
     assert.equal(res.headers.get("cache-control"), "no-store");
   });
 });
+
+test("a count from the edge cache still reaches browsers with a one-minute lifetime", async () => {
+  // Cloudflare rewrites cached responses to the zone's browser TTL (4 hours here); the count must not inherit it
+  const cached = Response.json({ stars: 7 }, { headers: { "cache-control": "public, max-age=14400" } });
+  const real = (globalThis as { caches?: unknown }).caches;
+  (globalThis as { caches?: unknown }).caches = { default: { match: async () => cached.clone(), put: async () => {} } };
+  try {
+    const res = await starsFrom();
+    assert.deepEqual(await res.json(), { stars: 7 });
+    assert.equal(res.headers.get("cache-control"), "public, max-age=60");
+  } finally {
+    (globalThis as { caches?: unknown }).caches = real;
+  }
+});
