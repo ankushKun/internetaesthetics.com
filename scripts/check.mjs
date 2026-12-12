@@ -44,6 +44,8 @@ for (const f of files) {
   const hosts = text.replace(/https:\/\/web\.archive\.org\/web\/[^"'\s)<>]*/g, "https://web.archive.org/");
   for (const [, url] of hosts.matchAll(/https?:\/\/([^/"'\s)<>]+)/g)) if (!ALLOWED.has(url)) fail(rel, `outside link to ${url}`);
   if (!f.endsWith(".html")) continue;
+  for (const [tag] of text.matchAll(/<a\b[^>]*\shref="https?:\/\/[^"]*"[^>]*>/g))
+    if (!tag.includes(`href="${SITE}`) && !/target="_blank"/.test(tag)) fail(rel, `outside link not opening in a new tab: ${tag.slice(0, 80)}`);
 
   const h1 = (text.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) fail(rel, `${h1} h1 elements`);
