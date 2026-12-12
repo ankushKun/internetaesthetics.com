@@ -16,10 +16,10 @@ const META = { version: "io.modelcontextprotocol/protocolVersion", client: "io.m
 const CAPS = { tools: { listChanged: false }, resources: {}, extensions: { "io.modelcontextprotocol/skills": {} } };
 const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
 const INSTRUCTIONS =
-  "A field guide to internet aesthetics (Frutiger Aero, vaporwave, liminal space and 160 more). To design in a look, start with get_moodboard and a plain brief: " +
+  "A field guide to internet aesthetics (Frutiger Aero, vaporwave, liminal space and over 160 more). To design in a look, start with get_moodboard and a plain brief: " +
   "it returns the look, its rules, its UI kit and pictures of real work in it. get_references shows more pictures. Before designing anything in a named look, " +
   "search for it, then get the entry: use its palette and type, include its markers and motifs, and stay away from everything under avoid. " +
-  "When the entry has a kit, get_kit gives a ready stylesheet, component HTML and a picture of the result to start from. " +
+  "Every entry has a kit: get_kit gives a ready stylesheet, component HTML and a picture of the result to start from. " +
   "Images in entries are public domain or CC0 and must keep their credits.";
 const CORS = {
   "access-control-allow-origin": "*",
@@ -179,7 +179,7 @@ export const TOOLS = [
   {
     name: "get_kit",
     title: "Get a UI kit",
-    description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for nav, hero, buttons, a window, an input, badges and a list, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered. Only some aesthetics have one; list_aesthetics marks them.",
+    description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for the app bar, hero, window, card, pricing, buttons, fields, choices, alerts, badges, progress, menu, tooltip and accordion, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered.",
     inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, part: { type: "string", enum: ["all", "css", "components", "tokens"], default: "all", description: "all: rules, stylesheet and component HTML; tokens: the tokens and a Tailwind v4 @theme" }, image: { type: "boolean", default: true, description: "Include the preview picture (about 400 tokens)" } }, required: ["id"] },
     annotations: { title: "Get a UI kit", ...ro },
   },
