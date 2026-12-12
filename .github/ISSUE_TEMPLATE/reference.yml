@@ -1,12 +1,12 @@
 # Written by scripts/forms.ts from src/lib/submit.ts. Edit there, then run pnpm forms.
 name: "Website or design work"
-description: "A site, app, product, print, poster, album, film, brand or game that shows a look"
-title: "Reference (look)"
+description: "A site, app, product, print, poster, album, film, brand or game that shows a style"
+title: "Reference (style)"
 labels: ["submission", "reference"]
 body:
   - type: markdown
     attributes:
-      value: "Anything public in a look is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site."
+      value: "Anything public in a style is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site."
   - type: input
     id: url
     attributes:
@@ -18,8 +18,8 @@ body:
   - type: input
     id: look
     attributes:
-      label: "Look"
-      description: "the look's id from its address, like frutiger-aero"
+      label: "Style"
+      description: "the style's id from its address, like frutiger-aero"
     validations:
       required: true
   - type: input
@@ -62,7 +62,7 @@ body:
     id: look_for
     attributes:
       label: "What to look for"
-      description: "one line on what makes it this look"
+      description: "one line on what makes it this style"
     validations:
       required: true
   - type: input
@@ -77,7 +77,7 @@ body:
     attributes:
       label: "Before you send"
       options:
-        - label: "It isn't already on the look's page"
+        - label: "It isn't already on the style's page"
           required: true
         - label: "The link is the maker's own page or the original publication, not a repost"
           required: true

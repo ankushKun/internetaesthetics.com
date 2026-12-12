@@ -8,9 +8,9 @@ export const GET: APIRoute = () => {
     .join("\n\n");
   const body = `# Internet Aesthetics
 
-> ${all.length} named visual styles from the web and print, from Frutiger Aero to Bauhaus, with what an agent needs to design in them: what each look is, where it came from, its palette, type, markers and what to avoid, real websites and work in the look, public domain images and prompts.
+> ${all.length} named visual styles from the web and print, from Frutiger Aero to Bauhaus, with what an agent needs to design in them: what each style is, where it came from, its palette, type, markers and what to avoid, real websites and work in the style, public domain images and prompts.
 
-Each look is also Markdown (the links below), JSON at ${SITE}/api/v1/aesthetics/{id}.json and a DESIGN.md of tokens and rules at ${SITE}/aesthetics/{id}/DESIGN.md. Last reviewed ${UPDATED}.
+Each style is also Markdown (the links below), JSON at ${SITE}/api/v1/aesthetics/{id}.json and a DESIGN.md of tokens and rules at ${SITE}/aesthetics/{id}/DESIGN.md. Last reviewed ${UPDATED}.
 
 ${fams}
 
@@ -28,7 +28,7 @@ ${fams}
 ## Optional
 
 - [About and image rights](${SITE}/about/): how entries are written and where images come from
-- [Submit](${SITE}/submit/): send a website, image, new look or correction; anything public with a link and a credit
+- [Submit](${SITE}/submit/): send a website, image, new style or correction; anything public with a link and a credit
 - [Support](${SITE}/about/#support): GitHub Sponsors, Ko-fi or Buy Me a Coffee keep the site, API and MCP server free
 - [Compare](${SITE}/compare/): pairs of aesthetics that get confused, and how to tell them apart
 `;

@@ -9,14 +9,14 @@ import { graph, page } from "../lib/seo";
 import { FORMS, TURNSTILE_SITE_KEY, githubUrl, type Field } from "../lib/submit";
 
 const open = !!TURNSTILE_SITE_KEY;
-const title = "Submit a website, image or look to Internet Aesthetics";
-const description = `Send a website, design work, image, new look or correction for the ${all.length} internet aesthetics. Anything public with a link and a credit; we review every one.`;
+const title = "Submit a website, image or style to Internet Aesthetics";
+const description = `Send a website, design work, image, new style or correction for the ${all.length} internet aesthetics. Anything public with a link and a credit; we review every one.`;
 const jsonld = graph(page("WebPage", "/submit/", title, description));
 const hintId = (f: string, x: Field) => `${f}-${x.id}-hint`;
 ---
 <Base title={title} description={description} path="/submit/" nav="/about/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>submit</h1><p class="lede">anything public in a look, with a link and a credit</p></div>
+    <div class="head"><h1>submit</h1><p class="lede">anything public in a style, with a link and a credit</p></div>
     <div class="col">
       {(
         <section class="ds" id="form">

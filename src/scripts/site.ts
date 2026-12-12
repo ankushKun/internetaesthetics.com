@@ -119,7 +119,7 @@ const draw = () => {
   opts = [...sr.querySelectorAll<HTMLAnchorElement>(".opt")];
   select(Math.min(sel, opts.length - 1));
   const n = hits.length;
-  cnt.textContent = norm(q) ? (n ? `${n} ${n === 1 ? "match" : "matches"}` : "") : `${looks.length} looks`;
+  cnt.textContent = norm(q) ? (n ? `${n} ${n === 1 ? "match" : "matches"}` : "") : `${looks.length} styles`;
   clearTimeout(say);
   say = window.setTimeout(() => (sst.textContent = norm(q) ? (n ? `${n} ${n === 1 ? "result" : "results"}` : "no results") : ""), 400);
   visit.results = n;

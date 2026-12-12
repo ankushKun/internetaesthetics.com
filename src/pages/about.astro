@@ -5,7 +5,7 @@ import { all, allRefs, SUPPORT, UPDATED_LABEL } from "../lib/data";
 import { graph, page } from "../lib/seo";
 
 const title = "About Internet Aesthetics, and where its images come from";
-const description = `Where the ${all.length} looks, references and images on Internet Aesthetics come from, and how to suggest a look or ask for a takedown.`;
+const description = `Where the ${all.length} styles, references and images on Internet Aesthetics come from, and how to suggest a style or ask for a takedown.`;
 const jsonld = graph(page("AboutPage", "/about/", title, description));
 ---
 <Base title={title} description={description} path="/about/" nav="/about/" jsonld={jsonld}>
@@ -13,8 +13,8 @@ const jsonld = graph(page("AboutPage", "/about/", title, description));
     <div class="head"><h1>about</h1></div>
     <section class="blk">
       <h2>what this is</h2>
-      <p>{all.length} visual styles from the web and print, each with what it is, where it came from, its palette, type and real work in the look.</p>
-      <p>agents get all of it through an mcp server, a skill or plain json. when we know who named a look, we say so.</p>
+      <p>{all.length} visual styles from the web and print, each with what it is, where it came from, its palette, type and real work in the style.</p>
+      <p>agents get all of it through an mcp server, a skill or plain json. when we know who named a style, we say so.</p>
     </section>
     <section class="blk" id="rights">
       <Win notes title="image rights">
@@ -23,8 +23,8 @@ const jsonld = graph(page("AboutPage", "/about/", title, description));
       </Win>
     </section>
     <section class="blk" id="contact">
-      <h2>suggest a look</h2>
-      <p>missing a look, or know a better example? <a href="/submit/">submit it</a></p>
+      <h2>suggest a style</h2>
+      <p>missing a style, or know a better example? <a href="/submit/">submit it</a></p>
     </section>
     <section class="blk">
       <h2>sources</h2>

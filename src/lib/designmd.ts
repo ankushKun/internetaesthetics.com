@@ -23,9 +23,9 @@ export const designMd = (a: Aesthetic) => {
     "omitted:",
     ...(face ? [] : ["  - section: typography", `    reason: "no free display face recorded yet"`]),
     "  - section: rounded",
-    `    reason: "the look does not fix corner radii; take them from the references"`,
+    `    reason: "the style does not fix corner radii; take them from the references"`,
     "  - section: spacing",
-    `    reason: "the look does not fix a spacing scale; follow the project's"`,
+    `    reason: "the style does not fix a spacing scale; follow the project's"`,
   ].join("\n");
 
   const sections = [
@@ -38,7 +38,7 @@ export const designMd = (a: Aesthetic) => {
       `Do draw on its motifs: ${a.motifs.join(", ")}`,
       ...a.avoid.map((x) => `Don't use ${x}`),
     ])}`,
-    ...(refs.length ? [`## References\n\nWork that does the look well, websites first. Study these rather than copying them.\n\n${list(refs.map((r) => `${r.title}, ${r.maker}${r.year ? ` (${r.year})` : ""}, ${r.kind}: ${r.url}${r.look_for ? `. Look for: ${r.look_for}` : ""}`))}`] : []),
+    ...(refs.length ? [`## References\n\nWork that does the style well, websites first. Study these rather than copying them.\n\n${list(refs.map((r) => `${r.title}, ${r.maker}${r.year ? ` (${r.year})` : ""}, ${r.kind}: ${r.url}${r.look_for ? `. Look for: ${r.look_for}` : ""}`))}`] : []),
   ];
 
   return `---\n${yaml}\n---\n\n# ${a.name}\n\n${sections.join("\n\n")}\n`;

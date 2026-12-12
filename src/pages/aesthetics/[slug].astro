@@ -30,7 +30,7 @@ const KIND_NAMES: Record<string, string> = { product: "products", print: "print"
 const workKinds = [...new Set(work.map((r) => KIND_NAMES[r.kind] ?? r.kind))];
 const listed = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0] ?? "");
 const SECTIONS = [
-  ["look", "the look"],
+  ["look", "the style"],
   ...(sites.length ? [["websites", "websites"]] : []),
   ...(work.length ? [["design", "design references"]] : []),
   ...(refs.length ? [["images", "images"]] : []),
@@ -105,7 +105,7 @@ const jsonld = graph(
 
   {sites.length > 0 && (
     <section class="sec" id="websites"><div class="wrap">
-      <div><h2>websites in the look</h2><p class="note"><a href={`/submit/?look=${a.id}`}>suggest one</a></p></div>
+      <div><h2>websites in the style</h2><p class="note"><a href={`/submit/?look=${a.id}`}>suggest one</a></p></div>
       <DesignRefs refs={sites} />
     </div></section>
   )}
@@ -156,7 +156,7 @@ const jsonld = graph(
   </div></section>
 
   <section class="sec" id="agents"><div class="wrap">
-    <div><h2>for agents</h2><p class="note"><a href="/agents/">connect your agent</a>, or fetch this look directly</p></div>
+    <div><h2>for agents</h2><p class="note"><a href="/agents/">connect your agent</a>, or fetch this style directly</p></div>
     <Win term title="terminal">
       <button slot="tools" class="copy" type="button" data-copy-from="agentcmd">copy</button>
       <pre id="agentcmd">curl https://internetaesthetics.com/api/v1/aesthetics/{a.id}.json

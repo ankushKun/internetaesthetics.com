@@ -1,17 +1,17 @@
 # Written by scripts/forms.ts from src/lib/submit.ts. Edit there, then run pnpm forms.
 name: "Correction"
-description: "Something wrong in a look: a date, a credit, a colour, a broken link"
-title: "Correction: look"
+description: "Something wrong in a style: a date, a credit, a colour, a broken link"
+title: "Correction: style"
 labels: ["submission", "correction"]
 body:
   - type: markdown
     attributes:
-      value: "Anything public in a look is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site."
+      value: "Anything public in a style is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site."
   - type: input
     id: look
     attributes:
-      label: "Look"
-      description: "the look's id from its address, like frutiger-aero"
+      label: "Style"
+      description: "the style's id from its address, like frutiger-aero"
     validations:
       required: true
   - type: textarea
@@ -33,5 +33,5 @@ body:
     attributes:
       label: "Before you send"
       options:
-        - label: "I checked the look's page as it is today"
+        - label: "I checked the style's page as it is today"
           required: true

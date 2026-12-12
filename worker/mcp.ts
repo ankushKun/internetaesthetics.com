@@ -16,9 +16,9 @@ const META = { version: "io.modelcontextprotocol/protocolVersion", client: "io.m
 const CAPS = { tools: { listChanged: false }, resources: {}, extensions: { "io.modelcontextprotocol/skills": {} } };
 const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
 const INSTRUCTIONS =
-  "Visual styles from the web and print that the internet has names for (Frutiger Aero, vaporwave, liminal space and over 160 more), with the rules and real references to build in them. To design in a look, start with get_moodboard and a plain brief: " +
-  "it returns the look, its rules and pictures of real work in it. get_references shows more: websites, products, print and images. " +
-  "Before designing anything in a named look, search for it, then get the entry: use its palette and type, include its markers and motifs, " +
+  "Visual styles from the web and print that the internet has names for (Frutiger Aero, vaporwave, liminal space and over 160 more), with the rules and real references to build in them. To design in a style, start with get_moodboard and a plain brief: " +
+  "it returns the style, its rules and pictures of real work in it. get_references shows more: websites, products, print and images. " +
+  "Before designing anything in a named style, search for it, then get the entry: use its palette and type, include its markers and motifs, " +
   "and stay away from everything under avoid. Study the references for material, type and layout, then make your own design rather than copying one. " +
   "Images in entries must keep their maker, licence and source when you show them.";
 const CORS = {
@@ -139,63 +139,63 @@ export const TOOLS = [
   {
     name: "search_aesthetics",
     title: "Search aesthetics",
-    description: "Find looks by name, alias, colour, era or motif, like \"y2k\", \"90s\", \"glossy\" or \"web 2.0\". Typos are fine. Returns ids for the other tools.",
+    description: "Find styles by name, alias, colour, era or motif, like \"y2k\", \"90s\", \"glossy\" or \"web 2.0\". Typos are fine. Returns ids for the other tools.",
     inputSchema: { type: "object", properties: { query: { type: "string", description: "What to look for" }, limit: { type: "integer", minimum: 1, maximum: 25, default: 8 } }, required: ["query"] },
     annotations: { title: "Search aesthetics", ...ro },
   },
   {
     name: "get_aesthetic",
     title: "Get an aesthetic",
-    description: "One look in full, as JSON, Markdown or DESIGN.md: what it is, origin, markers, motifs, palette, type, light, what to avoid, related looks, references, images, prompts and sources.",
+    description: "One style in full, as JSON, Markdown or DESIGN.md: what it is, origin, markers, motifs, palette, type, light, what to avoid, related styles, references, images, prompts and sources.",
     inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, format: { type: "string", enum: ["json", "markdown", "design"], default: "json", description: "design returns a DESIGN.md: tokens in YAML plus do's and don'ts" } }, required: ["id"] },
     annotations: { title: "Get an aesthetic", ...ro },
   },
   {
     name: "list_aesthetics",
     title: "List aesthetics",
-    description: "Every look in short form, most popular first. Filter by family or by the decade it started.",
-    inputSchema: { type: "object", properties: { family: { type: "string", description: "A family id from list_families" }, decade: { type: "integer", description: "The decade a look started, such as 1990" } } },
+    description: "Every style in short form, most popular first. Filter by family or by the decade it started.",
+    inputSchema: { type: "object", properties: { family: { type: "string", description: "A family id from list_families" }, decade: { type: "integer", description: "The decade a style started, such as 1990" } } },
     annotations: { title: "List aesthetics", ...ro },
   },
   {
     name: "list_families",
     title: "List families",
-    description: "The families looks are grouped into, like early internet and Y2K or dark and gothic, with a count for each.",
+    description: "The families styles are grouped into, like early internet and Y2K or dark and gothic, with a count for each.",
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "List families", ...ro },
   },
   {
     name: "get_moodboard",
     title: "Get a moodboard",
-    description: "Start here when designing in a look. Describe what you are making (\"dark and moody for a whisky distillery\", \"glossy 2000s music player\") and get the look that fits: palette, type, must-show markers, what to avoid and pictures of real work.",
+    description: "Start here when designing in a style. Describe what you are making (\"dark and moody for a whisky distillery\", \"glossy 2000s music player\") and get the style that fits: palette, type, must-show markers, what to avoid and pictures of real work.",
     inputSchema: { type: "object", properties: { brief: { type: "string", description: "What you are designing and how it should feel" }, images: { type: "boolean", description: "Include pictures (about 340 tokens each); off by default for text-only clients" } }, required: ["brief"] },
     annotations: { title: "Get a moodboard", ...ro },
   },
   {
     name: "get_references",
     title: "Get visual references",
-    description: "Pictures of real work in a look: sites, products, album art and images, each with what to notice and a source link. Pass a look id, a query like \"glass music player\", or both.",
+    description: "Pictures of real work in a style: sites, products, album art and images, each with what to notice and a source link. Pass a style id, a query like \"glass music player\", or both.",
     inputSchema: { type: "object", properties: { id: { type: "string", description: 'An aesthetic id such as "frutiger-aero"' }, query: { type: "string", description: "What you want to see" }, source: { type: "string", enum: ["all", "design", "public domain"], default: "all" }, limit: { type: "integer", minimum: 1, maximum: 12, default: 6 }, images: { type: "boolean", description: "Include pictures of the first four (about 340 tokens each); off by default for text-only clients" } } },
     annotations: { title: "Get visual references", ...ro },
   },
   {
     name: "get_prompt",
     title: "Get a prompt",
-    description: "A ready prompt for one look with your subject filled in. Targets: image (any image model), midjourney, design (a brief for a design agent) and css (tokens).",
+    description: "A ready prompt for one style with your subject filled in. Targets: image (any image model), midjourney, design (a brief for a design agent) and css (tokens).",
     inputSchema: { type: "object", properties: { id: { type: "string" }, target: { type: "string", enum: ["image", "midjourney", "design", "css"], default: "image" }, subject: { type: "string", description: 'What to make, such as "a product launch banner"' } }, required: ["id"] },
     annotations: { title: "Get a prompt", ...ro },
   },
   {
     name: "match_palette",
     title: "Match a palette",
-    description: "Looks that fit a set of hex colours from an image, brand or mood board, each with a fit score from 0 to 100.",
+    description: "Styles that fit a set of hex colours from an image, brand or mood board, each with a fit score from 0 to 100.",
     inputSchema: { type: "object", properties: { colors: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 12, description: 'Hex colours such as "#ff71ce"' }, limit: { type: "integer", minimum: 1, maximum: 20, default: 5 } }, required: ["colors"] },
     annotations: { title: "Match a palette", ...ro },
   },
   {
     name: "compare_aesthetics",
     title: "Compare two aesthetics",
-    description: "Two looks side by side: era, palette, type, light, shared and unique motifs, plus notes on telling them apart for pairs people often mix up.",
+    description: "Two styles side by side: era, palette, type, light, shared and unique motifs, plus notes on telling them apart for pairs people often mix up.",
     inputSchema: { type: "object", properties: { a: { type: "string", description: "An aesthetic id" }, b: { type: "string", description: "Another aesthetic id" } }, required: ["a", "b"] },
     annotations: { title: "Compare two aesthetics", ...ro },
   },
@@ -262,14 +262,14 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
     if (source !== "all") list = list.filter((r) => r.source === source);
     if (q) list = loose(list, (r) => [`${r.title} ${r.look_for ?? ""}`, `${r.aesthetic.name} ${r.maker ?? ""} ${r.kind}`], q).map((h) => h.item);
     const hits = list.slice(0, int(a, "limit", 6, 1, 12));
-    if (!hits.length) throw new ToolError(`No references match${q ? ` "${q}"` : ""}${id ? ` in ${id}` : ""}. Try fewer words, or find the look first with search_aesthetics.`);
+    if (!hits.length) throw new ToolError(`No references match${q ? ` "${q}"` : ""}${id ? ` in ${id}` : ""}. Try fewer words, or find the style first with search_aesthetics.`);
     const text = `${hits.length} visual reference${hits.length > 1 ? "s" : ""}. Study them for composition, material and detail; build your own version rather than copying them.\n\n${hits.map(refLine).join("\n\n")}`;
     return { text, data: { results: hits }, images: wants(a, ctx) ? hits.slice(0, MAX_PICS).map((r, i) => ({ caption: `${i + 1}. ${r.title}`, url: r.thumb })) : [] };
   },
   async get_moodboard(a, assets, ctx) {
     const brief = str(a, "brief")!;
     const found = await findLooks(assets, brief);
-    if (!found.length) throw new ToolError(`No aesthetic fits "${brief}". Name a look or an era, or try list_aesthetics.`);
+    if (!found.length) throw new ToolError(`No aesthetic fits "${brief}". Name a style or an era, or try list_aesthetics.`);
     const e = await entry(assets, found[0].id);
     const others = found.slice(1, 4).map((h) => h.id);
     const refs: Json[] = (await file(assets, "/api/v1/references.json")).references.filter((r: Json) => r.aesthetic.id === e.id);

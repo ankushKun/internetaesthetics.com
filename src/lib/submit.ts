@@ -25,19 +25,19 @@ export type FormType = "reference" | "image" | "look" | "correction";
 export type Form = { type: FormType; name: string; about: string; label: string; title: (v: Values) => string; fields: Field[] };
 export type Values = Record<string, string>;
 
-const look: Field = { id: "look", label: "Look", type: "text", required: true, hint: "the look's id from its address, like frutiger-aero", max: 60 };
+const look: Field = { id: "look", label: "Style", type: "text", required: true, hint: "the style's id from its address, like frutiger-aero", max: 60 };
 const credit: Field = { id: "credit", label: "Credit me as", type: "text", hint: "a name or @handle, shown as suggested by", max: 60 };
 const before = (...options: string[]): Field => ({ id: "checks", label: "Before you send", type: "checks", required: true, options });
-const NEW = "It isn't already on the look's page";
+const NEW = "It isn't already on the style's page";
 const PEOPLE = "It was made by people, not generated";
 
 export const FORMS: Form[] = [
   {
     type: "reference",
     name: "Website or design work",
-    about: "A site, app, product, print, poster, album, film, brand or game that shows a look",
+    about: "A site, app, product, print, poster, album, film, brand or game that shows a style",
     label: "reference",
-    title: (v) => `${v.title || "Reference"} (${v.look || "look"})`,
+    title: (v) => `${v.title || "Reference"} (${v.look || "style"})`,
     fields: [
       { id: "url", label: "Link", type: "url", required: true, hint: "the page that shows the work; a Wayback Machine link is fine for old sites", max: 500 },
       look,
@@ -45,7 +45,7 @@ export const FORMS: Form[] = [
       { id: "maker", label: "Made by", type: "text", required: true, hint: "studio, company or person", max: 120 },
       { id: "year", label: "Year", type: "text", max: 20 },
       { id: "kind", label: "Kind", type: "select", required: true, options: KINDS },
-      { id: "look_for", label: "What to look for", type: "textarea", required: true, hint: "one line on what makes it this look", max: 400 },
+      { id: "look_for", label: "What to look for", type: "textarea", required: true, hint: "one line on what makes it this style", max: 400 },
       credit,
       before(NEW, "The link is the maker's own page or the original publication, not a repost", PEOPLE),
     ],
@@ -53,9 +53,9 @@ export const FORMS: Form[] = [
   {
     type: "image",
     name: "Image",
-    about: "A photo, painting, scan or illustration in a look, with its maker and source",
+    about: "A photo, painting, scan or illustration in a style, with its maker and source",
     label: "image",
-    title: (v) => `${v.title || "Image"} (${v.look || "look"})`,
+    title: (v) => `${v.title || "Image"} (${v.look || "style"})`,
     fields: [
       { id: "image", label: "Image link", type: "url", required: true, hint: "a direct link to the image file", max: 500 },
       { id: "source", label: "Source page", type: "url", required: true, hint: "where the image is published with its credit", max: 500 },
@@ -70,16 +70,16 @@ export const FORMS: Form[] = [
   },
   {
     type: "look",
-    name: "New look",
-    about: "A named look the collection is missing",
-    label: "new-look",
-    title: (v) => `New look: ${v.name || "unnamed"}`,
+    name: "New style",
+    about: "A named style the collection is missing",
+    label: "new-style",
+    title: (v) => `New style: ${v.name || "unnamed"}`,
     fields: [
       { id: "name", label: "Name", type: "text", required: true, max: 80 },
       { id: "aliases", label: "Other names", type: "text", max: 200 },
       { id: "era", label: "Era", type: "text", required: true, hint: "when it started and when it peaked", max: 80 },
-      { id: "examples", label: "Examples", type: "textarea", required: true, hint: "three links to real work in the look, one per line", max: 1000 },
-      { id: "difference", label: "How it differs", type: "textarea", required: true, hint: "from the closest look already in the collection", max: 600 },
+      { id: "examples", label: "Examples", type: "textarea", required: true, hint: "three links to real work in the style, one per line", max: 1000 },
+      { id: "difference", label: "How it differs", type: "textarea", required: true, hint: "from the closest style already in the collection", max: 600 },
       credit,
       before("I searched the collection and it isn't there under another name"),
     ],
@@ -87,14 +87,14 @@ export const FORMS: Form[] = [
   {
     type: "correction",
     name: "Correction",
-    about: "Something wrong in a look: a date, a credit, a colour, a broken link",
+    about: "Something wrong in a style: a date, a credit, a colour, a broken link",
     label: "correction",
-    title: (v) => `Correction: ${v.look || "look"}`,
+    title: (v) => `Correction: ${v.look || "style"}`,
     fields: [
       look,
       { id: "problem", label: "What is wrong", type: "textarea", required: true, max: 1000 },
       { id: "fix_source", label: "Source", type: "url", hint: "a link that shows the right answer", max: 500 },
-      before("I checked the look's page as it is today"),
+      before("I checked the style's page as it is today"),
     ],
   },
 ];
@@ -142,7 +142,7 @@ export const problems = (f: Form, v: Values, lookIds: Set<string>) => {
     if (x.max && s.length > x.max) out.push(`${x.label} is longer than ${x.max} characters`);
     if (x.type === "url" && !isUrl(s)) out.push(`${x.label} is not a web link`);
     if (x.options && !x.options.includes(s)) out.push(`${x.label} must be one of ${x.options.join(", ")}`);
-    if (x.id === "look" && !lookIds.has(s)) out.push(`Look "${s}" is not in the collection; use the id from its address, like frutiger-aero`);
+    if (x.id === "look" && !lookIds.has(s)) out.push(`Style "${s}" is not in the collection; use the id from its address, like frutiger-aero`);
   }
   return out;
 };

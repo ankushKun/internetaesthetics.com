@@ -8,7 +8,7 @@ const Y0 = 1920, Y1 = 2027;
 const X = (y: number) => ((Math.min(Math.max(y, Y0), Y1) - Y0) / (Y1 - Y0)) * 100;
 const TICKS = [1920, 1940, 1960, 1980, 1990, 2000, 2010, 2020];
 const title = "Timeline of internet aesthetics, 1920s to now";
-const description = `All ${all.length} internet aesthetics on one timeline, by the year each look started and how long it ran, from Art Deco and atompunk to Frutiger Aero, Y2K and the looks of the 2020s.`;
+const description = `All ${all.length} internet aesthetics on one timeline, by the year each style started and how long it ran, from Art Deco and atompunk to Frutiger Aero, Y2K and the styles of the 2020s.`;
 const jsonld = graph(
   page("CollectionPage", "/aesthetics/timeline/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/aesthetics/timeline/#list" } }),
   itemList("/aesthetics/timeline/", byStart),
@@ -17,7 +17,7 @@ const jsonld = graph(
 ---
 <Base title={title} description={description} path="/aesthetics/timeline/" nav="/aesthetics/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>timeline</h1><p class="lede">each bar runs from when a look began to when it faded</p></div>
+    <div class="head"><h1>timeline</h1><p class="lede">each bar runs from when a style began to when it faded</p></div>
     <Browser list={byStart} view="timeline">
       <div class="tl"><ol class="in">
         <li class="axis" aria-hidden="true">{TICKS.map((t) => <><span style={`left:${X(t)}%`}>{t}</span><i style={`left:${X(t)}%`}></i></>)}</li>

@@ -9,15 +9,15 @@ import { getImage } from "astro:assets";
 import { TOOLS } from "../../worker/mcp.ts";
 import { CLIENTS, GROUPS, MCP_CMD, MCP_URL, ONE_CLICK, PROMPT, SKILL_CMD, SKILL_GITHUB, SKILL_URL } from "../lib/agents";
 const FILES = [
-  ["/llms.txt", "index of every look"],
-  ["/llms-full.txt", "every look in one file"],
-  ["/aesthetics/{id}.md", "one look as markdown"],
-  ["/api/v1/aesthetics.json", `all ${all.length} looks, short`],
-  ["/api/v1/aesthetics/{id}.json", "one look in full"],
+  ["/llms.txt", "index of every style"],
+  ["/llms-full.txt", "every style in one file"],
+  ["/aesthetics/{id}.md", "one style as markdown"],
+  ["/api/v1/aesthetics.json", `all ${all.length} styles, short`],
+  ["/api/v1/aesthetics/{id}.json", "one style in full"],
   ["/api/v1/families.json", `the ${allFamilies.length} families`],
-  ["/api/v1/pairs.json", "looks people mix up"],
+  ["/api/v1/pairs.json", "styles people mix up"],
   ["/api/v1/references.json", "every reference, with screenshots"],
-  ["/aesthetics/{id}/DESIGN.md", "one look as design tokens and rules"],
+  ["/aesthetics/{id}/DESIGN.md", "one style as design tokens and rules"],
 ];
 // each client's mark: the vendor's own logo (Lobe Icons, Simple Icons or the vendor's site icon), named by client id.
 // Colour marks show as they are; one-colour marks (fill="currentColor") are drawn in the text colour, so they read in dark mode.
@@ -44,7 +44,7 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
 ---
 <Base title={title} description={description} path="/agents/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>for agents</h1><p class="lede">let your agent design in any of the {all.length} looks, free and with no key</p></div>
+    <div class="head"><h1>for agents</h1><p class="lede">let your agent design in any of the {all.length} styles, free and with no key</p></div>
     <div class="col">
       <section class="ds" id="setup">
         <h2>set up any agent</h2>
@@ -88,7 +88,7 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
       </section>
       <section class="ds" id="skill">
         <h2>the skill</h2>
-        <p class="lede">teaches your agent when and how to use a look. <a href={SKILL_URL}>read it</a> or <a href={SKILL_GITHUB}>view on github</a></p>
+        <p class="lede">teaches your agent when and how to use a style. <a href={SKILL_URL}>read it</a> or <a href={SKILL_GITHUB}>view on github</a></p>
       </section>
       <section class="ds" id="mcp">
         <h2>the mcp server</h2>
@@ -97,7 +97,7 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
       </section>
       <section class="ds" id="files">
         <h2>files</h2>
-        <p class="lede"><code>{"{id}"}</code> is a look's id, like <code>frutiger-aero</code></p>
+        <p class="lede"><code>{"{id}"}</code> is a style's id, like <code>frutiger-aero</code></p>
         <Win title="endpoints"><div class="scroll"><table><tbody>{FILES.map(([p, d]) => <tr><td><code>{p.includes("{id}") ? p : <a href={p}>{p}</a>}</code></td><td class="sub">{d}</td></tr>)}</tbody></table></div></Win>
       </section>
       <section class="ds" id="prompt">

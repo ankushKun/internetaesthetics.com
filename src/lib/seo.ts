@@ -22,7 +22,7 @@ export const websiteNodes = () => [
     url: `${SITE}/`,
     name: NAME,
     alternateName: "internetaesthetics.com",
-    description: "Every look the internet has a name for, from Frutiger Aero to Bauhaus, with real references, palettes and type for people and AI agents.",
+    description: "Every style the internet has a name for, from Frutiger Aero to Bauhaus, with real references, palettes and type for people and AI agents.",
     inLanguage: "en",
     publisher,
     potentialAction: {

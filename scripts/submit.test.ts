@@ -23,7 +23,7 @@ test("missing, malformed and unknown fields are named", () => {
   assert.deepEqual(problems(ref, good, looks), []);
   const bad = problems(ref, { ...good, url: "not a link", look: "nope", kind: "sculpture", maker: "" }, looks);
   assert.ok(bad.some((p) => p.startsWith("Link is not a web link")));
-  assert.ok(bad.some((p) => p.startsWith('Look "nope"')));
+  assert.ok(bad.some((p) => p.startsWith('Style "nope"')));
   assert.ok(bad.some((p) => p.startsWith("Kind must be one of")));
   assert.ok(bad.includes("Made by is missing"));
 });

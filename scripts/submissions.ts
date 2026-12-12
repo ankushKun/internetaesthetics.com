@@ -139,12 +139,12 @@ const accept = async () => {
 
 const REASONS: Record<string, string> = {
   "decline: duplicate": "It's already in the collection.",
-  "decline: off-look": "It doesn't read as this look at a glance, so we're leaving it out.",
+  "decline: off-style": "It doesn't read as this style at a glance, so we're leaving it out.",
   "decline: not-original": "We only list the maker's own page or the original publication, not reposts.",
   "decline: no-maker": "We couldn't confirm who made it, and everything here needs a credit.",
   "decline: ai-generated": "The collection only shows work made by people.",
   "decline: broken-link": "The link doesn't load and there's no archived copy we can use.",
-  "decline: look-full": "This look already has five strong references, and this one doesn't replace any of them.",
+  "decline: style-full": "This style already has five strong references, and this one doesn't replace any of them.",
 };
 const decline = () => {
   const reason = REASONS[extra];

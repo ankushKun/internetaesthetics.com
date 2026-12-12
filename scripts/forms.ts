@@ -13,7 +13,7 @@ const OTHER: { file: string; name: string; about: string; title: string; label: 
     about: "A page that breaks, looks wrong or says something wrong",
     title: "Site: ",
     label: "bug",
-    intro: "For a wrong fact, credit or colour in a look, the correction form is quicker.",
+    intro: "For a wrong fact, credit or colour in a style, the correction form is quicker.",
     fields: [
       { id: "page", label: "Page", type: "url", required: true },
       { id: "what", label: "What happened", type: "textarea", required: true },
@@ -75,7 +75,7 @@ export const files = (): Record<string, string> => {
       "body:",
       "  - type: markdown",
       "    attributes:",
-      `      value: ${q("Anything public in a look is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site.")}`,
+      `      value: ${q("Anything public in a style is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site.")}`,
       ...f.fields.map(field),
       "",
     ].join("\n");

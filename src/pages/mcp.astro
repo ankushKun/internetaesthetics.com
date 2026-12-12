@@ -29,7 +29,7 @@ const DETAILS: [string, string][] = [
 ];
 
 const title = "Internet Aesthetics MCP server: tools, resources and setup";
-const description = `A free, read-only MCP server for ${all.length} internet aesthetics: ${TOOLS.length} tools for looks, references, palettes and prompts. No key, no sign-in.`;
+const description = `A free, read-only MCP server for ${all.length} internet aesthetics: ${TOOLS.length} tools for styles, references, palettes and prompts. No key, no sign-in.`;
 const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline: title }));
 ---
 <Base title={title} description={description} path="/mcp/" nav="/agents/" jsonld={jsonld}>
@@ -62,7 +62,7 @@ const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline
 
       <section class="ds" id="resources">
         <h2>resources</h2>
-        <p class="lede">attach a look to a chat</p>
+        <p class="lede">attach a style to a chat</p>
         <Win title="resources"><div class="scroll"><table><tbody>{TEMPLATES.map((r) => <tr><td><code>{r.uriTemplate}</code></td><td class="sub lc">{r.description}</td></tr>)}</tbody></table></div></Win>
       </section>
 

@@ -22,7 +22,7 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, path, nav, jsonld, md, fonts = [], hero, image, noindex } = Astro.props;
-const og = image ?? { src: "/og.jpg", width: 1200, height: 630, alt: "Internet Aesthetics: every look the internet has a name for" };
+const og = image ?? { src: "/og.jpg", width: 1200, height: 630, alt: "Internet Aesthetics: every style the internet has a name for" };
 const faces = [...new Map([...(hero ? [hero] : []), ...fonts].filter((a) => fontOf(a)).map((a) => [a.id, a])).values()];
 const faceCss = faces.map((a) => `@font-face{font-family:"${fontOf(a)}";src:url(/fonts/display/${a.id}.woff2) format("woff2");font-display:swap}`).join("");
 const SPECULATION = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });

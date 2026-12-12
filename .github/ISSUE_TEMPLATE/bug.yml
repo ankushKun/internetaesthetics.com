@@ -6,7 +6,7 @@ labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "For a wrong fact, credit or colour in a look, the correction form is quicker."
+      value: "For a wrong fact, credit or colour in a style, the correction form is quicker."
   - type: input
     id: page
     attributes:

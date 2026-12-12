@@ -105,7 +105,7 @@ ${list(a.markers)}
 
 Motifs: ${a.motifs.join(", ")}.
 ${a.lighting ? `\nLight: ${a.lighting}.\n` : ""}${a.avoid.length ? `\nNot this: ${a.avoid.join(", ")}.\n` : ""}
-${refSection("Websites in the look", `Sites and apps that do ${a.name} well, best first. Credited to their makers; the screenshots are ours.`, sites)}${refSection("Design references", `Products, print, album art, games and film that do ${a.name} well. Credited to their makers.`, work)}## Images
+${refSection("Websites in the style", `Sites and apps that do ${a.name} well, best first. Credited to their makers; the screenshots are ours.`, sites)}${refSection("Design references", `Products, print, album art, games and film that do ${a.name} well. Credited to their makers.`, work)}## Images
 
 ${e.references.length ? `Each credited, with its licence and source.\n\n${e.references.map((r) => `- ${r.title}${r.by ? `, ${r.by}` : ""}${r.year ? `, ${r.year}` : ""}. ${r.licence}. Image: ${r.image}. Source: ${r.source_page}`).join("\n")}` : "None yet."}
 

@@ -2,7 +2,7 @@
   <a href="https://internetaesthetics.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.webp">
-      <img alt="Internet Aesthetics: every look the internet has a name for" src=".github/readme/banner-light.webp" width="100%">
+      <img alt="Internet Aesthetics: every style the internet has a name for" src=".github/readme/banner-light.webp" width="100%">
     </picture>
   </a>
 </p>
@@ -27,9 +27,9 @@
 
 ## About
 
-Internet Aesthetics collects the visual styles the internet has named, from Frutiger Aero and vaporwave to Bauhaus and Memphis. Each look has its own page: what it is and where it came from, its palette and typefaces, what to include and what to avoid, and real websites and work in the look, credited to their makers.
+Internet Aesthetics collects the visual styles the internet has named, from Frutiger Aero and vaporwave to Bauhaus and Memphis. Each style has its own page: what it is and where it came from, its palette and typefaces, what to include and what to avoid, and real websites and work in the style, credited to their makers.
 
-AI agents get the same entries through an MCP server, an Agent Skill and a plain JSON and Markdown API, so they can design a site or app in a named look from real references.
+AI agents get the same entries through an MCP server, an Agent Skill and a plain JSON and Markdown API, so they can design a site or app in a named style from real references.
 
 ## Use it with your agent
 
@@ -61,19 +61,19 @@ Steps for each agent are at [internetaesthetics.com/agents](https://internetaest
 
 ## API
 
-Free, read only, no key. `{id}` is a look's id, like `frutiger-aero`.
+Free, read only, no key. `{id}` is a style's id, like `frutiger-aero`.
 
 | What | Where |
 | --- | --- |
 | MCP server | `https://internetaesthetics.com/mcp`, with [its tools](https://internetaesthetics.com/mcp) |
 | Index for language models | [`/llms.txt`](https://internetaesthetics.com/llms.txt) |
-| Every look | [`/api/v1/aesthetics.json`](https://internetaesthetics.com/api/v1/aesthetics.json) |
-| One look | `/api/v1/aesthetics/{id}.json`, `/aesthetics/{id}.md`, `/aesthetics/{id}/DESIGN.md` |
+| Every style | [`/api/v1/aesthetics.json`](https://internetaesthetics.com/api/v1/aesthetics.json) |
+| One style | `/api/v1/aesthetics/{id}.json`, `/aesthetics/{id}.md`, `/aesthetics/{id}/DESIGN.md` |
 | References | [`/api/v1/references.json`](https://internetaesthetics.com/api/v1/references.json) |
 
 ## Contribute
 
-Anyone can send a website, image, new look or correction with a link and a credit, [on the site](https://internetaesthetics.com/submit/) or as a [GitHub issue](https://github.com/ankushKun/internetaesthetics.com/issues/new/choose). A bot checks each one and turns accepted ones into a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Anyone can send a website, image, new style or correction with a link and a credit, [on the site](https://internetaesthetics.com/submit/) or as a [GitHub issue](https://github.com/ankushKun/internetaesthetics.com/issues/new/choose). A bot checks each one and turns accepted ones into a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Develop
 
