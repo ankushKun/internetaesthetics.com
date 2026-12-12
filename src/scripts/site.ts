@@ -2,6 +2,23 @@
 // hovered or focused, or on first open, whichever comes first.
 import { index, marks, norm, rank, type Hit, type Item } from "./find.ts";
 import { entryId, settle, track } from "./track.ts";
+import { compact } from "../lib/format.ts";
+
+// the star count, live: the page shows the build's number, then GitHub's current one (worker/stars.ts, a minute old at most)
+const starCounts = document.querySelectorAll<HTMLElement>("[data-stars]");
+if (starCounts.length)
+  fetch("/api/stars", { priority: "low" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j: { stars?: number } | null) => {
+      const n = j?.stars;
+      if (typeof n !== "number") return;
+      for (const el of starCounts) {
+        el.textContent = compact(n);
+        el.closest<HTMLElement>("[hidden]")?.removeAttribute("hidden");
+      }
+      document.querySelector(".mb .gh")?.setAttribute("aria-label", `Star internet aesthetics on GitHub, ${n} ${n === 1 ? "star" : "stars"}`);
+    })
+    .catch(() => {});
 
 // the search hint names the shortcut this keyboard has
 if (!/mac|iphone|ipad/i.test(navigator.platform)) document.querySelectorAll(".mb kbd").forEach((k) => (k.textContent = "ctrl k"));

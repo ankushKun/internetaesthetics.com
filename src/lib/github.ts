@@ -1,4 +1,4 @@
-// The repository's star count, read once per build. Undefined when GitHub can't be reached, so the build never fails on it.
+// The repository's star count as of the build; the page then swaps in the live one from /api/stars (worker/stars.ts). Undefined when GitHub can't be reached, so the build never fails on it.
 import { REPO } from "./data";
 
 const token = process.env.GITHUB_TOKEN;
@@ -9,6 +9,3 @@ export const stars: number | undefined = await fetch(REPO.replace("https://githu
   .then((r) => (r.ok ? r.json() : undefined))
   .then((j) => (typeof j?.stargazers_count === "number" ? j.stargazers_count : undefined))
   .catch(() => undefined);
-
-/** 1, 999, 1.2k, 12k: the way star counts are usually written. */
-export const compact = (n: number) => new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n).toLowerCase();

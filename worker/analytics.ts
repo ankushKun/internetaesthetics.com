@@ -32,6 +32,7 @@ export const agentOf = (ua: string): Agent => {
 
 export const kindOf = (path: string, contentType: string | null): Kind => {
   if (path === "/mcp" || path === "/mcp/") return "mcp";
+  if (path === "/api/stars") return "asset"; // fetched by every page view; not worth an event each time
   if (path.startsWith("/api/")) return "api";
   if (path.endsWith(".md")) return "markdown";
   if (path === "/llms.txt" || path === "/llms-full.txt") return "llms_txt";

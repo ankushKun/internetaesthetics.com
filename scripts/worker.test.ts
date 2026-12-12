@@ -47,3 +47,34 @@ test("a Markdown twin names its HTML page as canonical", async () => {
   const res = await get("/aesthetics/vaporwave.md", "*/*");
   assert.equal(res.headers.get("link"), '<https://internetaesthetics.com/aesthetics/vaporwave/>; rel="canonical"');
 });
+
+// GitHub is the one outside call; stand it in for the star tests and put the real fetch back after
+const withGitHub = async (answer: () => Response, run: (calls: Request[]) => Promise<void>) => {
+  const real = globalThis.fetch, calls: Request[] = [];
+  globalThis.fetch = (async (r: Request | string, init?: RequestInit) => {
+    const req = new Request(r, init);
+    if (new URL(req.url).hostname !== "api.github.com") return real(r, init);
+    calls.push(req);
+    return answer();
+  }) as typeof fetch;
+  try { await run(calls); } finally { globalThis.fetch = real; }
+};
+const starsFrom = (env: Record<string, unknown> = {}) => worker.fetch(new Request("https://internetaesthetics.com/api/stars"), { ASSETS, ...env } as never, { waitUntil() {} });
+
+test("the live star count comes from GitHub with the token, cached for a minute", async () => {
+  await withGitHub(() => Response.json({ stargazers_count: 42 }), async (calls) => {
+    const res = await starsFrom({ GITHUB_TOKEN: "t" });
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { stars: 42 });
+    assert.match(res.headers.get("cache-control") ?? "", /max-age=60/);
+    assert.equal(calls[0].headers.get("authorization"), "Bearer t");
+  });
+});
+
+test("when GitHub fails, the star count says so and is not cached", async () => {
+  await withGitHub(() => new Response("rate limited", { status: 403 }), async () => {
+    const res = await starsFrom();
+    assert.equal(res.status, 502);
+    assert.equal(res.headers.get("cache-control"), "no-store");
+  });
+});
