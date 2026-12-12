@@ -263,3 +263,4 @@ Done when:
 - [ ] Design reference top-ups merged (R1 to R8).
 - [ ] Public domain images merged (P1 to P10).
 - [ ] Deployed (only when the founder asks; CLAUDE.md spend rule).
+- 2026-12-12: merged P3 (51 images, 14 looks; corporate-memphis none on Commons; flat home icon dropped as generic). 104 images across 52 entries.
