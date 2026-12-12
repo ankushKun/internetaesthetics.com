@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    { "family": "Dela Gothic One", "weights": "400" },
+    { "family": "Permanent Marker", "weights": "400" },
+    { "family": "Saira Stencil One", "weights": "400" },
+    { "family": "Barlow", "weights": "400;500;600" }
+  ],
+  "notes": [
+    "Light everything as bright cel-shaded daylight: every surface is a flat lit plane plus one hard shadow band (for example #fbfcf8 to #eef1f6 at a 158deg hard stop, or #ffd31d over a #f2b900 lower band). Never blend, blur or airbrush.",
+    "Set the page on flat street cyan #08d9d6 with one large hard sun-shadow plane (#252a34 at 13%) and a slate halftone dot field (12px pitch) that fades out toward one corner. Content sits on panels, never on the halftone.",
+    "Ink every panel and control with a 3px #252a34 line and seat it on a hard 4 to 6px drop straight down. Corners stay at 2px.",
+    "Lean everything that acts or moves forward with skewX(-12deg): buttons, tabs, the current nav plate, badges, the switch, the progress gauge, legends and small markers. Fields, panels and body text stay upright so they read and type normally.",
+    "Use the five paints with fixed roles: yellow #ffd31d for the main action and current state (slate text), cyan #08d9d6 for hover, info and table heads on ink, pink #ff2e63 for focus, emphasis and speed stripes (never behind small text), green #7dff5a for on and success, slate #252a34 as the ink and the dark slabs. Pink links on white use #c4103f.",
+    "Type is Dela Gothic One set italic for display and prices (yellow with a hard 4px pink offset on dark), Barlow 500 at 15px for reading and 600 italic caps for labels, buttons and nav, Saira Stencil One for table heads, status lines, legends and badges, and Permanent Marker only for the brand tag (pink with a 5px white stroke and a cyan offset, tilted -5deg).",
+    "Badges are die-cut stickers: a 2px white cut line inside a 2px ink edge, flat paint, slanted. Speed stripes (pink, yellow, cyan, green parallelograms) appear only at the hero's right edge, the window title slab, rules and the menu separator.",
+    "No drawn characters, skates, spray cans, headphones, police or city skylines; no tags spelling words. The street lives in the cel light, the slant, the ink and the type."
+  ]
+}

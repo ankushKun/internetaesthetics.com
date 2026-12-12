@@ -1,0 +1,226 @@
+/* Shibuya punk, the late 90s Tokyo street-game look (cel-shaded skate and graffiti games) as a working interface.
+   Bright cel-shaded daylight: flat colour planes with one hard shadow band and no soft gradients, thick slate ink
+   lines, everything that moves leans forward on a -12deg slant, heavy italic Japanese gothic for display, stencil
+   for data, a tag-style marker name and die-cut sticker badges. No characters, skates, cans or city: type and paint. */
+.ia-shibuya-punk {
+  --ia-bg: #08d9d6;
+  --ia-surface: #fbfcf8;
+  --ia-surface-2: #eef1f6;
+  --ia-text: #252a34;
+  --ia-text-muted: #545b69;
+  --ia-border: #252a34;
+  --ia-accent: #ffd31d;
+  --ia-accent-text: #252a34;
+  --ia-focus: #ff2e63;
+  --ia-success: #1f7a2e;
+  --ia-warning: #8a6500;
+  --ia-danger: #c4103f;
+  --ia-radius: 2px;
+  --ia-shadow: 0 6px 0 #252a34;
+  --ia-font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "Dela Gothic One", "Hiragino Kaku Gothic StdN", "Arial Black", sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-font-stencil: "Saira Stencil One", "Stencil", "Arial Narrow", sans-serif;
+  --ia-font-tag: "Permanent Marker", "Comic Sans MS", cursive;
+  --ia-ink: #252a34;
+  --ia-pink: #ff2e63;
+  --ia-cyan: #08d9d6;
+  --ia-yellow: #ffd31d;
+  --ia-green: #7dff5a;
+  --ia-line: 3px solid #252a34;
+  --ia-slant: skewX(-12deg);
+  /* cel shading: a flat lit plane and one hard shadow band, never a blend */
+  --ia-cel: linear-gradient(158deg, #fbfcf8 0 70%, #eef1f6 70%);
+  --ia-cel-btn: linear-gradient(180deg, #ffffff 0 60%, #e1e6ee 60%);
+  --ia-cel-yellow: linear-gradient(180deg, #ffd31d 0 60%, #f2b900 60%);
+  --ia-cel-cyan: linear-gradient(180deg, #5ef0ee 0 60%, #08d9d6 60%);
+  --ia-cel-ink: linear-gradient(180deg, #363c49 0 60%, #252a34 60%);
+  --ia-tri: linear-gradient(90deg, #ff2e63 0 33.4%, #ffd31d 33.4% 66.7%, #08d9d6 66.7%);
+  color: var(--ia-text);
+  font: 500 15px/1.5 var(--ia-font-body);
+  background:
+    linear-gradient(118deg, transparent 0 61%, rgb(37 42 52 / .13) 61%),
+    radial-gradient(75% 65% at 100% 0%, transparent 0 25%, #08d9d6 72%),
+    radial-gradient(circle, rgb(37 42 52 / .22) 1.7px, transparent 2.2px) 0 0 / 12px 12px,
+    #08d9d6;
+}
+
+/* type: heavy italic gothic for display, a forward-leaning sans for reading */
+.ia-shibuya-punk :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; font-style: italic; color: var(--ia-ink); letter-spacing: 0; }
+.ia-shibuya-punk h1 { font-size: 40px; line-height: 1.08; }
+.ia-shibuya-punk h2 { font-size: 22px; line-height: 1.2; }
+.ia-shibuya-punk h3 { font-size: 17px; line-height: 1.25; }
+.ia-shibuya-punk a { color: #c4103f; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--ia-cyan); }
+.ia-shibuya-punk a:hover { color: var(--ia-ink); background: var(--ia-yellow); text-decoration-color: var(--ia-ink); }
+.ia-shibuya-punk small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-shibuya-punk strong { font-weight: 700; }
+.ia-shibuya-punk code { font: 13px var(--ia-font-mono); padding: 1px 6px; border: 2px solid var(--ia-ink); background: var(--ia-surface-2); white-space: nowrap; }
+.ia-shibuya-punk kbd { font: 12px var(--ia-font-stencil); padding: 1px 7px; color: #fff; background: var(--ia-ink); box-shadow: 0 2px 0 var(--ia-pink); }
+.ia-shibuya-punk blockquote { margin: 0; padding: 10px 16px; border-left: 8px solid var(--ia-pink); background: #fff6cc; font-weight: 600; font-style: italic; }
+.ia-shibuya-punk hr { border: 0; height: 6px; width: 100%; background: var(--ia-tri); transform: var(--ia-slant); }
+.ia-shibuya-punk :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: slanted cel-shaded blocks that sit on a hard ink edge; the main action is street yellow */
+.ia-shibuya-punk button { height: 40px; padding: 0 20px; border: var(--ia-line); border-radius: 2px; cursor: pointer; color: var(--ia-ink); background: var(--ia-cel-btn); box-shadow: 0 4px 0 var(--ia-ink); font: 600 14px/1 var(--ia-font-body); text-transform: uppercase; letter-spacing: .05em; transform: var(--ia-slant); transition: background .12s, box-shadow .12s, translate .08s; }
+.ia-shibuya-punk button:hover { background: var(--ia-cel-cyan); translate: 0 -2px; box-shadow: 0 6px 0 var(--ia-ink); }
+.ia-shibuya-punk button:active { translate: 0 3px; box-shadow: 0 1px 0 var(--ia-ink); }
+.ia-shibuya-punk button.ia-primary { background: var(--ia-cel-yellow); }
+.ia-shibuya-punk button.ia-primary:hover { background: linear-gradient(180deg, #ffe04d 0 60%, #ffc800 60%); box-shadow: 0 6px 0 var(--ia-ink), 6px 8px 0 var(--ia-pink); }
+.ia-shibuya-punk button.ia-primary:active { box-shadow: 0 1px 0 var(--ia-ink); }
+.ia-shibuya-punk button:disabled { cursor: default; translate: none; color: #5d6470; border-style: dashed; border-color: #8a919d; background: #e7eaef; box-shadow: none; }
+
+/* fields: square white wells under an ink line, a thin cel shadow along the top edge */
+.ia-shibuya-punk label { font: italic 600 12.5px/1.3 var(--ia-font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--ia-ink); }
+.ia-shibuya-punk label:has(> input[type=checkbox], > input[type=radio]) { font: 500 15px/1.3 var(--ia-font-body); text-transform: none; letter-spacing: 0; }
+.ia-shibuya-punk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: var(--ia-line); border-radius: 2px; background-color: #fff; box-shadow: inset 0 3px 0 #e1e6ee; color: var(--ia-text); font: 500 15px var(--ia-font-body); font-style: normal; text-transform: none; letter-spacing: 0; transition: box-shadow .12s; }
+.ia-shibuya-punk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { box-shadow: inset 0 3px 0 #e1e6ee, 4px 4px 0 var(--ia-cyan); }
+.ia-shibuya-punk :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: inset 0 3px 0 #e1e6ee, 4px 4px 0 var(--ia-pink); }
+.ia-shibuya-punk ::placeholder { color: #6b7180; }
+.ia-shibuya-punk select { appearance: none; padding-right: 44px; background: linear-gradient(var(--ia-ink), var(--ia-ink)) right 32px center / 3px 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23252a34'/%3E%3C/svg%3E") right 11px center no-repeat, linear-gradient(90deg, #fff calc(100% - 32px), var(--ia-yellow) 0); }
+.ia-shibuya-punk input[type=search] { padding-left: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23252a34' stroke-width='3'%3E%3Ccircle cx='6.5' cy='6.5' r='4.8'/%3E%3Cpath d='M10.4 10.4 15 15'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-shibuya-punk [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #ffeef2 !important; box-shadow: 4px 4px 0 var(--ia-pink) !important; }
+.ia-shibuya-punk .ia-error { color: var(--ia-danger); font: 700 13px var(--ia-font-body); }
+.ia-shibuya-punk :is(input, select, textarea):disabled { color: #5d6470; border-style: dashed; border-color: #8a919d; background: #e7eaef; box-shadow: none; }
+.ia-shibuya-punk fieldset { padding: 12px 16px 14px; border: var(--ia-line); border-radius: 2px; background: linear-gradient(158deg, #f4f6fa 0 70%, #e9edf3 70%); }
+.ia-shibuya-punk legend { padding: 3px 12px; color: var(--ia-cyan); background: var(--ia-ink); font: 12px var(--ia-font-stencil); letter-spacing: .08em; text-transform: uppercase; transform: var(--ia-slant); }
+
+/* checkbox and radio: ink boxes that fill with flat paint */
+.ia-shibuya-punk :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: var(--ia-line); background: var(--ia-cel-btn); cursor: pointer; display: grid; place-content: center; transition: box-shadow .12s; }
+.ia-shibuya-punk input[type=checkbox] { border-radius: 2px; }
+.ia-shibuya-punk input[type=radio] { border-radius: 50%; }
+.ia-shibuya-punk :is(input[type=checkbox], input[type=radio]):hover { box-shadow: 3px 3px 0 var(--ia-cyan); }
+.ia-shibuya-punk input[type=checkbox]:checked { background: linear-gradient(180deg, #7dff5a 0 60%, #5fe63d 60%); }
+.ia-shibuya-punk input[type=checkbox]:checked::before { content: ""; width: 11px; height: 6px; margin-top: -3px; border: 3px solid var(--ia-ink); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-shibuya-punk input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-pink); box-shadow: 0 0 0 2px var(--ia-ink); }
+
+/* switch: a slanted track with a square ink knob; on is green paint */
+.ia-shibuya-punk input[type=checkbox][role=switch] { width: 48px; height: 26px; border-radius: 2px; background: #dfe3ea; place-content: center start; padding: 0 3px; transform: var(--ia-slant); transition: background .15s; }
+.ia-shibuya-punk input[type=checkbox][role=switch]::before { content: ""; width: 15px; height: 15px; margin: 0; border: 0; rotate: 0deg; background: var(--ia-ink); transition: translate .15s; }
+.ia-shibuya-punk input[type=checkbox][role=switch]:checked { background: var(--ia-green); }
+.ia-shibuya-punk input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a slanted-stripe ink rail and a yellow block thumb */
+.ia-shibuya-punk input[type=range] { appearance: none; height: 28px; background: transparent; }
+.ia-shibuya-punk input[type=range]::-webkit-slider-runnable-track { height: 8px; background: repeating-linear-gradient(118deg, #252a34 0 7px, #4a5161 7px 10px); }
+.ia-shibuya-punk input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 26px; margin-top: -9px; border: var(--ia-line); border-radius: 2px; background: var(--ia-cel-yellow); box-shadow: 0 3px 0 var(--ia-ink); }
+.ia-shibuya-punk input[type=range]::-moz-range-track { height: 8px; background: repeating-linear-gradient(118deg, #252a34 0 7px, #4a5161 7px 10px); }
+.ia-shibuya-punk input[type=range]::-moz-range-thumb { width: 10px; height: 20px; border: var(--ia-line); border-radius: 2px; background: var(--ia-yellow); }
+
+/* progress: a slanted ink gauge filling with pink speed stripes */
+.ia-shibuya-punk progress { appearance: none; height: 18px; border: var(--ia-line); border-radius: 0; background: #fff; overflow: hidden; transform: var(--ia-slant); }
+.ia-shibuya-punk progress::-webkit-progress-bar { background: #fff; }
+.ia-shibuya-punk progress::-webkit-progress-value { background: repeating-linear-gradient(118deg, #ff2e63 0 12px, #ff7094 12px 17px); }
+.ia-shibuya-punk progress::-moz-progress-bar { background: repeating-linear-gradient(118deg, #ff2e63 0 12px, #ff7094 12px 17px); }
+
+/* app bar: an ink slab with a marker tag for the name and a slanted yellow plate for the current page */
+.ia-shibuya-punk .ia-appbar { height: 64px; padding: 0 12px 0 20px; border: var(--ia-line); border-radius: 2px; background: var(--ia-cel-ink); box-shadow: var(--ia-shadow); color: #fff; }
+.ia-shibuya-punk .ia-brand { display: inline-block; color: var(--ia-pink); font: 400 28px/1 var(--ia-font-tag); text-decoration: none; rotate: -5deg; letter-spacing: .02em; -webkit-text-stroke: 3.5px #fff; paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ia-cyan); }
+.ia-shibuya-punk .ia-brand:hover { color: var(--ia-pink); background: none; }
+.ia-shibuya-punk .ia-appbar nav { margin-left: 8px; gap: 6px; }
+.ia-shibuya-punk .ia-appbar nav a { padding: 7px 14px; color: #eef1f6; font: italic 600 14px var(--ia-font-body); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; transform: var(--ia-slant); }
+.ia-shibuya-punk .ia-appbar nav a:hover { color: var(--ia-cyan); background: none; }
+.ia-shibuya-punk .ia-appbar nav a[aria-current] { color: var(--ia-ink); background: var(--ia-cel-yellow); }
+.ia-shibuya-punk .ia-appbar input[type=search] { border-color: #fff; }
+.ia-shibuya-punk .ia-appbar button { border-color: #fff; box-shadow: 0 4px 0 var(--ia-pink); }
+.ia-shibuya-punk .ia-appbar button:hover { box-shadow: 0 6px 0 var(--ia-pink); }
+.ia-shibuya-punk .ia-appbar button:active { box-shadow: 0 1px 0 var(--ia-pink); }
+
+/* window: a cel-shaded panel under an ink title slab with a tricolour speed stripe and slanted chips */
+.ia-shibuya-punk .ia-window { border: var(--ia-line); border-radius: 2px; background: var(--ia-cel); box-shadow: var(--ia-shadow); }
+.ia-shibuya-punk .ia-window__bar { min-height: 48px; padding: 0 14px 0 18px; border-bottom: var(--ia-line); background: linear-gradient(118deg, transparent 0 calc(100% - 150px), #ff2e63 calc(100% - 150px) calc(100% - 132px), transparent calc(100% - 132px) calc(100% - 126px), #ffd31d calc(100% - 126px) calc(100% - 108px), transparent calc(100% - 108px)), var(--ia-cel-ink); }
+.ia-shibuya-punk .ia-window__title { font: italic 400 17px var(--ia-font-display); color: var(--ia-yellow); }
+.ia-shibuya-punk .ia-window__controls { gap: 6px; }
+.ia-shibuya-punk .ia-window__controls button { width: 24px; height: 16px; padding: 0; border: 2px solid #fff; box-shadow: none; background: var(--ia-cyan); }
+.ia-shibuya-punk .ia-window__controls button:nth-child(2) { background: var(--ia-green); }
+.ia-shibuya-punk .ia-window__controls button:last-child { background: var(--ia-pink); }
+.ia-shibuya-punk .ia-window__controls button:hover { translate: 0 -1px; box-shadow: 0 2px 0 #fff; }
+.ia-shibuya-punk .ia-window__body { padding: 22px 20px 18px; }
+.ia-shibuya-punk .ia-window__status { padding: 7px 18px; border-top: var(--ia-line); background: var(--ia-cel-yellow); color: var(--ia-ink); font: 12px var(--ia-font-stencil); letter-spacing: .08em; text-transform: uppercase; }
+
+/* card: a cel-shaded panel on a hard ink edge; headings get a slanted paint swipe */
+.ia-shibuya-punk .ia-card { padding: 22px; border: var(--ia-line); border-radius: 2px; background: var(--ia-cel); box-shadow: var(--ia-shadow); }
+.ia-shibuya-punk .ia-card > h2 { width: fit-content; padding: 0 8px 0 4px; background: linear-gradient(transparent 56%, var(--ia-yellow) 56% 92%, transparent 92%); }
+.ia-shibuya-punk .ia-stack > .ia-card:nth-child(2) > h2 { background: linear-gradient(transparent 56%, var(--ia-cyan) 56% 92%, transparent 92%); }
+
+/* tabs: slanted chips; the current one is the ink plate with yellow type */
+.ia-shibuya-punk [role=tablist] { gap: 10px; flex-wrap: wrap; padding-left: 4px; }
+.ia-shibuya-punk [role=tab] { height: 34px; padding: 0 16px; box-shadow: 0 3px 0 var(--ia-ink); font-size: 13px; }
+.ia-shibuya-punk [role=tab][aria-selected=true] { color: var(--ia-yellow); background: var(--ia-cel-ink); }
+
+/* table: an ink head in stencil, ruled rows, a yellow pass on hover */
+.ia-shibuya-punk table { font-size: 14px; border: var(--ia-line); background: #fff; }
+.ia-shibuya-punk th { padding: 9px 12px; color: var(--ia-cyan); background: var(--ia-ink); font: 400 12.5px var(--ia-font-stencil); letter-spacing: .08em; text-transform: uppercase; }
+.ia-shibuya-punk td { padding: 9px 12px; border-top: 2px solid #e1e6ee; }
+.ia-shibuya-punk tbody tr:hover td { background: #fff6cc; }
+
+/* badges: die-cut stickers, a white cut line inside an ink edge, slanted */
+.ia-shibuya-punk .ia-badge { height: 24px; padding: 0 10px; border: 2px solid #fff; border-radius: 2px; box-shadow: 0 0 0 2px var(--ia-ink); color: var(--ia-ink); background: var(--ia-cyan); font: 400 11.5px var(--ia-font-stencil); letter-spacing: .06em; text-transform: uppercase; transform: var(--ia-slant); }
+.ia-shibuya-punk .ia-badge[data-tone=success] { background: var(--ia-green); }
+.ia-shibuya-punk .ia-badge[data-tone=warning] { background: var(--ia-yellow); }
+.ia-shibuya-punk .ia-badge[data-tone=danger] { color: #fff; background: var(--ia-danger); }
+
+/* alerts: white slips with a slanted paint chip */
+.ia-shibuya-punk .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: var(--ia-line); border-radius: 2px; background: #fff; box-shadow: 0 4px 0 var(--ia-ink); font-weight: 600; }
+.ia-shibuya-punk .ia-alert::before { content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--ia-ink); background: var(--ia-cyan); transform: var(--ia-slant); }
+.ia-shibuya-punk .ia-alert[data-tone=danger] { background: #ffeef2; color: #9b0d33; }
+.ia-shibuya-punk .ia-alert[data-tone=danger]::before { background: var(--ia-pink); }
+
+/* menu */
+.ia-shibuya-punk .ia-menu { padding: 6px; border: var(--ia-line); border-radius: 2px; background: #fff; box-shadow: 0 5px 0 var(--ia-ink); font-size: 15px; }
+.ia-shibuya-punk .ia-menu [role=menuitem] { padding: 8px 12px; }
+.ia-shibuya-punk .ia-menu [role=menuitem]:hover { background: var(--ia-yellow); }
+.ia-shibuya-punk .ia-menu [aria-disabled=true] { color: #6b7180; }
+.ia-shibuya-punk .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-shibuya-punk .ia-menu [role=separator] { height: 4px; margin: 6px 8px; background: var(--ia-tri); transform: var(--ia-slant); }
+.ia-shibuya-punk .ia-menu kbd { box-shadow: none; }
+
+/* tooltip: an ink chip with yellow type, leaning */
+.ia-shibuya-punk [role=tooltip] { padding: 6px 12px; background: var(--ia-ink); color: var(--ia-yellow); font: italic 600 13px var(--ia-font-body); box-shadow: 3px 3px 0 var(--ia-pink); }
+
+/* disclosure */
+.ia-shibuya-punk details { border: var(--ia-line); border-radius: 2px; background: #fff; }
+.ia-shibuya-punk details + details { margin-top: 10px; }
+.ia-shibuya-punk summary { padding: 11px 16px; list-style: none; display: flex; align-items: center; gap: 12px; font: italic 600 14px var(--ia-font-body); text-transform: uppercase; letter-spacing: .04em; }
+.ia-shibuya-punk summary::-webkit-details-marker { display: none; }
+.ia-shibuya-punk summary::before { content: "+"; flex: none; display: grid; place-items: center; width: 24px; height: 22px; border: 2px solid var(--ia-ink); background: var(--ia-yellow); font: 400 14px/1 var(--ia-font-display); font-style: normal; transform: var(--ia-slant); }
+.ia-shibuya-punk details[open] summary::before { content: "-"; color: #fff; background: var(--ia-pink); }
+.ia-shibuya-punk summary:hover { background: #eef1f6; }
+.ia-shibuya-punk details p { margin: 0; padding: 0 18px 14px 52px; color: var(--ia-text-muted); }
+
+/* hero: an ink slab lit on one plane, slanted speed bars on the right edge, cyan halftone in the corner */
+.ia-shibuya-punk .ia-hero { position: relative; overflow: hidden; padding: 46px 40px 50px; border: var(--ia-line); border-radius: 2px; color: #f4f6fa; background: linear-gradient(152deg, #343a47 0 56%, #252a34 56%); box-shadow: var(--ia-shadow); }
+.ia-shibuya-punk .ia-hero::before { content: ""; position: absolute; top: -10px; bottom: -10px; right: -30px; width: 190px; background: linear-gradient(90deg, #ff2e63 0 26px, transparent 26px 42px, #ffd31d 42px 68px, transparent 68px 84px, #08d9d6 84px 110px, transparent 110px 126px, #7dff5a 126px 152px, transparent 152px); transform: var(--ia-slant); pointer-events: none; }
+.ia-shibuya-punk .ia-hero::after { content: ""; position: absolute; left: 0; bottom: 0; width: 55%; height: 70%; background: radial-gradient(circle, rgb(8 217 214 / .5) 1.8px, transparent 2.3px) 0 0 / 11px 11px; -webkit-mask: radial-gradient(90% 90% at 0 100%, #000, transparent 75%); mask: radial-gradient(90% 90% at 0 100%, #000, transparent 75%); pointer-events: none; }
+.ia-shibuya-punk .ia-hero > * { position: relative; z-index: 1; }
+.ia-shibuya-punk .ia-hero h1 { max-width: 15ch; text-wrap: balance; color: var(--ia-yellow); font-size: clamp(34px, 5vw, 54px); line-height: 1.06; text-shadow: 4px 4px 0 var(--ia-pink); }
+.ia-shibuya-punk .ia-hero p { max-width: 36ch; font-size: 18px; font-weight: 500; }
+.ia-shibuya-punk .ia-hero .ia-actions { gap: 16px; margin-top: 8px; }
+.ia-shibuya-punk .ia-hero button { border-color: #fff; box-shadow: 0 4px 0 var(--ia-cyan); }
+.ia-shibuya-punk .ia-hero button:hover { box-shadow: 0 6px 0 var(--ia-cyan); }
+.ia-shibuya-punk .ia-hero button.ia-primary:hover { box-shadow: 0 6px 0 var(--ia-cyan), 6px 8px 0 var(--ia-pink); }
+.ia-shibuya-punk .ia-hero button:active { box-shadow: 0 1px 0 var(--ia-cyan); }
+
+/* pricing: cel panels under a slanted colour band; the featured plan is yellow on a pink edge */
+.ia-shibuya-punk .ia-pricing .ia-card { position: relative; overflow: hidden; padding-top: 34px; }
+.ia-shibuya-punk .ia-pricing .ia-card::before { content: ""; position: absolute; top: 0; left: -10px; right: -10px; height: 12px; background: var(--ia-cyan); border-bottom: var(--ia-line); }
+.ia-shibuya-punk .ia-pricing .ia-card:nth-child(2) { box-shadow: 0 6px 0 var(--ia-ink), 6px 12px 0 var(--ia-pink); }
+.ia-shibuya-punk .ia-pricing .ia-card:nth-child(2)::before { background: var(--ia-yellow); }
+.ia-shibuya-punk .ia-pricing .ia-card:nth-child(3)::before { background: var(--ia-green); }
+.ia-shibuya-punk .ia-price { font: italic 400 42px/1 var(--ia-font-display); }
+.ia-shibuya-punk .ia-price small { font: 600 14px var(--ia-font-body); font-style: normal; }
+.ia-shibuya-punk .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-shibuya-punk .ia-pricing li { position: relative; padding-left: 24px; }
+.ia-shibuya-punk .ia-pricing li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 12px; height: 12px; border: 2px solid var(--ia-ink); background: var(--ia-pink); transform: var(--ia-slant); }
+
+@media (max-width: 480px) {
+  .ia-shibuya-punk h1 { font-size: 30px; }
+  .ia-shibuya-punk .ia-appbar { gap: 10px; padding-left: 14px; }
+  .ia-shibuya-punk .ia-brand { font-size: 22px; }
+  .ia-shibuya-punk .ia-appbar button { padding-inline: 12px; }
+  .ia-shibuya-punk .ia-window__body { padding: 18px 16px; }
+  .ia-shibuya-punk .ia-window__bar { background: var(--ia-cel-ink); }
+  .ia-shibuya-punk .ia-hero { padding: 32px 20px 40px; }
+  .ia-shibuya-punk .ia-hero::before { width: 70px; right: -26px; background: linear-gradient(90deg, #ff2e63 0 14px, transparent 14px 22px, #ffd31d 22px 36px, transparent 36px); }
+  .ia-shibuya-punk .ia-hero h1 { font-size: 31px; max-width: 12ch; }
+  .ia-shibuya-punk .ia-hero p { font-size: 16px; padding-right: 34px; }
+}

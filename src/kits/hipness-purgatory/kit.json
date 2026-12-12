@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Arvo", "weights": "400;700" },
+    { "family": "Vollkorn", "weights": "400;600;700" },
+    { "family": "Special Elite", "weights": "400" },
+    { "family": "Caveat", "weights": "600;700" }
+  ],
+  "notes": [
+    "Set the page on crinkled cream paper (#f2e8d5, a soft creased relief with a fine grain) in faded film light: a warm orange leak from one corner and a gentle vignette. No gloss, no neon, no corporate polish.",
+    "Trace every panel by hand: a 2px #2b2b2b pencil border with unequal radii (255px 15px 225px 15px / 15px 225px 15px 255px) so the line wobbles, plus a second, lighter 1.5px trace slightly offset with the mirrored radii. Controls get the single wobbly line.",
+    "Keep the palette muted and retro: cream #f2e8d5 and paper #fbf6eb, ink #2b2b2b, mustard #e3b23c for the main action (ink text), faded blue #4a7c9b for fills and washes (#35617e when it carries text), coral #e07a5f for scribbled underlines, circles and ticks (#a8432a for danger text).",
+    "Fill by hand: hover shades a button with fine pencil hatching, progress is blue colored-pencil hatching over a blue wash, the switch fills with mustard hatching, checkboxes get a pencil tick and radios a scribbled dot.",
+    "Mark the current place by hand: the current nav word is circled in coral, the selected tab and card headings get a wavy coral underline. Masking tape (translucent mustard with torn ends) holds down the window, the hero corner and the featured plan.",
+    "Type is Arvo 700 for headings and prices, Vollkorn 16px for reading, Special Elite for labels, nav, tabs, table heads and status lines, and Caveat only for short scrawled notes: the brand, legends, errors, tooltips and pull quotes. Badges are uneven rubber stamps in typewriter caps.",
+    "No mustaches, birds, antlers, bicycles, Polaroids or doodled objects: the look lives in the paper, the pencil and the type."
+  ]
+}

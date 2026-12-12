@@ -1,0 +1,212 @@
+/* Hipness purgatory, the twee indie web of roughly 2007 to 2012, as a working interface: crinkled cream paper in
+   soft faded film light, everything traced by hand in loose double pencil lines, muted retro mustard, faded blue and
+   coral, colored-pencil hatching for fills, masking tape, rubber stamps, a typewriter for labels, a friendly slab for
+   headings and a scrawl for small notes. No mustaches, birds, antlers, bicycles or Polaroids: the paper and the pencil. */
+.ia-hipness-purgatory {
+  --ia-bg: #f2e8d5;
+  --ia-surface: #fbf6eb;
+  --ia-surface-2: #f2e8d5;
+  --ia-text: #2b2b2b;
+  --ia-text-muted: #5e574c;
+  --ia-border: #3a3631;
+  --ia-accent: #e3b23c;
+  --ia-accent-text: #2b2b2b;
+  --ia-focus: #35617e;
+  --ia-success: #35617e;
+  --ia-warning: #84600c;
+  --ia-danger: #a8432a;
+  --ia-radius: 4px;
+  --ia-shadow: 0 14px 24px -18px rgb(80 58 28 / .5), 0 1px 2px rgb(80 58 28 / .12);
+  --ia-font-body: "Vollkorn", Georgia, serif;
+  --ia-font-display: "Arvo", "Rockwell", "Roboto Slab", Georgia, serif;
+  --ia-font-mono: "Special Elite", "Courier Prime", "Courier New", monospace;
+  --ia-font-hand: "Caveat", "Bradley Hand", "Comic Sans MS", cursive;
+  --ia-ink: #2b2b2b;
+  --ia-mustard: #e3b23c;
+  --ia-blue: #4a7c9b;
+  --ia-blue-deep: #35617e;
+  --ia-coral: #e07a5f;
+  --ia-paper: #fffdf7;
+  /* the hand-drawn box: unequal radii make a straight border wobble like a pencil line */
+  --ia-wobble: 18px 6px 16px 5px / 5px 16px 6px 18px;
+  --ia-wobble-2: 6px 17px 5px 15px / 15px 5px 17px 6px;
+  --ia-wobble-sm: 9px 15px 7px 13px / 14px 6px 15px 8px;
+  --ia-hatch: repeating-linear-gradient(-55deg, rgb(43 43 43 / .14) 0 1px, transparent 1px 5px);
+  --ia-tape: linear-gradient(90deg, rgb(227 178 60 / .62), rgb(236 196 98 / .52) 50%, rgb(227 178 60 / .64));
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 400 16px/1.55 var(--ia-font-body);
+  background:
+    radial-gradient(55% 45% at 0% 0%, rgb(232 150 90 / .22), transparent 70%),
+    radial-gradient(140% 100% at 50% 35%, transparent 55%, rgb(96 72 40 / .2)),
+    var(--ia-grain),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='c' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .01' numOctaves='5' seed='14' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23f6ecd9' surfaceScale='4.2' diffuseConstant='1.12'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3C/svg%3E"),
+    var(--ia-bg);
+}
+
+/* type: a friendly slab for headings, a bookish serif for reading, a typewriter for labels */
+.ia-hipness-purgatory :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 700; color: var(--ia-ink); letter-spacing: -.01em; }
+.ia-hipness-purgatory h1 { font-size: 38px; line-height: 1.12; }
+.ia-hipness-purgatory h2 { font-size: 22px; line-height: 1.2; }
+.ia-hipness-purgatory h3 { font-size: 17px; line-height: 1.25; }
+.ia-hipness-purgatory a { color: var(--ia-blue-deep); text-decoration: underline wavy rgb(224 122 95 / .9); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.ia-hipness-purgatory a:hover { color: var(--ia-ink); background: rgb(227 178 60 / .35); }
+.ia-hipness-purgatory small { color: var(--ia-text-muted); font-size: 14px; }
+.ia-hipness-purgatory strong { font-weight: 700; }
+.ia-hipness-purgatory code { font: 13.5px var(--ia-font-mono); padding: 1px 5px; background: rgb(227 178 60 / .22); white-space: nowrap; }
+.ia-hipness-purgatory kbd { font: 12.5px var(--ia-font-mono); padding: 1px 7px; border: 1.5px solid var(--ia-ink); border-radius: 6px 3px 7px 4px / 3px 7px 4px 6px; background: var(--ia-paper); box-shadow: 0 2px 0 var(--ia-ink); }
+.ia-hipness-purgatory blockquote { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--ia-coral); border-radius: 0 0 0 6px; font: 600 22px/1.25 var(--ia-font-hand); color: #3f3a33; }
+.ia-hipness-purgatory hr { border: 0; height: 10px; width: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='10'%3E%3Cpath d='M0 5c10-3 16 2 26 0s16-3 26 0 18 2 28 0' fill='none' stroke='%235e574c' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50% / 80px 10px; }
+.ia-hipness-purgatory :focus-visible { outline: 2.5px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: hand-traced paper buttons; hover shades them in with pencil hatching; the main action is mustard */
+.ia-hipness-purgatory button { height: 40px; padding: 0 18px; border: 2px solid var(--ia-ink); border-radius: var(--ia-wobble-sm); cursor: pointer; color: var(--ia-ink); background: var(--ia-paper); box-shadow: 1px 3px 0 -1px rgb(43 43 43 / .35); font: 700 14px/1 var(--ia-font-display); transition: background .15s, translate .1s, box-shadow .1s; }
+.ia-hipness-purgatory button:hover { background: var(--ia-hatch), #f6eedd; translate: 0 -1px; box-shadow: 2px 4px 0 -1px rgb(43 43 43 / .35); }
+.ia-hipness-purgatory button:active { translate: 0 2px; box-shadow: none; }
+.ia-hipness-purgatory button.ia-primary { background: var(--ia-mustard); }
+.ia-hipness-purgatory button.ia-primary:hover { background: var(--ia-hatch), #e9bd55; }
+.ia-hipness-purgatory button:disabled { cursor: default; translate: none; color: #6b655b; border-style: dashed; border-color: #9b9386; background: #efe8da; box-shadow: none; }
+
+/* fields: paper wells with a pencil edge */
+.ia-hipness-purgatory label { font: 400 14px/1.3 var(--ia-font-mono); color: var(--ia-ink); }
+.ia-hipness-purgatory label:has(> input[type=checkbox], > input[type=radio]) { font: 400 16px/1.3 var(--ia-font-body); }
+.ia-hipness-purgatory :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 2px solid var(--ia-ink); border-radius: 14px 6px 15px 8px / 6px 13px 7px 15px; background-color: var(--ia-paper); color: var(--ia-text); font: 400 16px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-hipness-purgatory :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-blue-deep); }
+.ia-hipness-purgatory :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-blue-deep); box-shadow: 0 0 0 3px rgb(74 124 155 / .28); }
+.ia-hipness-purgatory ::placeholder { color: #7a7266; }
+.ia-hipness-purgatory select { appearance: none; padding-right: 40px; background: var(--ia-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='12'%3E%3Cpath d='M2 3.5c3 2.4 5 4.4 6.5 5.6C10.4 7.2 12.6 5 15 2.4' fill='none' stroke='%232b2b2b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center; }
+.ia-hipness-purgatory input[type=search] { padding-left: 36px; background: var(--ia-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M10.5 6.7c0 2.6-2 4.4-4.4 4.2C3.6 10.7 2 8.7 2.2 6.3 2.5 3.6 4.6 2 7 2.2c2.1.2 3.5 2 3.5 4.5zM9.6 10.2l4.6 4.6' fill='none' stroke='%232b2b2b' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-hipness-purgatory [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fbeee8 !important; }
+.ia-hipness-purgatory .ia-error { color: var(--ia-danger); font: 600 19px/1.1 var(--ia-font-hand); }
+.ia-hipness-purgatory :is(input, select, textarea):disabled { color: #6b655b; border-style: dashed; border-color: #9b9386; background: #efe8da; }
+.ia-hipness-purgatory fieldset { padding: 10px 16px 14px; border: 1.5px dashed #8f8676; border-radius: 6px; }
+.ia-hipness-purgatory legend { padding: 0 6px; color: var(--ia-blue-deep); font: 700 21px/1 var(--ia-font-hand); }
+
+/* checkbox and radio: hand-drawn boxes and rings, ticked and scribbled in by pencil */
+.ia-hipness-purgatory :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid var(--ia-ink); background: var(--ia-paper); cursor: pointer; display: grid; place-content: center; transition: background .12s; }
+.ia-hipness-purgatory input[type=checkbox] { border-radius: 3px 6px 4px 7px / 6px 3px 7px 4px; }
+.ia-hipness-purgatory input[type=radio] { border-radius: 48% 52% 50% 50% / 52% 48% 50% 50%; }
+.ia-hipness-purgatory :is(input[type=checkbox], input[type=radio]):hover { background: var(--ia-hatch), var(--ia-paper); }
+.ia-hipness-purgatory input[type=checkbox]:checked::before { content: ""; width: 22px; height: 22px; margin: -6px -4px 0 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M3 11.5l5 5.5L20 3' fill='none' stroke='%232b2b2b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4 12.5l4.6 4L19 4.5' fill='none' stroke='%232b2b2b' stroke-width='1.2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") no-repeat; }
+.ia-hipness-purgatory input[type=radio]:checked::before { content: ""; width: 18px; height: 15px; margin: 1px 0 0 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='15'%3E%3Cpath d='M6 7.5c0-3.5 6-3.5 6 0s-6 3.6-5.6.2c.3-2.4 4.3-2.6 4.4-.2.1 2-3 2.2-3.1.3' fill='none' stroke='%232b2b2b' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+
+/* switch: a pencil capsule that fills with mustard hatching */
+.ia-hipness-purgatory input[type=checkbox][role=switch] { width: 44px; height: 24px; border-radius: 12px 14px 12px 13px / 13px 12px 14px 12px; background: #efe6d3; place-content: center start; padding: 0 3px; transition: background .15s; }
+.ia-hipness-purgatory input[type=checkbox][role=switch]::before { content: ""; width: 14px; height: 14px; margin: 0; border: 2px solid var(--ia-ink); border-radius: 48% 52% 50% 50%; background: var(--ia-paper); transition: translate .15s; }
+.ia-hipness-purgatory input[type=checkbox][role=switch]:checked { background: var(--ia-hatch), var(--ia-mustard); }
+.ia-hipness-purgatory input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a pencil rule with a coral ring for the thumb */
+.ia-hipness-purgatory input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-hipness-purgatory input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--ia-ink); }
+.ia-hipness-purgatory input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7.5px; border: 2px solid var(--ia-ink); border-radius: 48% 52% 50% 50% / 52% 48% 50% 50%; background: var(--ia-coral); }
+.ia-hipness-purgatory input[type=range]::-moz-range-track { height: 3px; background: var(--ia-ink); }
+.ia-hipness-purgatory input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid var(--ia-ink); border-radius: 50%; background: var(--ia-coral); }
+
+/* progress: a pencil tube shaded in with blue colored pencil */
+.ia-hipness-purgatory progress { appearance: none; height: 16px; border: 2px solid var(--ia-ink); border-radius: 9px 5px 8px 6px / 6px 8px 5px 9px; background: var(--ia-paper); overflow: hidden; }
+.ia-hipness-purgatory progress::-webkit-progress-bar { background: var(--ia-paper); }
+.ia-hipness-purgatory progress::-webkit-progress-value { background: repeating-linear-gradient(-55deg, #35617e 0 1.6px, transparent 1.6px 4.6px), rgb(74 124 155 / .3); }
+.ia-hipness-purgatory progress::-moz-progress-bar { background: repeating-linear-gradient(-55deg, #35617e 0 1.6px, transparent 1.6px 4.6px), rgb(74 124 155 / .3); }
+
+/* app bar: a strip of paper; the name is scrawled, the current page circled by hand */
+.ia-hipness-purgatory .ia-appbar { position: relative; height: 64px; padding: 0 12px 0 20px; border: 2px solid var(--ia-ink); border-radius: var(--ia-wobble-2); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-hipness-purgatory .ia-brand { padding-bottom: 6px; color: var(--ia-ink); font: 700 31px/1 var(--ia-font-hand); text-decoration: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M2 6c14-4 22 3 36 0s22-4 36 0 24 3 44-1' fill='none' stroke='%23e07a5f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 64px 8px; }
+.ia-hipness-purgatory .ia-brand:hover { color: var(--ia-ink); background-color: transparent; }
+.ia-hipness-purgatory .ia-appbar nav { margin-left: 8px; gap: 4px; }
+.ia-hipness-purgatory .ia-appbar nav a { padding: 8px 14px; color: var(--ia-ink); font: 400 15px var(--ia-font-mono); text-decoration: none; }
+.ia-hipness-purgatory .ia-appbar nav a:hover { background: rgb(227 178 60 / .3); }
+.ia-hipness-purgatory .ia-appbar nav a[aria-current] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M62 5C32 1 4 8 5 21s35 17 65 14c24-3 28-21 12-28C70 2 50 3 36 7' fill='none' stroke='%23e07a5f' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; }
+
+/* window: a paper sheet taped down, traced twice in pencil, with a faded blue title strip */
+.ia-hipness-purgatory :is(.ia-window, .ia-card, .ia-hero) { position: relative; }
+.ia-hipness-purgatory :is(.ia-window, .ia-card, .ia-hero)::after { content: ""; position: absolute; inset: -3px 1px 1px -2px; border: 1.5px solid rgb(43 43 43 / .5); border-radius: var(--ia-wobble-2); pointer-events: none; }
+.ia-hipness-purgatory .ia-window { border: 2px solid var(--ia-ink); border-radius: var(--ia-wobble); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-hipness-purgatory .ia-window::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 24px; margin-left: -48px; background: var(--ia-tape); rotate: -3deg; clip-path: polygon(0 8%, 6% 0, 12% 10%, 20% 2%, 100% 0, 95% 30%, 100% 52%, 96% 76%, 100% 100%, 0 100%, 4% 70%, 0 46%, 5% 24%); z-index: 1; }
+.ia-hipness-purgatory .ia-window__bar { min-height: 50px; padding: 4px 16px 0 20px; border-bottom: 1.5px dashed #8f8676; border-radius: 16px 4px 0 0 / 4px 16px 0 0; background: linear-gradient(180deg, rgb(74 124 155 / .2), rgb(74 124 155 / .12)); }
+.ia-hipness-purgatory .ia-window__title { font: 400 15.5px var(--ia-font-mono); color: var(--ia-ink); }
+.ia-hipness-purgatory .ia-window__controls { gap: 8px; }
+.ia-hipness-purgatory .ia-window__controls button { width: 16px; height: 16px; padding: 0; border-width: 2px; border-radius: 48% 52% 50% 50% / 52% 48% 50% 50%; box-shadow: none; background: var(--ia-mustard); }
+.ia-hipness-purgatory .ia-window__controls button:nth-child(2) { background: var(--ia-blue); }
+.ia-hipness-purgatory .ia-window__controls button:last-child { background: var(--ia-coral); }
+.ia-hipness-purgatory .ia-window__controls button:hover { background-image: var(--ia-hatch); }
+.ia-hipness-purgatory .ia-window__body { padding: 20px; }
+.ia-hipness-purgatory .ia-window__status { padding: 8px 20px; border-top: 1.5px dashed #8f8676; color: var(--ia-text-muted); font: 400 13px var(--ia-font-mono); }
+
+/* card: a paper sheet traced twice; its heading gets a scribbled underline */
+.ia-hipness-purgatory .ia-card { padding: 22px; border: 2px solid var(--ia-ink); border-radius: var(--ia-wobble); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-hipness-purgatory .ia-card > h2 { width: fit-content; padding-bottom: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M2 6c14-4 22 3 36 0s22-4 36 0 24 3 44-1' fill='none' stroke='%23e07a5f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 9px; }
+.ia-hipness-purgatory .ia-stack > .ia-card:nth-child(2) > h2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M2 6c14-4 22 3 36 0s22-4 36 0 24 3 44-1' fill='none' stroke='%234a7c9b' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* tabs: typed words; the current one is underlined by hand */
+.ia-hipness-purgatory [role=tablist] { gap: 6px; flex-wrap: wrap; border-bottom: 1.5px dashed #8f8676; }
+.ia-hipness-purgatory [role=tab] { height: 38px; padding: 0 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ia-text-muted); font: 400 15px var(--ia-font-mono); }
+.ia-hipness-purgatory [role=tab]:hover { background: none; color: var(--ia-ink); box-shadow: none; }
+.ia-hipness-purgatory [role=tab][aria-selected=true] { color: var(--ia-ink); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M2 6c14-4 22 3 36 0s22-4 36 0 24 3 44-1' fill='none' stroke='%23e07a5f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 50% calc(100% - 2px) / calc(100% - 8px) 9px; }
+
+/* table: typed column heads over a double pencil rule, dashed rows, a highlighter pass on hover */
+.ia-hipness-purgatory table { font-size: 15.5px; }
+.ia-hipness-purgatory th { padding: 8px 10px; color: var(--ia-text-muted); font: 400 13.5px var(--ia-font-mono); border-bottom: 3px double rgb(43 43 43 / .7); }
+.ia-hipness-purgatory td { padding: 8px 10px; border-bottom: 1px dashed #c4b9a2; }
+.ia-hipness-purgatory tbody tr:hover td { background: rgb(227 178 60 / .22); }
+
+/* badges: rubber stamps, inked unevenly, a little crooked */
+.ia-hipness-purgatory .ia-badge { height: 24px; padding: 0 8px; border: 2px solid currentColor; border-radius: 8px 3px 9px 4px / 4px 9px 3px 8px; color: var(--ia-ink); font: 400 12px var(--ia-font-mono); letter-spacing: .08em; text-transform: uppercase; rotate: -2deg; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.3'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23s)'/%3E%3C/svg%3E"); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.3'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23s)'/%3E%3C/svg%3E"); }
+.ia-hipness-purgatory .ia-badge[data-tone=success] { color: var(--ia-blue-deep); rotate: 1.5deg; }
+.ia-hipness-purgatory .ia-badge[data-tone=warning] { color: var(--ia-warning); rotate: -1deg; }
+.ia-hipness-purgatory .ia-badge[data-tone=danger] { color: var(--ia-danger); rotate: 2deg; }
+
+/* alerts: paper slips with a pencil asterisk */
+.ia-hipness-purgatory .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--ia-ink); border-radius: var(--ia-wobble-2); background: var(--ia-paper); }
+.ia-hipness-purgatory .ia-alert::before { content: ""; flex: none; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 2.5c.2 4 .1 9 0 13M3 6c4 2 8 4.5 12 6M15 5.5c-4 2.4-8 4.4-12 7' fill='none' stroke='%234a7c9b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+.ia-hipness-purgatory .ia-alert[data-tone=danger] { background: #fbeee8; color: #8a3520; }
+.ia-hipness-purgatory .ia-alert[data-tone=danger]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 2.5c.2 4 .1 9 0 13M3 6c4 2 8 4.5 12 6M15 5.5c-4 2.4-8 4.4-12 7' fill='none' stroke='%23c0563b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* menu: an index card with a highlighter pass */
+.ia-hipness-purgatory .ia-menu { padding: 6px; border: 1.5px solid var(--ia-ink); border-radius: var(--ia-wobble); background: linear-gradient(180deg, transparent 0 3px, rgb(224 122 95 / .55) 3px 4px, transparent 4px), var(--ia-paper); box-shadow: var(--ia-shadow); font-size: 16px; }
+.ia-hipness-purgatory .ia-menu [role=menuitem] { padding: 7px 12px; }
+.ia-hipness-purgatory .ia-menu [role=menuitem]:hover { background: linear-gradient(176deg, transparent 0 12%, rgb(227 178 60 / .42) 12% 88%, transparent 88%); }
+.ia-hipness-purgatory .ia-menu [aria-disabled=true] { color: #7a7266; }
+.ia-hipness-purgatory .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-hipness-purgatory .ia-menu [role=separator] { height: 10px; margin: 2px 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='10'%3E%3Cpath d='M0 5c10-3 16 2 26 0s16-3 26 0 18 2 28 0' fill='none' stroke='%235e574c' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50% / 80px 10px; }
+.ia-hipness-purgatory .ia-menu kbd { box-shadow: none; }
+
+/* tooltip: a sticky note in a scrawl */
+.ia-hipness-purgatory [role=tooltip] { padding: 4px 12px; background: #f6e3a8; color: var(--ia-ink); font: 600 19px/1.15 var(--ia-font-hand); rotate: -1.5deg; box-shadow: 0 8px 12px -8px rgb(80 58 28 / .55); }
+
+/* disclosure */
+.ia-hipness-purgatory details { border: 1.5px solid var(--ia-ink); border-radius: var(--ia-wobble-2); background: var(--ia-paper); }
+.ia-hipness-purgatory details + details { margin-top: 10px; }
+.ia-hipness-purgatory summary { padding: 10px 16px; list-style: none; display: flex; align-items: center; gap: 10px; font: 700 15px var(--ia-font-display); }
+.ia-hipness-purgatory summary::-webkit-details-marker { display: none; }
+.ia-hipness-purgatory summary::before { content: "+"; flex: none; width: 16px; color: var(--ia-coral); font: 700 26px/.8 var(--ia-font-hand); text-align: center; }
+.ia-hipness-purgatory details[open] summary::before { content: "-"; }
+.ia-hipness-purgatory summary:hover { background: rgb(227 178 60 / .18); }
+.ia-hipness-purgatory details p { margin: 0; padding: 0 18px 14px 42px; color: var(--ia-text-muted); }
+
+/* hero: a sheet in soft faded film light, taped at one corner, the headline underlined by hand */
+.ia-hipness-purgatory .ia-hero { padding: 48px 44px 52px; border: 2px solid var(--ia-ink); border-radius: var(--ia-wobble); background: radial-gradient(70% 100% at 100% 0%, rgb(224 122 95 / .2), transparent 70%), radial-gradient(40% 60% at 96% 4%, rgb(227 178 60 / .24), transparent 70%), radial-gradient(50% 80% at 0% 100%, rgb(74 124 155 / .16), transparent 70%), var(--ia-grain), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-hipness-purgatory .ia-hero::before { content: ""; position: absolute; top: -10px; left: -18px; width: 110px; height: 26px; background: var(--ia-tape); rotate: -32deg; clip-path: polygon(0 8%, 6% 0, 12% 10%, 20% 2%, 100% 0, 95% 30%, 100% 52%, 96% 76%, 100% 100%, 0 100%, 4% 70%, 0 46%, 5% 24%); }
+.ia-hipness-purgatory .ia-hero h1 { max-width: 16ch; padding-bottom: 14px; font-size: clamp(32px, 5vw, 50px); line-height: 1.08; text-wrap: balance; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M2 6c14-4 22 3 36 0s22-4 36 0 24 3 44-1' fill='none' stroke='%23e07a5f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / min(300px, 70%) 10px; }
+.ia-hipness-purgatory .ia-hero p { max-width: 36ch; font-size: 19px; }
+.ia-hipness-purgatory .ia-hero .ia-actions { gap: 14px; margin-top: 6px; }
+
+/* pricing: paper sheets; the featured plan is taped down on a mustard wash */
+.ia-hipness-purgatory .ia-pricing .ia-card:nth-child(2) { background: linear-gradient(180deg, rgb(227 178 60 / .2), rgb(227 178 60 / .08)), var(--ia-surface); }
+.ia-hipness-purgatory .ia-pricing .ia-card:nth-child(2)::before { content: ""; position: absolute; top: -12px; left: 50%; width: 86px; height: 22px; margin-left: -43px; background: var(--ia-tape); rotate: 2deg; clip-path: polygon(0 8%, 6% 0, 12% 10%, 20% 2%, 100% 0, 95% 30%, 100% 52%, 96% 76%, 100% 100%, 0 100%, 4% 70%, 0 46%, 5% 24%); }
+.ia-hipness-purgatory .ia-price { font: 700 40px/1 var(--ia-font-display); }
+.ia-hipness-purgatory .ia-price small { font: 400 15px var(--ia-font-body); }
+.ia-hipness-purgatory .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-hipness-purgatory .ia-pricing li { position: relative; padding-left: 24px; }
+.ia-hipness-purgatory .ia-pricing li::before { content: ""; position: absolute; left: 0; top: .3em; width: 15px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14'%3E%3Cpath d='M2 8l3.5 4L13 2' fill='none' stroke='%23c0563b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; }
+
+@media (max-width: 480px) {
+  .ia-hipness-purgatory h1 { font-size: 30px; }
+  .ia-hipness-purgatory .ia-appbar { gap: 10px; padding-left: 14px; }
+  .ia-hipness-purgatory .ia-brand { font-size: 27px; }
+  .ia-hipness-purgatory .ia-appbar button { padding-inline: 12px; }
+  .ia-hipness-purgatory .ia-window__body { padding: 18px 16px; }
+  .ia-hipness-purgatory .ia-hero { padding: 36px 22px 40px; }
+  .ia-hipness-purgatory .ia-hero h1 { font-size: 30px; }
+  .ia-hipness-purgatory .ia-hero p { font-size: 17px; }
+}
