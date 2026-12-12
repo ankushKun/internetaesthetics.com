@@ -272,3 +272,4 @@ Done when:
 - 2026-12-12: merged R2 (12 references; Overwatch dropped from dorfic; vectorbloom and dorfic at 4, the rest at 5). 716 references.
 - 2026-12-12: merged R6 (14 references; all seven at 5). 730 references.
 - 2026-12-12: merged R5 (11 references; Hobby Lobby dropped; live-laugh-love 4; festival-marketplace still 2 after a second full search: best leads are offline print annuals and the Rouse papers). 741 references.
+- 2026-12-12: merged R7 (12 references; Mr. Bolo charm and TMNT storybook dropped; juminocore and neon-ooze at 4). 753 references.
