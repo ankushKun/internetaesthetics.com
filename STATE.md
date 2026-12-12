@@ -278,3 +278,4 @@ Done when:
 - 2026-12-12: merged P6 (59 new plus 2 shared; red jelly dropped; blob-world 2, barbiecore 2). 290 images.
 - 2026-12-12: merged P4 (46 new plus 1 shared; pastel-goth and yami-kawaii none fit on Commons; danish-pastel and pastel-southwestern 3). 336 images across 115 entries.
 - 2026-12-12: merged P7 (44 new plus 9 shared; live-laugh-love cover set to the hand-painted sign; curly-girly 1). 380 images across 128 entries.
+- 2026-12-12: merged P8 (58 new plus 3 shared; festival-marketplace 5 Highsmith market photos; jumbled-font 3; racist tobacco labels and a Native caricature sign rejected by the agent). 438 images across 142 entries.
