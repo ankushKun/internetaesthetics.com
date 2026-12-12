@@ -1,0 +1,208 @@
+/* Ultramodern Revival, the late 1990s to mid 2000s return of the space-age 70s, as a working interface. A bright
+   white interior, glossy white fibreglass shells with juicy upholstered linings (the ball chair: white outside,
+   orange inside), thin four-colour pinstripe supergraphics that bend round corners, lowercase rounded display type
+   over Helvetica. No egg chairs or lava lamps drawn: the shells, linings and pinstripes carry them. */
+.ia-ultramodern-revival {
+  --ia-bg: #f4f4f2;
+  --ia-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='520' fill='none' stroke-width='7'%3E%3Cpath stroke='%23ff6f00' d='M-10 300H1100A200 200 0 0 0 1300 100V-10'/%3E%3Cpath stroke='%23ffc400' d='M-10 312H1100A212 212 0 0 0 1312 100V-10'/%3E%3Cpath stroke='%23e91e63' d='M-10 324H1100A224 224 0 0 0 1324 100V-10'/%3E%3Cpath stroke='%2300acc1' d='M-10 336H1100A236 236 0 0 0 1336 100V-10'/%3E%3C/svg%3E"), radial-gradient(90% 60% at 50% 0%, rgb(255 255 255 / .95), transparent 70%), linear-gradient(180deg, #fafaf8 0%, #f4f4f2 60%, #e9eaeb 100%);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f3f4f6;
+  --ia-text: #1d1d1f;
+  --ia-text-muted: #5f6368;
+  --ia-border: #e1e3e7;
+  --ia-accent: #ff6f00;
+  --ia-accent-text: #1d1d1f;
+  --ia-focus: #00acc1;
+  --ia-success: #1aa260;
+  --ia-warning: #ffc400;
+  --ia-danger: #d81b60;
+  --ia-radius: 30px;
+  --ia-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 -6px 14px rgb(30 40 60 / .035) inset, 0 0 0 1px rgb(30 40 60 / .05), 0 24px 44px -26px rgb(30 40 60 / .4);
+  --ia-font-body: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ia-font-display: "M PLUS Rounded 1c", "VAG Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-font-label: "Questrial", "ITC Avant Garde Gothic", "Century Gothic", sans-serif;
+  --ia-orange: #ff6f00;
+  --ia-yellow: #ffc400;
+  --ia-pink: #e91e63;
+  --ia-cyan: #00acc1;
+  /* the pinstripe: four 2px lines with 1px white between, horizontal */
+  --ia-pin: linear-gradient(180deg, var(--ia-orange) 0 2px, transparent 2px 3px, var(--ia-yellow) 3px 5px, transparent 5px 6px, var(--ia-pink) 6px 8px, transparent 8px 9px, var(--ia-cyan) 9px 11px);
+  /* glossy white fibreglass */
+  --ia-shell: radial-gradient(120% 60% at 30% 0%, rgb(255 255 255 / 1), rgb(255 255 255 / 0) 70%), linear-gradient(180deg, #ffffff 0%, #f7f8f9 100%);
+  /* a padded lining: soft light on top, a shaded seat below */
+  --ia-cushion: inset 0 6px 10px rgb(255 255 255 / .35), inset 0 -8px 14px rgb(120 40 0 / .22);
+  /* the ball chair seen from the front: a white glossy shell with a coloured lining inside */
+  --ia-ballchair: radial-gradient(circle at 56% 56%, var(--ia-orange) 0 32%, #c95500 38%, rgb(255 255 255 / 0) 40%), radial-gradient(circle at 34% 28%, #fff 0 30%, #eef0f2 62%, #c9ced4 100%);
+  color: var(--ia-text);
+  font: 400 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image) , var(--ia-bg);
+  background-repeat: no-repeat;
+  background-position: left -120px bottom 40px, 0 0, 0 0;
+  background-size: 1400px 520px, auto, auto;
+}
+
+/* type: lowercase rounded display, Avant Garde labels, Helvetica for reading */
+.ia-ultramodern-revival :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 800; color: var(--ia-text); letter-spacing: -.03em; text-transform: lowercase; }
+.ia-ultramodern-revival h1 { font-size: 40px; line-height: 1.02; }
+.ia-ultramodern-revival h2 { font-size: 26px; line-height: 1.1; }
+.ia-ultramodern-revival h3 { font-size: 19px; line-height: 1.2; }
+.ia-ultramodern-revival a { color: #006f7a; text-decoration: underline; text-decoration-color: var(--ia-cyan); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-ultramodern-revival a:hover { color: #1d1d1f; text-decoration-color: var(--ia-orange); }
+.ia-ultramodern-revival strong { font-weight: 700; }
+.ia-ultramodern-revival small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-ultramodern-revival code { font: 13px var(--ia-font-mono); padding: 2px 7px; border-radius: 8px; background: #f0f1f3; }
+.ia-ultramodern-revival kbd { font: 12px var(--ia-font-label); padding: 1px 8px; border-radius: 999px; border: 1.5px solid #d9dce1; background: var(--ia-shell); }
+.ia-ultramodern-revival blockquote { margin: 0; padding: 2px 0 2px 24px; font: 700 18px/1.35 var(--ia-font-display); letter-spacing: -.02em; color: var(--ia-text); background: linear-gradient(90deg, var(--ia-orange) 0 2px, transparent 2px 3px, var(--ia-yellow) 3px 5px, transparent 5px 6px, var(--ia-pink) 6px 8px, transparent 8px 9px, var(--ia-cyan) 9px 11px) 0 0 / 11px 100% no-repeat; }
+.ia-ultramodern-revival hr { border: 0; height: 11px; width: 100%; background: var(--ia-pin); }
+.ia-ultramodern-revival :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+.ia-ultramodern-revival ::placeholder { color: #80868b; }
+
+/* buttons: moulded pods; the main action is an orange pod */
+.ia-ultramodern-revival button { min-height: 40px; padding: 0 20px; border: 1.5px solid #dcdfe4; border-radius: 999px; cursor: pointer; color: var(--ia-text); font: 700 14px/1 var(--ia-font-body); background: var(--ia-shell); box-shadow: inset 0 -3px 6px rgb(30 40 60 / .06), 0 6px 14px -8px rgb(30 40 60 / .35); transition: background-color .15s, border-color .15s, box-shadow .15s, transform .1s; }
+.ia-ultramodern-revival button:hover { border-color: var(--ia-cyan); background: radial-gradient(120% 70% at 30% 0%, #fff, rgb(255 255 255 / 0) 70%), linear-gradient(180deg, #f2fcfd, #dff5f8); }
+.ia-ultramodern-revival button:active { transform: translateY(1px); box-shadow: inset 0 3px 6px rgb(30 40 60 / .14); }
+.ia-ultramodern-revival button.ia-primary { border-color: #e86400; background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .55), rgb(255 255 255 / 0) 62%), linear-gradient(180deg, #ff8a1f, #ff6f00 60%, #f06400); box-shadow: inset 0 -4px 8px rgb(150 50 0 / .22), 0 8px 16px -8px rgb(255 111 0 / .7); }
+.ia-ultramodern-revival button.ia-primary:hover { border-color: #ef6a00; background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .6), rgb(255 255 255 / 0) 62%), linear-gradient(180deg, #ffa043, #ff7d12 60%, #f86b00); }
+.ia-ultramodern-revival button.ia-primary:active { box-shadow: inset 0 3px 8px rgb(150 50 0 / .35); }
+.ia-ultramodern-revival button:disabled { cursor: default; transform: none; color: #8a9096; border-color: #e6e8eb; background: #f3f4f6; box-shadow: none; }
+
+/* fields: soft white wells */
+.ia-ultramodern-revival label { font: 12px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-ultramodern-revival :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 16px; border: 1.5px solid #dcdfe4; border-radius: 14px; background-color: #fff; color: var(--ia-text); font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; box-shadow: inset 0 2px 4px rgb(30 40 60 / .06); transition: border-color .15s, box-shadow .15s; }
+.ia-ultramodern-revival :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #b9bec6; }
+.ia-ultramodern-revival :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-cyan); box-shadow: inset 0 2px 4px rgb(30 40 60 / .06), 0 0 0 4px rgb(0 172 193 / .2); }
+.ia-ultramodern-revival select { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%231d1d1f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 17px center; }
+.ia-ultramodern-revival input[type=search] { padding-left: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231d1d1f' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 15px center; }
+.ia-ultramodern-revival [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fdf0f5 !important; }
+.ia-ultramodern-revival .ia-error { color: #b0154e; font-size: 13px; font-weight: 700; }
+.ia-ultramodern-revival :is(input, select, textarea):disabled { background: #f3f4f6; color: #80868b; border-color: #e6e8eb; box-shadow: none; }
+.ia-ultramodern-revival fieldset { padding: 14px 18px 16px; border: 1.5px solid #e6e8eb; border-radius: 22px; }
+.ia-ultramodern-revival legend { padding: 0 8px; color: var(--ia-text); font: 12px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; }
+
+/* checkbox and radio: little shells; the chosen radio is the ball chair */
+.ia-ultramodern-revival label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; color: var(--ia-text); gap: 10px; }
+.ia-ultramodern-revival :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: 1.5px solid #c3c8cf; background: var(--ia-shell); box-shadow: inset 0 -2px 4px rgb(30 40 60 / .08); cursor: pointer; display: grid; place-content: center; transition: border-color .15s, background-color .15s; }
+.ia-ultramodern-revival input[type=checkbox] { border-radius: 7px; }
+.ia-ultramodern-revival input[type=radio] { border-radius: 50%; }
+.ia-ultramodern-revival :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-cyan); }
+.ia-ultramodern-revival input[type=checkbox]:checked { border-color: #0097a7; background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .5), rgb(255 255 255 / 0) 60%), var(--ia-cyan); }
+.ia-ultramodern-revival input[type=checkbox]:checked::before { content: ""; width: 11px; height: 6px; margin-top: -3px; border: 2.5px solid #1d1d1f; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-ultramodern-revival input[type=radio]:checked { border-color: #c3c8cf; }
+.ia-ultramodern-revival input[type=radio]:checked::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffa043, var(--ia-orange) 55%, #c95500); box-shadow: inset 0 1px 2px rgb(120 40 0 / .5); }
+
+/* switch: a pod that fills pink, a white shell knob */
+.ia-ultramodern-revival input[type=checkbox][role=switch] { width: 50px; height: 28px; border-radius: 14px; padding: 0 2px; place-content: center start; border-color: #d3d7dd; background: #e9ebee; box-shadow: inset 0 2px 4px rgb(30 40 60 / .12); transition: background .2s, border-color .2s; }
+.ia-ultramodern-revival input[type=checkbox][role=switch]::before { content: ""; width: 22px; height: 22px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle at 34% 28%, #fff 0 30%, #eef0f2 62%, #c9ced4 100%); box-shadow: 0 2px 4px rgb(30 40 60 / .3); transition: translate .2s; }
+.ia-ultramodern-revival input[type=checkbox][role=switch]:checked { border-color: #c2185b; background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .4), rgb(255 255 255 / 0) 60%), var(--ia-pink); }
+.ia-ultramodern-revival input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: the pinstripe as a rail, the ball chair as the knob */
+.ia-ultramodern-revival input[type=range] { appearance: none; height: 28px; background: transparent; cursor: pointer; }
+.ia-ultramodern-revival input[type=range]::-webkit-slider-runnable-track { height: 11px; background: var(--ia-pin); }
+.ia-ultramodern-revival input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -7.5px; border-radius: 50%; background: var(--ia-ballchair); box-shadow: 0 3px 6px rgb(30 40 60 / .35); }
+.ia-ultramodern-revival input[type=range]::-moz-range-track { height: 11px; background: var(--ia-pin); }
+.ia-ultramodern-revival input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--ia-ballchair); box-shadow: 0 3px 6px rgb(30 40 60 / .35); }
+
+/* progress: a white well filling with pinstripes */
+.ia-ultramodern-revival progress { appearance: none; height: 15px; border: 0; border-radius: 999px; background: #eceef1; box-shadow: inset 0 2px 3px rgb(30 40 60 / .1); overflow: hidden; }
+.ia-ultramodern-revival progress::-webkit-progress-bar { border-radius: 999px; background: #eceef1; box-shadow: inset 0 2px 3px rgb(30 40 60 / .1); }
+.ia-ultramodern-revival progress::-webkit-progress-value { border-radius: 999px; background: var(--ia-pin) 0 2px / 100% 11px no-repeat, #fff; }
+.ia-ultramodern-revival progress::-moz-progress-bar { border-radius: 999px; background: var(--ia-pin) 0 2px / 100% 11px no-repeat, #fff; }
+
+/* app bar: a white shell capsule underlined by the pinstripe */
+.ia-ultramodern-revival .ia-appbar { min-height: 60px; padding: 0 10px 0 18px; border-radius: 999px; background: var(--ia-shell); box-shadow: var(--ia-shadow); }
+.ia-ultramodern-revival .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-text); font: 800 22px/1 var(--ia-font-display); letter-spacing: -.04em; text-transform: lowercase; text-decoration: none; }
+.ia-ultramodern-revival .ia-brand::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--ia-ballchair); box-shadow: 0 2px 4px rgb(30 40 60 / .3); }
+.ia-ultramodern-revival .ia-brand:hover { color: var(--ia-text); }
+.ia-ultramodern-revival .ia-appbar nav { margin-left: 10px; gap: 4px; }
+.ia-ultramodern-revival .ia-appbar nav a { padding: 8px 16px; border-radius: 999px; color: var(--ia-text); font: 700 14.5px var(--ia-font-body); text-decoration: none; text-transform: lowercase; }
+.ia-ultramodern-revival .ia-appbar nav a:hover { background: #eef0f2; }
+.ia-ultramodern-revival .ia-appbar nav a[aria-current] { background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .5), rgb(255 255 255 / 0) 60%), var(--ia-cyan); }
+.ia-ultramodern-revival .ia-appbar input[type=search] { min-height: 40px; border-radius: 999px; background-color: #f3f4f6; }
+
+/* window: a white shell rim around an orange upholstered lid */
+.ia-ultramodern-revival .ia-window { padding: 8px; border-radius: 34px; background: var(--ia-shell); box-shadow: var(--ia-shadow); }
+.ia-ultramodern-revival .ia-window__bar { min-height: 54px; padding: 0 14px 0 20px; border-radius: 26px 26px 12px 12px; background: radial-gradient(90% 80% at 30% 0%, rgb(255 255 255 / .35), rgb(255 255 255 / 0) 60%), linear-gradient(180deg, #ff8418, #ff6f00 55%, #f26800); box-shadow: var(--ia-cushion); }
+.ia-ultramodern-revival .ia-window__title { font: 800 20px/1.1 var(--ia-font-display); letter-spacing: -.03em; text-transform: lowercase; color: #1d1d1f; }
+.ia-ultramodern-revival .ia-window__controls { gap: 7px; }
+.ia-ultramodern-revival .ia-window__controls button { width: 20px; min-height: 0; height: 20px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 56% 56%, var(--ia-yellow) 0 32%, #c99a00 38%, rgb(255 255 255 / 0) 40%), radial-gradient(circle at 34% 28%, #fff 0 30%, #eef0f2 62%, #c9ced4 100%); box-shadow: 0 2px 3px rgb(120 40 0 / .4); }
+.ia-ultramodern-revival .ia-window__controls button:nth-child(2) { background: radial-gradient(circle at 56% 56%, var(--ia-cyan) 0 32%, #007c8c 38%, rgb(255 255 255 / 0) 40%), radial-gradient(circle at 34% 28%, #fff 0 30%, #eef0f2 62%, #c9ced4 100%); }
+.ia-ultramodern-revival .ia-window__controls button:last-child { background: radial-gradient(circle at 56% 56%, var(--ia-pink) 0 32%, #a3123f 38%, rgb(255 255 255 / 0) 40%), radial-gradient(circle at 34% 28%, #fff 0 30%, #eef0f2 62%, #c9ced4 100%); }
+.ia-ultramodern-revival .ia-window__controls button:hover { transform: scale(1.12); }
+.ia-ultramodern-revival .ia-window__body { padding: 20px 14px 18px; }
+.ia-ultramodern-revival .ia-window__status { margin-top: 2px; padding: 9px 18px; border-radius: 12px 12px 26px 26px; background: #fff4cc; color: #4d4300; font: 12px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; }
+
+/* card: a white shell, its heading underlined by a short pinstripe */
+.ia-ultramodern-revival .ia-card { padding: 24px; border-radius: var(--ia-radius); background: var(--ia-shell); box-shadow: var(--ia-shadow); }
+.ia-ultramodern-revival .ia-card > h2::after { content: ""; display: block; width: 56px; height: 11px; margin-top: 10px; background: var(--ia-pin); }
+
+/* tabs: pods; the chosen one is lined in cyan */
+.ia-ultramodern-revival [role=tablist] { gap: 6px; flex-wrap: wrap; }
+.ia-ultramodern-revival [role=tab] { min-height: 36px; padding: 0 16px; font-weight: 700; text-transform: lowercase; box-shadow: none; }
+.ia-ultramodern-revival [role=tab][aria-selected=true] { border-color: #0097a7; background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .5), rgb(255 255 255 / 0) 60%), var(--ia-cyan); }
+
+/* table: Avant Garde caps over a pinstripe, airy rows */
+.ia-ultramodern-revival table { font-size: 14.5px; }
+.ia-ultramodern-revival th { padding: 8px 12px 10px; color: var(--ia-text-muted); font: 11.5px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid #1d1d1f; }
+.ia-ultramodern-revival td { padding: 11px 12px; border-bottom: 1.5px solid #eceef1; }
+.ia-ultramodern-revival tbody tr:hover td { background: #fff8e1; }
+
+/* badges: juicy pills */
+.ia-ultramodern-revival .ia-badge { height: 24px; padding: 0 11px; border-radius: 999px; color: #1d1d1f; font: 700 12px var(--ia-font-body); text-transform: lowercase; background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .45), rgb(255 255 255 / 0) 60%), var(--ia-cyan); }
+.ia-ultramodern-revival .ia-badge[data-tone=success] { background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .45), rgb(255 255 255 / 0) 60%), #1aa260; }
+.ia-ultramodern-revival .ia-badge[data-tone=warning] { background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .45), rgb(255 255 255 / 0) 60%), var(--ia-yellow); }
+.ia-ultramodern-revival .ia-badge[data-tone=danger] { color: #fff; background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .3), rgb(255 255 255 / 0) 60%), #d81b60; }
+
+/* alert: a shell led by a ball chair dot */
+.ia-ultramodern-revival .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 18px; background: var(--ia-shell); box-shadow: 0 0 0 1.5px #e6e8eb, 0 10px 20px -14px rgb(30 40 60 / .4); }
+.ia-ultramodern-revival .ia-alert::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 56% 56%, var(--ia-cyan) 0 32%, #007c8c 38%, rgb(255 255 255 / 0) 40%), radial-gradient(circle at 34% 28%, #fff 0 30%, #eef0f2 62%, #c9ced4 100%); box-shadow: 0 2px 3px rgb(30 40 60 / .3); }
+.ia-ultramodern-revival .ia-alert[data-tone=danger] { background: #fdf0f5; color: #a3123f; box-shadow: 0 0 0 1.5px #f6c6d7, 0 10px 20px -14px rgb(160 20 70 / .4); }
+.ia-ultramodern-revival .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 56% 56%, var(--ia-pink) 0 32%, #a3123f 38%, rgb(255 255 255 / 0) 40%), radial-gradient(circle at 34% 28%, #fff 0 30%, #eef0f2 62%, #c9ced4 100%); }
+
+/* menu */
+.ia-ultramodern-revival .ia-menu { padding: 8px; border-radius: 22px; background: var(--ia-shell); box-shadow: var(--ia-shadow); font-size: 14.5px; }
+.ia-ultramodern-revival .ia-menu [role=menuitem] { padding: 9px 14px; border-radius: 999px; }
+.ia-ultramodern-revival .ia-menu [role=menuitem]:hover { background: #dff5f8; }
+.ia-ultramodern-revival .ia-menu [aria-disabled=true] { color: #858b91; }
+.ia-ultramodern-revival .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-ultramodern-revival .ia-menu [role=separator] { height: 1.5px; margin: 6px 12px; background: #e6e8eb; }
+.ia-ultramodern-revival .ia-menu kbd { border-color: #e1e3e7; }
+
+/* tooltip */
+.ia-ultramodern-revival [role=tooltip] { padding: 7px 14px; border-radius: 999px; color: #fff; font-size: 13px; background: #1d1d1f; box-shadow: 0 10px 20px -10px rgb(30 40 60 / .5); }
+
+/* disclosure */
+.ia-ultramodern-revival details { border-radius: 20px; background: var(--ia-shell); box-shadow: 0 0 0 1.5px #e6e8eb; }
+.ia-ultramodern-revival details + details { margin-top: 8px; }
+.ia-ultramodern-revival summary { padding: 12px 16px; border-radius: 20px; list-style: none; display: flex; align-items: center; gap: 12px; font: 800 16px var(--ia-font-display); letter-spacing: -.02em; }
+.ia-ultramodern-revival summary::-webkit-details-marker { display: none; }
+.ia-ultramodern-revival summary::before { content: "+"; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #1d1d1f; font: 700 18px/1 var(--ia-font-body); background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .5), rgb(255 255 255 / 0) 60%), var(--ia-yellow); transition: rotate .2s; }
+.ia-ultramodern-revival details[open] summary::before { rotate: 45deg; }
+.ia-ultramodern-revival summary:hover { background: #fff8e1; }
+.ia-ultramodern-revival details p { margin: 0; padding: 0 16px 14px 52px; color: var(--ia-text-muted); }
+
+/* hero: a white shell around an orange lining, the pinstripe sweeping through and round the corner */
+.ia-ultramodern-revival .ia-hero { position: relative; overflow: hidden; gap: 18px; padding: clamp(28px, 5vw, 56px); border: 10px solid #fff; border-radius: 44px; color: #1d1d1f; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='420' fill='none' stroke-width='9'%3E%3Cpath stroke='%23fff' d='M-10 300H340A150 150 0 0 0 490 150V-10'/%3E%3Cpath stroke='%23ffc400' d='M-10 315H340A165 165 0 0 0 505 150V-10'/%3E%3Cpath stroke='%23e91e63' d='M-10 330H340A180 180 0 0 0 520 150V-10'/%3E%3Cpath stroke='%2300acc1' d='M-10 345H340A195 195 0 0 0 535 150V-10'/%3E%3C/svg%3E") right -20px bottom -40px / 600px 420px no-repeat, radial-gradient(70% 60% at 22% 18%, rgb(255 255 255 / .35), transparent 70%), radial-gradient(80% 90% at 70% 110%, rgb(200 70 0 / .35), transparent 70%), linear-gradient(160deg, #ff9a1a 0%, #ff7a00 50%, #ff6f00 100%); box-shadow: var(--ia-shadow), var(--ia-cushion); }
+.ia-ultramodern-revival .ia-hero h1 { max-width: 14ch; font-size: clamp(36px, 6vw, 60px); line-height: .98; letter-spacing: -.045em; color: #1d1d1f; text-wrap: balance; }
+.ia-ultramodern-revival .ia-hero p { max-width: 34ch; font-size: 17px; color: #1d1d1f; }
+.ia-ultramodern-revival .ia-hero .ia-actions { gap: 10px; }
+.ia-ultramodern-revival .ia-hero button.ia-primary { color: #fff; border-color: #1d1d1f; background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .22), rgb(255 255 255 / 0) 62%), #1d1d1f; box-shadow: 0 8px 16px -8px rgb(60 20 0 / .6); }
+.ia-ultramodern-revival .ia-hero button.ia-primary:hover { background: radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / .28), rgb(255 255 255 / 0) 62%), #3a3a3d; }
+.ia-ultramodern-revival .ia-hero button:not(.ia-primary) { border-color: #fff; }
+
+/* pricing: shells with ball chair bullets; the popular plan is lined in cyan */
+.ia-ultramodern-revival .ia-pricing .ia-card:nth-child(2) { background: radial-gradient(120% 60% at 30% 0%, #fff, rgb(255 255 255 / 0) 70%), #e3f7fa; box-shadow: 0 0 0 2px var(--ia-cyan), 0 24px 44px -26px rgb(0 120 140 / .5); }
+.ia-ultramodern-revival .ia-price { font: 800 44px/1 var(--ia-font-display); letter-spacing: -.04em; color: var(--ia-text); }
+.ia-ultramodern-revival .ia-price small { font: 400 15px var(--ia-font-body); letter-spacing: 0; color: var(--ia-text-muted); }
+.ia-ultramodern-revival .ia-pricing ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ia-ultramodern-revival .ia-pricing li { display: flex; align-items: center; gap: 10px; }
+.ia-ultramodern-revival .ia-pricing li::before { content: ""; flex: none; width: 15px; height: 15px; border-radius: 50%; background: var(--ia-ballchair); box-shadow: 0 1px 2px rgb(30 40 60 / .3); }
+
+@media (max-width: 480px) {
+  .ia-ultramodern-revival .ia-appbar { padding: 0 8px 0 14px; gap: 10px; }
+    .ia-ultramodern-revival .ia-appbar button { padding: 0 14px; }
+  .ia-ultramodern-revival .ia-card { padding: 18px; }
+  .ia-ultramodern-revival .ia-hero { border-width: 7px; border-radius: 34px; background-position: right -200px bottom -120px, 0 0, 0 0, 0 0; }
+  .ia-ultramodern-revival th, .ia-ultramodern-revival td { padding-left: 9px; padding-right: 9px; }
+}

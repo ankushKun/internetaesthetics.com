@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "M PLUS Rounded 1c", "weights": "400;700;800" },
+    { "family": "Questrial", "weights": "400" },
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Set it in a bright white space-age interior: page #f4f4f2 lit from the top, a pale grey floor, and one wall supergraphic of four thin pinstripes (orange #ff6f00, yellow #ffc400, pink #e91e63, cyan #00acc1) running across and bending up round a corner. No earth tones, no grain, no grunge.",
+    "The pinstripe is the signature and it stays thin: four 2px lines with 1px white between them (--ia-pin). It underlines the app bar, card headings and the table head, fills progress, forms the range rail, the rule and the menu separator. Never fat solid bands; that is the 1970s original.",
+    "Panels are glossy white fibreglass shells: 30px corners, a white sheen from the top, a faint moulded shade at the foot, a hairline and a soft lifted shadow. Windows are a white shell rim (8px) around an orange upholstered lid, padded with a light top and a shaded seat, like the inside of a ball chair.",
+    "The ball chair seen from the front is the one mark: a white glossy sphere with a coloured lining inside. It is the brand mark, the range knob, the chosen radio, the pricing bullets and the alert dot; window controls are three of them lined in yellow, cyan and pink.",
+    "Colour roles: the main action is an orange pod with ink #1d1d1f text (about 7:1); cyan with ink text is selection, the current nav item, the chosen tab and checked boxes; pink is the on switch and danger (#d81b60 with white text); yellow is hover, the status band and warning. Ordinary buttons are white pods that turn pale cyan on hover.",
+    "Type: lowercase rounded display (M PLUS Rounded 1c 800, the VAG Rounded role) for headings, the brand, window titles and prices, tracked tight; Questrial (the ITC Avant Garde role) in small caps tracked .12 to .14em for labels, legends and table heads; Arimo (Helvetica) 15px for reading.",
+    "The hero is an orange upholstered panel set in a thick white shell rim, with the pinstripe sweeping in from the left and turning up the right edge. Its main action flips to an ink pod with white text. Draw no egg chairs, lava lamps or pods as objects."
+  ]
+}

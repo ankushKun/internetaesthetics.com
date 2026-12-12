@@ -1,0 +1,212 @@
+/* Radical Surrealism, the Italian radical pop of the late 1960s to early 80s (Gufram, Studio 65, Think Big), as a
+   working interface. Everyday controls blown up to furniture scale and cast in glossy lacquered foam: chunky slabs
+   with a visible moulded thickness, primary red, yellow and blue lacquer with a softbox reflection, a white photo
+   studio sweep, Cooper Black for the big words. No lips, crayons, pencils or hands: the scale shift and the gloss
+   are the joke. */
+.ia-radical-surrealism {
+  --ia-bg: #eef0f2;
+  --ia-bg-image: radial-gradient(70% 55% at 18% 0%, rgb(255 255 255 / .95), transparent 70%), linear-gradient(180deg, #fbfbfc 0%, #f1f3f4 56%, #dde1e4 100%);
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f4f5f6;
+  --ia-text: #2d3436;
+  --ia-text-muted: #5b6366;
+  --ia-border: #cfd5d9;
+  --ia-accent: #d62839;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #1f6aa0;
+  --ia-success: #1d8a4c;
+  --ia-warning: #f1c40f;
+  --ia-danger: #c21f33;
+  --ia-radius: 28px;
+  /* a moulded slab: its own thickness straight below, then a soft studio floor shadow */
+  --ia-shadow: 0 10px 0 #d3d8dc, 0 34px 42px -22px rgb(45 52 54 / .5);
+  --ia-font-body: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --ia-font-display: "Caprasimo", "Cooper Black", "Cooper Std", Georgia, serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  /* lacquer: a softbox reflection on the upper left and a thin window streak, over a lit colour */
+  --ia-sheen: radial-gradient(90% 75% at 26% 0%, rgb(255 255 255 / .5), rgb(255 255 255 / 0) 60%);
+  --ia-softbox: linear-gradient(104deg, transparent 0 5%, rgb(255 255 255 / .3) 5% 8%, transparent 8% 10%, rgb(255 255 255 / .18) 10% 11%, transparent 11%), var(--ia-sheen);
+  --ia-red: linear-gradient(180deg, #e2333f 0%, #d62839 45%, #b01c2e 100%);
+  --ia-yellow: linear-gradient(180deg, #fadb52 0%, #f1c40f 50%, #d9ab05 100%);
+  --ia-blue: linear-gradient(180deg, #2777b0 0%, #1f6aa0 50%, #165580 100%);
+  --ia-ink: linear-gradient(180deg, #454e51 0%, #2d3436 50%, #1d2224 100%);
+  --ia-white: linear-gradient(180deg, #ffffff 0%, #f6f7f8 55%, #e7eaec 100%);
+  --ia-ball-red: radial-gradient(circle at 34% 28%, #fff 0 10%, rgb(255 255 255 / 0) 26%), radial-gradient(circle at 50% 55%, #ef5561, #d62839 55%, #8e1322);
+  --ia-ball-yellow: radial-gradient(circle at 34% 28%, #fff 0 12%, rgb(255 255 255 / 0) 30%), radial-gradient(circle at 50% 55%, #ffe37a, #f1c40f 55%, #b98f00);
+  --ia-ball-blue: radial-gradient(circle at 34% 28%, #fff 0 10%, rgb(255 255 255 / 0) 26%), radial-gradient(circle at 50% 55%, #4f9fd6, #1f6aa0 55%, #0f3d5e);
+  --ia-ball-white: radial-gradient(circle at 34% 28%, #fff 0 18%, rgb(255 255 255 / 0) 40%), radial-gradient(circle at 50% 55%, #ffffff, #eceff1 60%, #b9c0c5);
+  color: var(--ia-text);
+  font: 400 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Cooper Black at furniture scale, a sturdy grotesk for reading */
+.ia-radical-surrealism :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-text); letter-spacing: -.01em; }
+.ia-radical-surrealism h1 { font-size: 46px; line-height: 1.02; }
+.ia-radical-surrealism h2 { font-size: 28px; line-height: 1.05; }
+.ia-radical-surrealism h3 { font-size: 20px; line-height: 1.15; }
+.ia-radical-surrealism a { color: #1f6aa0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-radical-surrealism a:hover { color: #b01c2e; }
+.ia-radical-surrealism strong { font-weight: 800; }
+.ia-radical-surrealism small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-radical-surrealism code { font: 13px var(--ia-font-mono); padding: 2px 8px; border-radius: 999px; background: #eef0f2; box-shadow: inset 0 2px 0 #dfe3e6; }
+.ia-radical-surrealism kbd { font: 800 12px var(--ia-font-body); padding: 1px 8px; border-radius: 8px; background: var(--ia-softbox), var(--ia-white); box-shadow: 0 3px 0 #c3c9ce, inset 0 0 0 1px #dde1e4; }
+.ia-radical-surrealism blockquote { margin: 0; padding: 4px 0 4px 20px; border-left: 8px solid #d62839; border-radius: 4px; font: 400 19px/1.3 var(--ia-font-display); color: var(--ia-text); }
+.ia-radical-surrealism hr { border: 0; height: 6px; width: 100%; border-radius: 3px; background: #e1e5e8; box-shadow: inset 0 2px 0 #cfd5d9; }
+.ia-radical-surrealism :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+.ia-radical-surrealism ::placeholder { color: #7a8286; }
+
+/* buttons: chunky lacquered pills with a moulded side that presses in */
+.ia-radical-surrealism button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer; color: var(--ia-text); font: 800 14.5px/1 var(--ia-font-body); letter-spacing: .01em; background: var(--ia-softbox), var(--ia-white); box-shadow: 0 5px 0 #c3c9ce, 0 14px 18px -12px rgb(45 52 54 / .45), inset 0 0 0 1px #dde1e4; transition: transform .12s, box-shadow .12s, background-color .12s; }
+.ia-radical-surrealism button:hover { background: var(--ia-softbox), var(--ia-yellow); box-shadow: 0 5px 0 #b38c00, 0 14px 18px -12px rgb(45 52 54 / .45); }
+.ia-radical-surrealism button:active { transform: translateY(4px); box-shadow: 0 1px 0 #b38c00, 0 4px 8px -6px rgb(45 52 54 / .45); }
+.ia-radical-surrealism button.ia-primary { color: #fff; background: var(--ia-softbox), var(--ia-red); box-shadow: 0 5px 0 #7d1020, 0 14px 18px -12px rgb(120 20 30 / .55); text-shadow: 0 1px 0 rgb(90 10 20 / .35); }
+.ia-radical-surrealism button.ia-primary:hover { background: var(--ia-softbox), linear-gradient(180deg, #e94350, #dc2f40 45%, #b81f31); }
+.ia-radical-surrealism button.ia-primary:active { box-shadow: 0 1px 0 #7d1020, 0 4px 8px -6px rgb(120 20 30 / .55); }
+.ia-radical-surrealism button:disabled { cursor: default; transform: none; color: #7c8488; background: #eceef0; box-shadow: inset 0 0 0 2px #dde1e4; text-shadow: none; }
+
+/* fields: moulded recesses in the white slab */
+.ia-radical-surrealism label { font-size: 13.5px; font-weight: 700; color: var(--ia-text); }
+.ia-radical-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 46px; padding: 9px 16px; border: 2px solid #d3d8dc; border-radius: 16px; background-color: #fff; color: var(--ia-text); font: 400 15px var(--ia-font-body); box-shadow: inset 0 3px 0 #eceff1; transition: border-color .15s, box-shadow .15s; }
+.ia-radical-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #aab2b8; }
+.ia-radical-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #1f6aa0; box-shadow: inset 0 3px 0 #eceff1, 0 0 0 4px rgb(31 106 160 / .22); }
+.ia-radical-surrealism select { appearance: none; padding-right: 52px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), radial-gradient(circle at 34% 28%, #fff 0 8%, rgb(255 255 255 / 0) 22%), radial-gradient(circle closest-side, #4f9fd6, #1f6aa0 55%, #0f3d5e 92%, rgb(15 61 94 / 0) 100%); background-repeat: no-repeat; background-size: 12px 8px, 28px 28px, 28px 28px; background-position: right 17px center, right 9px center, right 9px center; }
+.ia-radical-surrealism input[type=search] { padding-left: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232d3436' stroke-width='2.4'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 15px center; }
+.ia-radical-surrealism [aria-invalid=true] { border-color: #c21f33 !important; background-color: #fff3f4 !important; }
+.ia-radical-surrealism .ia-error { color: #b01c2e; font-size: 13px; font-weight: 700; }
+.ia-radical-surrealism :is(input, select, textarea):disabled { background: #f1f3f4; color: #7c8488; border-color: #e1e5e8; box-shadow: none; }
+.ia-radical-surrealism fieldset { padding: 14px 18px 16px; border: 2px solid #e1e5e8; border-radius: 22px; background: #f8f9fa; }
+.ia-radical-surrealism legend { padding: 3px 14px; border-radius: 999px; color: var(--ia-text); font: 800 12px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; background: var(--ia-sheen), var(--ia-yellow); box-shadow: 0 3px 0 #b38c00; }
+
+/* checkbox and radio: oversized lacquer pieces */
+.ia-radical-surrealism label:has(> input[type=checkbox], > input[type=radio]) { font-weight: 500; font-size: 15px; gap: 11px; }
+.ia-radical-surrealism :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 24px; height: 24px; border: 0; background: var(--ia-white); box-shadow: inset 0 0 0 2px #bfc6cb, 0 3px 0 #d3d8dc; cursor: pointer; display: grid; place-content: center; transition: background-color .15s, box-shadow .15s; }
+.ia-radical-surrealism input[type=checkbox] { border-radius: 8px; }
+.ia-radical-surrealism input[type=radio] { border-radius: 50%; }
+.ia-radical-surrealism :is(input[type=checkbox], input[type=radio]):hover { box-shadow: inset 0 0 0 2px #1f6aa0, 0 3px 0 #d3d8dc; }
+.ia-radical-surrealism input[type=checkbox]:checked { background: var(--ia-softbox), var(--ia-blue); box-shadow: 0 3px 0 #0f3d5e; }
+.ia-radical-surrealism input[type=checkbox]:checked::before { content: ""; width: 12px; height: 7px; margin-top: -3px; border: 3px solid #fff; border-top: 0; border-right: 0; border-radius: 1px; rotate: -45deg; }
+.ia-radical-surrealism input[type=radio]:checked { background: var(--ia-blue); box-shadow: 0 3px 0 #0f3d5e; }
+.ia-radical-surrealism input[type=radio]:checked::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ia-ball-yellow); }
+
+/* switch: a fat lacquered capsule with a glossy ball */
+.ia-radical-surrealism input[type=checkbox][role=switch] { width: 56px; height: 30px; border-radius: 15px; padding: 0 3px; place-content: center start; background: #d9dde0; box-shadow: inset 0 3px 0 #c3c9ce; transition: background .2s; }
+.ia-radical-surrealism input[type=checkbox][role=switch]::before { content: ""; width: 24px; height: 24px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-ball-white); box-shadow: 0 3px 4px rgb(45 52 54 / .35); transition: translate .2s; }
+.ia-radical-surrealism input[type=checkbox][role=switch]:checked { background: var(--ia-softbox), var(--ia-blue); box-shadow: inset 0 3px 0 #0f3d5e; }
+.ia-radical-surrealism input[type=checkbox][role=switch]:checked::before { translate: 26px 0; }
+
+/* range: a recessed track and a giant glossy yellow ball */
+.ia-radical-surrealism input[type=range] { appearance: none; height: 32px; background: transparent; cursor: pointer; }
+.ia-radical-surrealism input[type=range]::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: #dde1e4; box-shadow: inset 0 3px 0 #c3c9ce; }
+.ia-radical-surrealism input[type=range]::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -9px; border-radius: 50%; background: var(--ia-ball-yellow); box-shadow: 0 5px 6px -1px rgb(45 52 54 / .45); }
+.ia-radical-surrealism input[type=range]::-moz-range-track { height: 12px; border-radius: 6px; background: #dde1e4; }
+.ia-radical-surrealism input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--ia-ball-yellow); box-shadow: 0 5px 6px -1px rgb(45 52 54 / .45); }
+
+/* progress: a thick lacquered tube */
+.ia-radical-surrealism progress { appearance: none; height: 18px; border: 0; border-radius: 9px; background: #dde1e4; box-shadow: inset 0 3px 0 #c3c9ce; overflow: hidden; }
+.ia-radical-surrealism progress::-webkit-progress-bar { background: #dde1e4; box-shadow: inset 0 3px 0 #c3c9ce; border-radius: 9px; }
+.ia-radical-surrealism progress::-webkit-progress-value { border-radius: 9px; background: var(--ia-sheen), var(--ia-blue); }
+.ia-radical-surrealism progress::-moz-progress-bar { border-radius: 9px; background: var(--ia-sheen), var(--ia-blue); }
+
+/* app bar: a charcoal lacquer capsule */
+.ia-radical-surrealism .ia-appbar { min-height: 62px; padding: 0 10px 0 16px; border-radius: 999px; background: var(--ia-sheen), var(--ia-ink); box-shadow: 0 8px 0 #121617, 0 30px 36px -20px rgb(45 52 54 / .55); color: #fff; }
+.ia-radical-surrealism .ia-brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 400 23px/1 var(--ia-font-display); text-decoration: none; }
+.ia-radical-surrealism .ia-brand::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--ia-ball-red); box-shadow: 0 3px 4px rgb(0 0 0 / .4); }
+.ia-radical-surrealism .ia-brand:hover { color: #fff; }
+.ia-radical-surrealism .ia-appbar nav { margin-left: 10px; gap: 6px; }
+.ia-radical-surrealism .ia-appbar nav a { padding: 8px 16px; border-radius: 999px; color: #f1f3f4; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+.ia-radical-surrealism .ia-appbar nav a:hover { color: #fff; background: rgb(255 255 255 / .12); }
+.ia-radical-surrealism .ia-appbar nav a[aria-current] { color: #2d3436; background: var(--ia-softbox), var(--ia-yellow); box-shadow: 0 3px 0 #9e7b00; }
+.ia-radical-surrealism .ia-appbar input[type=search] { min-height: 42px; border: 0; border-radius: 999px; box-shadow: inset 0 3px 0 #dfe3e6; }
+.ia-radical-surrealism .ia-appbar :focus-visible { outline-color: #f1c40f; }
+.ia-radical-surrealism .ia-appbar button.ia-primary { box-shadow: 0 4px 0 #6e0c1a; }
+
+/* window: a white slab with a blue lacquer lid and a yellow foot */
+.ia-radical-surrealism .ia-window { border-radius: var(--ia-radius); background: #fff; box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-radical-surrealism .ia-window__bar { min-height: 56px; padding: 0 14px 0 22px; background: var(--ia-sheen), var(--ia-blue); }
+.ia-radical-surrealism .ia-window__title { font: 400 20px/1.1 var(--ia-font-display); color: #fff; text-shadow: 0 2px 0 rgb(10 40 60 / .4); }
+.ia-radical-surrealism .ia-window__controls { gap: 8px; }
+.ia-radical-surrealism .ia-window__controls button { width: 20px; min-height: 0; height: 20px; padding: 0; border-radius: 50%; background: var(--ia-ball-white); box-shadow: 0 3px 3px rgb(0 0 0 / .35); }
+.ia-radical-surrealism .ia-window__controls button:nth-child(1) { background: var(--ia-ball-yellow); }
+.ia-radical-surrealism .ia-window__controls button:last-child { background: var(--ia-ball-red); }
+.ia-radical-surrealism .ia-window__controls button:hover { transform: scale(1.15); box-shadow: 0 4px 4px rgb(0 0 0 / .35); }
+.ia-radical-surrealism .ia-window__controls button:active { transform: scale(.95); }
+.ia-radical-surrealism .ia-window__body { padding: 22px; background: #fff; }
+.ia-radical-surrealism .ia-window__status { padding: 10px 22px; background: var(--ia-sheen), var(--ia-yellow); color: #2d3436; font-size: 13px; font-weight: 700; }
+
+/* card: a moulded white slab */
+.ia-radical-surrealism .ia-card { padding: 24px; border-radius: var(--ia-radius); background: linear-gradient(180deg, #fff, #f8f9fa); box-shadow: var(--ia-shadow), inset 0 2px 0 #fff; }
+
+/* tabs: separate lacquer pills; the chosen one is pressed in and blue */
+.ia-radical-surrealism [role=tablist] { gap: 10px; flex-wrap: wrap; padding-bottom: 4px; }
+.ia-radical-surrealism [role=tab] { min-height: 38px; padding: 0 18px; font-size: 14px; }
+.ia-radical-surrealism [role=tab]:hover { background: var(--ia-softbox), var(--ia-yellow); }
+.ia-radical-surrealism [role=tab][aria-selected=true] { color: #fff; transform: translateY(3px); background: var(--ia-softbox), var(--ia-blue); box-shadow: 0 2px 0 #0f3d5e; }
+
+/* table: a yellow lacquer head band, airy rows */
+.ia-radical-surrealism table { font-size: 14.5px; border-collapse: separate; border-spacing: 0; }
+.ia-radical-surrealism th { padding: 11px 14px; color: #2d3436; font: 800 12px var(--ia-font-body); letter-spacing: .08em; text-transform: uppercase; background: var(--ia-sheen), var(--ia-yellow); }
+.ia-radical-surrealism th:first-child { border-radius: 14px 0 0 14px; }
+.ia-radical-surrealism th:last-child { border-radius: 0 14px 14px 0; }
+.ia-radical-surrealism td { padding: 11px 14px; border-bottom: 2px solid #eceff1; }
+.ia-radical-surrealism tbody tr:hover td { background: #fff8d9; }
+
+/* badges: glossy candy pills */
+.ia-radical-surrealism .ia-badge { height: 24px; padding: 0 11px; border-radius: 999px; color: #fff; font: 800 11.5px var(--ia-font-body); letter-spacing: .04em; background: var(--ia-sheen), var(--ia-blue); box-shadow: 0 2px 0 #0f3d5e; }
+.ia-radical-surrealism .ia-badge[data-tone=success] { background: var(--ia-sheen), linear-gradient(180deg, #24a05a, #1d8a4c 50%, #156b3a); box-shadow: 0 2px 0 #0e4a28; }
+.ia-radical-surrealism .ia-badge[data-tone=warning] { color: #2d3436; background: var(--ia-sheen), var(--ia-yellow); box-shadow: 0 2px 0 #9e7b00; }
+.ia-radical-surrealism .ia-badge[data-tone=danger] { background: var(--ia-sheen), var(--ia-red); box-shadow: 0 2px 0 #7d1020; }
+
+/* alert: a small slab led by a glossy ball */
+.ia-radical-surrealism .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 18px; background: #fff; box-shadow: 0 5px 0 #d3d8dc, inset 0 0 0 2px #e6e9ec; font-weight: 600; }
+.ia-radical-surrealism .ia-alert::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ia-ball-blue); box-shadow: 0 2px 3px rgb(45 52 54 / .35); }
+.ia-radical-surrealism .ia-alert[data-tone=danger] { background: #fff1f2; color: #8e1322; box-shadow: 0 5px 0 #f0c7cc, inset 0 0 0 2px #f6d5d9; }
+.ia-radical-surrealism .ia-alert[data-tone=danger]::before { background: var(--ia-ball-red); }
+
+/* menu: a white slab, rows that light up yellow */
+.ia-radical-surrealism .ia-menu { padding: 8px; border-radius: 22px; background: #fff; box-shadow: 0 6px 0 #d3d8dc, 0 26px 34px -18px rgb(45 52 54 / .5), inset 0 0 0 2px #eceff1; font-size: 14.5px; font-weight: 600; }
+.ia-radical-surrealism .ia-menu [role=menuitem] { padding: 9px 14px; border-radius: 999px; }
+.ia-radical-surrealism .ia-menu [role=menuitem]:hover { background: var(--ia-sheen), var(--ia-yellow); }
+.ia-radical-surrealism .ia-menu [aria-disabled=true] { color: #858c90; }
+.ia-radical-surrealism .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-radical-surrealism .ia-menu [role=separator] { height: 4px; margin: 6px 10px; border-radius: 2px; background: #eceff1; }
+.ia-radical-surrealism .ia-menu kbd { box-shadow: 0 2px 0 #c3c9ce, inset 0 0 0 1px #dde1e4; }
+
+/* tooltip: a charcoal lacquer pill */
+.ia-radical-surrealism [role=tooltip] { padding: 7px 14px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 700; background: var(--ia-sheen), var(--ia-ink); box-shadow: 0 4px 0 #121617, 0 14px 18px -10px rgb(45 52 54 / .5); }
+
+/* disclosure: rounded slabs with a glossy plus ball */
+.ia-radical-surrealism details { border-radius: 20px; background: #fff; box-shadow: 0 5px 0 #d3d8dc, inset 0 0 0 2px #e6e9ec; }
+.ia-radical-surrealism details + details { margin-top: 10px; }
+.ia-radical-surrealism summary { padding: 12px 16px; list-style: none; display: flex; align-items: center; gap: 12px; font-weight: 700; border-radius: 20px; }
+.ia-radical-surrealism summary::-webkit-details-marker { display: none; }
+.ia-radical-surrealism summary::before { content: "+"; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 18px/1 var(--ia-font-body); background: var(--ia-ball-red); box-shadow: 0 2px 3px rgb(45 52 54 / .35); transition: rotate .2s; }
+.ia-radical-surrealism details[open] summary::before { rotate: 45deg; }
+.ia-radical-surrealism summary:hover { background: #fff8d9; }
+.ia-radical-surrealism details p { margin: 0; padding: 0 16px 14px 52px; color: var(--ia-text-muted); }
+
+/* hero: a red lacquer slab with one of the kit's knobs blown up to furniture size, cropped by the edge */
+.ia-radical-surrealism .ia-hero { position: relative; overflow: hidden; gap: 20px; padding: clamp(28px, 5vw, 56px); border-radius: 36px; color: #fff; background: radial-gradient(circle at 34% 28%, #fff 0 9%, rgb(255 255 255 / 0) 24%) right -70px bottom -150px / 360px 360px no-repeat, radial-gradient(circle closest-side, #ffe37a, #f1c40f 60%, #b98f00 96%, rgb(185 143 0 / 0) 100%) right -70px bottom -150px / 360px 360px no-repeat, radial-gradient(80% 70% at 0% 0%, rgb(255 255 255 / .16), transparent 60%), linear-gradient(160deg, #d62839 0%, #c42234 55%, #a8192b 100%); box-shadow: 0 14px 0 #8e1322, 0 40px 50px -26px rgb(120 20 30 / .55); }
+.ia-radical-surrealism .ia-hero h1 { max-width: 13ch; color: #fff; font-size: clamp(38px, 6vw, 64px); line-height: .98; text-shadow: 0 4px 0 #8e1322; text-wrap: balance; }
+.ia-radical-surrealism .ia-hero p { max-width: 36ch; color: #fff; font-size: 17px; font-weight: 500; }
+.ia-radical-surrealism .ia-hero .ia-actions { gap: 12px; }
+.ia-radical-surrealism .ia-hero button { box-shadow: 0 5px 0 #7d1020, 0 14px 18px -12px rgb(60 10 15 / .5); }
+.ia-radical-surrealism .ia-hero button.ia-primary { color: #2d3436; text-shadow: none; background: var(--ia-softbox), var(--ia-yellow); box-shadow: 0 5px 0 #8a6b00, 0 14px 18px -12px rgb(60 10 15 / .5); }
+.ia-radical-surrealism .ia-hero button.ia-primary:hover { background: var(--ia-softbox), linear-gradient(180deg, #ffe27a, #f6cc1f 50%, #e0b20a); }
+
+/* pricing: slabs with glossy ball bullets; the popular plan is cast in yellow */
+.ia-radical-surrealism .ia-pricing .ia-card:nth-child(2) { background: linear-gradient(180deg, #fff6c9, #ffefa8); box-shadow: 0 10px 0 #e0b70a, 0 34px 42px -22px rgb(120 90 0 / .5); }
+.ia-radical-surrealism .ia-price { font: 400 46px/1 var(--ia-font-display); color: var(--ia-text); }
+.ia-radical-surrealism .ia-price small { font: 600 15px var(--ia-font-body); color: var(--ia-text-muted); }
+.ia-radical-surrealism .ia-pricing ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ia-radical-surrealism .ia-pricing li { display: flex; align-items: center; gap: 10px; }
+.ia-radical-surrealism .ia-pricing li::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ia-ball-red); box-shadow: 0 2px 2px rgb(45 52 54 / .3); }
+
+@media (max-width: 480px) {
+  .ia-radical-surrealism .ia-appbar { padding: 0 8px 0 14px; gap: 10px; }
+  .ia-radical-surrealism .ia-appbar button { padding: 0 14px; }
+  .ia-radical-surrealism .ia-window__body, .ia-radical-surrealism .ia-card { padding: 18px; }
+  .ia-radical-surrealism h2 { font-size: 24px; }
+  .ia-radical-surrealism .ia-hero { padding-bottom: 150px; background-size: 240px 240px, 240px 240px, auto, auto; background-position: right -40px bottom -110px, right -40px bottom -110px, 0 0, 0 0; }
+  .ia-radical-surrealism th, .ia-radical-surrealism td { padding: 10px 10px; }
+}

@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Caprasimo", "weights": "400" },
+    { "family": "Archivo", "weights": "400;500;600;700;800" }
+  ],
+  "notes": [
+    "Shoot it in a white photo studio: the page is a seamless sweep from #fbfbfc down to a cool grey floor #dde1e4 under a soft key light from the top left. No texture, no grain, nothing muted; content never sits on the sweep directly.",
+    "Every part is a moulded object at the wrong scale: slabs with 28px corners show their own thickness as a solid #d3d8dc band 10px straight below, then a soft floor shadow (0 34px 42px -22px). Buttons are 44px pills, checkboxes and radios 24px, the switch 56 by 30, the range knob a 30px ball.",
+    "Colour is lacquer, never flat ink: primary red #d62839, yellow #f1c40f, blue #1f6aa0 and charcoal #2d3436, each a lit gradient under a softbox reflection (a white bloom on the upper left plus a thin diagonal window streak, --ia-softbox). Never a hard midline gloss and never black outlines.",
+    "Roles: the main action is red lacquer with white text (about 5:1); ordinary buttons are white lacquer that turns yellow on hover; blue is the window lid, selection, checked controls and progress; yellow is the current nav item, legends, the table head band and the status foot; charcoal is the app bar and tooltips. Every raised part has a moulded side that drops to 1px when pressed.",
+    "Knobs are glossy balls (a white highlight at 34% 28% over a lit sphere): the brand mark, the radio dot, the range and switch knobs, the window controls, the select button, pricing bullets and the disclosure plus.",
+    "Type: Cooper Black (Caprasimo) at furniture scale for headings, the window title, prices and the brand; Archivo 400 at 15px for reading and 700 to 800 for labels and buttons; small caps labels tracked .08em on the yellow bands.",
+    "The hero is a red lacquer slab with one of the kit's own knobs blown up to 360px and cropped by the bottom right edge: the scale shift is the joke. Draw no lips, crayons, pencils or hands."
+  ]
+}
