@@ -1961,7 +1961,9 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Upscaled_pixel_art_of_a_city_at_night.png",
   "aesthetics": [
-   "pixelscape"
+   "pixelscape",
+   "8-bit",
+   "pc-98"
   ]
  },
  {
@@ -2169,7 +2171,8 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Pink-FL.jpg",
   "aesthetics": [
-   "bubblegum-bling"
+   "bubblegum-bling",
+   "barbiecore"
   ]
  },
  {
@@ -2805,6 +2808,714 @@
   "source": "https://commons.wikimedia.org/wiki/File:Kurzhanteln_2_x_15_kg_2v2.jpg",
   "aesthetics": [
    "health-goth"
+  ]
+ },
+ {
+  "id": "shibuya-nights-2017",
+  "file": "shibuya-nights-2017.jpg",
+  "title": "Shibuya street at night in blue and neon pink",
+  "by": "Andre Benz",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shibuya_Nights,_Japan_--_2017-05_(unsplash.com).jpg",
+  "aesthetics": [
+   "pc-98"
+  ]
+ },
+ {
+  "id": "nes-console-and-controller",
+  "file": "nes-console-and-controller.jpg",
+  "title": "Nintendo Entertainment System console",
+  "by": "Evan Amos",
+  "year": "1985",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Entertainment-System-NES-Console-FL.jpg",
+  "aesthetics": [
+   "8-bit"
+  ]
+ },
+ {
+  "id": "game-boy-dmg-01",
+  "file": "game-boy-dmg-01.jpg",
+  "title": "Nintendo Game Boy with green screen",
+  "by": "Evan Amos",
+  "year": "1989",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Game-Boy-FL.jpg",
+  "aesthetics": [
+   "8-bit"
+  ]
+ },
+ {
+  "id": "famicom-console-set",
+  "file": "famicom-console-set.jpg",
+  "title": "Nintendo Famicom with controllers, red and white",
+  "by": "Evan Amos",
+  "year": "1983",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-Set-FL.jpg",
+  "aesthetics": [
+   "8-bit"
+  ]
+ },
+ {
+  "id": "pc-9801-computer-set",
+  "file": "pc-9801-computer-set.jpg",
+  "title": "NEC PC-9801 with monitor and 8-inch floppy drives",
+  "by": "Darklanlan",
+  "year": "1982",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:PC-9801_computer_set.jpg",
+  "aesthetics": [
+   "pc-98"
+  ]
+ },
+ {
+  "id": "umbrellas-in-the-rain-tokyo",
+  "file": "umbrellas-in-the-rain-tokyo.jpg",
+  "title": "Umbrellas in the rain under Shibuya signs",
+  "by": "Alex Knight",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crowd_holding_umbrellas_(Unsplash).jpg",
+  "aesthetics": [
+   "pc-98"
+  ]
+ },
+ {
+  "id": "misty-road-by-a-forest",
+  "file": "misty-road-by-a-forest.jpg",
+  "title": "Dirt road vanishing into forest fog",
+  "by": "Bara Cross",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Misty_road_by_a_forest_(Unsplash).jpg",
+  "aesthetics": [
+   "psx-horror"
+  ]
+ },
+ {
+  "id": "playstation-console-and-controller",
+  "file": "playstation-console-and-controller.jpg",
+  "title": "Sony PlayStation with DualShock and memory card",
+  "by": "Evan Amos",
+  "year": "1994",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:PSX-Console-wController.jpg",
+  "aesthetics": [
+   "psx-horror"
+  ]
+ },
+ {
+  "id": "playstation-memory-card",
+  "file": "playstation-memory-card.jpg",
+  "title": "PlayStation memory card, grey",
+  "by": "Evan Amos",
+  "year": "1994",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:PSX-Memory-Card.jpg",
+  "aesthetics": [
+   "psx-horror"
+  ]
+ },
+ {
+  "id": "grogans-court-abandoned-motel",
+  "file": "grogans-court-abandoned-motel.jpg",
+  "title": "Grogan's Court, an abandoned motel, North Carolina",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Grogan%27s_Court,_a_now-abandoned_motel,_Madison,_North_Carolina_LCCN2011633372.tif",
+  "aesthetics": [
+   "psx-horror"
+  ]
+ },
+ {
+  "id": "gas-station-at-night",
+  "file": "gas-station-at-night.jpg",
+  "title": "Lone gas pump at blue hour in snow",
+  "by": "Wilfredo Rodriguez",
+  "year": "2023",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gas_stations_in_Canada_at_night_(38).jpg",
+  "aesthetics": [
+   "psx-horror"
+  ]
+ },
+ {
+  "id": "party-balloons",
+  "file": "party-balloons.jpg",
+  "title": "Polka-dot balloons against a pale pink wall",
+  "by": "Sofiya Levchenko",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Party_balloons_(Unsplash).jpg",
+  "aesthetics": [
+   "blob-world"
+  ]
+ },
+ {
+  "id": "heart-artwork-lismore",
+  "file": "heart-artwork-lismore.jpg",
+  "title": "Inflated pink arms holding a glossy heart, Lismore",
+  "by": "Aliceinthealice",
+  "year": "2024",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:In_the_heart_artwork_in_Lismore,_New_South_Wales.jpg",
+  "aesthetics": [
+   "blob-world"
+  ]
+ },
+ {
+  "id": "shibuya-crossing-daytime",
+  "file": "shibuya-crossing-daytime.jpg",
+  "title": "Shibuya crossing in bright sun",
+  "by": "Syced",
+  "year": "2021",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shibuya_crossing_in_October_2021.jpg",
+  "aesthetics": [
+   "shibuya-punk"
+  ]
+ },
+ {
+  "id": "graffiti-lettering-wall",
+  "file": "graffiti-lettering-wall.jpg",
+  "title": "Wildstyle graffiti lettering in orange and teal",
+  "by": "Chris Barbalis",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Graffiti_spacey_font_artwork_(Unsplash).jpg",
+  "aesthetics": [
+   "shibuya-punk"
+  ]
+ },
+ {
+  "id": "spray-paint-cans",
+  "file": "spray-paint-cans.jpg",
+  "title": "Stacked spray paint cans",
+  "by": "Aleksander Naug",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spray_Paint_Cans_Berlin_(Unsplash).jpg",
+  "aesthetics": [
+   "shibuya-punk"
+  ]
+ },
+ {
+  "id": "colourful-graffiti-wall",
+  "file": "colourful-graffiti-wall.jpg",
+  "title": "Saturated graffiti burst on a tiled wall",
+  "by": "Scott Webb",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colorful_wall_graffiti_(Unsplash).jpg",
+  "aesthetics": [
+   "shibuya-punk"
+  ]
+ },
+ {
+  "id": "amiga-reflections-test-scene",
+  "file": "amiga-reflections-test-scene.jpg",
+  "title": "Amiga Reflections 2.0 test scene, checkerboard world",
+  "by": "Morn",
+  "year": "2022",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Amiga_Reflections_2.0_test_scene.png",
+  "aesthetics": [
+   "silicon-dreams"
+  ]
+ },
+ {
+  "id": "reflective-spheres-on-checkerboard",
+  "file": "reflective-spheres-on-checkerboard.jpg",
+  "title": "Ray-traced spheres on an endless checkerboard",
+  "by": "Shen",
+  "year": "2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Raytracing_reflection.png",
+  "aesthetics": [
+   "silicon-dreams"
+  ]
+ },
+ {
+  "id": "dkbtrace-vase-between-mirrors",
+  "file": "dkbtrace-vase-between-mirrors.jpg",
+  "title": "DKBTrace 2.12 demo scene, vase between mirrors",
+  "by": "Morn",
+  "year": "2020",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vase_on_a_pedestal,_rendered_with_DKBTrace_2.12.png",
+  "aesthetics": [
+   "silicon-dreams"
+  ]
+ },
+ {
+  "id": "dbw-render-glass-scene-original",
+  "file": "dbw-render-glass-scene-original.jpg",
+  "title": "DBW-Render glass spheres demo scene",
+  "by": "Morn",
+  "year": "2020",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Glass_scene_by_DBW-Render.png",
+  "aesthetics": [
+   "silicon-dreams"
+  ]
+ },
+ {
+  "id": "sgi-indigo-workstation",
+  "file": "sgi-indigo-workstation.jpg",
+  "title": "SGI Indigo workstation beside the Espressigo",
+  "by": "Wolfgang Stief",
+  "year": "c. 1991",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Graphics_workstation_SGI_Indigo_(c._1991)_and_Espresso_machine_%27SGI_Espressigo%27_built_as_a_marketing_gag_(cropped).jpg",
+  "aesthetics": [
+   "silicon-dreams"
+  ]
+ },
+ {
+  "id": "veil-nebula-segment",
+  "file": "veil-nebula-segment.jpg",
+  "title": "Veil Nebula filaments like smoke on black",
+  "by": "NASA, ESA, Hubble Heritage Team",
+  "year": "2007",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Veil_Nebula_by_Hubble_2007,_segment_2.jpg",
+  "aesthetics": [
+   "polychrome"
+  ]
+ },
+ {
+  "id": "crab-nebula-mosaic",
+  "file": "crab-nebula-mosaic.jpg",
+  "title": "Crab Nebula, a burst of colour on black",
+  "by": "NASA, ESA, J. Hester and A. Loll",
+  "year": "2005",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg",
+  "aesthetics": [
+   "polychrome"
+  ]
+ },
+ {
+  "id": "moving-water-and-ink",
+  "file": "moving-water-and-ink.jpg",
+  "title": "Blue ink billowing through water",
+  "by": "Adrien Ledoux",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Moving_Water_and_Ink_(Unsplash).jpg",
+  "aesthetics": [
+   "polychrome"
+  ]
+ },
+ {
+  "id": "dye-streams-in-a-water-tunnel",
+  "file": "dye-streams-in-a-water-tunnel.jpg",
+  "title": "Coloured dye streams in a NASA water tunnel",
+  "by": "NASA Dryden Flight Research Center",
+  "year": "1985",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:F-18_model_in_water_tunnel_with_dye_injections_(side_view).jpg",
+  "aesthetics": [
+   "polychrome"
+  ]
+ },
+ {
+  "id": "pink-classic-car-chrome-grille",
+  "file": "pink-classic-car-chrome-grille.jpg",
+  "title": "Pink classic car with chrome grille",
+  "by": "Mitch Rosen",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Classic_Pink_Chevrolet_(Unsplash).jpg",
+  "aesthetics": [
+   "barbiecore"
+  ]
+ },
+ {
+  "id": "pink-quilted-satin-slipper-with-bow",
+  "file": "pink-quilted-satin-slipper-with-bow.jpg",
+  "title": "Quilted pink satin pumps with bows",
+  "by": "Rijksmuseum",
+  "year": "c. 1930-1970",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pump_of_huisschoen_van_doorgestikte_roze_satijn_met_platte_strik,_BK-1997-71-A.jpg",
+  "aesthetics": [
+   "coquette"
+  ]
+ },
+ {
+  "id": "paper-doll-costume-pink-lace",
+  "file": "paper-doll-costume-pink-lace.jpg",
+  "title": "Paper doll gown in pink satin and white lace",
+  "by": "Cooper Hewitt, Smithsonian Design Museum",
+  "year": "1876-80",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Print,_Paper_Doll_Costume_in_Pink_and_White_Lace,_1876%E2%80%9380_(CH_18344257).jpg",
+  "aesthetics": [
+   "coquette"
+  ]
+ },
+ {
+  "id": "fragonard-the-swing",
+  "file": "fragonard-the-swing.jpg",
+  "title": "The Swing",
+  "by": "Jean-Honore Fragonard",
+  "year": "1767",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Joean_Honor%C3%A9_Fragonard_-_The_Swing.jpg",
+  "aesthetics": [
+   "coquette"
+  ]
+ },
+ {
+  "id": "silk-bobbin-lace-collar",
+  "file": "silk-bobbin-lace-collar.jpg",
+  "title": "Silk bobbin lace collar",
+  "by": "Spanish, The Met",
+  "year": "early 19th century",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Silk_bobbin_lace_collar_MET_DP5174_09.68.396.jpg",
+  "aesthetics": [
+   "coquette"
+  ]
+ },
+ {
+  "id": "covered-cup-and-saucer-1785",
+  "file": "covered-cup-and-saucer-1785.jpg",
+  "title": "Porcelain cup and saucer with pink ribbon bows",
+  "by": "Cooper Hewitt, Smithsonian Design Museum",
+  "year": "c. 1785",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Covered_Cup_And_Saucer,_ca._1785_(CH_18488105).jpg",
+  "aesthetics": [
+   "coquette"
+  ]
+ },
+ {
+  "id": "horses-grazing-bluegrass",
+  "file": "horses-grazing-bluegrass.jpg",
+  "title": "Bluegrass horse farm with white fences, Kentucky",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Horses_graze_on_a_farm_in_bluegrass_%22horse_country,%22_Lexington,_Kentucky_LCCN2011635770.tif",
+  "aesthetics": [
+   "old-money"
+  ]
+ },
+ {
+  "id": "sailing-long-island-sound",
+  "file": "sailing-long-island-sound.jpg",
+  "title": "Sailboat on Long Island Sound, Connecticut",
+  "by": "Carol M. Highsmith",
+  "year": "2011",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Sailing_in_Connecticut_on_the_Long_Island_Sound_LCCN2012630519.tif",
+  "aesthetics": [
+   "old-money"
+  ]
+ },
+ {
+  "id": "gainsborough-mr-and-mrs-andrews",
+  "file": "gainsborough-mr-and-mrs-andrews.jpg",
+  "title": "Mr and Mrs Andrews",
+  "by": "Thomas Gainsborough",
+  "year": "1750",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Mr_and_Mrs_Andrews.jpg",
+  "aesthetics": [
+   "old-money"
+  ]
+ },
+ {
+  "id": "gold-signet-ring-family-crest",
+  "file": "gold-signet-ring-family-crest.jpg",
+  "title": "Gold signet ring with a family crest",
+  "by": "Rijksmuseum",
+  "year": "c. 1535",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Zegelring_met_het_familiewapen_van_Van_Wijnbergen_Zegelring_met_het_wapen_Van_Wijnbergen,_BK-NM-9567.jpg",
+  "aesthetics": [
+   "old-money"
+  ]
+ },
+ {
+  "id": "tennis-court-gaithersburg",
+  "file": "tennis-court-gaithersburg.jpg",
+  "title": "Muted green tennis court lines",
+  "by": "Chris Chondrogiannis",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gaithersburg_tennis_court_(Unsplash).jpg",
+  "aesthetics": [
+   "old-money"
+  ]
+ },
+ {
+  "id": "iced-hojicha-and-matcha-lattes",
+  "file": "iced-hojicha-and-matcha-lattes.jpg",
+  "title": "Iced hojicha and matcha lattes",
+  "by": "Andy Li",
+  "year": "2025",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Iced_Hojicha_Latte_and_Iced_Matcha_Latte_-_Rawlab_Juice_%26_Tea_2025-07-12.jpg",
+  "aesthetics": [
+   "clean-girl"
+  ]
+ },
+ {
+  "id": "gold-hoop-earring-met",
+  "file": "gold-hoop-earring-met.jpg",
+  "title": "Plain gold hoop earring",
+  "by": "Ancient Egyptian artist, The Met",
+  "year": "c. 1648-1540 BC",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hoop_Earring_MET_68.136.16_EGDP019548.jpg",
+  "aesthetics": [
+   "clean-girl"
+  ]
+ },
+ {
+  "id": "clothing-flatlay",
+  "file": "clothing-flatlay.jpg",
+  "title": "Neutral clothing flat lay on white",
+  "by": "NordWood Themes",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Clothing_flatlay_(Unsplash).jpg",
+  "aesthetics": [
+   "clean-girl"
+  ]
+ },
+ {
+  "id": "minimal-desk-and-painting",
+  "file": "minimal-desk-and-painting.jpg",
+  "title": "White desk and print in bright daylight",
+  "by": "Breather",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Minimal_desk_and_painting_(Unsplash).jpg",
+  "aesthetics": [
+   "clean-girl"
+  ]
+ },
+ {
+  "id": "iceline-trail-british-columbia",
+  "file": "iceline-trail-british-columbia.jpg",
+  "title": "Iceline Trail under snowy peaks, Yoho",
+  "by": "Alex Shutin",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Iceline_Trail,_British_Columbia,_Canada_(Unsplash).jpg",
+  "aesthetics": [
+   "gorpcore"
+  ]
+ },
+ {
+  "id": "trail-running-shoe",
+  "file": "trail-running-shoe.jpg",
+  "title": "Salomon XA Pro 3D trail shoes",
+  "by": "JaredMcKenzie",
+  "year": "2026",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Salomon_XA_PRO_3D_trail_running_shoe.jpg",
+  "aesthetics": [
+   "gorpcore"
+  ]
+ },
+ {
+  "id": "hiking-gear-cypress-falls",
+  "file": "hiking-gear-cypress-falls.jpg",
+  "title": "Packs and boots on wet rocks",
+  "by": "Andrew Ly",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hiking_Gear_Cypress_Falls_(Unsplash).jpg",
+  "aesthetics": [
+   "gorpcore"
+  ]
+ },
+ {
+  "id": "climbing-carabiner-ball-lock",
+  "file": "climbing-carabiner-ball-lock.jpg",
+  "title": "Ball-lock climbing carabiner",
+  "by": "Stefan Bellini",
+  "year": "",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carabiner_for_climbing_Petzl_ball_lock.JPG",
+  "aesthetics": [
+   "gorpcore"
+  ]
+ },
+ {
+  "id": "snowboard-boots-on-snow",
+  "file": "snowboard-boots-on-snow.jpg",
+  "title": "Snow boots and rust shell trousers",
+  "by": "Joshua Reddekopp",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hiking_Boots_(Unsplash).jpg",
+  "aesthetics": [
+   "gorpcore"
+  ]
+ },
+ {
+  "id": "plain-baseball-cap",
+  "file": "plain-baseball-cap.jpg",
+  "title": "Plain navy baseball cap",
+  "by": "TexasRebel",
+  "year": "2007",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Baseball_cap.jpg",
+  "aesthetics": [
+   "normcore"
+  ]
+ },
+ {
+  "id": "white-sneakers-on-asphalt",
+  "file": "white-sneakers-on-asphalt.jpg",
+  "title": "White sneakers on asphalt",
+  "by": "Nadine Shaabana",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:White_sneakers_on_asphalt_(Unsplash).jpg",
+  "aesthetics": [
+   "normcore"
+  ]
+ },
+ {
+  "id": "washed-denim-jeans",
+  "file": "washed-denim-jeans.jpg",
+  "title": "Washed denim, close up",
+  "by": "Titus Tscharntke",
+  "year": "",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jeans_(1).jpg",
+  "aesthetics": [
+   "normcore"
+  ]
+ },
+ {
+  "id": "cul-de-sac-houses",
+  "file": "cul-de-sac-houses.jpg",
+  "title": "Suburban cul-de-sac from above",
+  "by": "Wikideas1",
+  "year": "2024",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cul-de-sac_1.jpg",
+  "aesthetics": [
+   "normcore"
+  ]
+ },
+ {
+  "id": "blue-and-white-kitchen",
+  "file": "blue-and-white-kitchen.jpg",
+  "title": "Airy white kitchen with blue accents",
+  "by": "NeONBRAND",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Blue_white_kitchen_interior_(Unsplash).jpg",
+  "aesthetics": [
+   "coastal-grandmother"
+  ]
+ },
+ {
+  "id": "days-cottages-cape-cod",
+  "file": "days-cottages-cape-cod.jpg",
+  "title": "White shingle cottages with green shutters, Cape Cod",
+  "by": "Carol M. Highsmith",
+  "year": "2019",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Part_of_a_string_of_individually_named_Days%27_Cottages_on_Massachusetts%27_Cape_Cod,_by_Carol_M._Highsmith,_2019,_from_the_Library_of_Congress_-_master-pnp-highsm-57300-57390a.tif",
+  "aesthetics": [
+   "coastal-grandmother"
+  ]
+ },
+ {
+  "id": "dunes-south-wellfleet",
+  "file": "dunes-south-wellfleet.jpg",
+  "title": "Dune fence to the sea, Cape Cod",
+  "by": "Carol M. Highsmith",
+  "year": "2019",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Dunes_along_the_Cape_Cod_National_Seashore,_near_South_Wellfleet_on_Massachusetts%27_Cape_Cod,_by_Carol_M._Highsmith,_2019,_from_the_Library_of_Congress_-_master-pnp-highsm-57400-57430a.tiff",
+  "aesthetics": [
+   "coastal-grandmother"
+  ]
+ },
+ {
+  "id": "deep-blue-hydrangea",
+  "file": "deep-blue-hydrangea.jpg",
+  "title": "Blue hydrangeas",
+  "by": "Gaetano Cessati",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Deep_blue_hydrangea_(Unsplash).jpg",
+  "aesthetics": [
+   "coastal-grandmother"
+  ]
+ },
+ {
+  "id": "white-linen-shirt",
+  "file": "white-linen-shirt.jpg",
+  "title": "White linen shirt",
+  "by": "",
+  "year": "",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:White_linen_shirt_-_DPLA_-_98a0086f55b5e7cbbdc779ee97df5beb_(page_1).jpg",
+  "aesthetics": [
+   "coastal-grandmother"
+  ]
+ },
+ {
+  "id": "birds-on-power-lines",
+  "file": "birds-on-power-lines.jpg",
+  "title": "Birds on power lines in a pale sky",
+  "by": "Danielle MacInnes",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Birds_Roosting_Power_Lines_(Unsplash).jpg",
+  "aesthetics": [
+   "soft-grunge"
+  ]
+ },
+ {
+  "id": "foggy-tree-lines",
+  "file": "foggy-tree-lines.jpg",
+  "title": "Pines fading into white fog",
+  "by": "Jorge Garcia",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Foggy_tree_lines_(Unsplash).jpg",
+  "aesthetics": [
+   "soft-grunge"
+  ]
+ },
+ {
+  "id": "half-moon-unsplash",
+  "file": "half-moon-unsplash.jpg",
+  "title": "Crescent moon in a pastel dusk sky",
+  "by": "Jeremy Bishop",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Half_moon_(Unsplash).jpg",
+  "aesthetics": [
+   "soft-grunge"
+  ]
+ },
+ {
+  "id": "white-daisies-in-dry-grass",
+  "file": "white-daisies-in-dry-grass.jpg",
+  "title": "White daisies in muted dry grass",
+  "by": "John Silliman",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:White_daisies_in_dry_grass_(Unsplash).jpg",
+  "aesthetics": [
+   "soft-grunge"
   ]
  }
 ]
