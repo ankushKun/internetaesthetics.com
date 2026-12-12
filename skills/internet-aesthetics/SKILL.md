@@ -17,7 +17,7 @@ Use the MCP server when it is connected (`https://internetaesthetics.com/mcp`):
 | `get_references` | pictures of real sites, products and public domain images in a look, or matching a query, each with what to look for |
 | `search_aesthetics` | find ids by name, alias, era, colour or motif; typos are fine |
 | `get_aesthetic` | read one entry in full (`format: "markdown"` reads best; `format: "design"` gives a DESIGN.md of tokens and rules) |
-| `get_kit` | get the look's ready UI kit: rules, stylesheet, component HTML and a picture of it; `part: "css"`, `"components"` or `"tokens"` (with a Tailwind v4 theme) for less |
+| `get_kit` | get the look's ready UI kit: rules, stylesheet, component HTML and a picture of it; `part: "css"`, `"components"` or `"tokens"` (with a Tailwind v4 theme) for less; `mobile: true` adds it at phone width |
 | `get_prompt` | get a ready prompt with your subject filled in (`image`, `midjourney`, `design`, `css`) |
 | `compare_aesthetics` | tell two close looks apart |
 | `match_palette` | find looks that fit a set of hex colours |

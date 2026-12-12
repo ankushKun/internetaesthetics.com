@@ -180,7 +180,7 @@ export const TOOLS = [
     name: "get_kit",
     title: "Get a UI kit",
     description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for the app bar, hero, window, card, pricing, buttons, fields, choices, alerts, badges, progress, menu, tooltip and accordion, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered.",
-    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, part: { type: "string", enum: ["all", "css", "components", "tokens"], default: "all", description: "all: rules, stylesheet and component HTML; tokens: the tokens and a Tailwind v4 @theme" }, image: { type: "boolean", default: true, description: "Include the preview picture (about 400 tokens)" } }, required: ["id"] },
+    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, part: { type: "string", enum: ["all", "css", "components", "tokens"], default: "all", description: "all: rules, stylesheet and component HTML; tokens: the tokens and a Tailwind v4 @theme" }, image: { type: "boolean", default: true, description: "Include the preview picture (about 400 tokens)" }, mobile: { type: "boolean", default: false, description: "Also include the kit at phone width, 390 px (about 500 tokens)" } }, required: ["id"] },
     annotations: { title: "Get a UI kit", ...ro },
   },
   {
@@ -273,7 +273,7 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
     const block = (lang: string, code: string) => "```" + lang + "\n" + code.trim() + "\n```";
     const text = [
       `# ${e.name} UI kit`,
-      `${k.use}\nLive page: ${k.page}\nStylesheet: ${k.stylesheet}${k.preview ? `\nPreview: ${k.preview}` : ""}`,
+      `${k.use}\nLive page: ${k.page}\nStylesheet: ${k.stylesheet}${k.preview ? `\nPreview: ${k.preview}` : ""}${k.preview_mobile ? `\nAt phone width: ${k.preview_mobile}` : ""}`,
       `## Rules\n${k.notes.map((n: string) => `- ${n}`).join("\n")}`,
       ...(has("css") ? [`## Stylesheet\n${block("css", css)}`] : []),
       ...(has("components") ? [`## Components\nThe same markup works in every kit.\n\n${k.components.map((c: Json) => `### ${c.name}\n${block("html", c.html)}`).join("\n\n")}`] : []),
@@ -282,8 +282,9 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
     ].join("\n\n");
     const show = typeof a.image === "boolean" ? a.image : wants(a, ctx);
     // structured content stays small; the text carries the code
-    const data = { id: e.id, name: e.name, page: k.page, stylesheet: k.stylesheet, preview: k.preview, root_class: k.root_class, fonts: k.fonts, rules: k.notes, components: k.components.map((c: Json) => c.name), ...(part === "tokens" ? { tokens: k.tokens } : {}) };
-    return { text, data, images: show && k.preview ? [{ url: `/kits/${e.id}.webp` }] : [] };
+    const data = { id: e.id, name: e.name, page: k.page, stylesheet: k.stylesheet, preview: k.preview, preview_mobile: k.preview_mobile, root_class: k.root_class, fonts: k.fonts, rules: k.notes, components: k.components.map((c: Json) => c.name), ...(part === "tokens" ? { tokens: k.tokens } : {}) };
+    const images = show ? [...(k.preview ? [{ url: `/kits/${e.id}.webp` }] : []), ...(a.mobile === true && k.preview_mobile ? [{ caption: "At phone width (390 px):", url: k.preview_mobile }] : [])] : [];
+    return { text, data, images };
   },
   async get_references(a, assets, ctx) {
     const id = a.id === undefined ? undefined : slug(a, "id");

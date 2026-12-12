@@ -138,6 +138,16 @@ test("get_kit returns the stylesheet, components and a preview image", async () 
   assert.ok(!plain.content.some((c: any) => c.type === "image"));
 });
 
+test("get_kit adds the phone-width picture only when asked", async () => {
+  const images = (r: any) => r.content.filter((c: any) => c.type === "image");
+  assert.equal(images(await call("get_kit", { id: "frutiger-aero", part: "tokens" })).length, 1);
+  const both = await call("get_kit", { id: "frutiger-aero", part: "tokens", mobile: true });
+  assert.equal(images(both).length, 2);
+  const phone = Buffer.from(images(both)[1].data, "base64");
+  assert.equal(phone.subarray(8, 12).toString(), "WEBP");
+  assert.match(both.structuredContent.preview_mobile, /\/kits\/mobile\/frutiger-aero\.webp$/);
+});
+
 test("get_kit on a look without a kit names the kits there are", async () => {
   const kits = new Set(await readdir(new URL("../src/kits", import.meta.url)));
   const bare = (aesthetics as { id: string }[]).find((a) => !kits.has(a.id));
