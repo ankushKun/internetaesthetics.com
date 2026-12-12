@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Plain on purpose, never unstyled: a flat daylight page #eceae5 in a faint heather fleck, white panels with a 1px #d6d4ce edge, no shadows, 4px corners, generous even spacing. No logos, marks, gradients for shine, or statement colour.",
+    "The colour is the wardrobe: navy #1f3a5f for the main action and headings, washed denim #6e8ca0 and dark denim #3d5a73 for fills, heather grey #9e9e9e and #e6e5e1 for chrome, chino khaki #d9c9a8 for the one warm surface.",
+    "Materials are fabrics, used quietly: heather fleece (a fine grey fleck) on the page and table head, dark denim #3d5a73 with a 45deg twill on the window bar and progress fill, chino khaki twill on the hero and status bar. Keep every texture under 8% contrast so it reads as cloth, not pattern.",
+    "Type is one generic sans, Helvetica or Arial (Arimo self-hosted): 700 for headings with -.02em tracking, 400 at 15px for text, sentence case everywhere, never italic, never condensed.",
+    "The brand is a plain bold wordmark with no logo. Badges are care labels: small white tags with a 1px edge and a coloured dot, never filled pills.",
+    "Buttons are 40px, navy filled for the main action and white with a grey edge otherwise; hover darkens by one step, press drops 1px, disabled is flat #efeeea with #8a8986 text.",
+    "Show focus as a 2px #1f3a5f ring offset 2px. Keep the lighting flat and ordinary: no glow, no gloss, no drama."
+  ]
+}

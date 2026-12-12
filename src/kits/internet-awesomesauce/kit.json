@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Anton", "weights": "400" },
+    { "family": "Comic Neue", "weights": "700" },
+    { "family": "Arimo", "weights": "400;700" }
+  ],
+  "notes": [
+    "Set the page on deep space: #2a0a5e with airbrushed magenta #ff2bd6 and cyan #00e5ff nebula glows and a fine field of star specks. Content never sits on it directly; it sits on white panels.",
+    "Frame panels with an airbrush gradient edge (magenta to cyan to yellow, 3px) around a white face, 14px corners, and a hard dark drop shadow. Window bars are a saturated airbrush sweep, magenta to orange.",
+    "Everything raised is web 2.0 gel: a white gloss over the top half that stops at a hard line (--ia-gloss). The main action is a yellow #ffe600 to orange #ff6b00 gel with deep purple #2a0a5e text; other buttons are white gel with purple text.",
+    "Display type is the meme caption: Anton (Impact) uppercase, for display only: white with a 3 to 4px black outline on dark or colour (the hero h1, window titles, the brand), deep purple #2a0a5e with a hard 2 to 3px magenta offset on white (h2), yellow with a purple outline for prices. Labels, buttons and badges use Comic Neue 700. Body text stays Arimo 400 at 15px on white, always readable.",
+    "Rules and separators are laser beams: a 2px magenta to cyan line with a soft glow. Progress is a glossy rainbow barber stripe. Range tracks are lasers with a rainbow airbrush orb for the thumb.",
+    "Badges are stickers: bright fills, a 2px white edge, a small drop shadow and a slight tilt (-3deg). The brand carries a tilted yellow beta sticker.",
+    "Show focus as a 3px #ff2bd6 ring offset 2px. Never use cats, unicorns, food, memes or any drawn figure; the absurdity lives in the colour and the gloss."
+  ]
+}
