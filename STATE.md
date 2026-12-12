@@ -216,3 +216,4 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: references 3b: curly-girly 3, cyberbougie 4; 437 across 104 entries; 64 without.
 - 2026-12-12 later: references 4a: health-goth 3, hexatron 4, hipness-purgatory 5, internet-awesomesauce 4 = 16; 453 across 108 entries; 60 without.
 - 2026-12-12 later: references 4b: frasurbane 3, global-village-coffeehouse 3; 459 across 110 entries; 58 without.
+- 2026-12-12 later: references 5a: juminocore 3, neo-vectorheart 3, pixelscape 3, pulp-fantasy 3; 471 across 114 entries; 54 without.
