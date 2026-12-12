@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { agentOf, browserId, kindOf, reported } from "../worker/analytics.ts";
 import { POSTHOG_KEY, pageType } from "../src/lib/analytics.ts";
+import worker from "../worker/index.ts";
 
 const CHROME = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
 
@@ -48,8 +49,15 @@ test("every page has a type for analytics", () => {
   assert.equal(pageType("/aesthetics/"), "browse");
   assert.equal(pageType("/aesthetics/timeline/"), "timeline");
   assert.equal(pageType("/aesthetics/vaporwave/"), "aesthetic");
-  assert.equal(pageType("/families/dark-and-gothic/"), "family");
+  assert.equal(pageType("/aesthetics/dark-and-gothic/"), "family");
   assert.equal(pageType("/compare/"), "compare_index");
   assert.equal(pageType("/compare/vaporwave-vs-miami-vice/"), "compare");
   assert.equal(pageType("/404/"), "not_found");
+});
+
+test("old family URLs redirect to their page under /aesthetics/", async () => {
+  const assets = { fetch: () => Promise.reject(new Error("the redirect should not reach the assets")) };
+  const res = await worker.fetch(new Request("https://internetaesthetics.com/families/dark-and-gothic/?ref=x"), { ASSETS: assets } as never, { waitUntil() {} });
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://internetaesthetics.com/aesthetics/dark-and-gothic/?ref=x");
 });

@@ -24,7 +24,7 @@ const cnt = sd.querySelector<HTMLElement>(".cnt")!;
 const sst = document.getElementById("sst")!;
 const here = document.body.dataset.entry;
 const pages: Item[] = PAGES.map(([name, href, words]) => ({ kind: "page", id: href, name, href, sub: "", aliases: [], words }));
-const families: Item[] = (JSON.parse(sd.dataset.families ?? "[]") as [string, string, number][]).map(([id, name, n]) => ({ kind: "family", id, name, href: `/families/${id}/`, sub: `family of ${n}`, aliases: [], words: "family" }));
+const families: Item[] = (JSON.parse(sd.dataset.families ?? "[]") as [string, string, number][]).map(([id, name, n]) => ({ kind: "family", id, name, href: `/aesthetics/${id}/`, sub: `family of ${n}`, aliases: [], words: "family" }));
 
 let looks: Item[] = [];
 let all: ReturnType<typeof index> | null = null;

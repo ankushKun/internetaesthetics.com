@@ -77,6 +77,8 @@ export const shotImage = (file: string) => find("shots", file);
 
 export const all: Aesthetic[] = aesthetics;
 export const allFamilies: Family[] = families;
+// families and entries share /aesthetics/{id}/
+for (const f of allFamilies) if (aesthetics.some((a) => a.id === f.id)) throw new Error(`family id ${f.id} is also an entry id`);
 export const allRefs: Ref[] = refs;
 export const allPairs: Pair[] = pairs.filter((p) => all.some((a) => a.id === p.a) && all.some((a) => a.id === p.b));
 export const skyRef = sky;
@@ -136,7 +138,7 @@ export const fontStack = (a: Aesthetic) => (fontOf(a) ? `"${fontOf(a)}",var(--sa
 export const coinedBy = (a: Aesthetic) => (a.coinedBy && !/^(n\/a|pending)/i.test(a.coinedBy) && !a.coinedBy.includes("(") ? a.coinedBy : "");
 
 export const url = (a: Aesthetic) => `/aesthetics/${a.id}/`;
-export const familyUrl = (f: Family | string) => `/families/${typeof f === "string" ? f : f.id}/`;
+export const familyUrl = (f: Family | string) => `/aesthetics/${typeof f === "string" ? f : f.id}/`;
 
 /* colour helpers, shared by posters, filters and identify */
 export const rgb = (h: string) => {

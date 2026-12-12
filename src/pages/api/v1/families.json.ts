@@ -8,7 +8,7 @@ export const GET: APIRoute = () =>
       id: f.id,
       name: f.name,
       note: f.note,
-      url: `${SITE}/families/${f.id}/`,
+      url: `${SITE}/aesthetics/${f.id}/`,
       aesthetics: inFamily(f.id).map((a) => ({ id: a.id, name: a.name, json: `${SITE}/api/v1/aesthetics/${a.id}.json` })),
     })),
   });

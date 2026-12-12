@@ -1,10 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Browser from "../../components/Browser.astro";
-import { allFamilies, coverOf, familyUrl, inFamily, type Family } from "../../lib/data";
+import { allFamilies, coverOf, familyUrl, inFamily, tileOf, type Family } from "../../lib/data";
 import { crumbs, graph, itemList, page } from "../../lib/seo";
 
-export const getStaticPaths = () => allFamilies.map((f) => ({ params: { slug: f.id }, props: { f } }));
+// Family pages share /aesthetics/ with the entries; data.ts refuses a family id that is also an entry id.
+export const getStaticPaths = () => allFamilies.map((f) => ({ params: { family: f.id }, props: { f } }));
 interface Props { f: Family }
 const { f } = Astro.props;
 const list = inFamily(f.id);
@@ -18,7 +19,7 @@ const jsonld = graph(
   crumbs([["Aesthetics", "/aesthetics/"], [f.name, path]]),
 );
 ---
-<Base title={title} description={description} path={path} nav="/aesthetics/" jsonld={jsonld} fonts={list.filter((a) => !coverOf(a))}>
+<Base title={title} description={description} path={path} nav="/aesthetics/" jsonld={jsonld} fonts={list.filter((a) => !coverOf(a) && !tileOf(a))}>
   <div class="wrap">
     <div class="head"><nav class="path center-path" aria-label="Breadcrumb"><a href="/aesthetics/">aesthetics</a><span aria-hidden="true">/</span><span aria-current="page">{f.name}</span></nav><h1 class="lc">{f.name}</h1><p class="lede">{f.note}</p></div>
     <Browser list={list} family={f.id} />

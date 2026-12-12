@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
     { path: "/aesthetics/" },
     { path: "/aesthetics/timeline/" },
     ...(await Promise.all(all.map(async (a) => ({ path: `/aesthetics/${a.id}/`, images: await Promise.all(refsOf(a).map(async (r) => (await refImage(r)).src)) })))),
-    ...allFamilies.map((f) => ({ path: `/families/${f.id}/` })),
+    ...allFamilies.map((f) => ({ path: `/aesthetics/${f.id}/` })),
     { path: "/compare/" },
     ...allPairs.map((p) => ({ path: `/compare/${pairId(p)}/` })),
     { path: "/identify/" },

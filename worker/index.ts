@@ -15,6 +15,8 @@ export default {
     const url = new URL(req.url);
     const { agent, distinctId, props } = await context(req);
     const out = sender(distinctId, props);
+    // family pages moved from /families/{id}/ to /aesthetics/{id}/ on 2026-12-12
+    if (url.pathname.startsWith("/families/")) return Response.redirect(new URL(url.pathname.replace(/^\/families\//, "/aesthetics/") + url.search, url), 301);
     const mcp = url.pathname === "/mcp" || url.pathname === "/mcp/";
     const res = mcp ? await handle(req, env.ASSETS, out.track) : await env.ASSETS.fetch(req);
     const type = res.headers.get("content-type");

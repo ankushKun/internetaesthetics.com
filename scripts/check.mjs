@@ -10,6 +10,7 @@ const SITE = "https://internetaesthetics.com";
 const ALLOWED = new Set(["internetaesthetics.com", "commons.wikimedia.org", "creativecommons.org", "schema.org", "www.sitemaps.org", "www.google.com"]);
 // design references may link to their own sites and Wayback captures
 const inspiration = JSON.parse(await readFile(new URL("../src/data/inspiration.json", import.meta.url), "utf8"));
+const entryPages = new Set(JSON.parse(await readFile(new URL("../src/data/aesthetics.json", import.meta.url), "utf8")).map((a) => `/aesthetics/${a.id}/index.html`));
 for (const r of inspiration) ALLOWED.add(new URL(r.url).hostname);
 ALLOWED.add("web.archive.org");
 ALLOWED.add("www.w3.org"); // xmlns in inline SVG, not a link
@@ -65,7 +66,7 @@ for (const f of files) {
   for (const [, json] of text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch { fail(rel, "JSON-LD does not parse"); }
   }
-  if (/^\/aesthetics\/[^/]+\/index\.html$/.test(rel) && rel !== "/aesthetics/timeline/index.html") {
+  if (entryPages.has(rel)) {
     const md = text.match(/<link rel="alternate" type="text\/markdown" href="([^"]+)"/)?.[1];
     if (!md || !(await exists(join(root, md)))) fail(rel, "no Markdown twin");
   }
