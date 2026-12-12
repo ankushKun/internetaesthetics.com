@@ -1,5 +1,12 @@
 # internetaesthetics.com build
 
+## Where things stand (2026-12-12, for the founder)
+- UI kits: all 168 looks have a v2 kit (one shared specimen, 21 parts: app bar, hero, window, card, pricing, features, testimonial, sign-in, type, buttons, fields, choices, alerts, badges, progress, menu, tooltip, accordion, breadcrumbs, pagination, dialog). Each has a desktop preview and a 390 px phone capture. All 168 kit pages and entry pages fit at 390 and 320.
+- References: 640 credited design references across 162 of 168 looks; every shot viewed before merge. The last six (ultramodern-revival, zen-x, preschool-pop, pastel-southwestern, renaissance-revival, whimsicraft) are in the reference agent's final batch. festival-marketplace and memphis-jr stay at 2: nothing further credited and in-era was found.
+- Agents: MCP get_kit takes mobile:true and lists every part; /api/v1/kits.json lists all kits with tokens and pictures; SKILL.md has a common-mistakes section and says every look has a kit.
+- Site: every outside link opens in a new tab (build step; check fails otherwise). 47 tests pass.
+- Split with the reference agent: it owns its 17 looks and the old-web, clean-girl, normcore and soft-grunge top-ups; it hands batches over, and this session reviews, merges (scratchpad tools/mergerefs.mjs) and deploys.
+
 ## Goal
 A static Astro site that implements the approved prototype (early-2000s desktop, modelled on heyclicky.com) as the real site, tuned for search engines, answer engines and agents, and fast on a phone.
 
