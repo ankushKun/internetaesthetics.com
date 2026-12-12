@@ -55,9 +55,9 @@ const jsonld = graph(
       {[1940, 1960, 1980, 2000, 2020].map((t) => <span style={`left:${X(t)}%`}>{t}</span>)}
     </div>
     <div class="diff">
-      <div><h3 class="lc">only {A.name}</h3><ul>{onlyA.length ? onlyA.map((m) => <li>{m}</li>) : <li class="faint">nothing listed</li>}</ul></div>
-      <div><h3>shared</h3><ul>{shared.length ? shared.map((m) => <li>{m}</li>) : <li class="faint">no motifs in common</li>}</ul></div>
-      <div><h3 class="lc">only {B.name}</h3><ul>{onlyB.length ? onlyB.map((m) => <li>{m}</li>) : <li class="faint">nothing listed</li>}</ul></div>
+      <div><h3 class="lc">only {A.name}</h3><ul>{onlyA.length ? onlyA.map((m) => <li>{m}</li>) : <li class="faint">none</li>}</ul></div>
+      <div><h3>shared</h3><ul>{shared.length ? shared.map((m) => <li>{m}</li>) : <li class="faint">none</li>}</ul></div>
+      <div><h3 class="lc">only {B.name}</h3><ul>{onlyB.length ? onlyB.map((m) => <li>{m}</li>) : <li class="faint">none</li>}</ul></div>
     </div>
     <Win as="section" notes class="tell">
       <h2>how to tell {A.name.toLowerCase()} and {B.name.toLowerCase()} apart</h2>

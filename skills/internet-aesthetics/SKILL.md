@@ -5,7 +5,7 @@ description: Look up named internet aesthetics (Frutiger Aero, Y2K, vaporwave, l
 
 # Internet Aesthetics
 
-[Internet Aesthetics](https://internetaesthetics.com) is a field guide to 168 looks the internet has names for. Each entry says what the look is, where it came from, its markers and motifs, palette, type, lighting, what to avoid, related looks, credited design references (websites first, then products, print, album art, games and film), public domain images and prompt templates. Use it instead of guessing what a named look means.
+[Internet Aesthetics](https://internetaesthetics.com) holds 168 visual styles from the web and print that the internet has names for. Each entry says what the look is, where it came from, its markers and motifs, palette, type, lighting, what to avoid, related looks, credited design references (websites first, then products, print, album art, games and film), public domain images and prompt templates. Use it instead of guessing what a named look means.
 
 ## Look it up
 

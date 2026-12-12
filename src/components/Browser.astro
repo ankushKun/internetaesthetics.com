@@ -2,10 +2,9 @@
 // The collection as a Finder window. Families are links to real pages; decade, colour and text filters run in the browser.
 import Win from "./Win.astro";
 import FileTile from "./FileTile.astro";
-import { all, allFamilies, coverOf, decadeLabel, decadeOf, DECADES, familyUrl, HUES, huesOf, inFamily, type Aesthetic } from "../lib/data";
+import { all, allFamilies, decadeLabel, decadeOf, DECADES, familyUrl, HUES, huesOf, inFamily, type Aesthetic } from "../lib/data";
 interface Props { list: Aesthetic[]; family?: string; view?: "icons" | "timeline" }
 const { list, family, view = "icons" } = Astro.props;
-const withImage = list.filter((a) => coverOf(a)).length;
 const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").toLowerCase();
 ---
 <Win as="section" title="aesthetics" label="Aesthetics browser" class="browser">
@@ -18,25 +17,25 @@ const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").to
       </nav>
       {view === "icons" && (
         <>
-          <div role="group" aria-labelledby="g-dec"><p class="sh" id="g-dec">decade it started</p><div class="dec">{DECADES.map((d) => <button class="chip" type="button" data-d={d} aria-pressed="false">{decadeLabel(d)}</button>)}</div></div>
-          <div role="group" aria-labelledby="g-col"><p class="sh" id="g-col">contains a colour</p><div class="colors">{HUES.map(([n, c]) => <button type="button" data-c={n} aria-pressed="false" aria-label={n} title={n} style={`background:${c}`}></button>)}</div></div>
+          <div role="group" aria-labelledby="g-dec"><p class="sh" id="g-dec">decade</p><div class="dec">{DECADES.map((d) => <button class="chip" type="button" data-d={d} aria-pressed="false">{decadeLabel(d)}</button>)}</div></div>
+          <div role="group" aria-labelledby="g-col"><p class="sh" id="g-col">colour</p><div class="colors">{HUES.map(([n, c]) => <button type="button" data-c={n} aria-pressed="false" aria-label={n} title={n} style={`background:${c}`}></button>)}</div></div>
         </>
       )}
     </aside>
     <div class="main">
       <div class="toolbar">
-        {view === "icons" ? <input type="search" id="bq" placeholder="filter" aria-label="Filter by name or motif" autocomplete="off" /> : <span>{list.length} by the year they started</span>}
+        {view === "icons" ? <input type="search" id="bq" placeholder="filter" aria-label="Filter by name or motif" autocomplete="off" /> : <span>{list.length} by start year</span>}
         <span class="seg"><a href="/aesthetics/" aria-current={view === "icons" ? "page" : undefined}>icons</a><a href="/aesthetics/timeline/" aria-current={view === "timeline" ? "page" : undefined}>timeline</a></span>
       </div>
       <div class="pane">
         {view === "icons" ? (
           <>
             <div class="files grid">{list.map((a) => <FileTile a={a} attrs={{ "data-d": String(decadeOf(a)), "data-c": huesOf(a).join(" "), "data-s": terms(a) }} />)}</div>
-            <p class="empty" hidden>nothing matches all of those. <button class="gel sm" type="button" id="clear">clear filters</button></p>
+            <p class="empty" hidden>nothing matches <button class="gel sm" type="button" id="clear">clear filters</button></p>
           </>
         ) : <slot />}
       </div>
-      <div class="status" id="bstatus" data-total={list.length}>{list.length} items, {withImage} with public domain images</div>
+      <div class="status" id="bstatus" data-total={list.length}>{list.length} looks</div>
     </div>
   </div>
 </Win>
@@ -63,7 +62,7 @@ const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").to
         if (ok) n++;
       }
       empty.hidden = n > 0;
-      status.textContent = n === total ? initial : `${n} of ${total} shown`;
+      status.textContent = n === total ? initial : `${n} of ${total}`;
       document.querySelectorAll<HTMLElement>(".browser [data-d]:not(.file)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === st.d)));
       document.querySelectorAll<HTMLElement>(".browser [data-c]:not(.file)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === st.c)));
       if (changed) {

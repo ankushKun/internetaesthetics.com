@@ -19,7 +19,7 @@
   <a href="https://github.com/sponsors/ankushKun"><img alt="sponsor" src="https://img.shields.io/github/sponsors/ankushKun?style=flat-square&logo=githubsponsors&color=ea4aaa&label=sponsors"></a>
 </p>
 
-A field guide to 168 internet aesthetics, from Frutiger Aero and Y2K to liminal space and dark academia. Every entry says what the look is, where it came from, what marks it, its palette and type, what to avoid, credited references and ready prompts. It is a website for people, and JSON, Markdown, an Agent Skill and an MCP server for agents.
+Every look the internet has a name for, 168 so far, from Frutiger Aero to Bauhaus. Each one has what it is, where it came from, its palette and type, what to avoid, and real websites and work in the look. Browse them on the site, or give them to your agent through an MCP server, an Agent Skill or plain JSON.
 
 <p align="center">
   <picture>
@@ -30,14 +30,14 @@ A field guide to 168 internet aesthetics, from Frutiger Aero and Y2K to liminal 
 
 > **Agents and crawlers:** start at [llms.txt](https://internetaesthetics.com/llms.txt). The MCP server is `https://internetaesthetics.com/mcp`: Streamable HTTP, read only, no key.
 
-## Give your agent the vocabulary
+## Set up your agent
 
-Paste this into Claude Code, Codex, OpenCode, Cursor, Hermes, Grok, Construct or any other agent. It installs the skill and connects the MCP server for itself.
+Paste this into Claude Code, Codex, OpenCode, Cursor, Hermes, Grok, Construct or any other agent. It installs the skill and connects the MCP server itself.
 
 <!-- agents:start (written by scripts/readme.ts) -->
 
 ```text
-Set up Internet Aesthetics (https://internetaesthetics.com), a field guide to 168 internet aesthetics, for the agent you are:
+Set up Internet Aesthetics (https://internetaesthetics.com) for the agent you are. It gives you the palette, type, rules and real references for 168 visual styles, so you can build in them.
 
 1. Install its skill: npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -g -y
    No Node? Save https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md as internet-aesthetics/SKILL.md in your skills folder.

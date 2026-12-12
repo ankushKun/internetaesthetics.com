@@ -42,7 +42,7 @@ img{max-width:100%;height:auto;display:block}
 .sub{color:var(--sub)}
 .faint{color:var(--faint)}
 .small{font-size:14px}
-.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--sub);max-width:54ch;margin-top:14px}
+.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--sub);max-width:54ch;margin-top:14px;text-wrap:pretty}
 .center{text-align:center}
 .center .lede,.head .lede{margin-inline:auto}
 .head{padding-block:clamp(36px,5vw,64px) clamp(24px,3vw,40px);text-align:center}
@@ -242,7 +242,7 @@ html:has(.sd[open]){overflow:hidden}
 .ft a{color:var(--sub);text-decoration:none;transition:color .15s ease}
 .ft .brand{color:var(--ink);font-weight:500}
 .ft .r+.r{font-size:13px}
-.ft .end{display:flex;flex-wrap:wrap;gap:6px 22px}
+.ft .end{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
 @media(max-width:700px){.ft nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0 16px}.ft nav a{padding-block:8px}}
 
 /* hover only where there is a real pointer, so nothing sticks after a tap */

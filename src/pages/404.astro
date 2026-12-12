@@ -5,13 +5,13 @@ import FileTile from "../components/FileTile.astro";
 import { ranked } from "../lib/data";
 const picks = ranked.slice(0, 4);
 ---
-<Base title="Not found | Internet Aesthetics" description="That page isn't here. Browse the collection of internet aesthetics, or press Command K to search it by name, colour or era." path="/404/" noindex>
+<Base title="Not found | Internet Aesthetics" description="That page isn't here. Browse all internet aesthetics, or press Command K to search by name, colour or era." path="/404/" noindex>
   <div class="wrap nf">
     <Win title="file not found" class="nfw">
       <div class="nfin">
         <h1>that page isn't here</h1>
-        <p class="sub">it may have moved. try the collection, or press ⌘K to search it.</p>
-        <div class="actions"><a class="gel blue sm" href="/aesthetics/">browse the collection</a><a class="gel sm" href="/">home</a></div>
+        <p class="sub">it may have moved. press ⌘K to search</p>
+        <div class="actions"><a class="gel blue sm" href="/aesthetics/">browse all looks</a><a class="gel sm" href="/">home</a></div>
         <div class="files four">{picks.map((a) => <FileTile a={a} />)}</div>
       </div>
     </Win>

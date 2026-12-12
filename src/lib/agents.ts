@@ -12,7 +12,7 @@ export const SKILL_CMD = `npx skills add ${SKILL_REPO} --skill ${SKILL_NAME} -g 
 export const MCP_CMD = `npx add-mcp ${MCP_URL} -n ${MCP_NAME} -g -y`;
 
 /** Paste into any agent. Self-contained, so the agent never has to fetch instructions it cannot check. */
-export const PROMPT = `Set up Internet Aesthetics (https://internetaesthetics.com), a field guide to 168 internet aesthetics, for the agent you are:
+export const PROMPT = `Set up Internet Aesthetics (https://internetaesthetics.com) for the agent you are. It gives you the palette, type, rules and real references for 168 visual styles, so you can build in them.
 
 1. Install its skill: ${SKILL_CMD}
    No Node? Save ${SKILL_URL} as ${SKILL_NAME}/SKILL.md in your skills folder.

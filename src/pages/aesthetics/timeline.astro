@@ -17,7 +17,7 @@ const jsonld = graph(
 ---
 <Base title={title} description={description} path="/aesthetics/timeline/" nav="/aesthetics/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>timeline</h1><p class="lede">every aesthetic by the year it started. bars run to the year it faded, or to now.</p></div>
+    <div class="head"><h1>timeline</h1><p class="lede">each bar runs from when a look began to when it faded</p></div>
     <Browser list={byStart} view="timeline">
       <div class="tl"><ol class="in">
         <li class="axis" aria-hidden="true">{TICKS.map((t) => <><span style={`left:${X(t)}%`}>{t}</span><i style={`left:${X(t)}%`}></i></>)}</li>

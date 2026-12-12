@@ -5,7 +5,7 @@ import { all, allRefs, SUPPORT, UPDATED_LABEL } from "../lib/data";
 import { graph, page } from "../lib/seo";
 
 const title = "About Internet Aesthetics, and where its images come from";
-const description = `An independent field guide to ${all.length} internet aesthetics. Entries are written in our own words, and every image is public domain or CC0, credited to its maker.`;
+const description = `Where the ${all.length} looks, references and images on Internet Aesthetics come from, and how to suggest a look or ask for a takedown.`;
 const jsonld = graph(page("AboutPage", "/about/", title, description));
 ---
 <Base title={title} description={description} path="/about/" nav="/about/" jsonld={jsonld}>
@@ -13,27 +13,26 @@ const jsonld = graph(page("AboutPage", "/about/", title, description));
     <div class="head"><h1>about</h1></div>
     <section class="blk">
       <h2>what this is</h2>
-      <p>a field guide to the looks the internet has names for. each of the {all.length} entries says what the look is, where it came from, what marks it, its palette and type, and gives prompts for image models and design agents built from those facts.</p>
-      <p>many of these names were coined in online communities and spread on social feeds. we record who named a look when that is known, and we mark how sure the research is.</p>
+      <p>{all.length} visual styles from the web and print, each with what it is, where it came from, its palette, type and real work in the look.</p>
+      <p>agents get all of it through an mcp server, a skill or plain json. when we know who named a look, we say so.</p>
     </section>
     <section class="blk" id="rights">
       <Win notes title="image rights">
-        <p>every image here is real: nothing is ai generated. <mark>design references</mark> are sites and work by others that do a look well, shown as a small screenshot we took of the work's own page, credited to its maker and linked. <mark>public domain and cc0 images</mark>, {allRefs.length} so far, are credited to their makers with a link to their page on wikimedia commons.</p>
-        <p>we never repost other people's videos or social posts. research that informed an entry is cited by name on that entry.</p>
-        <p>made something we show and want it credited differently or taken down? email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a> and we act within two working days.</p>
+        <p>nothing here is ai generated. <mark>screenshots</mark> of sites and design work are ours, credited to the makers and linked. the {allRefs.length} <mark>public domain and cc0 images</mark> link to wikimedia commons.</p>
+        <p>made something we show? email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a> to change the credit or take it down. we act within two working days.</p>
       </Win>
     </section>
     <section class="blk" id="contact">
       <h2>suggest a look</h2>
-      <p>know a look we're missing, or a site that does one better than what we show? email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a>.</p>
+      <p>missing a look, or know a better example? email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a></p>
     </section>
     <section class="blk">
-      <h2>how entries are kept</h2>
-      <p>entries are written in our own words from the products, software, print and media of each period, plus public domain collections. the whole collection was last reviewed on {UPDATED_LABEL}.</p>
+      <h2>sources</h2>
+      <p>written in our own words from each period's products, print and media, last reviewed {UPDATED_LABEL}</p>
     </section>
     <section class="blk" id="support">
       <h2>support</h2>
-      <p>the guide, the api and the mcp server are free, with no key and no ads. support pays for hosting and the research behind each entry, and keeps all three free.</p>
+      <p>everything here is free, with no key and no ads, and support pays for hosting and research</p>
       <div class="actions">{SUPPORT.map((s) => <a class="gel sm sup" href={s.href} data-support={s.id}><span class="appicon" style={`background-color:${s.color};color:${s.ink}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d={s.icon} /></svg></span>{s.name}</a>)}</div>
     </section>
     <section class="blk" id="analytics">

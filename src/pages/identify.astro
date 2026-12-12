@@ -15,7 +15,7 @@ const samples = await Promise.all(
 );
 const first = samples[0];
 const title = "What aesthetic is this? Identify an image's aesthetic";
-const description = "Drop in a screenshot, poster or photo and see which internet aesthetics it matches, from Frutiger Aero to vaporwave. It runs in your browser, so nothing is uploaded.";
+const description = "Drop in any image to see which internet aesthetics it matches, from Frutiger Aero to vaporwave. It runs in your browser, so nothing is uploaded.";
 const jsonld = graph(
   page("WebPage", "/identify/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/identify/#app" } }),
   {
@@ -40,7 +40,7 @@ const jsonld = graph(
           <label class="drop" id="drop">
             <input type="file" id="file" accept="image/*" aria-label="Choose an image" />
             <img id="subject" src={first.src} width={first.width} height={first.height} alt={first.r.title} fetchpriority="high" />
-            <span class="hint">drop an image here, or click to choose one</span>
+            <span class="hint">drop an image or click to choose</span>
           </label>
         </Win>
         <div class="samples" role="group" aria-label="Sample images">
@@ -50,13 +50,13 @@ const jsonld = graph(
             </button>
           ))}
         </div>
-        <p class="cap">samples are public domain or cc0. your own image never leaves your browser.</p>
+        <p class="cap">your image never leaves your browser</p>
       </div>
       <div>
-        <div class="bubs" aria-live="polite"><span class="bub">what aesthetic is this?</span><span class="bub orange" id="answer">looking...</span></div>
-        <div class="found" id="found"></div><span class="faint small">colours found in the image</span>
+        <div class="bubs" aria-live="polite"><span class="bub">what aesthetic is this?</span><span class="bub orange" id="answer">looking</span></div>
+        <div class="found" id="found"></div><span class="faint small">colours found</span>
         <div class="hits" id="hits"></div>
-        <p class="faint small fine">matches on colour, and on the public domain references in the collection when the image is one of them. composition, texture and type don't count yet.</p>
+        <p class="faint small fine">matches on colour only, for now</p>
       </div>
     </div>
   </div>
@@ -154,14 +154,14 @@ const jsonld = graph(
   let known: string[] = (samples[0]?.dataset.a ?? "").split(" ");
   const load = (src: string, name: string, k: string[]) => {
     known = k;
-    answer.textContent = "looking...";
+    answer.textContent = "looking";
     title.textContent = name.toLowerCase();
     img.alt = name;
     img.src = src;
   };
   img.addEventListener("load", () => run(known));
   img.addEventListener("error", () => {
-    answer.textContent = "that file isn't an image i can read.";
+    answer.textContent = "that file isn't an image";
     track("identify_image_failed", { source: source.kind, file_type: source.file_type ?? null });
   });
   hits.addEventListener("click", (e) => {

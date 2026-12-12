@@ -14,8 +14,8 @@ const PAGES: [string, string, string][] = [
   ["timeline", "/aesthetics/timeline/", "history years decades dates chart"],
   ["identify an image", "/identify/", "photo picture upload screenshot what aesthetic is this"],
   ["compare", "/compare/", "versus vs difference pairs mixed up"],
-  ["api and agent files", "/agents/", "json markdown llms txt agents developers"],
-  ["about and image rights", "/about/", "contact suggest rights licence takedown email"],
+  ["for agents", "/agents/", "api json markdown llms txt mcp skill agents developers"],
+  ["about", "/about/", "contact suggest rights licence takedown email image rights"],
 ];
 const sd = document.getElementById("sd") as HTMLDialogElement;
 const sq = document.getElementById("sq") as HTMLInputElement;
@@ -104,7 +104,7 @@ const select = (k: number, scroll = true) => {
 const draw = () => {
   const q = sq.value;
   if (!all) {
-    sr.innerHTML = failed ? `<div class="state">the index didn't load. <button type="button" class="retry">try again</button></div>` : `<div class="state wait">loading the index</div>`;
+    sr.innerHTML = failed ? `<div class="state">search didn't load. <button type="button" class="retry">try again</button></div>` : `<div class="state wait">loading</div>`;
     opts = [];
     cnt.textContent = "";
     return select(0);
@@ -115,7 +115,7 @@ const draw = () => {
     groups(q, hits)
       .filter(([, rows]) => rows.length)
       .map(([label, rows], g) => `<div role="group" aria-labelledby="sg${g}"><div class="gh" id="sg${g}" role="presentation">${label}</div>${rows.map(({ item, alias }) => `<a class="opt" role="option" id="so${k++}" href="${item.href}" tabindex="-1" aria-selected="false" data-kind="${item.kind}" data-id="${esc(item.id)}" data-g="${label}"${alias ? ` data-alias="${esc(alias)}"` : ""}>${icon(item)}<span class="nm">${mark(item.name, alias ? "" : q)}</span><span class="sub">${esc(alias ? `also called ${alias}` : item.sub)}</span><kbd class="ret" aria-hidden="true">↵</kbd></a>`).join("")}</div>`)
-      .join("") || `<div class="state">nothing for “${esc(q.trim())}” yet. <a href="/aesthetics/">browse all</a> or <a href="/about/#contact">suggest it</a></div>`;
+      .join("") || `<div class="state">nothing for “${esc(q.trim())}”. <a href="/aesthetics/">browse all</a> or <a href="/about/#contact">suggest it</a></div>`;
   opts = [...sr.querySelectorAll<HTMLAnchorElement>(".opt")];
   select(Math.min(sel, opts.length - 1));
   const n = hits.length;

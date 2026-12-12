@@ -8,9 +8,9 @@ export const GET: APIRoute = () => {
     .join("\n\n");
   const body = `# Internet Aesthetics
 
-> A field guide to ${all.length} internet aesthetics, from Frutiger Aero and Y2K to liminal spaces. Each entry gives what the look is, where it came from, its markers, motifs, palette and type, credited references to real websites and work in the look, public domain images, and prompts for image models and design agents.
+> ${all.length} named visual styles from the web and print, from Frutiger Aero to Bauhaus, with what an agent needs to design in them: what each look is, where it came from, its palette, type, markers and what to avoid, real websites and work in the look, public domain images and prompts.
 
-Every entry has a Markdown twin (the links below) JSON at ${SITE}/api/v1/aesthetics/{id}.json and a DESIGN.md (tokens and rules in the format design agents read) at ${SITE}/aesthetics/{id}/DESIGN.md. Images are public domain or CC0, credited to their makers. Last reviewed ${UPDATED}.
+Each look is also Markdown (the links below), JSON at ${SITE}/api/v1/aesthetics/{id}.json and a DESIGN.md of tokens and rules at ${SITE}/aesthetics/{id}/DESIGN.md. Last reviewed ${UPDATED}.
 
 ${fams}
 
@@ -28,7 +28,7 @@ ${fams}
 ## Optional
 
 - [About and image rights](${SITE}/about/): how entries are written and where images come from
-- [Support the guide](${SITE}/about/#support): GitHub Sponsors, Ko-fi or Buy Me a Coffee keep the site, API and MCP server free
+- [Support](${SITE}/about/#support): GitHub Sponsors, Ko-fi or Buy Me a Coffee keep the site, API and MCP server free
 - [Compare](${SITE}/compare/): pairs of aesthetics that get confused, and how to tell them apart
 `;
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });

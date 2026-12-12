@@ -1,11 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Browser from "../../components/Browser.astro";
-import { all, coverOf, ranked } from "../../lib/data";
+import { all, coverOf, ranked, tileOf } from "../../lib/data";
 import { crumbs, graph, itemList, page, termSetNode } from "../../lib/seo";
 
 const title = `All ${all.length} internet aesthetics, from Frutiger Aero to vaporwave`;
-const description = `Browse ${all.length} internet aesthetics by family, decade or colour: Y2K, Frutiger Aero, liminal space, dark academia and more, each with its palette, type, references and prompts.`;
+const description = `Browse ${all.length} internet aesthetics by family, decade or colour, from Y2K and Frutiger Aero to dark academia.`;
 const jsonld = graph(
   page("CollectionPage", "/aesthetics/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/aesthetics/#list" } }),
   itemList("/aesthetics/", ranked),
@@ -13,9 +13,9 @@ const jsonld = graph(
   crumbs([["Aesthetics", "/aesthetics/"]]),
 );
 ---
-<Base title={title} description={description} path="/aesthetics/" nav="/aesthetics/" jsonld={jsonld} fonts={ranked.filter((a) => !coverOf(a))}>
+<Base title={title} description={description} path="/aesthetics/" nav="/aesthetics/" jsonld={jsonld} fonts={ranked.filter((a) => !coverOf(a) && !tileOf(a))}>
   <div class="wrap">
-    <div class="head"><h1>all aesthetics</h1><p class="lede">{all.length} looks the internet has names for, from the 1920s to now. each one has its palette, type, websites and work in the look, images and prompts.</p></div>
+    <div class="head"><h1>all aesthetics</h1></div>
     <Browser list={ranked} />
   </div>
 </Base>
