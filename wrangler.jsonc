@@ -11,7 +11,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/*", "!/_astro/*", "!/fonts/*"]
+    "run_worker_first": ["/*", "!/_astro/*", "!/fonts/*", "!/models/*", "!/ort/*"]
   },
   "routes": [{ "pattern": "internetaesthetics.com", "custom_domain": true }],
   "ai": { "binding": "AI" },

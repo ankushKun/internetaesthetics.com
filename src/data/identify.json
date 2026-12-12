@@ -1,0 +1,339 @@
+{
+ "model": {
+  "id": "Xenova/mobileclip_s0",
+  "revision": "757d59c9c6870a76a4b0306f05f5061bca15c39f",
+  "dtype": "fp16"
+ },
+ "scale": 40,
+ "dim": 512,
+ "weights": "/identify/weights-93b72ac41c.bin",
+ "styles": [
+  "frutiger-aero",
+  "y2k-futurism",
+  "cybercore",
+  "mcbling",
+  "ascii-art",
+  "frutiger-metro",
+  "gen-x-soft-club",
+  "metalheart",
+  "neo-y2k",
+  "old-web",
+  "vectorheart",
+  "webcore",
+  "bubblegum-bling",
+  "chromecore",
+  "corporate-cyberspace",
+  "cyberdelia",
+  "early-cyber",
+  "four-colors",
+  "frutiger-eco",
+  "internet-awesomesauce",
+  "neo-vectorheart",
+  "pixelscape",
+  "technozen",
+  "urban-grunge",
+  "dorfic",
+  "vectorbloom",
+  "corporate-memphis",
+  "neobrutalism",
+  "skeuomorphism",
+  "vector-minimalism",
+  "web-brutalism",
+  "glassmorphism",
+  "neumorphism",
+  "nu-brutalism",
+  "cyberbougie",
+  "frasurbane",
+  "paperback-chic",
+  "utopian-scholastic",
+  "austurbane",
+  "gen-x-home",
+  "sportsbrut",
+  "liminal-space",
+  "vaporwave",
+  "crt-vhs",
+  "dreamcore",
+  "lofi",
+  "weirdcore",
+  "animecore",
+  "heisei-retro",
+  "miami-vice",
+  "mallsoft",
+  "diner-kitsch",
+  "themed-spaces",
+  "cyberpunk",
+  "steampunk",
+  "afrofuturism",
+  "retrofuturism",
+  "solarpunk",
+  "synthwave",
+  "atompunk",
+  "cassette-futurism",
+  "outrun",
+  "hexatron",
+  "laser-grid",
+  "sovietwave",
+  "cottagecore",
+  "fairycore",
+  "goblincore",
+  "japandi",
+  "boho-chic",
+  "danish-pastel",
+  "light-academia",
+  "global-village-coffeehouse",
+  "eco-beige",
+  "nouveau-organic",
+  "pastel-southwestern",
+  "zen-x",
+  "dark-academia",
+  "goth",
+  "analog-horror",
+  "cybersigilism",
+  "mallgoth",
+  "pastel-goth",
+  "whimsigothic",
+  "witchcore",
+  "yami-kawaii",
+  "industrial-gothic",
+  "city-pop",
+  "corporate-scene",
+  "indie-sleaze",
+  "acid-design",
+  "cybergoth",
+  "glitchcore",
+  "nightcore",
+  "rave-flyer",
+  "seapunk",
+  "electroclash",
+  "health-goth",
+  "shibuya-kei",
+  "witch-house",
+  "disco-deco",
+  "millennium-disco",
+  "8-bit",
+  "low-poly-art",
+  "pc-98",
+  "psx-horror",
+  "blob-world",
+  "shibuya-punk",
+  "silicon-dreams",
+  "polychrome",
+  "live-laugh-love",
+  "punk-zine",
+  "risograph",
+  "airbrush-surrealism",
+  "corporate-grunge",
+  "dollar-store-vernacular",
+  "hipness-purgatory",
+  "pulp-fantasy",
+  "festival-marketplace",
+  "genericana",
+  "graffiti-pop",
+  "indiecraft",
+  "industrial-americana",
+  "jumbled-font",
+  "mission-school",
+  "new-wave-tropical",
+  "soft-colonial-wanderlust",
+  "whimsicraft",
+  "bauhaus",
+  "memphis-milano",
+  "mid-century-modern",
+  "surrealism",
+  "googie-kitsch",
+  "international-typographic-style",
+  "superflat-pop",
+  "supergraphic-ultramodern",
+  "contempo-eclectic",
+  "corporate-hippie",
+  "deco-luxe",
+  "decoplex",
+  "factory-pomo",
+  "gay-nineties-revival",
+  "groovival",
+  "mid-century-medieval",
+  "neoclassical-pomo",
+  "pacific-punk-wave",
+  "pomo-faux-ruins",
+  "radical-surrealism",
+  "renaissance-revival",
+  "ultramodern-revival",
+  "kawaii",
+  "kidcore",
+  "curly-girly",
+  "juminocore",
+  "neon-ooze",
+  "wacky-pomo",
+  "yume-kawaii",
+  "memphis-jr",
+  "preschool-pop",
+  "rad-dog-neon-surf",
+  "barbiecore",
+  "clean-girl",
+  "coquette",
+  "old-money",
+  "gorpcore",
+  "normcore",
+  "coastal-grandmother",
+  "soft-grunge"
+ ],
+ "trained": "2026-12-12",
+ "metrics": {
+  "images": 1267,
+  "first": 29.5,
+  "top3": 47.7,
+  "top5": 57.4,
+  "family": 45,
+  "bands": {
+   "likely": {
+    "share": 19.7,
+    "first": 63.1,
+    "top3": 76.7
+   },
+   "maybe": {
+    "share": 44.3,
+    "first": 28.7,
+    "top3": 51.7
+   },
+   "unclear": {
+    "share": 36.1,
+    "first": 12.3,
+    "top3": 26.9
+   }
+  }
+ },
+ "samples": {
+  "hw-dreamcast-vmu-blue": [
+   [
+    "y2k-futurism",
+    0.501
+   ],
+   [
+    "utopian-scholastic",
+    0.045
+   ],
+   [
+    "cybercore",
+    0.038
+   ],
+   [
+    "frutiger-aero",
+    0.028
+   ],
+   [
+    "heisei-retro",
+    0.025
+   ]
+  ],
+  "aurora-australis-from-orbit": [
+   [
+    "frutiger-aero",
+    0.258
+   ],
+   [
+    "cyberbougie",
+    0.173
+   ],
+   [
+    "internet-awesomesauce",
+    0.102
+   ],
+   [
+    "neon-ooze",
+    0.049
+   ],
+   [
+    "pulp-fantasy",
+    0.032
+   ]
+  ],
+  "composition-8": [
+   [
+    "factory-pomo",
+    0.467
+   ],
+   [
+    "retrofuturism",
+    0.106
+   ],
+   [
+    "whimsicraft",
+    0.039
+   ],
+   [
+    "global-village-coffeehouse",
+    0.037
+   ],
+   [
+    "surrealism",
+    0.029
+   ]
+  ],
+  "the-bookworm": [
+   [
+    "dark-academia",
+    0.334
+   ],
+   [
+    "frasurbane",
+    0.183
+   ],
+   [
+    "lofi",
+    0.135
+   ],
+   [
+    "light-academia",
+    0.048
+   ],
+   [
+    "renaissance-revival",
+    0.044
+   ]
+  ],
+  "the-carlyle-miami-beach": [
+   [
+    "deco-luxe",
+    0.838
+   ],
+   [
+    "decoplex",
+    0.056
+   ],
+   [
+    "miami-vice",
+    0.023
+   ],
+   [
+    "festival-marketplace",
+    0.011
+   ],
+   [
+    "neoclassical-pomo",
+    0.006
+   ]
+  ],
+  "great-hall-shepard-hall": [
+   [
+    "liminal-space",
+    0.396
+   ],
+   [
+    "neoclassical-pomo",
+    0.178
+   ],
+   [
+    "mallsoft",
+    0.106
+   ],
+   [
+    "light-academia",
+    0.043
+   ],
+   [
+    "dark-academia",
+    0.025
+   ]
+  ]
+ }
+}

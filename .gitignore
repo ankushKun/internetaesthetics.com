@@ -11,3 +11,7 @@ dist/
 
 # OpenAEO audit (local: competitor list, prompts and strategy notes; the repo is public)
 aeo/
+
+# the identify model, fetched at build time by scripts/models.mjs
+public/models/
+public/ort/

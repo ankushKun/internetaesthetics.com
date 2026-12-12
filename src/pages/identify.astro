@@ -3,17 +3,28 @@ import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
 import Pic from "../components/Pic.astro";
 import { getImage } from "astro:assets";
-import { image, refByFile } from "../lib/data";
+import { get, image, pictureOf, refByFile } from "../lib/data";
 import { graph, page } from "../lib/seo";
+import { MODEL_ROOT, SAMPLES, verdict } from "../lib/identify";
+import ident from "../data/identify.json";
 
-const SAMPLES = ["hw-dreamcast-vmu-blue", "aurora-australis-from-orbit", "composition-8", "the-bookworm", "the-carlyle-miami-beach", "great-hall-shepard-hall"].map(refByFile);
+type Results = [string, number][];
 const samples = await Promise.all(
-  SAMPLES.map(async (r) => {
+  SAMPLES.map(refByFile).map(async (r) => {
     const out = await getImage({ src: image(r.file), width: 800, format: "webp", quality: 70 });
-    return { r, src: out.src, width: out.attributes.width as number, height: out.attributes.height as number };
+    return { r, src: out.src, width: out.attributes.width as number, height: out.attributes.height as number, results: (ident.samples as Record<string, Results>)[r.id] };
   }),
 );
 const first = samples[0];
+// the first sample's results are on the page before any script runs: names and the same small pictures search uses
+const firstHits = await Promise.all(
+  first.results.map(async ([id, p]) => {
+    const a = get(id), src = pictureOf(a);
+    return { id, name: a.name, p, m: src ? (await getImage({ src, width: 96, height: 72, fit: "cover", format: "webp", quality: 60 })).src : undefined };
+  }),
+);
+const m = ident.metrics;
+const pct = (x: number) => `${Math.round(x * 100)}%`;
 const title = "What aesthetic is this? Identify an image's aesthetic";
 const description = "Drop in any image to see which internet aesthetics it matches, from Frutiger Aero to vaporwave. It runs in your browser, so nothing is uploaded.";
 const jsonld = graph(
@@ -45,7 +56,7 @@ const jsonld = graph(
         </Win>
         <div class="samples" role="group" aria-label="Sample images">
           {samples.map((s, i) => (
-            <button type="button" aria-pressed={i === 0 ? "true" : "false"} aria-label={s.r.title} data-src={s.src} data-title={s.r.title} data-a={s.r.aesthetics.join(" ")}>
+            <button type="button" aria-pressed={i === 0 ? "true" : "false"} aria-label={s.r.title} data-src={s.src} data-title={s.r.title} data-a={s.r.aesthetics.join(" ")} data-results={JSON.stringify(s.results)}>
               <Pic file={s.r.file} alt="" widths={[128]} sizes="64px" />
             </button>
           ))}
@@ -53,10 +64,19 @@ const jsonld = graph(
         <p class="cap">your image never leaves your browser</p>
       </div>
       <div>
-        <div class="bubs" aria-live="polite"><span class="bub">what aesthetic is this?</span><span class="bub orange" id="answer">looking</span></div>
+        <div class="bubs" aria-live="polite"><span class="bub">what aesthetic is this?</span><span class="bub orange" id="answer">{verdict(firstHits[0].name, firstHits[0].p)}</span></div>
+        <div class="load" id="load" hidden><i id="bar"></i></div>
         <div class="found" id="found"></div><span class="faint small">colours found</span>
-        <div class="hits" id="hits"></div>
-        <p class="faint small fine">matches on colour only, for now</p>
+        <div class="hits" id="hits">
+          {firstHits.map((h, i) => (
+            <a class="hit" href={`/aesthetics/${h.id}/`} data-id={h.id} data-pos={i} data-p={h.p}>
+              {h.m ? <img class="sw" src={h.m} alt="" width="44" height="32" decoding="async" /> : <span class="sw"></span>}
+              <span><b>{h.name}</b><span class="meter"><i style={`width:${pct(h.p)}`}></i></span></span>
+              <span class="p">{pct(h.p)}</span>
+            </a>
+          ))}
+        </div>
+        <p class="faint small fine">tested on {m.images.toLocaleString("en")} tagged images it never saw: right first {Math.round(m.first)}% of the time, {Math.round(m.bands.likely.first)}% when it says likely. <a href={`${MODEL_ROOT}${ident.model.id}/LICENSE.txt`}>model: mobileclip-s0 by apple</a></p>
       </div>
     </div>
   </div>
@@ -64,24 +84,27 @@ const jsonld = graph(
 
 <script>
   import { track } from "../scripts/track.ts";
-  type Entry = { i: string; n: string; e: string; p: string[]; m?: string; t: string };
+  import { bandOf, verdict } from "../lib/identify";
   type RGB = [number, number, number];
+  type Results = [string, number][];
+  type Info = { i: string; n: string; m?: string };
   const $ = (id: string) => document.getElementById(id)!;
   const img = $("subject") as HTMLImageElement;
-  const answer = $("answer"), found = $("found"), hits = $("hits");
+  const answer = $("answer"), found = $("found"), hits = $("hits"), loadBar = $("load"), bar = $("bar");
+  const hint = document.querySelector<HTMLElement>(".drop .hint")!, HINT = hint.textContent!;
+  // on narrow screens the answer sits below the image: progress shows under the image too, and the answer comes into view
+  const say = (text: string) => ((answer.textContent = text), (hint.textContent = text));
   const title = document.querySelector<HTMLElement>(".dropwin .tt")!;
   const samples = [...document.querySelectorAll<HTMLButtonElement>(".samples button")];
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const rgb = (h: string): RGB => {
-    const n = parseInt(h.slice(1), 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  };
+  const pct = (p: number) => `${Math.round(p * 100)}%`;
   const hex = (c: RGB) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
   // redmean colour distance: cheap and close enough to perceived difference
   const dist = (a: RGB, b: RGB) => {
     const rm = (a[0] + b[0]) / 2, dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
     return Math.sqrt((2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db);
   };
+  // the image's main colours, shown as a strip (the style comes from the model, not from these)
   const colours = (im: HTMLImageElement) => {
     const c = document.createElement("canvas");
     const W = 96, H = Math.max(1, Math.round((96 * im.naturalHeight) / im.naturalWidth));
@@ -108,86 +131,122 @@ const jsonld = graph(
       if (out.length === 6) break;
     }
     const tot = out.reduce((s, o) => s + o.n, 0) || 1;
-    return out.map((o) => ({ c: o.c, w: o.n / tot, hex: hex(o.c) }));
+    return out.map((o) => ({ w: o.n / tot, hex: hex(o.c) }));
   };
-  let data: Entry[] | null = null;
-  // what put the current image here: the page's own first sample, a sample someone chose, or their own image
+  let names: Promise<Map<string, Info>> | null = null;
+  const info = () => (names ??= fetch("/search.json").then((r) => r.json()).then((d: Info[]) => new Map(d.map((x) => [x.i, x]))));
+  // what put the current image here, and a counter so a slow answer for an earlier image never overwrites a newer one
   let source: { kind: "initial" | "sample" | "upload"; sample?: string; file_type?: string } = { kind: "initial" };
-  let started = 0;
-  const run = async (known: string[]) => {
-    started = performance.now();
-    data ??= await fetch("/search.json").then((r) => r.json());
-    const cols = colours(img);
-    const ranked = data!
-      .map((a) => {
-        const p = a.p.map(rgb);
-        let s = 0;
-        for (const o of cols) s += o.w * Math.min(...p.map((q) => dist(q, o.c)));
-        const cover = p.reduce((t, q) => t + Math.min(...cols.map((o) => dist(q, o.c))), 0) / p.length;
-        let score = Math.max(0, 100 - (s * 0.6 + cover * 0.4) / 4.2);
-        if (known.includes(a.i)) score = Math.min(97, score + 30);
-        return { a, score };
+  let turn = 0, objectUrl = "";
+  const show = async (results: Results, t: number) => {
+    const map = await info();
+    if (t !== turn) return;
+    answer.textContent = verdict(map.get(results[0][0])?.n ?? results[0][0], results[0][1]);
+    hits.innerHTML = results
+      .map(([id, p], i) => {
+        const a = map.get(id);
+        return `<a class="hit" href="/aesthetics/${id}/" data-id="${id}" data-pos="${i}" data-p="${p}">${a?.m ? `<img class="sw" src="${a.m}" alt="" width="44" height="32" decoding="async">` : `<span class="sw"></span>`}<span><b>${esc(a?.n ?? id)}</b><span class="meter"><i style="width:${pct(p)}"></i></span></span><span class="p">${pct(p)}</span></a>`;
       })
-      .sort((x, y) => y.score - x.score)
-      .slice(0, 5);
+      .join("");
+  };
+  const paint = () => {
+    const cols = colours(img);
     found.innerHTML = cols.map((o) => `<i style="flex:${o.w.toFixed(3)};background:${o.hex}" title="${o.hex}"></i>`).join("");
-    answer.textContent = `${ranked[0].a.n.toLowerCase()}. ${ranked[0].score.toFixed(0)}% sure.`;
-    if (source.kind !== "initial")
+    return cols;
+  };
+  // the model is fetched only for someone's own image: 21 MB the first time, from the browser's cache after
+  const identify = async (t: number) => {
+    const t0 = performance.now();
+    const m = await import("../scripts/identify-model.ts");
+    say("getting the model");
+    loadBar.hidden = false;
+    try {
+      await m.load((share) => {
+        if (t === turn) say(share < 1 ? `getting the model, ${Math.round(share * 100)}%` : "starting the model");
+        bar.style.width = `${Math.round(share * 100)}%`;
+      });
+    } catch (e) {
+      loadBar.hidden = true;
+      hint.textContent = HINT;
+      if (t === turn) answer.textContent = "the model would not load in this browser";
+      track("identify_model_failed", { error: String(e).slice(0, 200) });
+      return;
+    }
+    loadBar.hidden = true;
+    const loadMs = Math.round(performance.now() - t0);
+    if (t !== turn) return;
+    say("looking");
+    const t1 = performance.now();
+    const results = await m.classify(img.src);
+    await show(results, t);
+    hint.textContent = HINT;
+    if (t === turn && answer.getBoundingClientRect().top > innerHeight * 0.6) answer.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const device = await m.device();
+    if (t === turn)
       track("identify_matched", {
         source: source.kind,
-        sample: source.sample ?? null,
         file_type: source.file_type ?? null,
         image_width: img.naturalWidth,
         image_height: img.naturalHeight,
-        top_id: ranked[0].a.i,
-        top_score: Math.round(ranked[0].score),
-        matches: ranked.map(({ a, score }) => ({ id: a.i, score: Math.round(score) })),
-        colours: cols.map((o) => o.hex),
-        colour_weights: cols.map((o) => +o.w.toFixed(3)),
-        known_reference: known.filter(Boolean).length > 0,
-        duration_ms: Math.round(performance.now() - started),
+        top_id: results[0][0],
+        top_p: Math.round(results[0][1] * 100),
+        band: bandOf(results[0][1]),
+        matches: results.map(([id, p]) => ({ id, p: Math.round(p * 100) })),
+        colours: paint().map((o) => o.hex),
+        device,
+        model_load_ms: loadMs,
+        duration_ms: Math.round(performance.now() - t1),
       });
-    hits.innerHTML = ranked
-      .map(({ a, score }, i) => `<a class="hit" href="/aesthetics/${a.i}/" data-id="${a.i}" data-pos="${i}" data-score="${score.toFixed(0)}"><img class="sw" src="${a.m}" alt="" width="44" height="32" decoding="async"><span><b>${esc(a.n)}</b><span class="meter"><i style="width:${score.toFixed(0)}%"></i></span></span><span class="p">${score.toFixed(0)}%</span></a>`)
-      .join("");
   };
-  let known: string[] = (samples[0]?.dataset.a ?? "").split(" ");
-  const load = (src: string, name: string, k: string[]) => {
-    known = k;
-    answer.textContent = "looking";
+  let pending: { results?: Results; t: number } = { t: 0 };
+  const setImage = (src: string, name: string) => {
     title.textContent = name.toLowerCase();
     img.alt = name;
     img.src = src;
   };
-  img.addEventListener("load", () => run(known));
+  img.addEventListener("load", () => {
+    paint();
+    const { results, t } = pending;
+    if (t !== turn) return;
+    if (results) show(results, t);
+    else if (source.kind === "upload") identify(t);
+  });
   img.addEventListener("error", () => {
     answer.textContent = "that file isn't an image";
     track("identify_image_failed", { source: source.kind, file_type: source.file_type ?? null });
   });
+  if (img.complete && img.naturalWidth) paint();
   hits.addEventListener("click", (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>(".hit");
-    if (a) track("identify_match_opened", { id: a.dataset.id, position: Number(a.dataset.pos), score: Number(a.dataset.score), source: source.kind });
+    if (a) track("identify_match_opened", { id: a.dataset.id, position: Number(a.dataset.pos), p: Math.round(Number(a.dataset.p) * 100), source: source.kind });
   });
-  if (img.complete && img.naturalWidth) run(known);
   for (const b of samples)
     b.addEventListener("click", () => {
       samples.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       source = { kind: "sample", sample: b.dataset.title };
       track("identify_sample_chosen", { sample: b.dataset.title, position: samples.indexOf(b), expected: b.dataset.a });
-      load(b.dataset.src!, b.dataset.title!, b.dataset.a!.split(" "));
+      pending = { results: JSON.parse(b.dataset.results!), t: ++turn };
+      answer.textContent = "looking";
+      setImage(b.dataset.src!, b.dataset.title!);
     });
   const pick = (f: File | undefined, via: string) => {
     if (!f) return;
     source = { kind: "upload", file_type: f.type || "unknown" };
     track("identify_image_added", { via, file_type: f.type || "unknown", file_ext: f.name.includes(".") ? f.name.split(".").pop()!.toLowerCase() : null, size_kb: Math.round(f.size / 1024) });
     samples.forEach((x) => x.setAttribute("aria-pressed", "false"));
-    load(URL.createObjectURL(f), f.name, []);
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(f);
+    pending = { t: ++turn };
+    answer.textContent = "looking";
+    setImage(objectUrl, f.name);
   };
   ($("file") as HTMLInputElement).addEventListener("change", (e) => pick((e.target as HTMLInputElement).files?.[0], "picker"));
   const drop = $("drop");
   for (const t of ["dragenter", "dragover"]) drop.addEventListener(t, (e) => (e.preventDefault(), drop.classList.add("over")));
   for (const t of ["dragleave", "drop"]) drop.addEventListener(t, (e) => (e.preventDefault(), drop.classList.remove("over")));
   drop.addEventListener("drop", (e) => pick((e as DragEvent).dataTransfer?.files[0], "drop"));
+  // warm the style names in idle time, so the first sample someone picks answers at once
+  ("requestIdleCallback" in window ? requestIdleCallback : setTimeout)(() => void info());
 </script>
 
 <style is:global>
@@ -203,6 +262,9 @@ const jsonld = graph(
 .samples button{padding:0;border:0;border-radius:7px;overflow:hidden;cursor:pointer;width:64px;height:64px;background:var(--card);box-shadow:0 0 0 1px var(--line2);transition:box-shadow .15s ease,scale .15s var(--ease)}
 .samples button[aria-pressed=true]{box-shadow:0 0 0 3px var(--blue)}
 .samples img{width:100%;height:100%;object-fit:cover}
+.load{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:14px}
+.load i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s var(--ease)}
+span.sw{display:block}
 .found{display:flex;height:16px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px var(--line2);margin:22px 0 6px;background:var(--line)}
 .found i{height:100%}
 .hits{margin-top:18px;min-height:300px}
@@ -214,7 +276,8 @@ const jsonld = graph(
 .meter{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:5px}
 .meter i{display:block;height:100%;background:var(--line3)}
 .hit:first-child .meter i{background:var(--blue)}
-.fine{margin-top:16px;max-width:44ch}
+.fine{margin-top:16px;max-width:48ch}
+.fine a{color:inherit}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.drop img{height:260px}}
 @media(max-width:520px){.samples{gap:8px}.samples button{width:46px;height:46px}}
 </style>

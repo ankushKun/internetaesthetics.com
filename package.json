@@ -9,10 +9,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/models.mjs && astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "node scripts/models.mjs && astro build && wrangler deploy",
     "icons": "node scripts/icons.mjs",
+    "identify": "node scripts/identify.mjs",
     "check": "node scripts/check.mjs dist",
     "test": "node --test scripts/*.test.ts",
     "readme": "node scripts/readme.ts",
@@ -21,6 +22,7 @@
     "forms": "node scripts/forms.ts"
   },
   "dependencies": {
+    "@huggingface/transformers": "4.3.2",
     "astro": "7.4.14",
     "sharp": "0.35.6"
   }
