@@ -202,5 +202,22 @@
 </nav>
 <!-- /COMPONENT: pagination -->
 </section>
+<section class="ia-sample"><p class="ia-sample__name">Dialog</p>
+<!-- COMPONENT: dialog -->
+<button type="button" commandfor="ia-confirm" command="show-modal">Remove playlist</button>
+<dialog class="ia-dialog" id="ia-confirm" aria-labelledby="confirm-title">
+  <section class="ia-window">
+    <header class="ia-window__bar"><h2 class="ia-window__title" id="confirm-title">Remove playlist?</h2></header>
+    <form class="ia-window__body" method="dialog">
+      <p>Night drive and its 24 tracks leave your library. Downloaded files stay on this device.</p>
+      <div class="ia-actions">
+        <button value="cancel">Cancel</button>
+        <button class="ia-primary" value="remove">Remove</button>
+      </div>
+    </form>
+  </section>
+</dialog>
+<!-- /COMPONENT: dialog -->
+</section>
 </div>
 </div>

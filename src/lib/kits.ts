@@ -70,7 +70,7 @@ export const googleFonts = (k: Kit) => (k.fonts.length ? `https://fonts.googleap
 export const exportCss = (k: Kit) => {
   const fonts = googleFonts(k);
   return `/* ${k.id} UI kit from https://internetaesthetics.com/kits/${k.id}/\n   Put class="ia-${k.id}" on <body> or a wrapper. It styles plain HTML (buttons, inputs, selects, checkboxes, tables,\n   details, progress) and the ia- classes: ia-appbar, ia-hero, ia-window, ia-card, ia-pricing, ia-primary, ia-badge, ia-alert,
-   ia-menu, ia-tip, ia-crumbs, ia-pages. The root's background is a backdrop; put text on ia-hero, ia-card or ia-window. Markup for every part:
+   ia-menu, ia-tip, ia-crumbs, ia-pages, ia-dialog. The root's background is a backdrop; put text on ia-hero, ia-card or ia-window. Markup for every part:
    https://internetaesthetics.com/kits/${k.id}/ or get_kit on the MCP server. */\n${fonts ? `@import url("${fonts}");\n` : ""}\n${kitCss(k)}`;
 };
 
@@ -121,7 +121,7 @@ export const kitJson = (k: Kit) => ({
   stylesheet: `${SITE_URL}/kits/${k.id}.css`,
   preview: hasPreview(k) ? `${SITE_URL}/kits/${k.id}.jpg` : null,
   preview_mobile: hasMobile(k) ? `${SITE_URL}/kits/mobile/${k.id}.webp` : null,
-  use: `Link the stylesheet (or copy it) and put class="ia-${k.id}" on <body> or a wrapper. Inside it, plain HTML is styled: buttons (add ia-primary for the main action), inputs, selects, textareas, checkboxes, radios, switches (role="switch"), ranges, fieldsets, tables, details, progress. Use the component markup below for the app bar, hero, window, card, pricing, badge, alert, menu, tooltip, breadcrumbs and pagination. The page background is a backdrop: put text on a surface (ia-hero, ia-card or ia-window), never straight on it.`,
+  use: `Link the stylesheet (or copy it) and put class="ia-${k.id}" on <body> or a wrapper. Inside it, plain HTML is styled: buttons (add ia-primary for the main action), inputs, selects, textareas, checkboxes, radios, switches (role="switch"), ranges, fieldsets, tables, details, progress. Use the component markup below for the app bar, hero, window, card, pricing, badge, alert, menu, tooltip, breadcrumbs, pagination and dialog (the window markup inside <dialog class="ia-dialog">). The page background is a backdrop: put text on a surface (ia-hero, ia-card or ia-window), never straight on it.`,
   root_class: `ia-${k.id}`,
   fonts: k.fonts.map((f) => f.family),
   notes: k.notes,

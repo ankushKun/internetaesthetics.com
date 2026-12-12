@@ -24,6 +24,8 @@
 :where(.ia-ROOT) :where(.ia-appbar) { min-width: 0; }
 :where(.ia-ROOT) :where([role=tablist]) { display: flex; }
 :where(.ia-ROOT) :where(.ia-badge) { display: inline-flex; align-items: center; white-space: nowrap; }
+:where(.ia-ROOT) :where(.ia-dialog) { width: min(480px, calc(100vw - 32px)); max-width: none; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+:where(.ia-ROOT) :where(.ia-dialog)::backdrop { background: rgb(0 0 0 / .45); }
 :where(.ia-ROOT) :where(.ia-crumbs ol) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
 :where(.ia-ROOT) :where(.ia-crumbs li) { display: block; }
 :where(.ia-ROOT) :where(.ia-crumbs li + li)::before { content: "/"; margin-right: 6px; color: var(--ia-text-muted); }
