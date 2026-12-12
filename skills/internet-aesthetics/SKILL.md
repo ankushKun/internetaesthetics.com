@@ -1,6 +1,6 @@
 ---
 name: internet-aesthetics
-description: Look up named internet aesthetics (Frutiger Aero, Y2K, vaporwave, liminal space, dark academia and 160 more) before designing, styling, writing image prompts or naming a look. Gives each one's palette, type, markers, motifs, lighting, what to avoid, pictures of real work in the look, ready UI kits (stylesheet plus component HTML) for the most popular looks, and prompts, from internetaesthetics.com. Use when a request names an aesthetic or era look, asks for something "in the style of" one or to look like an old interface (Vista, Windows 95, iOS 6, early web), wants a retro or themed UI kit, asks what aesthetic an image or site is, or needs two similar looks told apart.
+description: Look up named internet aesthetics (Frutiger Aero, Y2K, vaporwave, liminal space, dark academia and over 160 more) before designing, styling, writing image prompts or naming a look. Gives each one's palette, type, markers, motifs, lighting, what to avoid, pictures of real work in the look, a ready UI kit for every look (stylesheet plus component HTML), and prompts, from internetaesthetics.com. Use when a request names an aesthetic or era look, asks for something "in the style of" one or to look like an old interface (Vista, Windows 95, iOS 6, early web), wants a retro or themed UI kit, asks what aesthetic an image or site is, or needs two similar looks told apart.
 ---
 
 # Internet Aesthetics
@@ -17,7 +17,7 @@ Use the MCP server when it is connected (`https://internetaesthetics.com/mcp`):
 | `get_references` | pictures of real sites, products and public domain images in a look, or matching a query, each with what to look for |
 | `search_aesthetics` | find ids by name, alias, era, colour or motif; typos are fine |
 | `get_aesthetic` | read one entry in full (`format: "markdown"` reads best; `format: "design"` gives a DESIGN.md of tokens and rules) |
-| `get_kit` | get a ready UI kit when the look has one: rules, stylesheet, component HTML and a picture of it; `part: "css"`, `"components"` or `"tokens"` (with a Tailwind v4 theme) for less |
+| `get_kit` | get the look's ready UI kit: rules, stylesheet, component HTML and a picture of it; `part: "css"`, `"components"` or `"tokens"` (with a Tailwind v4 theme) for less |
 | `get_prompt` | get a ready prompt with your subject filled in (`image`, `midjourney`, `design`, `css`) |
 | `compare_aesthetics` | tell two close looks apart |
 | `match_palette` | find looks that fit a set of hex colours |
@@ -29,7 +29,7 @@ Without MCP, the same data is plain HTTPS, no key:
 - One entry as Markdown: `https://internetaesthetics.com/aesthetics/{id}.md`
 - One entry as JSON: `https://internetaesthetics.com/api/v1/aesthetics/{id}.json`
 - One entry as a DESIGN.md: `https://internetaesthetics.com/aesthetics/{id}/DESIGN.md`
-- A UI kit, when the look has one: `https://internetaesthetics.com/kits/{id}.css`, live at `https://internetaesthetics.com/kits/{id}/`
+- A look's UI kit: `https://internetaesthetics.com/kits/{id}.css`, live at `https://internetaesthetics.com/kits/{id}/`
 - Search index: `https://internetaesthetics.com/search.json`
 - Pairs people confuse: `https://internetaesthetics.com/api/v1/pairs.json`
 
@@ -38,7 +38,7 @@ Ids are lowercase with hyphens, like `frutiger-aero` or `y2k-futurism`.
 ## Design in a look
 
 1. Find the entry and read all of it before you start. `get_moodboard` does this in one call and shows pictures; look at them before you build.
-2. If the entry has a `kit`, start from it. Every kit styles the same plain HTML (buttons, inputs, selects, checkboxes, switches, tables, tabs, details, progress) plus a few shared classes (`ia-appbar`, `ia-window`, `ia-card`, `ia-badge`, `ia-alert`, `ia-menu`, `ia-tip`) under one root class, `ia-{id}`, and every kit uses the same token names (`--ia-bg`, `--ia-surface`, `--ia-accent` and so on). Link or copy the stylesheet, or carry its tokens and materials into the project's own components, and compare your result with the preview picture. The kit's page background is a backdrop; text goes on its surfaces (`ia-hero`, `ia-card`, `ia-window`).
+2. Start from the look's kit. Every kit styles the same plain HTML (buttons, inputs, selects, checkboxes, switches, tables, tabs, details, progress) plus a few shared classes (`ia-appbar`, `ia-hero`, `ia-window`, `ia-card`, `ia-pricing`, `ia-primary`, `ia-badge`, `ia-alert`, `ia-menu`, `ia-tip`) under one root class, `ia-{id}`, and every kit uses the same token names (`--ia-bg`, `--ia-surface`, `--ia-accent` and so on). Link or copy the stylesheet, or carry its tokens and materials into the project's own components, and compare your result with the preview picture. The kit's page background is a backdrop; text goes on its surfaces (`ia-hero`, `ia-card`, `ia-window`).
 3. Use its palette as given. Keep the hex values; do not drift toward generic tones.
 4. Set type from its signature face, or the free stand-in the entry names.
 5. Put its markers and motifs in the work, and match its lighting.
