@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Poppins", "weights": "400;500;600" },
+    { "family": "Yellowtail", "weights": "400" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Spray the page like a 1970s cover: royal blue #1e3a8a with supersaturated airbrushed blooms of hot pink #ec4899, violet #a855f7 and yellow #fde047 fading softly to transparent, plus a fine white spray grain. No flat fills anywhere, and nothing muted or grungy.",
+    "Chrome is the signature: every panel, the app bar and the menu sit in a 3px bezel painted as classic airbrush chrome (white sky, pale blue, a hard dark horizon at 50%, then violet, pink and gold reflected from below). Surfaces that carry text use the same chrome with the horizon pushed low (--ia-chrome-low) so letters never cross it.",
+    "Panels are pearl (#f6f7fd) with a faint pink bloom airbrushed into one corner and deep navy text #172554. Shadows are soft and glowing (a navy drop plus a pink halo), never hard offsets.",
+    "The main action is a magenta to violet spray (#c81e6e to #6d28d9) with white caps and a soft highlight sprayed on its top left, glowing pink; ordinary buttons, tabs and kbd keys are chrome capsules with navy caps. Checked controls take the same spray; the radio dot, range bead and list bullets are glowing pink beads.",
+    "Progress is a glass tube filling with a sprayed glow (yellow into pink into violet). Rules and the table head line are the same three-colour spray, fading out.",
+    "Type is ITC Avant Garde, or Poppins where it is missing: 600 uppercase for headings and the window title, 600 tracked caps for labels and buttons, 400 at 14.5px for reading. The airbrushed script (Yellowtail, glowing pink) is for the brand only.",
+    "The hero is its own surface in a chrome bezel: a sprayed night field from #0b1645 into royal blue with a pink and gold bloom on the right, and the headline in chrome-filled caps with a soft pink glow. Draw no lips, lightning, planets or cars."
+  ]
+}

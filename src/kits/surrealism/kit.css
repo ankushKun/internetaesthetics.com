@@ -1,0 +1,209 @@
+/* Surrealism, the 1920s to 50s movement, as a working interface: the clear low light of a metaphysical piazza.
+   Ochre plaza ground, plaster panels with crisp ink edges casting long hard shadows to the right, a deep blue sky
+   only where the app bar and hero open up, Didone display type over a classical text serif. The dream logic is a
+   small displacement in the light: panels cast their shadows right, buttons cast theirs left, menus float above
+   their own shadow. No clocks, eyes, apples or drawn objects; the strangeness lives in light and shadow. */
+.ia-surrealism {
+  --ia-bg: #cf9746;
+  --ia-bg-image: radial-gradient(120% 90% at 0% 0%, rgb(255 232 180 / .55), transparent 62%), radial-gradient(90% 70% at 100% 100%, rgb(150 62 34 / .42), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-surface: #f2e9d6;
+  --ia-surface-2: #e8dcc2;
+  --ia-text: #1e1e1e;
+  --ia-text-muted: #5a4f42;
+  --ia-border: #a8957a;
+  --ia-accent: #2e4a7d;
+  --ia-accent-text: #f4ecda;
+  --ia-focus: #9c4330;
+  --ia-success: #4b6b3a;
+  --ia-warning: #d9a441;
+  --ia-danger: #a63a2a;
+  --ia-radius: 2px;
+  /* the long shadow: a hard cast from a low sun on the left, plus a soft contact line */
+  --ia-shadow: 26px 22px 0 -6px rgb(74 34 12 / .30), 0 1px 0 rgb(30 30 30 / .25);
+  --ia-font-body: "Libre Caslon Text", "Baskerville", Georgia, serif;
+  --ia-font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --ia-font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --ia-ink: #1e1e1e;
+  --ia-blue: #2e4a7d;
+  --ia-ochre: #d9a441;
+  --ia-terracotta: #9c4330;
+  --ia-plaster: #f2e9d6;
+  --ia-sky: linear-gradient(180deg, #1b2f57 0%, #2e4a7d 52%, #3d5d93 100%);
+  /* a lit sphere, the one solid the kit allows: knobs, bullets and the brand mark */
+  --ia-sphere: radial-gradient(circle at 34% 30%, #fffaf0 0 12%, #e9c47e 42%, #b67a2c 78%, #7a4a18);
+  /* buttons are lit from the other side: their shadow falls left */
+  --ia-shadow-left: -5px 5px 0 rgb(74 34 12 / .30);
+  color: var(--ia-text);
+  font: 400 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Didone display, classical text serif, typewritten status lines */
+.ia-surrealism :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-ink); font-weight: 500; }
+.ia-surrealism h1 { font-size: 40px; line-height: 1.04; letter-spacing: -.012em; }
+.ia-surrealism h2 { font-size: 27px; line-height: 1.12; letter-spacing: -.005em; }
+.ia-surrealism h3 { font-size: 19px; font-weight: 600; }
+.ia-surrealism a { color: var(--ia-blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ia-surrealism a:hover { color: var(--ia-terracotta); }
+.ia-surrealism small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-surrealism code { font: 13.5px var(--ia-font-mono); padding: 0 5px; border: 1px solid #cdbd9e; border-radius: 2px; background: var(--ia-surface-2); white-space: nowrap; }
+.ia-surrealism kbd { font: 700 12px var(--ia-font-mono); padding: 0 6px; border: 1px solid var(--ia-ink); border-radius: 2px; background: #fbf6ea; box-shadow: -2px 2px 0 rgb(74 34 12 / .3); }
+.ia-surrealism blockquote { margin: 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--ia-terracotta); font: 400 19px/1.4 var(--ia-font-display); color: #3a3128; }
+.ia-surrealism hr { border: 0; height: 1px; width: 100%; background: var(--ia-ink); box-shadow: 0 3px 0 -1px rgb(74 34 12 / .2); }
+.ia-surrealism :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: plaster blocks with a crisp ink edge, lit from the right so the shadow falls left; the main action is sky blue */
+.ia-surrealism button { height: 40px; padding: 0 18px; border: 1px solid var(--ia-ink); border-radius: 2px; cursor: pointer; color: var(--ia-ink); background: linear-gradient(180deg, #fbf6ea, #efe4cd); box-shadow: var(--ia-shadow-left); font: 700 12.5px/1 var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; transition: box-shadow .18s, translate .18s, background-color .18s; }
+.ia-surrealism button:hover { background: linear-gradient(180deg, #fffdf6, #f5ecd9); box-shadow: -8px 8px 0 rgb(74 34 12 / .26); translate: 1px -1px; }
+.ia-surrealism button:active { translate: -2px 2px; box-shadow: -2px 2px 0 rgb(74 34 12 / .34); }
+.ia-surrealism button.ia-primary { color: var(--ia-accent-text); border-color: #14254a; background: var(--ia-sky); }
+.ia-surrealism button.ia-primary:hover { background: linear-gradient(180deg, #24396a 0%, #34548c 52%, #3f5f95 100%); }
+.ia-surrealism button:disabled { cursor: default; translate: none; color: #85796a; border-color: #b8aa90; background: #e6dcc7; box-shadow: none; }
+
+/* fields: smooth plaster wells; focus brings in the sky */
+.ia-surrealism label { font: 700 11px/1.4 var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; color: #3a3128; }
+.ia-surrealism label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15px/1.4 var(--ia-font-body); letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+.ia-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1px solid #8a7a62; border-radius: 2px; background-color: #fbf6ea; color: var(--ia-text); font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; box-shadow: inset 0 2px 0 rgb(74 34 12 / .07); transition: border-color .15s, box-shadow .15s; }
+.ia-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-ink); }
+.ia-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-blue); box-shadow: 0 0 0 3px rgb(46 74 125 / .22); }
+.ia-surrealism ::placeholder { color: #85796a; }
+.ia-surrealism select { appearance: none; padding-right: 36px; background: #fbf6ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%231e1e1e'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.ia-surrealism input[type=search] { padding-left: 34px; background: #fbf6ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%231e1e1e' stroke-width='1.4'%3E%3Ccircle cx='6' cy='6' r='4.8'/%3E%3Cpath d='M9.6 9.6 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-surrealism [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fbefe8 !important; }
+.ia-surrealism .ia-error { color: var(--ia-danger); font-size: 13px; font-style: italic; }
+.ia-surrealism :is(input, select, textarea):disabled { color: #85796a; border-color: #c9bba0; background-color: #ebe2cf; box-shadow: none; }
+.ia-surrealism fieldset { padding: 10px 16px 14px; border: 1px solid #b9a684; border-radius: 2px; background: rgb(232 220 194 / .45); }
+.ia-surrealism legend { padding: 0 8px; font: 500 16px var(--ia-font-display); color: var(--ia-ink); }
+
+/* choices: ink boxes, a lit sphere for the radio dot and the switch knob */
+.ia-surrealism :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid var(--ia-ink); background: #fbf6ea; cursor: pointer; display: grid; place-content: center; transition: background-color .15s, box-shadow .15s; }
+.ia-surrealism input[type=checkbox] { border-radius: 1px; }
+.ia-surrealism input[type=radio] { border-radius: 50%; }
+.ia-surrealism :is(input[type=checkbox], input[type=radio]):hover { box-shadow: 0 0 0 3px rgb(46 74 125 / .16); }
+.ia-surrealism input[type=checkbox]:checked { background: var(--ia-blue); border-color: #14254a; }
+.ia-surrealism input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2px solid var(--ia-plaster); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-surrealism input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #dfe8f6 0 14%, #5a7cb2 46%, #1b2f57 88%); }
+.ia-surrealism input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; place-content: center start; padding: 0 2px; background: #e8dcc2; box-shadow: inset 0 2px 0 rgb(74 34 12 / .12); }
+.ia-surrealism input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-sphere); box-shadow: 5px 3px 0 -2px rgb(74 34 12 / .32); transition: translate .2s; }
+.ia-surrealism input[type=checkbox][role=switch]:checked { background: var(--ia-sky); border-color: #14254a; }
+.ia-surrealism input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: the horizon line, with a lit sphere resting on it */
+.ia-surrealism input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-surrealism input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--ia-ink); box-shadow: 0 4px 0 -1px rgb(74 34 12 / .18); }
+.ia-surrealism input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -9px; border-radius: 50%; background: var(--ia-sphere); box-shadow: 0 2px 2px rgb(74 34 12 / .35); cursor: pointer; }
+.ia-surrealism input[type=range]::-moz-range-track { height: 2px; background: var(--ia-ink); }
+.ia-surrealism input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ia-sphere); }
+
+/* progress: a sunken plaster channel that fills with sky */
+.ia-surrealism progress { appearance: none; height: 12px; border: 1px solid var(--ia-ink); border-radius: 1px; background: #e8dcc2; overflow: hidden; }
+.ia-surrealism progress::-webkit-progress-bar { background: #e8dcc2; box-shadow: inset 0 2px 0 rgb(74 34 12 / .12); }
+.ia-surrealism progress::-webkit-progress-value { background: linear-gradient(180deg, #5a7cb2, #2e4a7d 60%, #1b2f57); }
+.ia-surrealism progress::-moz-progress-bar { background: linear-gradient(180deg, #5a7cb2, #2e4a7d 60%, #1b2f57); }
+
+/* app bar: a band of deep sky; the brand mark is a lit sphere with its long shadow */
+.ia-surrealism .ia-appbar { height: 60px; padding: 0 12px 0 18px; border: 1px solid #14254a; border-radius: 2px; background: var(--ia-sky); box-shadow: var(--ia-shadow); color: var(--ia-accent-text); }
+.ia-surrealism .ia-brand { display: flex; align-items: center; gap: 12px; color: var(--ia-accent-text); font: 600 22px/1 var(--ia-font-display); letter-spacing: .01em; text-decoration: none; }
+.ia-surrealism .ia-brand::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--ia-sphere); box-shadow: 11px 5px 0 -4px rgb(8 16 36 / .55); }
+.ia-surrealism .ia-brand:hover { color: #fff; }
+.ia-surrealism .ia-appbar nav { margin-left: 18px; }
+.ia-surrealism .ia-appbar nav a { padding: 6px 12px; color: #dfe6f1; font: 400 15px var(--ia-font-body); text-decoration: none; }
+.ia-surrealism .ia-appbar nav a:hover { color: #fff; box-shadow: inset 0 -1px 0 rgb(244 236 218 / .6); }
+.ia-surrealism .ia-appbar nav a[aria-current] { color: #fff; box-shadow: inset 0 -2px 0 var(--ia-ochre); }
+.ia-surrealism .ia-appbar :focus-visible { outline-color: var(--ia-ochre); }
+.ia-surrealism .ia-appbar input[type=search] { border-color: #14254a; }
+.ia-surrealism .ia-appbar button { border-color: #14254a; background: linear-gradient(180deg, #fbf6ea, #efe4cd); color: var(--ia-ink); box-shadow: -5px 5px 0 rgb(8 16 36 / .4); }
+
+/* window: a plaster panel under a terracotta wall; the controls are arcade openings */
+.ia-surrealism .ia-window { border: 1px solid var(--ia-ink); border-radius: 2px; background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-surrealism .ia-window__bar { min-height: 50px; padding: 0 16px 0 20px; border-bottom: 1px solid var(--ia-ink); background: linear-gradient(90deg, #a4472f, #9c4330 55%, #833626); }
+.ia-surrealism .ia-window__title { font: 500 18px var(--ia-font-display); color: var(--ia-plaster); }
+.ia-surrealism .ia-window__controls { gap: 7px; align-self: end; padding-bottom: 0; }
+.ia-surrealism .ia-window__controls button { width: 12px; height: 18px; padding: 0; border: 0; border-radius: 6px 6px 0 0; background: #2a1810; box-shadow: none; transition: background-color .15s; }
+.ia-surrealism .ia-window__controls button:hover { translate: none; background: var(--ia-ochre); box-shadow: none; }
+.ia-surrealism .ia-window__body { padding: 20px 22px 24px; }
+.ia-surrealism .ia-window__status { padding: 9px 20px; border-top: 1px solid #b9a684; background: var(--ia-surface-2); color: var(--ia-text-muted); font: 400 13px var(--ia-font-mono); }
+
+/* card: the same plaster slab and long shadow */
+.ia-surrealism .ia-card { padding: 22px 24px 24px; border: 1px solid var(--ia-ink); border-radius: 2px; background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+
+/* tabs: an arcade; each tab is an arched opening, the current one lit plaster */
+.ia-surrealism [role=tablist] { gap: 6px; padding-left: 2px; border-bottom: 1px solid var(--ia-ink); }
+.ia-surrealism [role=tab] { height: 36px; margin-bottom: -1px; padding: 0 18px; border-radius: 18px 18px 0 0; background: #e2d3b2; box-shadow: none; font-size: 11.5px; }
+.ia-surrealism [role=tab]:hover { translate: none; background: #ecdfc3; box-shadow: none; }
+.ia-surrealism [role=tab]:active { translate: none; box-shadow: none; }
+.ia-surrealism [role=tab][aria-selected=true] { border-bottom-color: var(--ia-surface); background: var(--ia-surface); }
+
+/* table */
+.ia-surrealism table { font-size: 14.5px; }
+.ia-surrealism th { padding: 9px 12px; border-bottom: 1px solid var(--ia-ink); font: 700 11px var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; color: #3a3128; }
+.ia-surrealism td { padding: 9px 12px; border-bottom: 1px solid #d6c7a8; }
+.ia-surrealism tbody tr:hover td { background: #ebe0c8; }
+
+/* badges: small engraved labels */
+.ia-surrealism .ia-badge { height: 22px; padding: 0 8px; border: 1px solid var(--ia-blue); border-radius: 1px; background: #e3e8f0; color: #1f3560; font: 700 10.5px var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; }
+.ia-surrealism .ia-badge[data-tone=success] { border-color: var(--ia-success); background: #e2e8d6; color: #3a5530; }
+.ia-surrealism .ia-badge[data-tone=warning] { border-color: #8a6420; background: var(--ia-ochre); color: var(--ia-ink); }
+.ia-surrealism .ia-badge[data-tone=danger] { border-color: var(--ia-danger); background: #f3ddd3; color: #8a2c1f; }
+
+/* alerts: plaster slips with a sky or terracotta edge */
+.ia-surrealism .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--ia-ink); border-left: 6px solid var(--ia-blue); border-radius: 2px; background: #fbf6ea; }
+.ia-surrealism .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #dfe8f6 0 14%, #5a7cb2 46%, #1b2f57 88%); box-shadow: 6px 3px 0 -3px rgb(74 34 12 / .35); }
+.ia-surrealism .ia-alert[data-tone=danger] { border-left-color: var(--ia-danger); background: #f8e9e1; color: #6e2318; }
+.ia-surrealism .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 34% 30%, #f6d9cc 0 14%, #c25a42 46%, #6e2318 88%); }
+
+/* menu: it floats, with its shadow resting far below it */
+.ia-surrealism .ia-menu { padding: 6px; border: 1px solid var(--ia-ink); border-radius: 2px; background: var(--ia-surface); box-shadow: 0 34px 16px -20px rgb(74 34 12 / .45); font-size: 14.5px; }
+.ia-surrealism .ia-menu [role=menuitem] { padding: 7px 12px; }
+.ia-surrealism .ia-menu [role=menuitem]:hover { background: var(--ia-blue); color: var(--ia-accent-text); }
+.ia-surrealism .ia-menu [role=menuitem]:hover kbd { color: var(--ia-accent-text); }
+.ia-surrealism .ia-menu [aria-disabled=true] { color: #85796a; }
+.ia-surrealism .ia-menu [aria-disabled=true]:hover { background: none; color: #85796a; }
+.ia-surrealism .ia-menu [role=separator] { height: 1px; margin: 5px 8px; background: var(--ia-ink); }
+.ia-surrealism .ia-menu kbd { border: 0; background: none; box-shadow: none; color: var(--ia-text-muted); font-weight: 400; }
+
+/* tooltip: an ink slip floating above its shadow */
+.ia-surrealism [role=tooltip] { padding: 5px 10px; border-radius: 1px; background: var(--ia-ink); color: var(--ia-plaster); font: 400 13px var(--ia-font-body); box-shadow: 0 22px 10px -14px rgb(74 34 12 / .5); }
+
+/* disclosure */
+.ia-surrealism details { border-bottom: 1px solid #b9a684; }
+.ia-surrealism details:first-of-type { border-top: 1px solid #b9a684; }
+.ia-surrealism summary { padding: 11px 2px; list-style: none; display: flex; align-items: center; gap: 12px; font: 500 17px var(--ia-font-display); }
+.ia-surrealism summary::-webkit-details-marker { display: none; }
+.ia-surrealism summary::before { content: ""; flex: none; width: 0; height: 0; border: 5px solid transparent; border-left: 7px solid var(--ia-terracotta); translate: 3px 0; transition: rotate .15s; }
+.ia-surrealism details[open] summary::before { rotate: 90deg; }
+.ia-surrealism summary:hover { color: var(--ia-blue); }
+.ia-surrealism details p { margin: 0; padding: 0 2px 14px 26px; color: var(--ia-text-muted); }
+
+/* hero: deep sky over a hard horizon and an ochre floor; across the floor falls the long shadow of something
+   standing out of frame */
+.ia-surrealism .ia-hero { padding: 60px 48px 170px; border: 1px solid var(--ia-ink); border-radius: 2px; color: var(--ia-accent-text); box-shadow: var(--ia-shadow); background:
+  conic-gradient(from 104deg at 34% 0%, transparent 0deg, rgb(60 26 10 / .44) 0deg 13deg, transparent 13deg) left bottom / 100% 118px no-repeat,
+  linear-gradient(180deg, #e2b25a, #c98a3e 55%, #b5603b) left bottom / 100% 118px no-repeat,
+  linear-gradient(180deg, #16284c 0%, #2a4579 55%, #3e5e96 80%, #8ea7c6 93%, #d9d6c4 100%) left top / 100% calc(100% - 118px) no-repeat; }
+.ia-surrealism .ia-hero h1 { max-width: 15ch; text-wrap: balance; color: #f4ecda; font-size: clamp(38px, 6vw, 66px); font-weight: 500; line-height: 1.02; }
+.ia-surrealism .ia-hero p { max-width: 36ch; color: #e6e1d4; font-size: 18px; }
+.ia-surrealism .ia-hero .ia-actions { gap: 14px; margin-top: 6px; }
+.ia-surrealism .ia-hero button { box-shadow: -6px 6px 0 rgb(8 16 36 / .45); }
+.ia-surrealism .ia-hero button.ia-primary { border-color: #f4ecda; background: linear-gradient(180deg, #2e4a7d, #1b2f57); }
+
+/* pricing: plaster slabs; the featured plan opens a strip of sky across its top */
+.ia-surrealism .ia-pricing .ia-card:nth-child(2) { border-top: 10px solid var(--ia-blue); }
+.ia-surrealism .ia-price { font: 500 46px/1 var(--ia-font-display); color: var(--ia-ink); }
+.ia-surrealism .ia-price small { font: 400 14px var(--ia-font-body); }
+.ia-surrealism .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-surrealism .ia-pricing li { position: relative; padding-left: 22px; }
+.ia-surrealism .ia-pricing li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-sphere); }
+
+@media (max-width: 480px) {
+  .ia-surrealism h2 { font-size: 24px; }
+  .ia-surrealism .ia-appbar { gap: 10px; padding-left: 14px; }
+  .ia-surrealism .ia-appbar button { padding-inline: 12px; }
+  .ia-surrealism .ia-window__body { padding: 16px 16px 20px; }
+  .ia-surrealism .ia-card { padding: 18px; }
+  .ia-surrealism [role=tablist] { gap: 4px; }
+  .ia-surrealism [role=tab] { padding: 0 11px; font-size: 10.5px; letter-spacing: .06em; }
+  .ia-surrealism .ia-hero { padding: 36px 22px 130px; background-size: 100% 92px, 100% 92px, 100% calc(100% - 92px); }
+  .ia-surrealism .ia-hero h1 { font-size: 35px; }
+  .ia-surrealism .ia-hero p { font-size: 16.5px; }
+}

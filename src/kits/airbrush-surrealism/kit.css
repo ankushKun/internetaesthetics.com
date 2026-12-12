@@ -1,0 +1,203 @@
+/* Airbrush Surrealism, the painted futurism of late 1960s to mid 1980s covers, as a working interface. A royal blue
+   field sprayed with supersaturated pink, violet and yellow blooms and a fine spray grain; pearl panels held in
+   polished chrome bezels that reflect the classic airbrush sky (white, sky blue, a dark horizon, pink and gold below);
+   soft glows instead of hard shadows; ITC Avant Garde style caps with a chrome fill, and an airbrushed script only
+   for the brand. No lips, lightning, planets or cars: the gloss and glow are the material. */
+.ia-airbrush-surrealism {
+  --ia-bg: #1e3a8a;
+  --ia-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 -.04'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(ellipse 42% 34% at 96% 4%, rgb(253 224 71 / .55), transparent 70%), radial-gradient(ellipse 60% 46% at 100% 18%, rgb(236 72 153 / .5), transparent 72%), radial-gradient(ellipse 54% 50% at 0% 100%, rgb(168 85 247 / .6), transparent 72%), radial-gradient(ellipse 40% 30% at 30% 104%, rgb(236 72 153 / .4), transparent 72%), linear-gradient(180deg, #172f7a 0%, #1e3a8a 45%, #2a3fa0 100%);
+  --ia-surface: #f6f7fd;
+  --ia-surface-2: #eceefb;
+  --ia-text: #172554;
+  --ia-text-muted: #4a4f7c;
+  --ia-border: #c3c9ee;
+  --ia-accent: #c81e6e;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #ec4899;
+  --ia-success: #0f8f6a;
+  --ia-warning: #fde047;
+  --ia-danger: #d1243f;
+  --ia-radius: 12px;
+  --ia-shadow: 0 22px 44px -18px rgb(8 16 60 / .75), 0 0 42px -12px rgb(236 72 153 / .45);
+  --ia-font-body: "Poppins", "ITC Avant Garde Gothic", "Century Gothic", system-ui, sans-serif;
+  --ia-font-display: "Poppins", "ITC Avant Garde Gothic", "Century Gothic", system-ui, sans-serif;
+  --ia-font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --ia-font-script: "Yellowtail", "Brush Script MT", cursive;
+  /* airbrush chrome: white sky, sky blue, a dark horizon, then pink and gold reflected from below */
+  --ia-chrome: linear-gradient(180deg, #ffffff 0%, #dbe4ff 22%, #8ea2e6 44%, #1f1a52 50%, #6d3fc4 56%, #f39ac8 72%, #fde68a 88%, #ffffff 100%);
+  /* the panel bezel: the chrome with a softer violet horizon, so tall panels do not show dark marks on their sides */
+  --ia-bezel: linear-gradient(180deg, #ffffff 0%, #dbe4ff 24%, #a5b4f0 46%, #6d5fd0 50%, #b58cf2 56%, #f5b3d4 74%, #fde9a8 90%, #ffffff 100%);
+  /* the same chrome with its horizon pushed low, for surfaces that carry text */
+  --ia-chrome-low: linear-gradient(180deg, #ffffff 0%, #eef2ff 30%, #cdd6fb 68%, #5a4fa8 76%, #f3a5cf 86%, #fff3c4 100%);
+  /* the main action: magenta sprayed into violet, with a soft highlight, not a hard gloss line */
+  --ia-spray: radial-gradient(70% 60% at 30% 0%, rgb(255 255 255 / .45), transparent 70%), linear-gradient(100deg, #c81e6e 0%, #a21caf 55%, #6d28d9 100%);
+  --ia-sky: linear-gradient(180deg, #0f1d5c 0%, #1e3a8a 70%, #2b49a8 100%);
+  color: var(--ia-text);
+  font: 400 14.5px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Avant Garde style caps for display, a sprayed script only for the brand */
+.ia-airbrush-surrealism :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-text); }
+.ia-airbrush-surrealism h1 { font-size: 34px; font-weight: 600; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; }
+.ia-airbrush-surrealism h2 { font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: .01em; text-transform: uppercase; }
+.ia-airbrush-surrealism h3 { font-size: 16px; font-weight: 600; }
+.ia-airbrush-surrealism a { color: #a3166a; text-decoration: underline; text-decoration-color: rgb(200 30 110 / .4); text-underline-offset: 3px; }
+.ia-airbrush-surrealism a:hover { color: #6d28d9; text-decoration-color: currentColor; }
+.ia-airbrush-surrealism small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-airbrush-surrealism strong { font-weight: 600; }
+.ia-airbrush-surrealism code { font: 13px var(--ia-font-mono); padding: 1px 6px; border-radius: 6px; background: #e6e9fb; color: #5b21b6; white-space: nowrap; }
+.ia-airbrush-surrealism kbd { font: 500 11.5px var(--ia-font-body); padding: 1px 7px; border: 1px solid #a8b2e8; border-radius: 6px; background: var(--ia-chrome-low); box-shadow: 0 1px 0 #6b72b8; }
+.ia-airbrush-surrealism blockquote { margin: 0; padding: 10px 18px; border-radius: 0 10px 10px 0; border-left: 3px solid #a855f7; background: linear-gradient(90deg, rgb(168 85 247 / .14), transparent); color: #2e2a6b; }
+.ia-airbrush-surrealism hr { border: 0; height: 3px; width: 100%; border-radius: 2px; background: linear-gradient(90deg, #6d3fc4, #ec4899 45%, #fde047 75%, transparent); }
+.ia-airbrush-surrealism :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: chrome capsules with navy caps; the main action is the magenta to violet spray, glowing */
+.ia-airbrush-surrealism button { height: 40px; padding: 0 20px; border: 1px solid #8f99d6; border-radius: 999px; cursor: pointer; color: var(--ia-text); background: var(--ia-chrome-low); box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgb(8 16 60 / .6); font: 600 12px/1 var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; transition: box-shadow .2s, filter .2s, translate .2s; }
+.ia-airbrush-surrealism button:hover { filter: brightness(1.04) saturate(1.15); box-shadow: inset 0 1px 0 #fff, 0 0 22px -4px rgb(236 72 153 / .65); translate: 0 -1px; }
+.ia-airbrush-surrealism button:active { translate: 0 1px; filter: brightness(.96); box-shadow: inset 0 2px 5px rgb(23 37 84 / .3); }
+.ia-airbrush-surrealism button.ia-primary { color: #fff; border-color: #8a1458; background: var(--ia-spray); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 26px -6px rgb(236 72 153 / .85); text-shadow: 0 1px 2px rgb(60 0 40 / .4); }
+.ia-airbrush-surrealism button.ia-primary:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 0 34px -4px rgb(236 72 153 / 1); }
+.ia-airbrush-surrealism button:disabled { cursor: default; translate: none; filter: none; color: #7b80a6; border-color: #cfd3ee; background: #e9ebf7; box-shadow: none; text-shadow: none; }
+
+/* fields: pearl wells with a soft inner shade; focus sprays a pink glow around the edge */
+.ia-airbrush-surrealism label { font: 600 11px/1.4 var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; color: #3a3f78; }
+.ia-airbrush-surrealism label:has(> input[type=checkbox], > input[type=radio]) { font: 400 14.5px/1.4 var(--ia-font-body); letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+.ia-airbrush-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 14px; border: 1px solid #b4bce9; border-radius: 10px; background-color: #fcfcff; color: var(--ia-text); font: 400 14.5px var(--ia-font-body); letter-spacing: 0; text-transform: none; box-shadow: inset 0 2px 6px rgb(30 58 138 / .1); transition: border-color .15s, box-shadow .15s; }
+.ia-airbrush-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #8f99d6; }
+.ia-airbrush-surrealism :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #ec4899; box-shadow: inset 0 2px 6px rgb(30 58 138 / .08), 0 0 0 3px rgb(236 72 153 / .2), 0 0 22px -4px rgb(236 72 153 / .6); }
+.ia-airbrush-surrealism ::placeholder { color: #7b80a6; }
+.ia-airbrush-surrealism select { appearance: none; padding-right: 40px; background: #fcfcff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236d28d9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center; }
+.ia-airbrush-surrealism input[type=search] { padding-left: 38px; background: #fcfcff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%23172554' stroke-width='1.8'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.3 10.3 14 14'/%3E%3C/svg%3E") no-repeat 14px center; }
+.ia-airbrush-surrealism [aria-invalid=true] { border-color: var(--ia-danger) !important; box-shadow: 0 0 18px -4px rgb(209 36 63 / .55) !important; }
+.ia-airbrush-surrealism .ia-error { color: var(--ia-danger); font-size: 12.5px; font-weight: 500; }
+.ia-airbrush-surrealism :is(input, select, textarea):disabled { color: #7b80a6; border-color: #d7dbf2; background-color: #eef0f9; box-shadow: none; }
+.ia-airbrush-surrealism fieldset { padding: 12px 16px 14px; border: 1px solid #c9cff0; border-radius: 12px; background: linear-gradient(160deg, rgb(219 228 255 / .5), rgb(249 168 212 / .14)); }
+.ia-airbrush-surrealism legend { padding: 0 8px; font: 600 11px var(--ia-font-body); letter-spacing: .14em; text-transform: uppercase; color: #5b21b6; }
+
+/* choices: chrome-rimmed boxes that fill with the spray when checked; the radio dot glows */
+.ia-airbrush-surrealism :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 19px; height: 19px; border: 1.5px solid #7d87c8; background: #fcfcff; box-shadow: inset 0 1px 3px rgb(30 58 138 / .2); cursor: pointer; display: grid; place-content: center; transition: box-shadow .15s, border-color .15s; }
+.ia-airbrush-surrealism input[type=checkbox] { border-radius: 6px; }
+.ia-airbrush-surrealism input[type=radio] { border-radius: 50%; }
+.ia-airbrush-surrealism :is(input[type=checkbox], input[type=radio]):hover { border-color: #ec4899; box-shadow: 0 0 12px -2px rgb(236 72 153 / .6); }
+.ia-airbrush-surrealism input[type=checkbox]:checked { border-color: #8a1458; background: var(--ia-spray); box-shadow: 0 0 12px -3px rgb(236 72 153 / .8); }
+.ia-airbrush-surrealism input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2.5px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-airbrush-surrealism input[type=radio]:checked { border-color: #c81e6e; }
+.ia-airbrush-surrealism input[type=radio]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff 0 18%, #f472b6 48%, #c81e6e); box-shadow: 0 0 8px 1px rgb(236 72 153 / .8); }
+.ia-airbrush-surrealism input[type=checkbox][role=switch] { width: 46px; height: 25px; border-radius: 13px; place-content: center start; padding: 0 2px; background: #dfe3f6; }
+.ia-airbrush-surrealism input[type=checkbox][role=switch]::before { content: ""; width: 19px; height: 19px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle at 40% 28%, #fff 0 22%, #dbe4ff 48%, #8ea2e6 72%, #f39ac8 92%); box-shadow: 0 2px 4px rgb(23 37 84 / .4); transition: translate .2s; }
+.ia-airbrush-surrealism input[type=checkbox][role=switch]:checked { border-color: #8a1458; background: var(--ia-spray); }
+.ia-airbrush-surrealism input[type=checkbox][role=switch]:checked::before { translate: 21px 0; }
+
+/* range: a chrome rod with a glowing pink bead */
+.ia-airbrush-surrealism input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-airbrush-surrealism input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; border: 1px solid #8f99d6; background: var(--ia-chrome); }
+.ia-airbrush-surrealism input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #fff 0 16%, #f9a8d4 40%, #ec4899 70%, #9d174d); box-shadow: 0 0 14px 2px rgb(236 72 153 / .7); cursor: pointer; }
+.ia-airbrush-surrealism input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--ia-chrome); }
+.ia-airbrush-surrealism input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #fff 0 16%, #f9a8d4 40%, #ec4899 70%, #9d174d); }
+
+/* progress: a glass tube filling with a sprayed glow, yellow into pink into violet */
+.ia-airbrush-surrealism progress { appearance: none; height: 12px; border: 1px solid #a8b2e8; border-radius: 6px; background: #e3e7fa; overflow: hidden; }
+.ia-airbrush-surrealism progress::-webkit-progress-bar { background: linear-gradient(180deg, #d5dbf6, #f2f4fd); }
+.ia-airbrush-surrealism progress::-webkit-progress-value { border-radius: 6px; background: linear-gradient(180deg, rgb(255 255 255 / .55), transparent 55%), linear-gradient(90deg, #fde047, #ec4899 50%, #a855f7); box-shadow: 0 0 10px rgb(236 72 153 / .8); }
+.ia-airbrush-surrealism progress::-moz-progress-bar { background: linear-gradient(90deg, #fde047, #ec4899 50%, #a855f7); }
+
+/* app bar: a royal blue capsule in a chrome bezel; the brand is sprayed script */
+.ia-airbrush-surrealism .ia-appbar { height: 64px; padding: 0 12px 0 22px; border: 3px solid transparent; border-radius: 999px; background: var(--ia-sky) padding-box, var(--ia-chrome) border-box; box-shadow: var(--ia-shadow); color: #fff; }
+.ia-airbrush-surrealism .ia-brand { color: #fff; font: 400 31px/1 var(--ia-font-script); text-decoration: none; text-shadow: 0 0 14px rgb(244 114 182 / .9), 0 0 3px rgb(253 224 71 / .6); padding-right: 4px; }
+.ia-airbrush-surrealism .ia-brand:hover { color: #fff3c4; }
+.ia-airbrush-surrealism .ia-appbar nav { margin-left: 16px; }
+.ia-airbrush-surrealism .ia-appbar nav a { padding: 7px 14px; border-radius: 999px; color: #d6deff; font: 500 14px var(--ia-font-body); text-decoration: none; }
+.ia-airbrush-surrealism .ia-appbar nav a:hover { color: #fff; background: rgb(255 255 255 / .1); }
+.ia-airbrush-surrealism .ia-appbar nav a[aria-current] { color: #fff; background: linear-gradient(100deg, rgb(200 30 110 / .55), rgb(109 40 217 / .55)); box-shadow: 0 0 16px -2px rgb(236 72 153 / .7); }
+.ia-airbrush-surrealism .ia-appbar :focus-visible { outline-color: #fde047; }
+.ia-airbrush-surrealism .ia-appbar input[type=search] { border-color: #0f1d5c; border-radius: 999px; }
+
+/* window: a pearl panel in a chrome bezel under a sprayed title band */
+.ia-airbrush-surrealism .ia-window { overflow: hidden; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-bezel) border-box; box-shadow: var(--ia-shadow); }
+.ia-airbrush-surrealism .ia-window__bar { min-height: 50px; padding: 0 16px 0 20px; background: radial-gradient(60% 120% at 92% 0%, rgb(253 224 71 / .55), transparent 70%), linear-gradient(100deg, #172f7a 0%, #4c1d95 50%, #a3166a 100%); }
+.ia-airbrush-surrealism .ia-window__title { font: 600 12.5px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 0 10px rgb(244 114 182 / .7); }
+.ia-airbrush-surrealism .ia-window__controls { gap: 7px; }
+.ia-airbrush-surrealism .ia-window__controls button { width: 13px; height: 13px; padding: 0; border: 1px solid rgb(255 255 255 / .7); border-radius: 50%; background: var(--ia-chrome); box-shadow: 0 0 8px rgb(253 224 71 / .5); }
+.ia-airbrush-surrealism .ia-window__controls button:hover { translate: none; box-shadow: 0 0 12px 2px rgb(244 114 182 / .9); }
+.ia-airbrush-surrealism .ia-window__body { padding: 20px 22px 24px; }
+.ia-airbrush-surrealism .ia-window__status { padding: 10px 20px; border-top: 1px solid #d7dbf2; background: linear-gradient(180deg, #eef0fb, #e4e7f8); color: var(--ia-text-muted); font: 400 12.5px var(--ia-font-mono); }
+
+/* card: pearl, chrome bezel, a faint pink bloom airbrushed into one corner */
+.ia-airbrush-surrealism .ia-card { padding: 22px 24px 24px; border: 2px solid transparent; border-radius: 16px; background: radial-gradient(60% 50% at 100% 100%, rgb(249 168 212 / .28), transparent 70%) padding-box, linear-gradient(180deg, #fcfcff, var(--ia-surface)) padding-box, var(--ia-bezel) border-box; box-shadow: var(--ia-shadow); }
+
+/* tabs: chrome capsules; the current one is royal blue and glowing */
+.ia-airbrush-surrealism [role=tablist] { gap: 6px; flex-wrap: wrap; }
+.ia-airbrush-surrealism [role=tab] { height: 34px; padding: 0 16px; font-size: 11px; }
+.ia-airbrush-surrealism [role=tab][aria-selected=true] { color: #fff; border-color: #0f1d5c; background: var(--ia-sky); box-shadow: 0 0 16px -3px rgb(236 72 153 / .7), inset 0 1px 0 rgb(255 255 255 / .25); }
+
+/* table */
+.ia-airbrush-surrealism table { font-size: 14px; }
+.ia-airbrush-surrealism th { padding: 10px 12px; color: #5b21b6; font: 600 10.5px var(--ia-font-body); letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #6d3fc4, #ec4899 50%, #fde047) 1; }
+.ia-airbrush-surrealism td { padding: 10px 12px; border-bottom: 1px solid #e1e4f6; }
+.ia-airbrush-surrealism tbody tr:hover td { background: linear-gradient(90deg, rgb(219 228 255 / .6), rgb(249 168 212 / .22)); }
+
+/* badges: sprayed pills */
+.ia-airbrush-surrealism .ia-badge { height: 22px; padding: 0 10px; border-radius: 999px; color: #172554; background: linear-gradient(180deg, #e0e7ff, #b9c6fb); box-shadow: inset 0 1px 0 #fff; font: 600 11px var(--ia-font-body); letter-spacing: .04em; }
+.ia-airbrush-surrealism .ia-badge[data-tone=success] { color: #064e3b; background: linear-gradient(180deg, #d1fae5, #86efac); }
+.ia-airbrush-surrealism .ia-badge[data-tone=warning] { color: #422006; background: linear-gradient(180deg, #fef9c3, #fde047); box-shadow: inset 0 1px 0 #fff, 0 0 10px -2px rgb(253 224 71 / .9); }
+.ia-airbrush-surrealism .ia-badge[data-tone=danger] { color: #fff; background: linear-gradient(180deg, #e11d48, #be123c); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); }
+
+/* alerts: pearl slips with a glowing bead */
+.ia-airbrush-surrealism .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #c3c9ee; border-radius: 12px; background: linear-gradient(100deg, #eef2ff, #fcfcff 60%); }
+.ia-airbrush-surrealism .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #fff 0 18%, #93a8f4 48%, #1e3a8a); box-shadow: 0 0 10px 1px rgb(99 130 240 / .8); }
+.ia-airbrush-surrealism .ia-alert[data-tone=danger] { border-color: #f5b4c3; background: linear-gradient(100deg, #ffe4ea, #fff8fa 60%); color: #881337; }
+.ia-airbrush-surrealism .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 38% 30%, #fff 0 18%, #fb7185 48%, #9f1239); box-shadow: 0 0 10px 1px rgb(244 63 94 / .8); }
+
+/* menu: a pearl panel in a chrome bezel; the hovered row takes the spray */
+.ia-airbrush-surrealism .ia-menu { padding: 6px; border: 2px solid transparent; border-radius: 14px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-bezel) border-box; box-shadow: var(--ia-shadow); font-size: 14px; }
+.ia-airbrush-surrealism .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 9px; }
+.ia-airbrush-surrealism .ia-menu [role=menuitem]:hover { color: #fff; background: var(--ia-spray); }
+.ia-airbrush-surrealism .ia-menu [role=menuitem]:hover kbd { color: #fff; }
+.ia-airbrush-surrealism .ia-menu [aria-disabled=true] { color: #7b80a6; }
+.ia-airbrush-surrealism .ia-menu [aria-disabled=true]:hover { color: #7b80a6; background: none; }
+.ia-airbrush-surrealism .ia-menu [role=separator] { height: 2px; margin: 6px 10px; border-radius: 1px; background: linear-gradient(90deg, #6d3fc4, #ec4899 50%, #fde047); opacity: .7; }
+.ia-airbrush-surrealism .ia-menu kbd { border: 0; background: none; box-shadow: none; color: var(--ia-text-muted); font-weight: 400; }
+
+/* tooltip: a royal blue capsule with a pink glow */
+.ia-airbrush-surrealism [role=tooltip] { padding: 6px 12px; border-radius: 999px; background: var(--ia-sky); color: #fff; font: 500 12.5px var(--ia-font-body); box-shadow: 0 0 18px -3px rgb(236 72 153 / .8); }
+
+/* disclosure */
+.ia-airbrush-surrealism details { border: 1px solid #d3d8f2; border-radius: 12px; background: #fcfcff; }
+.ia-airbrush-surrealism details + details { margin-top: 8px; }
+.ia-airbrush-surrealism summary { padding: 11px 14px; list-style: none; display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.ia-airbrush-surrealism summary::-webkit-details-marker { display: none; }
+.ia-airbrush-surrealism summary::before { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid #c81e6e; border-bottom: 2px solid #c81e6e; rotate: -45deg; transition: rotate .2s; }
+.ia-airbrush-surrealism details[open] summary::before { rotate: 45deg; }
+.ia-airbrush-surrealism summary:hover { color: #6d28d9; }
+.ia-airbrush-surrealism details p { margin: 0; padding: 0 14px 14px 35px; color: var(--ia-text-muted); }
+
+/* hero: a sprayed night field, royal blue into violet with a pink and gold bloom, chrome caps glowing over it */
+.ia-airbrush-surrealism .ia-hero { padding: 60px 48px 64px; border: 3px solid transparent; border-radius: 22px; color: #fff; box-shadow: var(--ia-shadow); background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .18 -.04'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") padding-box,
+  radial-gradient(ellipse 30% 40% at 84% 58%, rgb(253 224 71 / .8), transparent 70%) padding-box,
+  radial-gradient(ellipse 48% 70% at 90% 62%, rgb(236 72 153 / .75), transparent 72%) padding-box,
+  radial-gradient(ellipse 70% 80% at 70% 110%, rgb(168 85 247 / .75), transparent 72%) padding-box,
+  linear-gradient(180deg, #0b1645 0%, #172f7a 55%, #1e3a8a 100%) padding-box,
+  var(--ia-bezel) border-box; }
+.ia-airbrush-surrealism .ia-hero h1 { max-width: 15ch; text-wrap: balance; font-size: clamp(36px, 5.6vw, 62px); font-weight: 600; line-height: 1; letter-spacing: -.015em; color: #fff; background: linear-gradient(180deg, #ffffff 18%, #dbe4ff 36%, #a9bbf3 50%, #6d5fd0 53%, #c69af5 62%, #f7a8d0 76%, #fff1b8 88%) 0 0 / 100% 1em repeat-y; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 14px rgb(236 72 153 / .55)); }
+.ia-airbrush-surrealism .ia-hero p { max-width: 34ch; color: #dbe3ff; font-size: 17px; }
+.ia-airbrush-surrealism .ia-hero .ia-actions { gap: 12px; margin-top: 6px; }
+
+/* pricing: pearl plans in chrome; the featured plan glows */
+.ia-airbrush-surrealism .ia-pricing .ia-card:nth-child(2) { box-shadow: var(--ia-shadow), 0 0 0 3px rgb(236 72 153 / .35), 0 0 50px -10px rgb(236 72 153 / .8); }
+.ia-airbrush-surrealism .ia-price { font: 600 44px/1 var(--ia-font-display); letter-spacing: -.02em; color: #4c1d95; }
+.ia-airbrush-surrealism .ia-price small { font: 400 13px var(--ia-font-body); letter-spacing: 0; }
+.ia-airbrush-surrealism .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-airbrush-surrealism .ia-pricing li { position: relative; padding-left: 22px; }
+.ia-airbrush-surrealism .ia-pricing li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #fff 0 16%, #f9a8d4 40%, #ec4899 70%, #9d174d); box-shadow: 0 0 6px rgb(236 72 153 / .7); }
+
+@media (max-width: 480px) {
+  .ia-airbrush-surrealism .ia-appbar { gap: 8px; padding-left: 16px; }
+  .ia-airbrush-surrealism .ia-brand { font-size: 27px; }
+  .ia-airbrush-surrealism .ia-appbar button { padding-inline: 14px; }
+  .ia-airbrush-surrealism .ia-window__body { padding: 16px 16px 20px; }
+  .ia-airbrush-surrealism .ia-card { padding: 18px; }
+  .ia-airbrush-surrealism .ia-hero { padding: 40px 22px 48px; }
+  .ia-airbrush-surrealism .ia-hero h1 { font-size: 34px; }
+}

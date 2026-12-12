@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Bodoni Moda", "weights": "400;500;600" },
+    { "family": "Libre Caslon Text", "weights": "400;700" },
+    { "family": "Courier Prime", "weights": "400" }
+  ],
+  "notes": [
+    "Light it like a metaphysical piazza at the end of the day: the page is an ochre plaza (#cf9746) warmed from the top left and darkening to terracotta at the bottom right, with a faint plaster grain. Content never sits on it directly.",
+    "Panels are smooth plaster (#f2e9d6) with a crisp 1px ink edge (#1e1e1e), 2px corners and one long hard cast shadow to the lower right (26px 22px, no blur, 30% umber). The shadow is the material: keep it hard-edged and long.",
+    "The dream logic is a small displacement in the light, never an object. Panels cast their shadows right while buttons cast theirs left (-5px 5px), and menus and tooltips float with their shadow resting far below them. Keep the displacement consistent so it reads as intent.",
+    "Deep sky blue (#1b2f57 to #3d5d93, never lighter where text sits) appears only where the interface opens up: the app bar, the main action, checked controls, progress and the hero. Terracotta (#9c4330) is the wall of the window title bar and the focus ring; ochre (#d9a441) marks the current nav item and the warning badge.",
+    "The one solid the kit allows is a lit sphere (cream to ochre to umber, highlight top left) for the brand mark, the switch and range knobs and the pricing bullets; on the brand mark and switch it casts its own long shadow. Window controls are small arched arcade openings and tabs are arched; draw no clocks, eyes, apples or figures.",
+    "Type is a Didone (Bodoni Moda 500) for headings, the window title, legends and prices; Libre Caslon Text at 15px for reading, and in 700 small caps tracked .1 to .12em for labels, buttons, table heads and badges; Courier Prime for the status line and code, like a typed manifesto.",
+    "The hero is its own surface: deep sky falling to a pale horizon over an ochre floor, with the long shadow of something out of frame falling across the floor. Keep the words on the dark sky and the floor empty."
+  ]
+}
