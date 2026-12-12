@@ -276,3 +276,4 @@ Done when:
 - 2026-12-12: merged P5 (39 new images plus 2 shared; Organic 96 flyer dropped, doubtful CC0 claim; corporate-scene, indie-sleaze, health-goth at 3). 231 images.
 - 2026-12-12: merged R8 (17 references; memphis-jr 2 to 4). All design reference batches done: 770 references.
 - 2026-12-12: merged P6 (59 new plus 2 shared; red jelly dropped; blob-world 2, barbiecore 2). 290 images.
+- 2026-12-12: merged P4 (46 new plus 1 shared; pastel-goth and yami-kawaii none fit on Commons; danish-pastel and pastel-southwestern 3). 336 images across 115 entries.
