@@ -67,7 +67,9 @@ const searchable = (assets: Assets) =>
 // and a word matches the start of a longer one (gloss finds glossy). The strict search above runs first.
 const STOP = new Set("a an and the for of in on with to my our your app site page website landing design ui style vibe look looks aesthetic like that this some make build want something feel kind".split(" "));
 const words = (s: string) => norm(s).split(" ").filter((w) => w.length > 1 && !STOP.has(w));
-const hit = (w: string, doc: string[]) => doc.some((d) => d === w || (w.length >= 4 && d.startsWith(w)) || (d.length >= 4 && w.startsWith(d)));
+// plurals count as the word: library finds libraries, box finds boxes
+const one = (w: string) => (w.length > 4 ? w.replace(/ies$/, "y").replace(/e?s$/, "") : w);
+const hit = (w: string, doc: string[]) => doc.some((d) => d === w || one(d) === one(w) || (w.length >= 4 && d.startsWith(w)) || (d.length >= 4 && w.startsWith(d)));
 export const loose = <T>(items: T[], text: (x: T) => [strong: string, weak: string], q: string) => {
   const qs = [...new Set(words(q))];
   const docs = items.map((x) => text(x).map(words));
