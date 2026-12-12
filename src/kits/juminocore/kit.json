@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Kiwi Maru", "weights": "400;500" },
+    { "family": "Nunito", "weights": "400;600;700" },
+    { "family": "M PLUS Rounded 1c", "weights": "800" }
+  ],
+  "notes": [
+    "A flat-lay in soft daylight: an off-white page (#f4f4f0) with a faint green cutting-mat grid, cool light from the top left and a little sky blue and clover green in the corners. Cool green, white and silver lead; never a pink-led palette, never dark or moody.",
+    "Heisei gadget plastic is the material: the window is a clear mint shell (a translucent toy body with a gloss sheen) holding a white screen, with three round A, B, C style buttons in silver, green and sky as its controls. The app bar and table head are brushed silver plastic.",
+    "Capsule toys shape the controls: every button is a gacha capsule, a clear top half over a coloured bottom half with a seam between. The main action has a clover green #7cc47f bottom with ink #17301c text (about 6.8:1); ordinary buttons have a silver bottom. The range knob is a small capsule.",
+    "Charm hardware: cards carry a punched eyelet with a silver split ring through it at the top right, the hero is a big charm tag with its eyelet, badges are tag shapes with a punched hole, radios are split rings that hold a green bead, the range rail is a silver ball chain and the switch knob is a clear green bead.",
+    "The only mark is a four-leaf clover built from four green circles, for the brand. Draw no gadgets, toys, fruit or characters: the plastic, rings, tags and chain carry them.",
+    "Type: Kiwi Maru 500 (the entry's soft Japanese packaging face) for headings, the brand, window title and prices; Nunito 15px for reading; tiny tracked capitals in M PLUS Rounded 1c 800 for labels, table heads, the status line and badges, like the small print on a capsule toy insert. Focus is a 3px #3d8a45 ring."
+  ]
+}

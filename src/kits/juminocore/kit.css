@@ -1,0 +1,202 @@
+/* Juminocore, the Heisei trinket flat-lay, as a working interface: cool green, white and silver in soft daylight,
+   clear mint gadget plastic, gacha capsules for buttons, charm tags, split rings and ball chain as the hardware, a
+   soft Japanese packaging face with tiny tracked capitals. No toys, gadgets, fruit or characters drawn. */
+.ia-juminocore {
+  --ia-bg: #f4f4f0;
+  --ia-bg-image: radial-gradient(70% 55% at 12% 0%, rgb(255 255 255 / .95), transparent 70%), radial-gradient(55% 45% at 100% 100%, rgb(143 184 222 / .22), transparent 70%), radial-gradient(45% 35% at 92% 6%, rgb(124 196 127 / .16), transparent 70%), linear-gradient(90deg, rgb(124 196 127 / .1) 0 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(0deg, rgb(124 196 127 / .1) 0 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgb(124 196 127 / .14) 0 1px, transparent 1px) 0 0 / 120px 120px, linear-gradient(0deg, rgb(124 196 127 / .14) 0 1px, transparent 1px) 0 0 / 120px 120px;
+  --ia-surface: #fdfdfb;
+  --ia-surface-2: #eef4ee;
+  --ia-text: #22302a;
+  --ia-text-muted: #5d6a63;
+  --ia-border: #c9ceca;
+  --ia-accent: #7cc47f;
+  --ia-accent-text: #17301c;
+  --ia-focus: #3d8a45;
+  --ia-success: #2f7a3a;
+  --ia-warning: #8a6a12;
+  --ia-danger: #b8382c;
+  --ia-radius: 18px;
+  --ia-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 0 0 1px rgb(60 80 70 / .08), 0 14px 26px -16px rgb(50 70 60 / .45);
+  --ia-font-body: "Nunito", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --ia-font-display: "Kiwi Maru", "Hiragino Maru Gothic ProN", serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-font-label: "M PLUS Rounded 1c", "Nunito", sans-serif;
+  --ia-green: #7cc47f;
+  --ia-ink-green: #1d3b22;
+  --ia-silver: #c0c4c8;
+  --ia-sky: #8fb8de;
+  /* brushed silver plastic */
+  --ia-brushed: repeating-linear-gradient(180deg, rgb(255 255 255 / .45) 0 1px, transparent 1px 3px), linear-gradient(180deg, #fafbfb 0%, #e8eaec 55%, #d8dbde 100%);
+  /* clear mint toy plastic */
+  --ia-shell: linear-gradient(150deg, rgb(255 255 255 / .75) 0%, rgb(255 255 255 / 0) 38%), linear-gradient(160deg, #d8f0d8 0%, #b5e0b6 55%, #9fd5a2 100%);
+  /* a glossy green bead */
+  --ia-bead: radial-gradient(circle at 35% 30%, #fff 0 14%, #b7e6b8 30%, #6db971 62%, #3f8f47 100%);
+  /* a capsule: clear top half, coloured bottom half */
+  --ia-capsule-green: linear-gradient(180deg, rgb(255 255 255 / .95) 0%, #eef8ee 58%, #5aa65e 58%, #7cc47f 62%, #6cb870 100%);
+  --ia-capsule-silver: linear-gradient(180deg, #ffffff 0%, #f4f6f5 58%, #b9bec3 58%, #d3d7da 62%, #c6cacf 100%);
+  color: var(--ia-text);
+  font: 400 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: a soft Japanese packaging face, rounded reading text, tiny tracked capitals */
+.ia-juminocore :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 500; color: var(--ia-ink-green); letter-spacing: .01em; }
+.ia-juminocore h1 { font-size: 34px; line-height: 1.2; }
+.ia-juminocore h2 { font-size: 23px; line-height: 1.25; }
+.ia-juminocore h3 { font-size: 18px; line-height: 1.3; }
+.ia-juminocore a { color: #2a6597; text-decoration: underline; text-decoration-color: var(--ia-sky); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-juminocore a:hover { color: var(--ia-ink-green); text-decoration-color: var(--ia-green); }
+.ia-juminocore strong { font-weight: 700; color: var(--ia-ink-green); }
+.ia-juminocore small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-juminocore code { font: 13px var(--ia-font-mono); padding: 1px 7px; border-radius: 8px; background: var(--ia-surface-2); border: 1px solid #d6e4d6; }
+.ia-juminocore kbd { font: 800 10.5px var(--ia-font-label); letter-spacing: .08em; padding: 2px 8px; border: 1px solid #a9afb4; border-radius: 999px; background: var(--ia-capsule-silver); box-shadow: inset 0 1px 0 #fff; }
+.ia-juminocore blockquote { margin: 0; padding: 10px 16px; border-radius: 14px; background: var(--ia-shell); color: var(--ia-ink-green); font: 17px/1.5 var(--ia-font-display); box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), inset 0 0 0 1px rgb(60 130 70 / .25); }
+.ia-juminocore hr { border: 0; height: 8px; width: 100%; background: radial-gradient(circle at 50% 50%, #fff 0 .8px, #c9cdd1 1.6px, #8f959b 3.2px, transparent 3.6px) 0 0 / 9px 8px repeat-x; }
+.ia-juminocore :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+.ia-juminocore ::placeholder { color: #85908a; }
+
+/* buttons: gacha capsules, a clear top over a coloured bottom with a seam */
+.ia-juminocore button { height: 38px; padding: 0 18px; border: 1px solid #a9afb4; border-radius: 999px; cursor: pointer; color: var(--ia-text); background: var(--ia-capsule-silver); font: 700 14px var(--ia-font-body); box-shadow: inset 0 1px 0 #fff, 0 3px 6px -3px rgb(50 70 60 / .45); transition: filter .15s, translate .1s, box-shadow .1s; }
+.ia-juminocore button:hover { filter: brightness(1.05) saturate(1.1); border-color: #8f969c; }
+.ia-juminocore button:active { translate: 0 1px; box-shadow: inset 0 2px 3px rgb(50 70 60 / .25); }
+.ia-juminocore button.ia-primary { color: #17301c; border-color: #4f9a54; background: var(--ia-capsule-green); }
+.ia-juminocore button.ia-primary:hover { border-color: #3d8a45; }
+.ia-juminocore button:disabled { cursor: default; filter: none; translate: none; color: #8b938f; border-color: #d5d9d7; background: #eef0ef; box-shadow: none; }
+
+/* fields: white screens in a silver rim */
+.ia-juminocore label { font: 800 11px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; color: #3b4741; }
+.ia-juminocore label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+.ia-juminocore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 13px; border: 1.5px solid #c3c8cc; border-radius: 12px; background-color: #fff; color: var(--ia-text); font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; box-shadow: inset 0 2px 3px rgb(50 70 60 / .08); transition: border-color .15s, box-shadow .15s; }
+.ia-juminocore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #9fbfa1; }
+.ia-juminocore :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #5aa65e; box-shadow: inset 0 2px 3px rgb(50 70 60 / .08), 0 0 0 3px rgb(124 196 127 / .4); }
+.ia-juminocore select { appearance: none; padding-right: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='.48' stop-color='%23fff'/%3E%3Cstop offset='.48' stop-color='%237cc47f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='11' cy='11' r='10' fill='url(%23a)' stroke='%234f9a54'/%3E%3Cpath d='M7 9.5l4 4 4-4' fill='none' stroke='%231d3b22' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center, #fff; }
+.ia-juminocore input[type=search] { padding-left: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%233b4741' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l3.5 3.5'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-juminocore [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fdf3f2 !important; }
+.ia-juminocore .ia-error { color: var(--ia-danger); font: 700 13px var(--ia-font-body); }
+.ia-juminocore :is(input, select, textarea):disabled { background: #f0f2f1; color: #8b938f; border-color: #dadedb; box-shadow: none; }
+.ia-juminocore fieldset { padding: 12px 16px 14px; border: 1.5px solid #d3e3d3; border-radius: 14px; background: #f7fbf6; }
+.ia-juminocore legend { padding: 0 8px; }
+
+/* checkbox: a clear plastic box that fills green; radio: a silver split ring that holds a green bead */
+.ia-juminocore :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; cursor: pointer; display: grid; place-content: center; transition: background-color .15s, border-color .15s; }
+.ia-juminocore input[type=checkbox] { border: 1.5px solid #a9afb4; border-radius: 6px; background: linear-gradient(180deg, #fff, #eef1ef); box-shadow: inset 0 1px 0 #fff; }
+.ia-juminocore input[type=checkbox]:hover { border-color: #5aa65e; }
+.ia-juminocore input[type=checkbox]:checked { border-color: #4f9a54; background: linear-gradient(180deg, #a8dcaa, #7cc47f 55%, #6cb870); }
+.ia-juminocore input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -3px; border: 2.4px solid #17301c; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-juminocore input[type=radio] { border: 3px solid #c0c4c8; border-radius: 50%; background: #fff; box-shadow: inset 0 1px 1px rgb(50 70 60 / .2), 0 1px 0 #fff, 0 0 0 1px #9aa0a6; }
+.ia-juminocore input[type=radio]:hover { border-color: #b2d9b3; }
+.ia-juminocore input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-bead); }
+
+/* switch: a silver slide with a clear green bead */
+.ia-juminocore input[type=checkbox][role=switch] { width: 46px; height: 26px; border-radius: 13px; border-color: #a9afb4; background: linear-gradient(180deg, #d6d9dc, #eceeef); box-shadow: inset 0 2px 3px rgb(50 70 60 / .25); place-content: center start; padding: 0 3px; }
+.ia-juminocore input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; rotate: 0deg; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 16%, #e9edeb 50%, #c6cbcf 100%); box-shadow: 0 1px 2px rgb(50 70 60 / .4); transition: translate .2s, background .2s; }
+.ia-juminocore input[type=checkbox][role=switch]:checked { border-color: #4f9a54; background: linear-gradient(180deg, #a8dcaa, #c6e9c7); }
+.ia-juminocore input[type=checkbox][role=switch]:checked::before { translate: 20px 0; background: var(--ia-bead); }
+
+/* range: a silver ball chain with a small capsule as the knob */
+.ia-juminocore input[type=range] { appearance: none; height: 26px; background: transparent; cursor: pointer; }
+.ia-juminocore input[type=range]::-webkit-slider-runnable-track { height: 8px; background: radial-gradient(circle at 50% 50%, #fff 0 .8px, #c9cdd1 1.6px, #8f959b 3.2px, transparent 3.6px) 0 0 / 9px 8px repeat-x; }
+.ia-juminocore input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -7px; border: 1px solid #4f9a54; border-radius: 50%; background: var(--ia-capsule-green); box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgb(50 70 60 / .4); }
+.ia-juminocore input[type=range]::-moz-range-track { height: 8px; background: radial-gradient(circle at 50% 50%, #fff 0 .8px, #c9cdd1 1.6px, #8f959b 3.2px, transparent 3.6px) 0 0 / 9px 8px repeat-x; }
+.ia-juminocore input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 1px solid #4f9a54; border-radius: 50%; background: var(--ia-capsule-green); }
+
+/* progress: a clear plastic tube filling with green */
+.ia-juminocore progress { appearance: none; height: 14px; border: 1px solid #b9c3bb; border-radius: 7px; background: #eef1ef; box-shadow: inset 0 2px 3px rgb(50 70 60 / .15); overflow: hidden; }
+.ia-juminocore progress::-webkit-progress-bar { background: #eef1ef; }
+.ia-juminocore progress::-webkit-progress-value { border-radius: 7px; background: linear-gradient(180deg, rgb(255 255 255 / .7) 0 30%, transparent 30%), linear-gradient(180deg, #a8dcaa, #7cc47f 50%, #5aa65e); }
+.ia-juminocore progress::-moz-progress-bar { border-radius: 7px; background: linear-gradient(180deg, rgb(255 255 255 / .7) 0 30%, transparent 30%), linear-gradient(180deg, #a8dcaa, #7cc47f 50%, #5aa65e); }
+
+/* app bar: brushed silver plastic */
+.ia-juminocore .ia-appbar { min-height: 60px; padding: 0 12px 0 18px; border: 1px solid #b9bec3; border-radius: 20px; background: var(--ia-brushed); box-shadow: inset 0 1px 0 #fff, 0 12px 22px -14px rgb(50 70 60 / .45); }
+.ia-juminocore .ia-brand { display: flex; align-items: center; gap: 8px; color: var(--ia-ink-green); font: 500 21px var(--ia-font-display); text-decoration: none; }
+.ia-juminocore .ia-brand::before { content: ""; width: 24px; height: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12q3 6 2 11' fill='none' stroke='%233f8f47' stroke-width='1.6' stroke-linecap='round'/%3E%3Cg fill='%237cc47f' stroke='%233f8f47' stroke-width='1.2'%3E%3Ccircle cx='12' cy='6.5' r='4.5'/%3E%3Ccircle cx='17.5' cy='12' r='4.5'/%3E%3Ccircle cx='6.5' cy='12' r='4.5'/%3E%3C/g%3E%3Ccircle cx='12' cy='17.5' r='4.5' fill='%237cc47f' stroke='%233f8f47' stroke-width='1.2'/%3E%3Ccircle cx='10.5' cy='5' r='1.4' fill='%23fff' fill-opacity='.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-juminocore .ia-brand:hover { color: var(--ia-ink-green); }
+.ia-juminocore .ia-appbar nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 999px; color: #3b4741; font: 700 14px var(--ia-font-body); text-decoration: none; }
+.ia-juminocore .ia-appbar nav a:hover { border-color: #b9bec3; background: rgb(255 255 255 / .7); }
+.ia-juminocore .ia-appbar nav a[aria-current] { color: var(--ia-ink-green); border-color: #8ccc8f; background: var(--ia-shell); box-shadow: inset 0 1px 0 rgb(255 255 255 / .8); }
+
+/* window: a clear mint toy shell holding a white screen, with three round A, B, C buttons */
+.ia-juminocore .ia-window { padding: 0 10px 0; border: 1px solid #8ccc8f; border-radius: 26px; background: var(--ia-shell); box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), inset 0 -3px 8px rgb(60 130 70 / .18), 0 16px 30px -18px rgb(40 90 50 / .55); }
+.ia-juminocore .ia-window__bar { min-height: 48px; padding: 0 6px 0 10px; }
+.ia-juminocore .ia-window__title { font: 500 16px var(--ia-font-display); color: var(--ia-ink-green); }
+.ia-juminocore .ia-window__controls { gap: 7px; }
+.ia-juminocore .ia-window__controls button { width: 16px; height: 16px; padding: 0; border: 1px solid #8f969c; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, #e3e6e8 45%, #b3b8bd 100%); box-shadow: 0 1px 2px rgb(40 70 50 / .35); }
+.ia-juminocore .ia-window__controls button:nth-child(2) { border-color: #4f9a54; background: var(--ia-bead); }
+.ia-juminocore .ia-window__controls button:nth-child(3) { border-color: #5f8fbd; background: radial-gradient(circle at 35% 30%, #fff 0 16%, #c9def2 36%, #8fb8de 64%, #5f8fbd 100%); }
+.ia-juminocore .ia-window__controls button:hover { filter: brightness(1.08); }
+.ia-juminocore .ia-window__body { padding: 20px; border: 1px solid #a8d3aa; border-radius: 16px; background: #fff; box-shadow: inset 0 2px 5px rgb(40 90 50 / .14); }
+.ia-juminocore .ia-window__status { padding: 9px 12px 11px; color: #2a5131; font: 800 10.5px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; }
+
+/* card: a white panel in daylight with a punched eyelet and a silver split ring at the top right, a charm tag */
+.ia-juminocore .ia-card { position: relative; padding: 22px; border: 1px solid #d6dbd7; border-radius: var(--ia-radius); background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-juminocore .ia-card::before { content: ""; position: absolute; top: 14px; right: 20px; width: 12px; height: 12px; border-radius: 50%; background: #e7ebe8; box-shadow: inset 0 2px 3px rgb(50 70 60 / .35), 0 0 0 2px #fff, 0 0 0 3px #d6dbd7; pointer-events: none; }
+.ia-juminocore .ia-card::after { content: ""; position: absolute; top: -6px; right: 11px; width: 34px; height: 24px; border: 2.5px solid #b3b8bd; border-radius: 50%; rotate: -28deg; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .75), inset 0 0 0 3px #c9cdd1, 0 2px 3px rgb(50 70 60 / .3); pointer-events: none; }
+
+/* tabs: small capsules; the chosen one is green */
+.ia-juminocore [role=tablist] { gap: 8px; }
+.ia-juminocore [role=tab] { height: 34px; padding: 0 16px; font-size: 13.5px; }
+.ia-juminocore [role=tab][aria-selected=true] { color: #17301c; border-color: #4f9a54; background: var(--ia-capsule-green); }
+
+/* table: a brushed silver head in tiny capitals */
+.ia-juminocore table { font-size: 14px; border: 1px solid #d3d8d5; border-radius: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; background: #fff; }
+.ia-juminocore th { padding: 9px 12px; background: var(--ia-brushed); border-bottom: 1px solid #c3c8cc; color: #3b4741; font: 800 10.5px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; }
+.ia-juminocore td { padding: 9px 12px; border-top: 1px solid #e6eae7; }
+.ia-juminocore tbody tr:first-child td { border-top: 0; }
+.ia-juminocore tbody tr:hover td { background: #f0f8ef; }
+
+/* badges: charm tags with a punched hole */
+.ia-juminocore .ia-badge { height: 22px; padding: 0 10px 0 17px; clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%); border-radius: 0 6px 6px 0; background: radial-gradient(circle at 8px 50%, #fff 0 2.2px, rgb(0 0 0 / .18) 2.6px, transparent 3.2px), #dbe9f6; color: #1d466e; font: 800 10.5px var(--ia-font-label); letter-spacing: .1em; text-transform: uppercase; }
+.ia-juminocore .ia-badge[data-tone=success] { background: radial-gradient(circle at 8px 50%, #fff 0 2.2px, rgb(0 0 0 / .18) 2.6px, transparent 3.2px), #d4eed3; color: #1f5a2a; }
+.ia-juminocore .ia-badge[data-tone=warning] { background: radial-gradient(circle at 8px 50%, #fff 0 2.2px, rgb(0 0 0 / .18) 2.6px, transparent 3.2px), #efe3c4; color: #5f4a10; }
+.ia-juminocore .ia-badge[data-tone=danger] { background: radial-gradient(circle at 8px 50%, #fff 0 2.2px, rgb(0 0 0 / .18) 2.6px, transparent 3.2px), #f6dad6; color: #8f2a1f; }
+
+/* alert: a clear mint slip with a green bead; danger is a rose slip */
+.ia-juminocore .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #b6dcb7; border-radius: 14px; background: #eef8ee; color: #1f4a26; }
+.ia-juminocore .ia-alert::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ia-bead); }
+.ia-juminocore .ia-alert[data-tone=danger] { border-color: #e9bdb7; background: #fcefed; color: #8f2a1f; }
+.ia-juminocore .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 35% 30%, #fff 0 14%, #f0b1a8 30%, #d4574a 62%, #a8342a 100%); }
+
+/* menu: a white panel; the separator is a little ball chain */
+.ia-juminocore .ia-menu { padding: 6px; border: 1px solid #d3d8d5; border-radius: 16px; background: #fff; box-shadow: 0 16px 30px -16px rgb(50 70 60 / .5); font-size: 14px; }
+.ia-juminocore .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 10px; }
+.ia-juminocore .ia-menu [role=menuitem]:hover { background: #e8f5e8; }
+.ia-juminocore .ia-menu [aria-disabled=true] { color: #8b938f; }
+.ia-juminocore .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-juminocore .ia-menu [role=separator] { height: 8px; margin: 3px 10px; background: radial-gradient(circle at 50% 50%, #c9cdd1 0 1.2px, #9aa0a6 2.4px, transparent 2.8px) 0 0 / 7px 8px repeat-x; }
+
+/* tooltip: a deep green chip */
+.ia-juminocore [role=tooltip] { padding: 5px 11px; border-radius: 10px; background: #24452a; color: #fff; font-size: 12.5px; box-shadow: 0 6px 14px -6px rgb(30 60 35 / .6); }
+
+/* disclosure: white panels; the marker is a capsule seam that turns */
+.ia-juminocore details { border: 1px solid #d6dbd7; border-radius: 14px; background: #fff; }
+.ia-juminocore details + details { margin-top: 8px; }
+.ia-juminocore summary { padding: 10px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ia-ink-green); border-radius: 13px; }
+.ia-juminocore summary::-webkit-details-marker { display: none; }
+.ia-juminocore summary::before { content: ""; flex: none; width: 14px; height: 14px; border: 1px solid #4f9a54; border-radius: 50%; background: var(--ia-capsule-green); transition: rotate .2s; }
+.ia-juminocore details[open] summary::before { rotate: 90deg; }
+.ia-juminocore summary:hover { background: #f3f9f2; }
+.ia-juminocore details p { margin: 0; padding: 0 14px 12px 38px; color: var(--ia-text-muted); }
+
+/* hero: a big clear mint charm tag with its eyelet and split ring, and a speaker grille in the corner */
+.ia-juminocore .ia-hero { position: relative; overflow: hidden; gap: 18px; padding: clamp(30px, 5vw, 54px) clamp(22px, 5vw, 54px); border: 1px solid #8ccc8f; border-radius: 30px; color: var(--ia-text); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='42'%3E%3Cg fill='%23285a32' fill-opacity='.3'%3E%3Ccircle cx='6' cy='6' r='2.6'/%3E%3Ccircle cx='18' cy='6' r='2.6'/%3E%3Ccircle cx='30' cy='6' r='2.6'/%3E%3Ccircle cx='42' cy='6' r='2.6'/%3E%3Ccircle cx='54' cy='6' r='2.6'/%3E%3Ccircle cx='66' cy='6' r='2.6'/%3E%3Ccircle cx='6' cy='16' r='2.6'/%3E%3Ccircle cx='18' cy='16' r='2.6'/%3E%3Ccircle cx='30' cy='16' r='2.6'/%3E%3Ccircle cx='42' cy='16' r='2.6'/%3E%3Ccircle cx='54' cy='16' r='2.6'/%3E%3Ccircle cx='66' cy='16' r='2.6'/%3E%3Ccircle cx='6' cy='26' r='2.6'/%3E%3Ccircle cx='18' cy='26' r='2.6'/%3E%3Ccircle cx='30' cy='26' r='2.6'/%3E%3Ccircle cx='42' cy='26' r='2.6'/%3E%3Ccircle cx='54' cy='26' r='2.6'/%3E%3Ccircle cx='66' cy='26' r='2.6'/%3E%3Ccircle cx='6' cy='36' r='2.6'/%3E%3Ccircle cx='18' cy='36' r='2.6'/%3E%3Ccircle cx='30' cy='36' r='2.6'/%3E%3Ccircle cx='42' cy='36' r='2.6'/%3E%3Ccircle cx='54' cy='36' r='2.6'/%3E%3Ccircle cx='66' cy='36' r='2.6'/%3E%3C/g%3E%3C/svg%3E") right 26px bottom 24px / 72px 42px no-repeat, var(--ia-shell); box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), inset 0 -4px 12px rgb(60 130 70 / .2), 0 18px 32px -18px rgb(40 90 50 / .5); }
+.ia-juminocore .ia-hero::before { content: ""; position: absolute; top: 26px; right: 30px; width: 22px; height: 22px; border-radius: 50%; background: #f4f4f0; box-shadow: inset 0 3px 4px rgb(40 90 50 / .4), 0 0 0 4px rgb(255 255 255 / .85), 0 0 0 5px #8ccc8f; }
+.ia-juminocore .ia-hero::after { content: ""; position: absolute; top: 12px; right: 14px; width: 62px; height: 44px; border: 4px solid #b3b8bd; border-radius: 50%; rotate: -28deg; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75), inset 0 0 0 5px #c9cdd1, 0 3px 5px rgb(40 70 50 / .3); }
+.ia-juminocore .ia-hero h1 { max-width: 15ch; font-size: clamp(32px, 5.4vw, 52px); line-height: 1.15; text-wrap: balance; }
+.ia-juminocore .ia-hero p { max-width: 36ch; font-size: 17px; color: #2e3d34; }
+.ia-juminocore .ia-hero .ia-actions { gap: 12px; }
+
+/* pricing: charm-tag panels with green bead bullets; the popular plan is clear mint */
+.ia-juminocore .ia-pricing .ia-card:nth-child(2) { border-color: #8ccc8f; background: linear-gradient(160deg, #f6fcf5, #e3f4e3); }
+.ia-juminocore .ia-price { font: 500 40px/1.1 var(--ia-font-display); color: var(--ia-ink-green); }
+.ia-juminocore .ia-price small { font: 600 14px var(--ia-font-body); color: var(--ia-text-muted); }
+.ia-juminocore .ia-pricing ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ia-juminocore .ia-pricing li { display: flex; align-items: center; gap: 10px; }
+.ia-juminocore .ia-pricing li::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--ia-bead); }
+
+@media (max-width: 480px) {
+  .ia-juminocore .ia-appbar { padding: 0 8px 0 14px; gap: 10px; }
+  .ia-juminocore .ia-appbar button { padding: 0 14px; }
+  .ia-juminocore .ia-card { padding: 20px 16px; }
+  .ia-juminocore .ia-hero h1 { max-width: 12ch; font-size: 30px; padding-right: 30px; }
+  .ia-juminocore th, .ia-juminocore td { padding-left: 9px; padding-right: 9px; }
+}

@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Hachi Maru Pop", "weights": "400" },
+    { "family": "M PLUS Rounded 1c", "weights": "400;700;800" },
+    { "family": "DotGothic16", "weights": "400" }
+  ],
+  "notes": [
+    "Sick-cute kept gentle: a pastel pink to lilac page (#ffd3e5 to #e6dafb) under flat soft light, a fine gauze weave over everything and a sparse layer of black and red doodles (outline hearts, small stars, x marks, sparkles) at low opacity. Stickers and doodles layered on paper, never characters.",
+    "Plaster tape is the one medical nod and the signature: a pink fabric strip with a pale gauze pad in the middle and perforation dots at each end. It tapes cards to the page, two crossed strips pin the window corner and the hero, and it fills the progress bar. No pills, syringes, wounds, blood or anything that reads as self-harm, in pictures or in words.",
+    "Panels are white sheets with a 2px #111 outline, 12px corners and a hard lilac slab offset 6px down-right, outlined in black, so each one sits on the page like a sticker on a sticker. The window bar is black with the title in pink handwriting and a black and white checkerboard trim underneath.",
+    "Colour roles: black #111 with pink #ff9ec8 text is the main action (about 9.6:1); ordinary buttons are white with a black outline that turn pink on hover; lilac #b79ced is selection fill and the slabs; red #d7263d is used plainly for danger, errors and the small x doodles, never as decoration on its own. Focus is a 3px #7a4fd0 ring.",
+    "Small parts: the chosen radio is a black heart, checkboxes get a hand-drawn tick, the switch knob is black on a pink track, the range rail is a checkerboard, rules are a hand-drawn wavy line and card headings sit on a pink highlighter stroke.",
+    "Type: Hachi Maru Pop (the round, cute handwriting) for headings, the window title, the brand and prices; M PLUS Rounded 1c for reading at 15px, 700 to 800 for buttons and labels; DotGothic16 for small labels, the status line, table heads and tooltips, the digital and glitchy side of the look without breaking letters apart."
+  ]
+}

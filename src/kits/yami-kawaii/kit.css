@@ -1,0 +1,202 @@
+/* Yami kawaii, "sick cute", handled gently as a working interface: pastel pink and lilac paper with black ink and a
+   little red, stickers and doodles layered over a gauze weave, pink plaster tape holding everything down, round cute
+   handwriting over a rounded gothic. The plaster is the only medical nod: no pills, syringes, wounds or characters. */
+.ia-yami-kawaii {
+  --ia-bg: #ffd3e5;
+  --ia-bg-image: var(--ia-doodles), repeating-linear-gradient(0deg, rgb(255 255 255 / .22) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(255 255 255 / .22) 0 1px, transparent 1px 4px), linear-gradient(160deg, #ffd3e5 0%, #f6d5ee 45%, #e6dafb 100%);
+  --ia-doodles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M44 70c-10-7-16-12-16-19a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 7-6 12-16 19z' stroke='%23111' stroke-opacity='.22' stroke-width='1.6'/%3E%3Cpath d='M200 40l12 12M212 40l-12 12' stroke='%23d7263d' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M160 150l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1z' stroke='%23111' stroke-opacity='.2' stroke-width='1.5'/%3E%3Cpath d='M64 196v16M56 204h16' stroke='%237a4fd0' stroke-opacity='.4' stroke-width='1.8'/%3E%3Cpath d='M236 222c-6-4-9-7-9-11a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c0 4-3 7-9 11z' fill='%23b79ced' fill-opacity='.55'/%3E%3Ccircle cx='120' cy='250' r='3' stroke='%23111' stroke-opacity='.18' stroke-width='1.4'/%3E%3Ccircle cx='250' cy='120' r='2' fill='%23d7263d' fill-opacity='.35'/%3E%3C/svg%3E");
+  --ia-surface: #ffffff;
+  --ia-surface-2: #fff0f6;
+  --ia-text: #111111;
+  --ia-text-muted: #6b5566;
+  --ia-border: #111111;
+  --ia-accent: #111111;
+  --ia-accent-text: #ff9ec8;
+  --ia-focus: #7a4fd0;
+  --ia-success: #2f8c5a;
+  --ia-warning: #9a6b00;
+  --ia-danger: #d7263d;
+  --ia-radius: 12px;
+  --ia-shadow: 6px 6px 0 0 #b79ced, 6px 6px 0 2px #111;
+  --ia-font-body: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --ia-font-display: "Hachi Maru Pop", "M PLUS Rounded 1c", cursive;
+  --ia-font-mono: "DotGothic16", ui-monospace, monospace;
+  --ia-font-label: "DotGothic16", "M PLUS Rounded 1c", monospace;
+  --ia-pink: #ff9ec8;
+  --ia-lilac: #b79ced;
+  --ia-red: #d7263d;
+  /* fabric plaster tape: a pink strip, a pale gauze pad in the middle, perforation dots at both ends */
+  --ia-tape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='26'%3E%3Crect x='1' y='1' width='86' height='24' rx='8' fill='%23ffc2da' stroke='%23111' stroke-width='1.5'/%3E%3Crect x='31' y='5' width='26' height='16' rx='2' fill='%23fff6fa' stroke='%23f29cbf' stroke-width='1'/%3E%3Cpath d='M33 9h22M33 13h22M33 17h22M36 6v14M41 6v14M46 6v14M51 6v14' stroke='%23f7c6da' stroke-width='.7'/%3E%3Cg fill='%23111' fill-opacity='.35'%3E%3Ccircle cx='10' cy='9' r='1.2'/%3E%3Ccircle cx='16' cy='13' r='1.2'/%3E%3Ccircle cx='10' cy='17' r='1.2'/%3E%3Ccircle cx='22' cy='9' r='1.2'/%3E%3Ccircle cx='22' cy='17' r='1.2'/%3E%3Ccircle cx='78' cy='9' r='1.2'/%3E%3Ccircle cx='72' cy='13' r='1.2'/%3E%3Ccircle cx='78' cy='17' r='1.2'/%3E%3Ccircle cx='66' cy='9' r='1.2'/%3E%3Ccircle cx='66' cy='17' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+  --ia-check: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 8px 8px;
+  --ia-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 17C3.5 12.4 0 9.2 0 5.2A5 5 0 0 1 10 3a5 5 0 0 1 10 2.2c0 4-3.5 7.2-10 11.8z' fill='%23111'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 400 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: round cute handwriting for display, a rounded gothic for reading, pixel gothic for the small digital voice */
+.ia-yami-kawaii :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-text); letter-spacing: 0; }
+.ia-yami-kawaii h1 { font-size: 36px; line-height: 1.2; }
+.ia-yami-kawaii h2 { font-size: 24px; line-height: 1.25; }
+.ia-yami-kawaii h3 { font-size: 19px; line-height: 1.3; }
+.ia-yami-kawaii a { color: #b0122d; text-decoration: underline wavy #ff9ec8 1.5px; text-underline-offset: 4px; }
+.ia-yami-kawaii a:hover { color: #111; text-decoration-color: var(--ia-red); }
+.ia-yami-kawaii strong { font-weight: 800; background: linear-gradient(transparent 58%, rgb(255 158 200 / .7) 58% 92%, transparent 92%); }
+.ia-yami-kawaii small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-yami-kawaii code { font: 13.5px var(--ia-font-mono); padding: 1px 6px; border: 1.5px solid #111; border-radius: 6px; background: var(--ia-surface-2); }
+.ia-yami-kawaii kbd { font: 12px var(--ia-font-label); padding: 0 7px; border: 1.5px solid #111; border-radius: 6px; background: #fff; box-shadow: 0 2px 0 #111; }
+.ia-yami-kawaii blockquote { margin: 0; padding: 10px 16px 10px 20px; border: 2px dashed #111; border-radius: 12px; background: var(--ia-surface-2); font: 17px/1.5 var(--ia-font-display); }
+.ia-yami-kawaii hr { border: 0; height: 8px; width: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' fill='none'%3E%3Cpath d='M0 4q5-4 10 0t10 0 10 0 10 0' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E") 0 0 / 40px 8px repeat-x; }
+.ia-yami-kawaii :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+.ia-yami-kawaii ::placeholder { color: #8e7a89; }
+
+/* buttons: white pills inked in black on a hard black drop; the main action is black with pink lettering */
+.ia-yami-kawaii button { height: 38px; padding: 0 18px; border: 2px solid #111; border-radius: 999px; cursor: pointer; color: #111; background: #fff; font: 800 14px var(--ia-font-body); box-shadow: 0 3px 0 #111; transition: background-color .15s, translate .1s, box-shadow .1s; }
+.ia-yami-kawaii button:hover { background: var(--ia-pink); }
+.ia-yami-kawaii button:active { translate: 0 2px; box-shadow: 0 1px 0 #111; }
+.ia-yami-kawaii button.ia-primary { color: var(--ia-pink); background: #111; box-shadow: 0 3px 0 var(--ia-lilac), 0 3px 0 2px #111; }
+.ia-yami-kawaii button.ia-primary:hover { color: #ffd0e3; background: #2e1a28; }
+.ia-yami-kawaii button.ia-primary:active { box-shadow: 0 1px 0 var(--ia-lilac), 0 1px 0 2px #111; }
+.ia-yami-kawaii button:disabled { cursor: default; translate: none; color: #8e7a89; border-style: dashed; border-color: #b9a7b3; background: #f7eef3; box-shadow: none; }
+
+/* fields: white sheets with an ink outline; lilac focus; red plainly for errors */
+.ia-yami-kawaii label { font: 700 13.5px var(--ia-font-body); }
+.ia-yami-kawaii :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 2px solid #111; border-radius: 10px; background-color: #fff; color: #111; font: 400 15px var(--ia-font-body); transition: box-shadow .15s, background-color .15s; }
+.ia-yami-kawaii :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { background-color: #fff7fb; }
+.ia-yami-kawaii :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ia-focus); }
+.ia-yami-kawaii select { appearance: none; padding-right: 38px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 17C3.5 12.4 0 9.2 0 5.2A5 5 0 0 1 10 3a5 5 0 0 1 10 2.2c0 4-3.5 7.2-10 11.8z' fill='%23ff9ec8' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px 15px, #fff; }
+.ia-yami-kawaii input[type=search] { padding-left: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l3.5 3.5'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-yami-kawaii [aria-invalid=true] { border-color: var(--ia-red) !important; background-color: #fff0f2 !important; }
+.ia-yami-kawaii .ia-error { color: #b0122d; font: 700 13px var(--ia-font-body); }
+.ia-yami-kawaii :is(input, select, textarea):disabled { border-style: dashed; border-color: #b9a7b3; background: #f7eef3; color: #8e7a89; }
+.ia-yami-kawaii fieldset { padding: 12px 16px 14px; border: 2px dashed #111; border-radius: 12px; background: var(--ia-surface-2); }
+.ia-yami-kawaii legend { padding: 1px 10px; border: 2px solid #111; border-radius: 999px; background: var(--ia-lilac); font: 12.5px var(--ia-font-label); letter-spacing: .04em; }
+
+/* checkbox and radio: an inked box with a hand-drawn tick, a ring that holds a black heart */
+.ia-yami-kawaii :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 2px solid #111; background: #fff; cursor: pointer; display: grid; place-content: center; transition: background-color .15s; }
+.ia-yami-kawaii input[type=checkbox] { border-radius: 6px; }
+.ia-yami-kawaii input[type=radio] { border-radius: 50%; }
+.ia-yami-kawaii :is(input[type=checkbox], input[type=radio]):hover { background: #ffe1ee; }
+.ia-yami-kawaii input[type=checkbox]:checked { background: var(--ia-pink); }
+.ia-yami-kawaii input[type=checkbox]:checked::before { content: ""; width: 14px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none'%3E%3Cpath d='M1.5 6.5c1.4 1 2.6 2.4 3.6 4C7 6.8 9.6 3.6 12.8 1.2' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-yami-kawaii input[type=radio]:checked::before { content: ""; width: 11px; height: 10px; margin-top: 1px; background: var(--ia-heart) center / contain no-repeat; }
+
+/* switch: a pink track inked in black with a black knob */
+.ia-yami-kawaii input[type=checkbox][role=switch] { width: 46px; height: 26px; border-radius: 13px; background: #f3e6ee; place-content: center start; padding: 0 3px; transition: background-color .2s; }
+.ia-yami-kawaii input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; border: 2px solid #111; border-radius: 50%; background: #fff; transition: translate .2s, background-color .2s; }
+.ia-yami-kawaii input[type=checkbox][role=switch]:checked { background: var(--ia-pink); }
+.ia-yami-kawaii input[type=checkbox][role=switch]:checked::before { width: 16px; height: 16px; translate: 20px 0; background: #111; }
+
+/* range: a checkerboard rail inked in black, a pink knob */
+.ia-yami-kawaii input[type=range] { appearance: none; height: 26px; background: transparent; cursor: pointer; }
+.ia-yami-kawaii input[type=range]::-webkit-slider-runnable-track { height: 10px; border: 2px solid #111; border-radius: 6px; background: var(--ia-check); }
+.ia-yami-kawaii input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border: 2px solid #111; border-radius: 50%; background: var(--ia-pink); box-shadow: 0 2px 0 #111; }
+.ia-yami-kawaii input[type=range]::-moz-range-track { height: 6px; border: 2px solid #111; border-radius: 6px; background: var(--ia-check); }
+.ia-yami-kawaii input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid #111; border-radius: 50%; background: var(--ia-pink); }
+
+/* progress: a length of plaster tape */
+.ia-yami-kawaii progress { appearance: none; height: 16px; border: 2px solid #111; border-radius: 8px; background: #fff; overflow: hidden; }
+.ia-yami-kawaii progress::-webkit-progress-bar { background: #fff; }
+.ia-yami-kawaii progress::-webkit-progress-value { background: radial-gradient(circle, rgb(17 17 17 / .3) 0 1.3px, transparent 1.6px) 0 0 / 8px 6px, #ffb3d2; border-right: 2px solid #111; }
+.ia-yami-kawaii progress::-moz-progress-bar { background: radial-gradient(circle, rgb(17 17 17 / .3) 0 1.3px, transparent 1.6px) 0 0 / 8px 6px, #ffb3d2; }
+
+/* app bar: a white sticker on its lilac slab */
+.ia-yami-kawaii .ia-appbar { min-height: 60px; padding: 0 12px 0 18px; border: 2px solid #111; border-radius: 16px; background: #fff; box-shadow: var(--ia-shadow); }
+.ia-yami-kawaii .ia-brand { display: flex; align-items: center; gap: 8px; color: #111; font: 24px var(--ia-font-display); text-decoration: none; }
+.ia-yami-kawaii .ia-brand::before { content: ""; width: 26px; height: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M13 22C5 16.4 1 12.6 1 7.6A6 6 0 0 1 13 5a6 6 0 0 1 12 2.6c0 5-4 8.8-12 14.4z' fill='%23ff9ec8' stroke='%23111' stroke-width='1.8'/%3E%3Cg transform='rotate(-35 13 11)'%3E%3Crect x='4' y='8.5' width='18' height='6' rx='2.5' fill='%23fff' stroke='%23111' stroke-width='1.3'/%3E%3Crect x='10.5' y='9.5' width='5' height='4' fill='%23ffd6e6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-yami-kawaii .ia-brand:hover { color: #111; }
+.ia-yami-kawaii .ia-appbar nav a { padding: 6px 14px; border: 2px solid transparent; border-radius: 999px; color: #111; font: 700 14px var(--ia-font-body); text-decoration: none; }
+.ia-yami-kawaii .ia-appbar nav a:hover { border-color: #111; background: #ffe1ee; }
+.ia-yami-kawaii .ia-appbar nav a[aria-current] { color: var(--ia-pink); background: #111; border-color: #111; }
+
+/* window: a white sheet with a black bar, checkerboard trim and two crossed plasters pinning its corner */
+.ia-yami-kawaii .ia-window { position: relative; border: 2px solid #111; border-radius: 14px; background: #fff; box-shadow: var(--ia-shadow); }
+.ia-yami-kawaii .ia-window::before, .ia-yami-kawaii .ia-window::after { content: ""; position: absolute; z-index: 2; top: -12px; left: -18px; width: 54px; height: 17px; background: var(--ia-tape) center / 100% 100% no-repeat; rotate: -35deg; pointer-events: none; }
+.ia-yami-kawaii .ia-window::after { rotate: 35deg; }
+.ia-yami-kawaii .ia-window__bar { min-height: 46px; padding: 0 12px 8px 42px; border-radius: 12px 12px 0 0; background: linear-gradient(#111, #111) 0 0 / 100% calc(100% - 8px) no-repeat, repeating-conic-gradient(#111 0 25%, #fff 0 50%) left bottom / 8px 8px repeat-x; }
+.ia-yami-kawaii .ia-window__title { font: 19px var(--ia-font-display); color: var(--ia-pink); }
+.ia-yami-kawaii .ia-window__controls { gap: 6px; }
+.ia-yami-kawaii .ia-window__controls button { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; background: transparent no-repeat center / 16px 16px; box-shadow: none; }
+.ia-yami-kawaii .ia-window__controls button:hover { background-color: #3a2534; }
+.ia-yami-kawaii .ia-window__controls button:active { translate: 0 1px; box-shadow: none; }
+.ia-yami-kawaii .ia-window__controls button:nth-child(1) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M8 14C3 10.6 1 8.4 1 5.6A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 7 1.6c0 2.8-2 5-7 8.4z' stroke='%23ff9ec8' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.ia-yami-kawaii .ia-window__controls button:nth-child(2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M8 1.5l1.9 4.1 4.4.5-3.3 3 .9 4.4L8 11.3l-3.9 2.2.9-4.4-3.3-3 4.4-.5z' stroke='%23b79ced' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ia-yami-kawaii .ia-window__controls button:nth-child(3) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23ff5a74' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ia-yami-kawaii .ia-window__body { padding: 20px; }
+.ia-yami-kawaii .ia-window__status { padding: 8px 16px; border-top: 2px dashed #111; border-radius: 0 0 12px 12px; background: repeating-linear-gradient(0deg, rgb(242 156 191 / .22) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(242 156 191 / .22) 0 1px, transparent 1px 4px), #fff5f9; color: #4d3a48; font: 13px var(--ia-font-label); }
+
+/* card: a white sheet on its slab, taped to the page across the top */
+.ia-yami-kawaii .ia-card { position: relative; padding: 24px 22px 22px; border: 2px solid #111; border-radius: 14px; background: #fff; box-shadow: var(--ia-shadow); }
+.ia-yami-kawaii .ia-card::before { content: ""; position: absolute; top: -12px; right: 26px; width: 78px; height: 23px; background: var(--ia-tape) center / 100% 100% no-repeat; rotate: 5deg; pointer-events: none; }
+.ia-yami-kawaii .ia-card > h2 { justify-self: start; padding: 0 6px; background: linear-gradient(transparent 55%, rgb(255 158 200 / .75) 55% 90%, transparent 90%); }
+
+/* tabs: inked pills; the chosen one is lilac */
+.ia-yami-kawaii [role=tablist] { gap: 8px; padding-bottom: 2px; }
+.ia-yami-kawaii [role=tab] { height: 34px; padding: 0 16px; font-size: 13.5px; box-shadow: 0 2px 0 #111; }
+.ia-yami-kawaii [role=tab][aria-selected=true] { background: var(--ia-lilac); }
+
+/* table: a black head in pixel gothic, dashed doodle rules */
+.ia-yami-kawaii table { font-size: 14px; border: 2px solid #111; border-radius: 10px; border-collapse: separate; border-spacing: 0; overflow: hidden; background: #fff; }
+.ia-yami-kawaii th { padding: 8px 12px; background: #111; color: var(--ia-pink); font: 13px var(--ia-font-label); letter-spacing: .04em; }
+.ia-yami-kawaii td { padding: 9px 12px; border-top: 1.5px dashed rgb(17 17 17 / .3); }
+.ia-yami-kawaii tbody tr:first-child td { border-top: 0; }
+.ia-yami-kawaii tbody tr:hover td { background: #fff0f6; }
+
+/* badges: stickers inked in black */
+.ia-yami-kawaii .ia-badge { height: 22px; padding: 0 10px; border: 1.5px solid #111; border-radius: 999px; background: #e9defc; color: #111; font: 800 11.5px var(--ia-font-body); }
+.ia-yami-kawaii .ia-badge[data-tone=success] { background: #c9f0da; }
+.ia-yami-kawaii .ia-badge[data-tone=warning] { background: #ffe9a6; }
+.ia-yami-kawaii .ia-badge[data-tone=danger] { background: var(--ia-red); color: #fff; }
+
+/* alert: a note with a black heart; danger is plain red */
+.ia-yami-kawaii .ia-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid #111; border-radius: 12px; background: #fff; font-weight: 700; box-shadow: 4px 4px 0 var(--ia-lilac); }
+.ia-yami-kawaii .ia-alert::before { content: ""; flex: none; width: 17px; height: 15px; background: var(--ia-heart) center / contain no-repeat; }
+.ia-yami-kawaii .ia-alert[data-tone=danger] { border-color: var(--ia-red); background: #fff0f2; color: #a3102a; box-shadow: 4px 4px 0 #ffc2cb; }
+.ia-yami-kawaii .ia-alert[data-tone=danger]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23d7263d' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* menu: an inked sheet with a wavy separator */
+.ia-yami-kawaii .ia-menu { padding: 6px; border: 2px solid #111; border-radius: 12px; background: #fff; box-shadow: 5px 5px 0 var(--ia-lilac), 5px 5px 0 2px #111; font-size: 14px; }
+.ia-yami-kawaii .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 8px; }
+.ia-yami-kawaii .ia-menu [role=menuitem]:hover { background: var(--ia-pink); }
+.ia-yami-kawaii .ia-menu [aria-disabled=true] { color: #8e7a89; }
+.ia-yami-kawaii .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-yami-kawaii .ia-menu [role=separator] { height: 8px; margin: 2px 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' fill='none'%3E%3Cpath d='M0 4q5-4 10 0t10 0 10 0 10 0' stroke='%23111' stroke-opacity='.4' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 40px 8px repeat-x; }
+.ia-yami-kawaii .ia-menu kbd { box-shadow: none; }
+
+/* tooltip: a black speech sticker in pixel gothic */
+.ia-yami-kawaii [role=tooltip] { padding: 5px 10px; border-radius: 8px; background: #111; color: var(--ia-pink); font: 13px var(--ia-font-label); box-shadow: 3px 3px 0 var(--ia-lilac); }
+
+/* disclosure: inked sheets; the marker is a heart that fills when open */
+.ia-yami-kawaii details { border: 2px solid #111; border-radius: 12px; background: #fff; }
+.ia-yami-kawaii details + details { margin-top: 8px; }
+.ia-yami-kawaii summary { padding: 9px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 700; border-radius: 10px; }
+.ia-yami-kawaii summary::-webkit-details-marker { display: none; }
+.ia-yami-kawaii summary::before { content: ""; flex: none; width: 14px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 16.5C3.8 12 1 9 1 5.4A4.4 4.4 0 0 1 10 3.6a4.4 4.4 0 0 1 9 1.8c0 3.6-2.8 6.6-9 11.1z' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ia-yami-kawaii details[open] summary::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 16.5C3.8 12 1 9 1 5.4A4.4 4.4 0 0 1 10 3.6a4.4 4.4 0 0 1 9 1.8c0 3.6-2.8 6.6-9 11.1z' fill='%23ff9ec8' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E"); }
+.ia-yami-kawaii summary:hover { background: #fff0f6; }
+.ia-yami-kawaii details p { margin: 0; padding: 0 14px 12px 38px; color: var(--ia-text-muted); }
+
+/* hero: a pink sheet with a gauze weave, crossed plasters in the corner and a checkerboard hem */
+.ia-yami-kawaii .ia-hero { position: relative; overflow: hidden; gap: 18px; padding: clamp(28px, 5vw, 52px) clamp(22px, 5vw, 52px) clamp(40px, 6vw, 64px); border: 2px solid #111; border-radius: 18px; color: #111; background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) left bottom / 12px 12px repeat-x, var(--ia-doodles) right 70px top 90px / 280px 280px no-repeat, var(--ia-doodles) right 330px bottom 20px / 280px 280px no-repeat, repeating-linear-gradient(0deg, rgb(255 255 255 / .3) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(255 255 255 / .3) 0 1px, transparent 1px 4px), linear-gradient(150deg, #ffb8d6, #ff9ec8 55%, #f3a6d8); box-shadow: var(--ia-shadow); }
+.ia-yami-kawaii .ia-hero::before, .ia-yami-kawaii .ia-hero::after { content: ""; position: absolute; top: 34px; right: 22px; width: 118px; height: 34px; background: var(--ia-tape) center / 100% 100% no-repeat; rotate: -35deg; pointer-events: none; }
+.ia-yami-kawaii .ia-hero::after { rotate: 35deg; }
+.ia-yami-kawaii .ia-hero h1 { max-width: 15ch; font-size: clamp(32px, 5.4vw, 52px); line-height: 1.15; text-wrap: balance; text-shadow: 3px 3px 0 #fff; }
+.ia-yami-kawaii .ia-hero p { max-width: 36ch; font-size: 16.5px; font-weight: 700; }
+.ia-yami-kawaii .ia-hero .ia-actions { gap: 12px; }
+
+/* pricing: taped sheets with heart bullets; the popular plan is lilac */
+.ia-yami-kawaii .ia-pricing .ia-card:nth-child(2) { background: #f3ecff; }
+.ia-yami-kawaii .ia-price { font: 40px/1.1 var(--ia-font-display); }
+.ia-yami-kawaii .ia-price small { font: 700 14px var(--ia-font-body); color: var(--ia-text-muted); }
+.ia-yami-kawaii .ia-pricing ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ia-yami-kawaii .ia-pricing li { display: flex; align-items: center; gap: 10px; }
+.ia-yami-kawaii .ia-pricing li::before { content: ""; flex: none; width: 14px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 16.5C3.8 12 1 9 1 5.4A4.4 4.4 0 0 1 10 3.6a4.4 4.4 0 0 1 9 1.8c0 3.6-2.8 6.6-9 11.1z' fill='%23ff9ec8' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+@media (max-width: 480px) {
+  .ia-yami-kawaii .ia-appbar { padding: 0 8px 0 14px; gap: 10px; }
+  .ia-yami-kawaii .ia-appbar button { padding: 0 14px; }
+  .ia-yami-kawaii .ia-card { padding: 22px 16px 18px; }
+  .ia-yami-kawaii .ia-hero::before, .ia-yami-kawaii .ia-hero::after { top: 22px; right: 10px; width: 80px; height: 23px; }
+  .ia-yami-kawaii .ia-hero h1 { max-width: 12ch; font-size: 30px; }
+  .ia-yami-kawaii th, .ia-yami-kawaii td { padding-left: 9px; padding-right: 9px; }
+}
