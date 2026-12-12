@@ -576,7 +576,8 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg",
   "aesthetics": [
-   "y2k-futurism"
+   "y2k-futurism",
+   "juminocore"
   ]
  },
  {
@@ -1372,7 +1373,8 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Wii-console.jpg",
   "aesthetics": [
-   "technozen"
+   "technozen",
+   "juminocore"
   ]
  },
  {
@@ -1638,7 +1640,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Gashapon_Shop_in_Akihabara,_Tokyo,_Japan.jpg",
   "aesthetics": [
-   "animecore"
+   "animecore",
+   "juminocore"
   ]
  },
  {
@@ -2224,7 +2227,8 @@
   "source": "https://commons.wikimedia.org/wiki/File:McBling_Saturday_Night_candle_with_glitter_and_a_disco_ball,_very_Gen_Z,_unknown_designer,_produced_by_DW_Home,_circa_2024,_glass_and_wax,_sold_at_T%E2%80%A2J%E2%80%A2maxx_in_Miami,_US_(02).jpg",
   "aesthetics": [
    "mcbling",
-   "bubblegum-bling"
+   "bubblegum-bling",
+   "curly-girly"
   ]
  },
  {
@@ -2370,7 +2374,8 @@
   "aesthetics": [
    "cybergoth",
    "rave-flyer",
-   "acid-design"
+   "acid-design",
+   "neon-ooze"
   ]
  },
  {
@@ -2952,7 +2957,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Party_balloons_(Unsplash).jpg",
   "aesthetics": [
-   "blob-world"
+   "blob-world",
+   "memphis-jr"
   ]
  },
  {
@@ -2964,7 +2970,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:In_the_heart_artwork_in_Lismore,_New_South_Wales.jpg",
   "aesthetics": [
-   "blob-world"
+   "blob-world",
+   "memphis-jr"
   ]
  },
  {
@@ -3660,7 +3667,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Pink_balloon_on_a_white_chair.jpg",
   "aesthetics": [
-   "danish-pastel"
+   "danish-pastel",
+   "yume-kawaii"
   ]
  },
  {
@@ -3840,7 +3848,8 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Pastel_clouds_(fc5784c0-155d-451f-6733-da7b04839b66).JPG",
   "aesthetics": [
-   "pastel-southwestern"
+   "pastel-southwestern",
+   "yume-kawaii"
   ]
  },
  {
@@ -4070,6 +4079,538 @@
   "source": "https://commons.wikimedia.org/wiki/File:INTERIOR_VIEW_OF_REFINING_MILL,_SHOWING_RING_GEAR_ON_ROTARY_DRYER_-_Clay_Spur_Bentonite_Plant_and_Camp,_Refining_Mill,_Clay_Spur_Siding_on_Burlington_Northern_Railroad,_Osage_HAER_WYO,23-OSAG.V,1-O-20.tif",
   "aesthetics": [
    "industrial-gothic"
+  ]
+ },
+ {
+  "id": "pastel-conversation-hearts",
+  "file": "pastel-conversation-hearts.jpg",
+  "title": "Pastel conversation heart candies",
+  "by": "Laura Ockel",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Valentine%27s_Day_Rainbow_(Unsplash).jpg",
+  "aesthetics": [
+   "kawaii"
+  ]
+ },
+ {
+  "id": "marshmallow-chicks-yellow-and-pink",
+  "file": "marshmallow-chicks-yellow-and-pink.jpg",
+  "title": "Marshmallow chicks in yellow and pink",
+  "by": "Evan Amos",
+  "year": "2011",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Peeps-Yellow-Pink.jpg",
+  "aesthetics": [
+   "kawaii"
+  ]
+ },
+ {
+  "id": "pastel-macarons-stacked",
+  "file": "pastel-macarons-stacked.jpg",
+  "title": "Pastel macarons in yellow, pink and green",
+  "by": "Tatiana Lapina",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colorful_Macarons_(Unsplash).jpg",
+  "aesthetics": [
+   "kawaii"
+  ]
+ },
+ {
+  "id": "pink-frosted-doughnut",
+  "file": "pink-frosted-doughnut.jpg",
+  "title": "Pink frosted doughnut",
+  "by": "Evan Amos",
+  "year": "2010",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pink-Frosted-Donut.jpg",
+  "aesthetics": [
+   "kawaii"
+  ]
+ },
+ {
+  "id": "pastel-speckled-candy-eggs",
+  "file": "pastel-speckled-candy-eggs.jpg",
+  "title": "Pastel speckled candy eggs",
+  "by": "Annie Spratt",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mini_Eggs_(Unsplash).jpg",
+  "aesthetics": [
+   "yume-kawaii",
+   "kawaii"
+  ]
+ },
+ {
+  "id": "pastel-candy-bead-necklace",
+  "file": "pastel-candy-bead-necklace.jpg",
+  "title": "Pastel candy bead necklace",
+  "by": "Evan Amos",
+  "year": "2011",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Candy-Bead-Necklace.jpg",
+  "aesthetics": [
+   "yume-kawaii"
+  ]
+ },
+ {
+  "id": "choi-hung-estate-pastel-court",
+  "file": "choi-hung-estate-pastel-court.jpg",
+  "title": "Pastel rainbow blocks over a basketball court, Choi Hung Estate",
+  "by": "Steven Wei",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Outdoor_basketball_court_(Unsplash).jpg",
+  "aesthetics": [
+   "yume-kawaii"
+  ]
+ },
+ {
+  "id": "gashapon-capsule-machines-white",
+  "file": "gashapon-capsule-machines-white.jpg",
+  "title": "Rows of white gashapon capsule machines",
+  "by": "fukhops",
+  "year": "2010",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Gashapon_machine.jpg",
+  "aesthetics": [
+   "juminocore"
+  ]
+ },
+ {
+  "id": "tamagotchi-in-hand",
+  "file": "tamagotchi-in-hand.jpg",
+  "title": "Tamagotchi virtual pet in yellow and green",
+  "by": "David",
+  "year": "2009",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:David%27s_Tamagotchi.jpg",
+  "aesthetics": [
+   "juminocore"
+  ]
+ },
+ {
+  "id": "lava-lamp-yellow-in-purple",
+  "file": "lava-lamp-yellow-in-purple.jpg",
+  "title": "Lava lamp with yellow-green wax in purple liquid",
+  "by": "Leon7",
+  "year": "2008",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lava_lamp_blk.jpg",
+  "aesthetics": [
+   "neon-ooze"
+  ]
+ },
+ {
+  "id": "rainbow-swirl-lollipop",
+  "file": "rainbow-swirl-lollipop.jpg",
+  "title": "Rainbow swirl lollipop",
+  "by": "Evan Amos",
+  "year": "2011",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lollipop-Rainbox-Swirl.jpg",
+  "aesthetics": [
+   "wacky-pomo"
+  ]
+ },
+ {
+  "id": "koosh-ball-black-purple-orange",
+  "file": "koosh-ball-black-purple-orange.jpg",
+  "title": "Koosh ball in black, purple and orange",
+  "by": "Evan Amos",
+  "year": "2018",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Koosh-Ball-TriColor.jpg",
+  "aesthetics": [
+   "neon-ooze",
+   "wacky-pomo"
+  ]
+ },
+ {
+  "id": "green-and-blue-glow-sticks",
+  "file": "green-and-blue-glow-sticks.jpg",
+  "title": "Green and blue glow sticks on black",
+  "by": "David Muelheims",
+  "year": "2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Knicklichter.jpg",
+  "aesthetics": [
+   "neon-ooze"
+  ]
+ },
+ {
+  "id": "nerds-candies-pink-and-purple",
+  "file": "nerds-candies-pink-and-purple.jpg",
+  "title": "Nerds candies, strawberry and grape",
+  "by": "Evan Amos",
+  "year": "2011",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Nerds-Candies.jpg",
+  "aesthetics": [
+   "wacky-pomo"
+  ]
+ },
+ {
+  "id": "fruity-cereal-in-a-clear-bowl",
+  "file": "fruity-cereal-in-a-clear-bowl.jpg",
+  "title": "Fruity rainbow cereal in a clear bowl",
+  "by": "Evan Amos",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Cereal-Fruity-Pebbles.jpg",
+  "aesthetics": [
+   "wacky-pomo"
+  ]
+ },
+ {
+  "id": "yellow-stairs-over-cartoon-graffiti",
+  "file": "yellow-stairs-over-cartoon-graffiti.jpg",
+  "title": "Yellow and red stair treads over cartoon graffiti",
+  "by": "Hermes Rivera",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Color_stairs_(Unsplash).jpg",
+  "aesthetics": [
+   "wacky-pomo",
+   "memphis-jr"
+  ]
+ },
+ {
+  "id": "crayons-and-stick-figure-drawing",
+  "file": "crayons-and-stick-figure-drawing.jpg",
+  "title": "Crayons on a crayon drawing of a stick figure and house",
+  "by": "Conrad 7",
+  "year": "2025",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crayons_%26_Drawing.jpg",
+  "aesthetics": [
+   "preschool-pop"
+  ]
+ },
+ {
+  "id": "duplo-bricks-blue-yellow-red",
+  "file": "duplo-bricks-blue-yellow-red.jpg",
+  "title": "Duplo bricks in blue, yellow and red",
+  "by": "Klas Scholdstrom",
+  "year": "2005",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_duplo_bricks.jpg",
+  "aesthetics": [
+   "memphis-jr",
+   "preschool-pop"
+  ]
+ },
+ {
+  "id": "crayons-in-a-yellow-tub",
+  "file": "crayons-in-a-yellow-tub.jpg",
+  "title": "Crayons in a yellow plastic tub",
+  "by": "Evan Kirby",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coloring_Box_(Unsplash).jpg",
+  "aesthetics": [
+   "preschool-pop"
+  ]
+ },
+ {
+  "id": "chatter-telephone-pull-toy",
+  "file": "chatter-telephone-pull-toy.jpg",
+  "title": "Chatter telephone pull toy in primary colours",
+  "by": "Huis van Alijn (Studio Alijn)",
+  "year": "",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Toys_2009-046-086_(9621189473).jpg",
+  "aesthetics": [
+   "preschool-pop"
+  ]
+ },
+ {
+  "id": "plastic-playhouse-blue-roof",
+  "file": "plastic-playhouse-blue-roof.jpg",
+  "title": "Plastic playhouse with a blue roof and red shutters",
+  "by": "Jebulon",
+  "year": "2011",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Plastic_house.jpg",
+  "aesthetics": [
+   "preschool-pop"
+  ]
+ },
+ {
+  "id": "surfer-on-a-big-wave",
+  "file": "surfer-on-a-big-wave.jpg",
+  "title": "Surfer on a neon board inside a big wave",
+  "by": "Anton Repponen",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pop_of_color_(Unsplash).jpg",
+  "aesthetics": [
+   "rad-dog-neon-surf"
+  ]
+ },
+ {
+  "id": "surfboards-in-bright-colours",
+  "file": "surfboards-in-bright-colours.jpg",
+  "title": "Surfboards in bright colours under palms",
+  "by": "Chelsey Horne",
+  "year": "2018",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Surfboard_technology.jpg",
+  "aesthetics": [
+   "rad-dog-neon-surf"
+  ]
+ },
+ {
+  "id": "flamingo-print-skateboard",
+  "file": "flamingo-print-skateboard.jpg",
+  "title": "Flamingo and palm print skateboard",
+  "by": "Zachary Staines",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colorful_skateboard_(Unsplash).jpg",
+  "aesthetics": [
+   "rad-dog-neon-surf"
+  ]
+ },
+ {
+  "id": "painted-surfboards-cabo-san-lucas",
+  "file": "painted-surfboards-cabo-san-lucas.jpg",
+  "title": "Painted surfboards in a ring, Cabo San Lucas",
+  "by": "Alexis Doine",
+  "year": "2024",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Decorative_surfboards_near_the_harbor,_Cabo_San_Lucas.jpg",
+  "aesthetics": [
+   "rad-dog-neon-surf"
+  ]
+ },
+ {
+  "id": "happily-ever-after-wood-sign",
+  "file": "happily-ever-after-wood-sign.jpg",
+  "title": "Hand-painted happily ever after sign with arrow",
+  "by": "Ben Rosett",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Happily_ever_after_sign_(Unsplash).jpg",
+  "aesthetics": [
+   "live-laugh-love"
+  ]
+ },
+ {
+  "id": "word-art-signs-shopfront",
+  "file": "word-art-signs-shopfront.jpg",
+  "title": "Shopfront of word-art signs and white furniture, Jaffa",
+  "by": "Josh Pepper",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Motivational_signs_(Unsplash).jpg",
+  "aesthetics": [
+   "live-laugh-love"
+  ]
+ },
+ {
+  "id": "tulips-in-a-jar-with-raffia",
+  "file": "tulips-in-a-jar-with-raffia.jpg",
+  "title": "Tulips in a glass jar tied with raffia",
+  "by": "Jez Timms",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rustic_tulip_vase_(Unsplash).jpg",
+  "aesthetics": [
+   "live-laugh-love"
+  ]
+ },
+ {
+  "id": "eat-drink-be-married-sign",
+  "file": "eat-drink-be-married-sign.jpg",
+  "title": "Brush-script wedding sign with hearts and arrows",
+  "by": "Ben Rosett",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eat_drink_and_be_married_sign_(Unsplash).jpg",
+  "aesthetics": [
+   "live-laugh-love"
+  ]
+ },
+ {
+  "id": "peonies-books-and-coffee-on-wood",
+  "file": "peonies-books-and-coffee-on-wood.jpg",
+  "title": "Peonies, books and coffee on a wooden table",
+  "by": "Alisa Anton",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rustic_flower_vase_(Unsplash).jpg",
+  "aesthetics": [
+   "live-laugh-love"
+  ]
+ },
+ {
+  "id": "kleine-dada-soiree-poster",
+  "file": "kleine-dada-soiree-poster.jpg",
+  "title": "Kleine Dada Soiree poster, mixed letters in red and black",
+  "by": "Theo van Doesburg and Kurt Schwitters",
+  "year": "1922",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Theo_van_Doesburg_and_Kurt_Schwitters,_Kleine_Dada_Soir%C3%A9e_(Small_Dada_Evening),_1922,_NGA_154076.jpg",
+  "aesthetics": [
+   "punk-zine"
+  ]
+ },
+ {
+  "id": "dada-soiree-haarlem-programme",
+  "file": "dada-soiree-haarlem-programme.jpg",
+  "title": "Dada soiree programme, Haarlem",
+  "by": "Theo van Doesburg",
+  "year": "1923",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Programme_Dada-soiree_Haarlem_1923.jpg",
+  "aesthetics": [
+   "punk-zine"
+  ]
+ },
+ {
+  "id": "picabia-dada-5-cover",
+  "file": "picabia-dada-5-cover.jpg",
+  "title": "Dada 5 cover with ink diagram",
+  "by": "Francis Picabia",
+  "year": "1919",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Francis_Picabia,_Dada_Movement,_Dada,_Number_5,_15_May_1919.jpg",
+  "aesthetics": [
+   "punk-zine"
+  ]
+ },
+ {
+  "id": "schwitters-mz-59-continental-collage",
+  "file": "schwitters-mz-59-continental-collage.jpg",
+  "title": "Mz 59 Continental, cut paper collage",
+  "by": "Kurt Schwitters",
+  "year": "1926",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kurt_Schwitters_Mz_59_Continental_1926.jpg",
+  "aesthetics": [
+   "punk-zine"
+  ]
+ },
+ {
+  "id": "siesta-in-xbalba-mimeo-cover",
+  "file": "siesta-in-xbalba-mimeo-cover.jpg",
+  "title": "Siesta in Xbalba, typewritten mimeograph cover",
+  "by": "Allen Ginsberg",
+  "year": "1956",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cover_to_1956_mimeographed_edition_of_Siesta_in_Xbalba_by_Allen_Ginsberg.jpg",
+  "aesthetics": [
+   "punk-zine"
+  ]
+ },
+ {
+  "id": "wpa-national-print-exhibition",
+  "file": "wpa-national-print-exhibition.jpg",
+  "title": "National Print Exhibition poster, two-colour silkscreen",
+  "by": "WPA Federal Art Project",
+  "year": "1936",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:WPA_national_print_exhibition,_Federal_Art_Gallery_LCCN98513150.jpg",
+  "aesthetics": [
+   "risograph"
+  ]
+ },
+ {
+  "id": "riso-print-close-up-garden-party",
+  "file": "riso-print-close-up-garden-party.jpg",
+  "title": "Risograph print close up, pink and black grain",
+  "by": "Cetrl",
+  "year": "2022",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Garden_Party,_close.jpg",
+  "aesthetics": [
+   "risograph"
+  ]
+ },
+ {
+  "id": "wpa-posters-art-processes",
+  "file": "wpa-posters-art-processes.jpg",
+  "title": "Posters and Art Processes, spot-colour silkscreen",
+  "by": "WPA Federal Art Project",
+  "year": "1937",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Posters_and_art_processes_LCCN98507145.jpg",
+  "aesthetics": [
+   "risograph"
+  ]
+ },
+ {
+  "id": "marinetti-parole-in-liberta-si-no",
+  "file": "marinetti-parole-in-liberta-si-no.jpg",
+  "title": "Parole in liberta, overprinted SI NO letters",
+  "by": "Filippo Tommaso Marinetti",
+  "year": "1932",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Filippo_Tommaso_Marinetti_-_Parole_in_Liberta_1932_A.jpg",
+  "aesthetics": [
+   "risograph"
+  ]
+ },
+ {
+  "id": "riso-a2-duplicator-ink-drums",
+  "file": "riso-a2-duplicator-ink-drums.jpg",
+  "title": "RISO A2 duplicator with colour ink drums",
+  "by": "Anton Tiktak",
+  "year": "1986",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:RISO_A2_risograaf_(1986)_-_GRID_Grafisch_Museum_Groningen.jpg",
+  "aesthetics": [
+   "risograph"
+  ]
+ },
+ {
+  "id": "torus-colony-cutaway-painting",
+  "file": "torus-colony-cutaway-painting.jpg",
+  "title": "Torus colony interior, cutaway painting",
+  "by": "Rick Guidice for NASA Ames",
+  "year": "1975",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Artist-_Rick_Guidice_interior_of_Torus_wheel_(L-5)_Space_Colonization_Module_(ARC-1975-AC75-1086).jpg",
+  "aesthetics": [
+   "airbrush-surrealism"
+  ]
+ },
+ {
+  "id": "island-three-colony-eclipse",
+  "file": "island-three-colony-eclipse.jpg",
+  "title": "Island Three colony during an eclipse",
+  "by": "Donald Davis for NASA Ames",
+  "year": "1975",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Island_three_eclipse.jpg",
+  "aesthetics": [
+   "airbrush-surrealism"
+  ]
+ },
+ {
+  "id": "bernal-sphere-colony-painting",
+  "file": "bernal-sphere-colony-painting.jpg",
+  "title": "Bernal sphere colony, exterior painting",
+  "by": "Rick Guidice for NASA Ames",
+  "year": "1976",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:External_view_of_a_Bernal_sphere.jpg",
+  "aesthetics": [
+   "airbrush-surrealism"
+  ]
+ },
+ {
+  "id": "lightning-in-violet-storm-cloud",
+  "file": "lightning-in-violet-storm-cloud.jpg",
+  "title": "Lightning in a violet storm cloud, Texas",
+  "by": "Mitchel Coombs, NOAA",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lightning_in_Dallas_2015.jpg",
+  "aesthetics": [
+   "airbrush-surrealism"
   ]
  }
 ]
