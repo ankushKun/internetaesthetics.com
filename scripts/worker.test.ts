@@ -127,3 +127,23 @@ test("a count from the edge cache still reaches browsers with a one-minute lifet
     (globalThis as { caches?: unknown }).caches = real;
   }
 });
+
+test("Markdown answered at a page's own URL never tells search crawlers to drop the page", async () => {
+  // only the .md twin is a duplicate to keep out of indexes; the page URL is the page, whatever its format
+  const bots = ["Mozilla/5.0 (compatible; OAI-SearchBot/1.0)", "Mozilla/5.0 (compatible; PerplexityBot/1.0)", "Mozilla/5.0 (compatible; Claude-SearchBot/1.0)"];
+  for (const ua of bots) {
+    const res = await get("/aesthetics/vaporwave/", "*/*", ua);
+    assert.equal(res.headers.get("content-type"), "text/markdown; charset=utf-8");
+    assert.equal(res.headers.get("x-robots-tag"), null);
+  }
+  assert.equal((await get("/aesthetics/dark-and-gothic/", "text/markdown")).headers.get("x-robots-tag"), null);
+  assert.match((await get("/aesthetics/vaporwave.md", "*/*")).headers.get("x-robots-tag") ?? "", /noindex/);
+});
+
+test("/pricing and /docs, where agents look first, lead to the cost and the agent docs", async () => {
+  for (const [from, to] of [["/pricing", "/about/#support"], ["/docs/", "/agents/"]]) {
+    const res = await get(from);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), `https://internetaesthetics.com${to}`);
+  }
+});

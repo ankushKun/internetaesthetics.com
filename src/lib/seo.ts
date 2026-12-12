@@ -46,11 +46,25 @@ export const websiteNodes = () => [
     name: NAME,
     url: `${SITE}/`,
     logo: abs("/favicon.svg"),
+    description: "Internet Aesthetics is a free reference of every named visual style from the internet and print, with palettes, type, real references and an MCP server, API and skill so AI agents can design in them.",
     email: "aesthetics@ankush.one",
     contactPoint: { "@type": "ContactPoint", email: "aesthetics@ankush.one", contactType: "editorial and takedown requests" },
     sameAs: [REPO, DISCORD.href],
   },
 ];
+
+/** The MCP server and API as software: what engines read to say what the site offers developers and that it is free. */
+export const softwareNode = () => ({
+  "@type": "SoftwareApplication",
+  "@id": `${SITE}/#mcp`,
+  name: "Internet Aesthetics MCP server and API",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  url: `${SITE}/mcp/`,
+  description: "A free, keyless remote MCP server, JSON API and agent skill for every style in Internet Aesthetics: search styles, read entries with palettes and type, get real references and prompts, match palettes and compare styles.",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher,
+});
 
 export const crumbs = (items: [string, string][]) => ({
   "@type": "BreadcrumbList",

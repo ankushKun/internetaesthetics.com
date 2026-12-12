@@ -4,7 +4,7 @@
 import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
 import { all } from "../lib/data";
-import { graph, page } from "../lib/seo";
+import { graph, page, softwareNode } from "../lib/seo";
 import { SKILL_URI, TEMPLATES, TOOLS, VERSIONS } from "../../worker/mcp.ts";
 import { CLIENTS, MCP_CMD, MCP_NAME, MCP_URL, ONE_CLICK } from "../lib/agents";
 
@@ -30,7 +30,7 @@ const DETAILS: [string, string][] = [
 
 const title = "Internet Aesthetics MCP server: tools, resources and setup";
 const description = `A free MCP server for ${all.length} internet aesthetics: ${TOOLS.length} tools for styles, references, palettes and prompts, and one to send feedback. No key, no sign-in.`;
-const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline: title }));
+const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline: title, about: { "@id": "https://internetaesthetics.com/#mcp" } }), softwareNode());
 ---
 <Base title={title} description={description} path="/mcp/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">

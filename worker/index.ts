@@ -11,6 +11,7 @@ import { context, kindOf, reported, sender } from "./analytics.ts";
 import { SITE_HOST } from "../src/lib/analytics.ts";
 
 type Env = SubmitEnv & AeoEnv & FeedbackEnv;
+const MOVED: Record<string, string> = { "/pricing": "/about/#support", "/docs": "/agents/" };
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 
 export default {
@@ -21,6 +22,9 @@ export default {
     const out = sender(distinctId, props);
     // family pages moved from /families/{id}/ to /aesthetics/{id}/ on 2026-12-12
     if (url.pathname.startsWith("/families/")) return Response.redirect(new URL(url.pathname.replace(/^\/families\//, "/aesthetics/") + url.search, url), 301);
+    // paths agents and audit tools try first: the site is free (its cost is in the support section), and its docs are for agents
+    const moved = MOVED[url.pathname.replace(/\/$/, "")];
+    if (moved) return Response.redirect(new URL(moved, url), 301);
     const mcp = url.pathname === "/mcp" || url.pathname === "/mcp/";
     const res = mcp ? await handle(req, env.ASSETS, out.track, feedback(env, req.headers.get("cf-connecting-ip") ?? "unknown")) : url.pathname.replace(/\/$/, "") === "/api/submit" ? await submit(req, env) : url.pathname === "/api/stars" ? await stars(env, (p) => ctx.waitUntil(p)) : await site(req, url, env, (p) => ctx.waitUntil(p));
     const type = res.headers.get("content-type");

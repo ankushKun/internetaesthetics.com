@@ -6,7 +6,7 @@ import Thumb from "../components/Thumb.astro";
 import FileTile from "../components/FileTile.astro";
 import Sky from "../components/Sky.astro";
 import { all, allFamilies, compactJson, get, image, licenceLabel, lum, ranked, rgb, refByFile, familyUrl, url, coverOf, tileOf, hostOf, inspirationOf, shotImage } from "../lib/data";
-import { graph, websiteNodes, page, itemList } from "../lib/seo";
+import { graph, websiteNodes, page, itemList, softwareNode } from "../lib/seo";
 
 // Every section shows a random handful of the most popular looks. The page carries a pool for each, most popular
 // first; an inline script right after each pool keeps a random few before first paint and drops the rest. Pool images
@@ -53,8 +53,8 @@ const demos = popular.slice(0, 16).map((a) => ({ id: a.id, json: compactJson({ n
 const fonts: typeof popular = [];
 
 const title = "Internet Aesthetics: every style the internet has a name for";
-const description = `${all.length} internet aesthetics, from Frutiger Aero to Bauhaus, with real references, palettes and type for you and your AI agent.`;
-const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/#list" } }), { ...itemList("/", wall), "@id": "https://internetaesthetics.com/#list" });
+const description = `${all.length} internet aesthetics, from Frutiger Aero to Bauhaus, with real references, palettes and type. Free, with an MCP server and API for your AI agent.`;
+const jsonld = graph(...websiteNodes(), softwareNode(), page("WebPage", "/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/#list" } }), { ...itemList("/", wall), "@id": "https://internetaesthetics.com/#list" });
 ---
 <Base title={title} description={description} path="/" jsonld={jsonld} fonts={fonts}>
   <script is:inline>addEventListener("pagereveal",(e)=>{if(e.viewTransition)document.documentElement.classList.add("vt")});

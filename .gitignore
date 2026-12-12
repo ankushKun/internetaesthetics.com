@@ -8,3 +8,6 @@ dist/
 .agents/
 .claude/skills
 .taste-skill/
+
+# OpenAEO audit (local: competitor list, prompts and strategy notes; the repo is public)
+aeo/

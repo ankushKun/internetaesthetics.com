@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
 import { all, allFamilies, compactJson, get } from "../lib/data";
 import { entry } from "../lib/entry";
-import { graph, page } from "../lib/seo";
+import { graph, page, softwareNode } from "../lib/seo";
 import Snip from "../components/Snip.astro";
 import { getImage } from "astro:assets";
 import { TOOLS } from "../../worker/mcp.ts";
@@ -40,7 +40,7 @@ Use its palette and type, include its markers and motifs,
 and stay away from everything under "Not this".`;
 const title = "Internet Aesthetics for agents: skill, MCP server and API";
 const description = `Connect Claude Code, Codex, Cursor and ${CLIENTS.length - 3} more agents to ${all.length} internet aesthetics with one prompt: an Agent Skill, an MCP server and a JSON API. Free, no key.`;
-const jsonld = graph(page("TechArticle", "/agents/", title, description, { headline: title }));
+const jsonld = graph(page("TechArticle", "/agents/", title, description, { headline: title, about: { "@id": "https://internetaesthetics.com/#mcp" } }), softwareNode());
 ---
 <Base title={title} description={description} path="/agents/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
