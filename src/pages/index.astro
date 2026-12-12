@@ -28,7 +28,7 @@ const sites = ranked.flatMap((a) => inspirationOf(a).filter((r) => r.kind === "w
 const fonts = [...wall, ...trendingList.map((t) => t.a)].filter((a) => !coverOf(a));
 
 const title = "Internet Aesthetics: every look the internet has a name for";
-const description = `A field guide to ${all.length} internet aesthetics, from Frutiger Aero and Y2K to liminal spaces: what each one is, its palette and type, public domain references and ready prompts.`;
+const description = `A field guide to ${all.length} internet aesthetics, from Frutiger Aero and Y2K to liminal spaces: what each one is, its palette and type, real sites and work in the look, images and prompts.`;
 const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/#list" } }), { ...itemList("/", wall), "@id": "https://internetaesthetics.com/#list" });
 ---
 <Base title={title} description={description} path="/" jsonld={jsonld} fonts={fonts}>

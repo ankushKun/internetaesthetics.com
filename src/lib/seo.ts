@@ -21,7 +21,7 @@ export const websiteNodes = () => [
     url: `${SITE}/`,
     name: NAME,
     alternateName: "internetaesthetics.com",
-    description: "A field guide to the looks the internet has names for, from Frutiger Aero to liminal spaces, with palettes, type, public domain references and prompts.",
+    description: "A field guide to the looks the internet has names for, from Frutiger Aero to liminal spaces, with palettes, type, real websites and work in each look, public domain images and prompts.",
     inLanguage: "en",
     publisher,
     potentialAction: {
