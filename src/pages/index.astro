@@ -7,7 +7,6 @@ import FileTile from "../components/FileTile.astro";
 import Sky from "../components/Sky.astro";
 import { all, allFamilies, byId, compactJson, get, ranked, refByFile, trendingList, familyUrl, url, coverOf } from "../lib/data";
 import { graph, websiteNodes, page, itemList } from "../lib/seo";
-import { hasPreview, kits, previewSize } from "../lib/kits";
 
 // the desktop: five windows of public domain images, two family folders, two colour stickers, two emoticons
 const DESK = [
@@ -24,7 +23,6 @@ const idRef = refByFile("great-hall-shepard-hall");
 const idAnswer = get(idRef.aesthetics[0]);
 const demo = get("gen-x-soft-club");
 const demoJson = compactJson({ name: demo.name, era: demo.era, palette: demo.palette.slice(0, 4), motifs: demo.motifs.slice(0, 2) });
-const kitList = ranked.filter((a) => kits.has(a.id) && hasPreview(kits.get(a.id)!)).slice(0, 6);
 const fonts = [...wall, ...trendingList.map((t) => t.a)].filter((a) => !coverOf(a));
 
 const title = "Internet Aesthetics: every look the internet has a name for";
@@ -89,23 +87,11 @@ const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description,
     </div>
   </div></section>
 
-  {kitList.length > 0 && (
-    <section class="band" style="padding-top:0"><div class="wrap">
-      <div class="center"><h2>ui kits</h2><p class="lede">a look as one stylesheet, every component styled. link it, or let an agent build from it.</p></div>
-      <div class="kits">
-        {kitList.map((a) => (
-          <a class="winlink" href={`/aesthetics/${a.id}/#kit`}><Win sm title={`ia-${a.id}`}><img src={`/kits/${a.id}.webp`} srcset={`/kits/${a.id}.webp 720w, /kits/${a.id}.jpg 1200w`} sizes="(max-width: 760px) 92vw, 340px" {...previewSize(kits.get(a.id)!)} alt={`The ${a.name} UI kit`} loading="lazy" decoding="async" /></Win><span class="cap lc">{a.name}</span></a>
-        ))}
-      </div>
-      <div class="actions center-row"><a class="gel sm" href="/kits/">all {kits.size} ui kits</a></div>
-    </div></section>
-  )}
-
   <div class="wrap">
     <Sky>
       <div>
         <h2>give your agent the vocabulary</h2>
-        <p class="lede">every look as markdown, json, DESIGN.md and ui kits, with pictures, over https or mcp. free, no key.</p>
+        <p class="lede">every look as markdown, json and DESIGN.md, with its references and pictures, over https or mcp. free, no key.</p>
         <div class="actions"><a class="gel blue" href="/agents/">read the api</a><a class="gel" href="/llms.txt">llms.txt</a></div>
       </div>
       <Win term title="terminal">
@@ -160,15 +146,13 @@ $ curl $ia/aesthetics/{demo.id}.json
 .rise>a{text-decoration:none;color:inherit;display:block;transition:transform .25s var(--ease)}
 .rise .tx{display:block;padding:14px 16px 16px;font-size:14.5px;color:var(--sub);line-height:1.45;text-transform:lowercase}
 .rise .tx b{display:block;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.02em;margin-bottom:3px}
-.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;margin-top:40px}
-.kits img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;object-position:top}
 .center-row{justify-content:center;margin-top:34px}
 .sky .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,6vw,88px) clamp(20px,5vw,72px) clamp(44px,6vw,88px)}
 .sky pre{max-height:300px}
 @media(max-width:1140px){.obj.deco{display:none}}
-@media(max-width:1020px){.desk{min-height:0}.hello{padding-top:56px}.hello h1{font-size:clamp(44px,11vw,80px)}.objs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:36px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px;--y:10px;animation:rise .6s var(--ease) .22s backwards}.objs::-webkit-scrollbar{display:none}.obj{position:static!important;flex:none;width:auto!important;scroll-snap-align:start;transform:none!important}.obj:not(.deco){animation:none}.obj .th{height:clamp(150px,44vw,200px);width:auto}.rise,.kits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){.desk{min-height:0}.hello{padding-top:56px}.hello h1{font-size:clamp(44px,11vw,80px)}.objs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:36px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px;--y:10px;animation:rise .6s var(--ease) .22s backwards}.objs::-webkit-scrollbar{display:none}.obj{position:static!important;flex:none;width:auto!important;scroll-snap-align:start;transform:none!important}.obj:not(.deco){animation:none}.obj .th{height:clamp(150px,44vw,200px);width:auto}.rise{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.brk{display:inline}}
 @media(max-width:760px){.row2,.sky .in{grid-template-columns:minmax(0,1fr)}.pane{padding:16px 12px}.toolbar{padding:8px}}
 @media(max-width:640px){.big .files .file:nth-child(n+9){display:none}}
-@media(max-width:520px){.rise,.kits{grid-template-columns:minmax(0,1fr)}.kits>a:nth-child(n+4){display:none}.hello .gel{width:100%;max-width:320px}}
+@media(max-width:520px){.rise{grid-template-columns:minmax(0,1fr)}.hello .gel{width:100%;max-width:320px}}
 </style>

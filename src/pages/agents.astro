@@ -17,8 +17,6 @@ const FILES = [
   ["/api/v1/pairs.json", "pairs people confuse, with notes on telling them apart"],
   ["/api/v1/references.json", "every visual reference, with screenshot and thumbnail urls"],
   ["/aesthetics/{id}/DESIGN.md", "one entry as a DESIGN.md: tokens in yaml plus do's and don'ts"],
-  ["/kits/{id}.css", "a look's ui kit: tokens, fonts and styled components"],
-  ["/api/v1/kits.json", "every ui kit with its stylesheet, pictures, fonts and tokens"],
 ];
 const demo = get("gen-x-soft-club");
 const e = await entry(demo);
@@ -34,7 +32,7 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
 ---
 <Base title={title} description={description} path="/agents/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>for agents</h1><p class="lede">a skill, an mcp server with ready ui kits, and plain json and markdown. free, no key. <a href="/about/#support" data-support="about">support it</a> to keep it that way.</p></div>
+    <div class="head"><h1>for agents</h1><p class="lede">a skill, an mcp server with design references and pictures, and plain json and markdown. free, no key. <a href="/about/#support" data-support="about">support it</a> to keep it that way.</p></div>
     <div class="col">
       <section class="ds" id="setup">
         <h2>set up any agent</h2>
@@ -82,7 +80,7 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
       </section>
       <section class="ds" id="mcp">
         <h2>the mcp server</h2>
-        <p class="lede"><code>{MCP_URL}</code>. streamable http, read only, no key. resources <code>aesthetic://{"{id}"}/DESIGN.md</code> and <code>kit://{"{id}"}.css</code> attach a look to a chat, and hosts that read skills over mcp get the skill from the server itself.</p>
+        <p class="lede"><code>{MCP_URL}</code>. streamable http, read only, no key. resources <code>aesthetic://{"{id}"}/DESIGN.md</code> and <code>aesthetic://{"{id}"}/entry.md</code> attach a look to a chat, and hosts that read skills over mcp get the skill from the server itself.</p>
         <Win title="tools"><div class="scroll"><table><tbody>{TOOLS.map((t) => <tr><td><code>{t.name}</code></td><td class="sub lc">{t.description}</td></tr>)}</tbody></table></div></Win>
       </section>
       <section class="ds" id="files">

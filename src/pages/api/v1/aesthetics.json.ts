@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
 import { SITE, UPDATED, familyById, ranked } from "../../../lib/data";
-import { kits } from "../../../lib/kits";
 
 export const GET: APIRoute = () =>
   Response.json({
@@ -17,6 +16,5 @@ export const GET: APIRoute = () =>
       url: `${SITE}/aesthetics/${a.id}/`,
       json: `${SITE}/api/v1/aesthetics/${a.id}.json`,
       markdown: `${SITE}/aesthetics/${a.id}.md`,
-      kit: kits.has(a.id) ? `${SITE}/kits/${a.id}/` : null,
     })),
   });

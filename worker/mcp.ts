@@ -17,9 +17,9 @@ const CAPS = { tools: { listChanged: false }, resources: {}, extensions: { "io.m
 const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
 const INSTRUCTIONS =
   "A field guide to internet aesthetics (Frutiger Aero, vaporwave, liminal space and over 160 more). To design in a look, start with get_moodboard and a plain brief: " +
-  "it returns the look, its rules, its UI kit and pictures of real work in it. get_references shows more pictures. Before designing anything in a named look, " +
-  "search for it, then get the entry: use its palette and type, include its markers and motifs, and stay away from everything under avoid. " +
-  "Every entry has a kit: get_kit gives a ready stylesheet, component HTML and a picture of the result to start from. " +
+  "it returns the look, its rules and pictures of real work in it. get_references shows more: websites, products, print and public domain images. " +
+  "Before designing anything in a named look, search for it, then get the entry: use its palette and type, include its markers and motifs, " +
+  "and stay away from everything under avoid. Study the references for material, type and layout, then make your own design rather than copying one. " +
   "Images in entries are public domain or CC0 and must keep their credits.";
 const CORS = {
   "access-control-allow-origin": "*",
@@ -165,7 +165,7 @@ export const TOOLS = [
   {
     name: "get_moodboard",
     title: "Get a moodboard",
-    description: "Start here when designing in a look. Give a brief in plain words (\"dark and moody for a whisky distillery\", \"glossy 2000s music player\") and get the aesthetic that fits, its palette, type, must-show markers and never-do list, the UI kit when there is one, and pictures of real work in the look.",
+    description: "Start here when designing in a look. Give a brief in plain words (\"dark and moody for a whisky distillery\", \"glossy 2000s music player\") and get the aesthetic that fits, its palette, type, must-show markers and never-do list, and pictures of real work in the look.",
     inputSchema: { type: "object", properties: { brief: { type: "string", description: "What you are designing and how it should feel" }, images: { type: "boolean", description: "Include pictures (about 340 tokens each); off by default for text-only clients" } }, required: ["brief"] },
     annotations: { title: "Get a moodboard", ...ro },
   },
@@ -175,13 +175,6 @@ export const TOOLS = [
     description: "Pictures of real work in a look: sites, products, album art and public domain images, each with what to look for and a link to the source. Pass an aesthetic id, a query such as \"glass music player\" or \"serif catalogue\", or both.",
     inputSchema: { type: "object", properties: { id: { type: "string", description: 'An aesthetic id such as "frutiger-aero"' }, query: { type: "string", description: "What you want to see" }, source: { type: "string", enum: ["all", "design", "public domain"], default: "all" }, limit: { type: "integer", minimum: 1, maximum: 12, default: 6 }, images: { type: "boolean", description: "Include pictures of the first four (about 340 tokens each); off by default for text-only clients" } } },
     annotations: { title: "Get visual references", ...ro },
-  },
-  {
-    name: "get_kit",
-    title: "Get a UI kit",
-    description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for the app bar, hero, window, card, pricing, buttons, fields, choices, alerts, badges, progress, menu, tooltip, accordion, breadcrumbs, pagination, dialog, features grid, testimonial and sign-in form, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered.",
-    inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, part: { type: "string", enum: ["all", "css", "components", "tokens"], default: "all", description: "all: rules, stylesheet and component HTML; tokens: the tokens and a Tailwind v4 @theme" }, image: { type: "boolean", default: true, description: "Include the preview picture (about 400 tokens)" }, mobile: { type: "boolean", default: false, description: "Also include the kit at phone width, 390 px (about 500 tokens)" } }, required: ["id"] },
-    annotations: { title: "Get a UI kit", ...ro },
   },
   {
     name: "get_prompt",
@@ -230,16 +223,10 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
       await entry(assets, id);
       return { text: await file(assets, format === "design" ? `/aesthetics/${id}/DESIGN.md` : `/aesthetics/${id}.md`, "text") };
     }
-    // the entry without what other calls serve in full: the kit (get_kit) and the DESIGN.md prompt (format "design")
-    const { kit, prompts, ...e } = await entry(assets, id);
+    // the entry without what another call serves in full: the DESIGN.md prompt (format "design")
+    const { prompts, ...e } = await entry(assets, id);
     const { design: _design, ...rest } = prompts;
-    return {
-      data: {
-        ...e,
-        prompts: { ...rest, design: 'get_aesthetic with format "design" returns it as a DESIGN.md' },
-        kit: kit ? { page: kit.page, stylesheet: kit.stylesheet, preview: kit.preview, root_class: kit.root_class, rules: kit.notes, more: `get_kit with id "${id}" returns the stylesheet and component HTML` } : null,
-      },
-    };
+    return { data: { ...e, prompts: { ...rest, design: 'get_aesthetic with format "design" returns it as a DESIGN.md' } } };
   },
   async list_aesthetics(a, assets) {
     let list = await looks(assets);
@@ -253,38 +240,11 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
       const d = Math.floor(int(a, "decade", 0, 0, 3000) / 10) * 10;
       list = list.filter((x) => x.era.start >= d && x.era.start < d + 10);
     }
-    return { data: { count: list.length, aesthetics: list.map((x) => ({ id: x.id, name: x.name, family: x.family, era: x.era, ...(x.kit ? { kit: true } : {}) })) } };
+    return { data: { count: list.length, aesthetics: list.map((x) => ({ id: x.id, name: x.name, family: x.family, era: x.era })) } };
   },
   async list_families(_a, assets) {
     const fams: Json[] = (await file(assets, "/api/v1/families.json")).families;
     return { data: { families: fams.map((f) => ({ id: f.id, name: f.name, note: f.note, count: f.aesthetics.length, url: f.url })) } };
-  },
-  async get_kit(a, assets, ctx) {
-    const e = await entry(assets, slug(a, "id"));
-    if (!e.kit) {
-      const have = (await looks(assets)).filter((x) => x.kit).map((x) => x.id);
-      throw new ToolError(`${e.name} has no UI kit yet. Kits: ${have.join(", ")}. get_aesthetic has its palette, type and rules to build one.`);
-    }
-    const k = e.kit;
-    const part = a.part ?? "all";
-    if (!["all", "css", "components", "tokens"].includes(part)) throw new ToolError('part must be "all", "css", "components" or "tokens"');
-    const has = (p: string) => part === "all" || part === p;
-    const css = has("css") ? await file(assets, `/kits/${e.id}.css`, "text") : "";
-    const block = (lang: string, code: string) => "```" + lang + "\n" + code.trim() + "\n```";
-    const text = [
-      `# ${e.name} UI kit`,
-      `${k.use}\nLive page: ${k.page}\nStylesheet: ${k.stylesheet}${k.preview ? `\nPreview: ${k.preview}` : ""}${k.preview_mobile ? `\nAt phone width: ${k.preview_mobile}` : ""}`,
-      `## Rules\n${k.notes.map((n: string) => `- ${n}`).join("\n")}`,
-      ...(has("css") ? [`## Stylesheet\n${block("css", css)}`] : []),
-      ...(has("components") ? [`## Components\nThe same markup works in every kit.\n\n${k.components.map((c: Json) => `### ${c.name}\n${block("html", c.html)}`).join("\n\n")}`] : []),
-      ...(part === "tokens" ? [`## Tokens\n${block("css", Object.entries(k.tokens).map(([t, v]) => `${t}: ${v};`).join("\n"))}`, `## Tailwind v4\n${block("css", k.tailwind)}`] : []),
-      ...(part === "all" ? ["Tokens alone, or as a Tailwind v4 @theme: get_kit with part \"tokens\"."] : []),
-    ].join("\n\n");
-    const show = typeof a.image === "boolean" ? a.image : wants(a, ctx);
-    // structured content stays small; the text carries the code
-    const data = { id: e.id, name: e.name, page: k.page, stylesheet: k.stylesheet, preview: k.preview, preview_mobile: k.preview_mobile, root_class: k.root_class, fonts: k.fonts, rules: k.notes, components: k.components.map((c: Json) => c.name), ...(part === "tokens" ? { tokens: k.tokens } : {}) };
-    const images = show ? [...(k.preview ? [{ url: `/kits/${e.id}.webp` }] : []), ...(a.mobile === true && k.preview_mobile ? [{ caption: "At phone width (390 px):", url: k.preview_mobile }] : [])] : [];
-    return { text, data, images };
   },
   async get_references(a, assets, ctx) {
     const id = a.id === undefined ? undefined : slug(a, "id");
@@ -320,12 +280,12 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
       `## Type\n${e.type.seen.join(", ")}${e.type.free_display_face ? `. Free stand-in: ${e.type.free_display_face}` : ""}`,
       `## Must show\n${e.markers.map((m: string) => `- ${m}`).join("\n")}\nMotifs: ${e.motifs.join(", ")}${e.lighting ? `\nLight: ${e.lighting}` : ""}`,
       `## Never\n${e.avoid.map((m: string) => `- ${m}`).join("\n")}`,
-      e.kit ? `## Ready UI kit\n${e.kit.use}\nStylesheet: ${e.kit.stylesheet}\nget_kit with id "${e.id}" returns the stylesheet and component HTML.` : `## Build it\nNo UI kit yet. The DESIGN.md has the tokens and rules: ${e.design_md}`,
+      `## Build it\nThe DESIGN.md has the tokens and rules: ${e.design_md}`,
       `## References\n${picks.map(refLine).join("\n\n")}`,
       `More: get_references with id "${e.id}", get_aesthetic with format "design" for a DESIGN.md.`,
     ].join("\n\n");
-    const images: Pic[] = wants(a, ctx) ? [...(e.kit?.preview ? [{ caption: `The ${e.name} UI kit`, url: `/kits/${e.id}.webp` }] : []), ...picks.map((r, i) => ({ caption: `${i + 1}. ${r.title}`, url: r.thumb }))].slice(0, MAX_PICS) : [];
-    return { text, data: { id: e.id, name: e.name, brief, also_close: others, palette: e.palette, type: e.type, markers: e.markers, motifs: e.motifs, lighting: e.lighting, avoid: e.avoid, kit: e.kit ? { stylesheet: e.kit.stylesheet, page: e.kit.page, preview: e.kit.preview } : null, design_md: e.design_md, references: picks, url: e.url }, images };
+    const images: Pic[] = wants(a, ctx) ? picks.slice(0, MAX_PICS).map((r, i) => ({ caption: `${i + 1}. ${r.title}`, url: r.thumb })) : [];
+    return { text, data: { id: e.id, name: e.name, brief, also_close: others, palette: e.palette, type: e.type, markers: e.markers, motifs: e.motifs, lighting: e.lighting, avoid: e.avoid, design_md: e.design_md, references: picks, url: e.url }, images };
   },
   async get_prompt(a, assets) {
     const e = await entry(assets, slug(a, "id"));
@@ -368,11 +328,10 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
 
 const ok = (id: Rpc["id"], result: Json) => ({ jsonrpc: "2.0", id, result });
 
-// resources: an entry's DESIGN.md or Markdown, and a kit's stylesheet, so clients can attach them (@ in Claude Code)
+// resources: an entry's DESIGN.md or Markdown, so clients can attach them (@ in Claude Code)
 const TEMPLATES = [
   { uriTemplate: "aesthetic://{id}/DESIGN.md", name: "design-md", title: "An aesthetic as a DESIGN.md", description: "Tokens in YAML plus do's and don'ts, the format design agents read", mimeType: "text/markdown" },
   { uriTemplate: "aesthetic://{id}/entry.md", name: "entry", title: "An aesthetic's full entry", description: "What it is, markers, palette, type, references and prompts", mimeType: "text/markdown" },
-  { uriTemplate: "kit://{id}.css", name: "kit-css", title: "A UI kit's stylesheet", description: "Tokens, fonts and styled components under .ia-{id}", mimeType: "text/css" },
 ];
 // Skills over MCP (io.modelcontextprotocol/skills): the guide's Agent Skill, with a manifest hosts verify against
 const SKILL_URI = "skill://internet-aesthetics/SKILL.md";
@@ -390,9 +349,7 @@ const resolve = (uri: unknown) => {
   const s = typeof uri === "string" ? uri : "";
   if (s === SKILL_URI) return { path: "/skills/internet-aesthetics/SKILL.md", mimeType: "text/markdown" };
   const a = s.match(/^aesthetic:\/\/([a-z0-9-]+)\/(DESIGN|entry)\.md$/);
-  if (a) return { path: a[2] === "DESIGN" ? `/aesthetics/${a[1]}/DESIGN.md` : `/aesthetics/${a[1]}.md`, mimeType: "text/markdown" };
-  const k = s.match(/^kit:\/\/([a-z0-9-]+)\.css$/);
-  return k ? { path: `/kits/${k[1]}.css`, mimeType: "text/css" } : null;
+  return a ? { path: a[2] === "DESIGN" ? `/aesthetics/${a[1]}/DESIGN.md` : `/aesthetics/${a[1]}.md`, mimeType: "text/markdown" } : null;
 };
 const fail = (id: Rpc["id"], code: number, message: string) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
@@ -475,10 +432,7 @@ const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: str
       track("mcp_resources_listed", { kind: "resources" });
       return done(
         {
-          resources: [
-            ...list.map((x) => ({ uri: `aesthetic://${x.id}/DESIGN.md`, name: `${x.id}-design`, title: `${x.name} DESIGN.md`, mimeType: "text/markdown" })),
-            ...list.filter((x) => x.kit).map((x) => ({ uri: `kit://${x.id}.css`, name: `${x.id}-kit`, title: `${x.name} UI kit`, mimeType: "text/css" })),
-          ],
+          resources: list.map((x) => ({ uri: `aesthetic://${x.id}/DESIGN.md`, name: `${x.id}-design`, title: `${x.name} DESIGN.md`, mimeType: "text/markdown" })),
         },
         true,
       );

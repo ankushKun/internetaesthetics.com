@@ -3,7 +3,6 @@ import { getImage } from "astro:assets";
 import { SITE, UPDATED, coinedBy, familyById, fontName, get, image, inspirationOf, pairId, pairsOf, refsOf, shotImage, type Aesthetic, type Inspiration, type Ref } from "./data";
 import { DEFAULT_SUBJECT, SUBJECT, TARGETS, filled, prompts } from "./prompts";
 import { licenceUrl } from "./seo";
-import { kitJson, kits } from "./kits";
 
 /** A stable full-size copy of a reference, for the API, structured data and share cards. */
 export const refImage = async (r: Pick<Ref, "file">) => {
@@ -62,7 +61,6 @@ export const entry = async (a: Aesthetic) => {
     compare: pairsOf(a).map((p) => `${SITE}/compare/${pairId(p)}/`),
     design_references: await Promise.all(inspirationOf(a).map(async (r) => ({ title: r.title, kind: r.kind, maker: r.maker, year: r.year || null, url: r.url, archived: r.archived, look_for: r.look_for, ...(await shotUrls(r)) }))),
     references: refs,
-    kit: kits.has(a.id) ? kitJson(kits.get(a.id)!) : null,
     prompts: Object.fromEntries(TARGETS.map(([k]) => [k, prompts(a)[k]])),
     prompt_subject_placeholder: SUBJECT,
     sources: a.sources,
@@ -80,6 +78,12 @@ export const markdown = async (a: Aesthetic) => {
   const e = await entry(a);
   const p = prompts(a);
   const related = a.related.map((id) => `- [${get(id).name}](${SITE}/aesthetics/${id}.md)`).join("\n");
+  const sites = e.design_references.filter((r) => r.kind === "website" || r.kind === "app");
+  const work = e.design_references.filter((r) => r.kind !== "website" && r.kind !== "app");
+  const refSection = (title: string, intro: string, rs: typeof sites) =>
+    rs.length
+      ? `## ${title}\n\n${intro}\n\n${rs.map((r) => `- [${r.title}](${r.url}), ${r.maker}${r.year ? `, ${r.year}` : ""} (${r.kind}${r.archived ? ", Wayback Machine capture" : ""}). Look for: ${r.look_for}. Screenshot: ${r.screenshot}`).join("\n")}\n\n`
+      : "";
   return `# ${a.name}
 
 ${a.summary}
@@ -101,6 +105,10 @@ ${list(a.markers)}
 
 Motifs: ${a.motifs.join(", ")}.
 ${a.lighting ? `\nLight: ${a.lighting}.\n` : ""}${a.avoid.length ? `\nNot this: ${a.avoid.join(", ")}.\n` : ""}
+${refSection("Websites in the look", `Sites and apps that do ${a.name} well, best first. Credited to their makers; the screenshots are ours.`, sites)}${refSection("Design references", `Products, print, album art, games and film that do ${a.name} well. Credited to their makers.`, work)}## Images
+
+${e.references.length ? `Public domain or CC0, credited.\n\n${e.references.map((r) => `- ${r.title}${r.by ? `, ${r.by}` : ""}${r.year ? `, ${r.year}` : ""}. ${r.licence}. Image: ${r.image}. Source: ${r.source_page}`).join("\n")}` : "None yet."}
+
 ## Palette
 
 ${list(a.palette)}
@@ -109,35 +117,6 @@ ${list(a.palette)}
 
 ${list(a.type)}
 ${e.type.free_display_face ? `\nFree stand-in for display type: ${e.type.free_display_face}.\n` : ""}
-${e.kit ? `## UI kit
-
-A ready stylesheet for ${a.name}: tokens and components (nav, hero, buttons, window, input, badges, list).
-
-- Stylesheet: ${e.kit.stylesheet}
-- Live page: ${e.kit.page}
-${e.kit.preview ? `- Preview image: ${e.kit.preview}
-` : ""}- Use: ${e.kit.use}
-
-Keep to these:
-
-${list(e.kit.notes)}
-
-Tokens:
-
-\`\`\`css
-.${e.kit.root_class} {
-${Object.entries(e.kit.tokens).map(([k, v]) => `  ${k}: ${v};`).join("\n")}
-}
-\`\`\`
-
-Components:
-
-${e.kit.components.map((c) => `### ${c.name}\n\n\`\`\`html\n${c.html}\n\`\`\``).join("\n\n")}
-
-` : ""}${e.design_references.length ? `## Design references\n\nWork that does ${a.name} well, best first. Credited to its makers.\n\n${e.design_references.map((r) => `- [${r.title}](${r.url}), ${r.maker}${r.year ? `, ${r.year}` : ""} (${r.kind}${r.archived ? ", Wayback Machine capture" : ""}). Look for: ${r.look_for}`).join("\n")}\n\n` : ""}## Public domain references
-
-${e.references.length ? e.references.map((r) => `- ${r.title}${r.by ? `, ${r.by}` : ""}${r.year ? `, ${r.year}` : ""}. ${r.licence}. Image: ${r.image}. Source: ${r.source_page}`).join("\n") : "None yet."}
-
 ## Prompts
 
 The subject used here is "${DEFAULT_SUBJECT}". Swap in your own.

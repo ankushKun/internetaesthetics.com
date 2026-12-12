@@ -9,7 +9,6 @@ import { all, coinedBy, familyById, familyUrl, fontName, fontStack, get, hostOf,
 import { DEFAULT_SUBJECT, SUBJECT, TARGETS, prompts } from "../../lib/prompts";
 import { citation, crumbs, graph, imageNode, page, term } from "../../lib/seo";
 import { refImage, shareCard, shortSummary } from "../../lib/entry";
-import { hasPreview, previewSize, kits } from "../../lib/kits";
 
 export const getStaticPaths = () => all.map((a) => ({ params: { slug: a.id }, props: { a } }));
 interface Props { a: Aesthetic }
@@ -23,8 +22,25 @@ const [lead, second] = refs;
 const related = a.related.map(get).slice(0, 4);
 const pair = pairsOf(a)[0];
 const pairOther = pair ? get(pair.a === a.id ? pair.b : pair.a) : null;
-const kit = kits.get(a.id);
-const kitUse = kit ? `<link rel="stylesheet" href="https://internetaesthetics.com/kits/${kit.id}.css">\n<body class="ia-${kit.id}">` : "";
+// websites and apps first, since that is what most readers design; everything else is "design references"
+const isSite = (r: { kind: string }) => r.kind === "website" || r.kind === "app";
+const sites = design.filter(isSite);
+const work = design.filter((r) => !isSite(r));
+const KIND_NAMES: Record<string, string> = { product: "products", print: "print", poster: "posters", album: "album art", film: "film titles", brand: "brand identities", game: "games" };
+const workKinds = [...new Set(work.map((r) => KIND_NAMES[r.kind] ?? r.kind))];
+const listed = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0] ?? "");
+const SECTIONS = [
+  ["look", "the look"],
+  ...(sites.length ? [["websites", "websites"]] : []),
+  ...(work.length ? [["design", "design references"]] : []),
+  ...(refs.length ? [["images", "images"]] : []),
+  ["palette", "palette"],
+  ["type", "type"],
+  ["prompts", "prompts"],
+  ["agents", "for agents"],
+  ...(related.length ? [["related", "related"]] : []),
+  ["sources", "sources"],
+];
 const named = coinedBy(a);
 const tint = a.palette[2] ?? a.palette[0];
 const p = prompts(a);
@@ -72,6 +88,8 @@ const jsonld = graph(
     </div>
   </div>
 
+  <nav class="wrap jump" aria-label="On this page">{SECTIONS.map(([id, n]) => <a class="chip" href={`#${id}`}>{n}</a>)}</nav>
+
   <section class="sec" id="look"><div class="wrap">
     <div><h2>what does {a.name.toLowerCase()} look like?</h2></div>
     <div>
@@ -85,26 +103,32 @@ const jsonld = graph(
     </div>
   </div></section>
 
-  {kit && (
-    <section class="sec" id="kit"><div class="wrap">
-      <div><h2>ui kit</h2><p class="note">tokens and components in one stylesheet. link it or copy it, and agents get the same through the api and mcp</p></div>
-      <div class="kit">
-        <a class="winlink" href={`/kits/${kit.id}/`}><Win sm title={`ia-${kit.id}`}>{hasPreview(kit) ? <img src={`/kits/${kit.id}.webp`} srcset={`/kits/${kit.id}.webp 720w, /kits/${kit.id}.jpg 1200w`} sizes="(max-width: 760px) 92vw, 790px" {...previewSize(kit)} alt={`The ${a.name} UI kit applied to a music app: an app bar, a settings window with fields and switches, a library table with tabs and badges, and a storage card`} loading="lazy" decoding="async" /> : <span class="th"><Poster a={a} /></span>}</Win><span class="cap">open the live kit</span></a>
-        <Win term title="use it">
-          <button slot="tools" class="copy" type="button" data-copy-from="kit-use">copy</button>
-          <pre id="kit-use">{kitUse}</pre>
-        </Win>
-        <ul class="rules">{kit.notes.map((n) => <li>{n}</li>)}</ul>
-        <p class="kitlinks"><a href={`/kits/${kit.id}.css`}>kit.css</a><a href={`/api/v1/aesthetics/${a.id}.json`}>tokens and components as json</a><a href={`/aesthetics/${a.id}/DESIGN.md`}>DESIGN.md</a></p>
-      </div>
+  {sites.length > 0 && (
+    <section class="sec" id="websites"><div class="wrap">
+      <div><h2>websites in the look</h2><p class="note">best first, credited to their makers and linked. the screenshots are ours</p></div>
+      <DesignRefs refs={sites} />
     </div></section>
   )}
 
-  {design.length > 0 && (
+  {work.length > 0 && (
     <section class="sec" id="design"><div class="wrap">
-      <div><h2>design references</h2><p class="note">sites and work that do {a.name.toLowerCase()} well, best first. credited to their makers and linked. the screenshots are ours</p></div>
-      <DesignRefs refs={design} />
+      <div><h2>design references</h2><p class="note">{listed(workKinds)} that do {a.name.toLowerCase()} well, credited and linked</p></div>
+      <DesignRefs refs={work} />
     </div></section>
+  )}
+
+  {refs.length > 0 && (
+  <section class="sec" id="images"><div class="wrap">
+    <div><h2>images</h2><p class="note">public domain or cc0, each with its maker and where it is held</p></div>
+    <div class="refs">
+      {refs.map((r) => (
+        <figure>
+          <Win sm><span class="th" style={`aspect-ratio:${ratio(r.file)}`}><Pic file={r.file} alt={r.title} widths={[300, 600]} sizes="(max-width: 600px) 92vw, 240px" /></span></Win>
+          <figcaption class="cap"><b>{r.title}</b>{[r.by, r.year].filter(Boolean).join(", ").toLowerCase()}<br /><span class="badge ok">{r.licence === "CC0" ? "cc0" : "public domain"}</span> <a href={r.source}>wikimedia commons</a></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div></section>
   )}
 
   <section class="sec" id="palette"><div class="wrap">
@@ -119,20 +143,6 @@ const jsonld = graph(
       <div><span class="faint small">also seen</span><ul>{a.type.length > 1 ? a.type.slice(1, 4).map((t) => <li>{t}</li>) : <li class="sub">nothing else recorded</li>}</ul></div>
     </div>
   </div></section>
-
-  {refs.length > 0 && (
-  <section class="sec" id="references"><div class="wrap">
-    <div><h2>public domain images</h2><p class="note">public domain or cc0 only, each with its maker and where it is held</p></div>
-    <div class="refs">
-      {refs.map((r) => (
-        <figure>
-          <Win sm><span class="th" style={`aspect-ratio:${ratio(r.file)}`}><Pic file={r.file} alt={r.title} widths={[300, 600]} sizes="(max-width: 600px) 92vw, 240px" /></span></Win>
-          <figcaption class="cap"><b>{r.title}</b>{[r.by, r.year].filter(Boolean).join(", ").toLowerCase()}<br /><span class="badge ok">{r.licence === "CC0" ? "cc0" : "public domain"}</span> <a href={r.source}>wikimedia commons</a></figcaption>
-        </figure>
-      ))}
-    </div>
-  </div></section>
-  )}
 
   <section class="sec" id="prompts"><div class="wrap">
     <div><h2>prompts</h2><p class="note">built from this entry, so they change when it is corrected</p></div>
@@ -223,6 +233,8 @@ curl https://internetaesthetics.com/aesthetics/{a.id}/DESIGN.md</pre>
 .stack .w1.portrait{width:54%}
 .stack .w2.portrait{width:40%}
 .stack .only.portrait{left:50%;right:auto;width:62%;transform:translateX(-50%)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;padding-block:0 clamp(28px,3.5vw,44px)}
+.jump .chip{flex:none}
 .sec{padding-block:clamp(36px,4.5vw,64px);border-top:1px solid var(--line)}
 .sec>.wrap{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:clamp(18px,4vw,64px)}
 /* the heading stays beside a long section while it scrolls */
@@ -257,15 +269,9 @@ curl https://internetaesthetics.com/aesthetics/{a.id}/DESIGN.md</pre>
 .ptext{padding:16px 18px;white-space:pre-wrap;min-height:170px}
 .ptext [data-subject]{background:color-mix(in srgb,var(--blue) 14%,transparent);border-radius:3px}
 .files.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kit{display:grid;gap:16px}
-.kit img{width:100%;height:auto}
-.rules{list-style:none;margin:6px 0 0;padding:0}
-.rules li{padding:10px 0 10px 22px;border-top:1px solid var(--line);font-size:15.5px;position:relative}
-.rules li::before{content:"";position:absolute;left:4px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-.kitlinks{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
 .srcs{list-style:none;margin:0;padding:0}
 .srcs li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
 .srcs li:first-child{border-top:0;padding-top:0}
 @media(max-width:900px){.top,.types{grid-template-columns:minmax(0,1fr)}.sec>.wrap{grid-template-columns:minmax(0,1fr)}.sec>.wrap>:first-child{position:static}.stack{max-width:420px}.sec .note{max-width:none}}
-@media(max-width:600px){.marks li{grid-template-columns:minmax(0,1fr);gap:2px}.pal{height:92px}.pal .copy span{left:4px;bottom:5px;font-size:10px;padding:1px 4px}.files.four{grid-template-columns:repeat(2,minmax(0,1fr))}.refs{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+@media(max-width:600px){.jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:40px}.jump::-webkit-scrollbar{display:none}.marks li{grid-template-columns:minmax(0,1fr);gap:2px}.pal{height:92px}.pal .copy span{left:4px;bottom:5px;font-size:10px;padding:1px 4px}.files.four{grid-template-columns:repeat(2,minmax(0,1fr))}.refs{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
 </style>

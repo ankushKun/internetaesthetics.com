@@ -478,22 +478,6 @@ Pass the server as a tool to the Responses API:
 
 <!-- agents:end -->
 
-## UI kits
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/kits-dark.webp">
-  <img alt="Twelve of the UI kits side by side: the same music app in Frutiger Aero, vaporwave, skeuomorphism, dark academia, Y2K futurism, synthwave, cyberpunk, 8-bit, webcore, cottagecore, Bauhaus and cassette futurism" src=".github/readme/kits-light.webp" width="100%">
-</picture>
-
-Every look as one stylesheet, each styling the same plain HTML: buttons, fields, selects, checkboxes, switches, sliders, tables, tabs, windows, cards, heroes, pricing, alerts, menus, tooltips, breadcrumbs, pagination, dialogs, feature grids, testimonials and sign-in forms. The token names are the same in every kit, so switching looks means switching one link.
-
-```html
-<link rel="stylesheet" href="https://internetaesthetics.com/kits/frutiger-aero.css">
-<body class="ia-frutiger-aero">
-```
-
-Browse them at [internetaesthetics.com/kits](https://internetaesthetics.com/kits/). Agents get the stylesheet, the component HTML and a picture of each kit from `get_kit`.
-
 ## What's in an entry
 
 <p align="center">
@@ -506,7 +490,7 @@ Browse them at [internetaesthetics.com/kits](https://internetaesthetics.com/kits
 - **What it is:** a summary, where it came from, and who named it, when that is known.
 - **How to spot it:** markers, motifs and light, plus what it never does.
 - **Palette and type:** hex values, the signature typeface and a free stand-in.
-- **References:** sites and work that do the look well, credited and linked, and public domain images.
+- **References:** websites in the look first, then products, print, album art, games and film, each credited, linked and shown in our own screenshot with what to look for, plus public domain images.
 - **Prompts:** for image models, Midjourney, design agents and CSS tokens, built from the entry so they change when it is corrected.
 
 ## MCP tools
@@ -515,16 +499,15 @@ Browse them at [internetaesthetics.com/kits](https://internetaesthetics.com/kits
 | --- | --- |
 | `search_aesthetics` | Find looks by name, alias, colour, era or motif. Typos are fine. |
 | `get_aesthetic` | One entry in full, as JSON, Markdown or a DESIGN.md. |
-| `get_moodboard` | Start here: a plain brief in, the look that fits out, with its rules, UI kit and pictures of real work. |
+| `get_moodboard` | Start here: a plain brief in, the look that fits out, with its rules and pictures of real work. |
 | `get_references` | Pictures of real work in a look, or matching a query, each with what to look for. |
-| `get_kit` | A ready UI kit for a look: stylesheet, component HTML, Tailwind theme and a picture of it. |
 | `get_prompt` | A ready prompt for one look with your subject filled in. |
 | `match_palette` | Which looks fit a set of hex colours. |
 | `compare_aesthetics` | Two looks side by side, with the editors' notes for pairs people confuse. |
 | `list_aesthetics` | Every look in short form, by family or the decade it started. |
 | `list_families` | The 12 families and how many looks each holds. |
 
-Resources: `aesthetic://{id}/DESIGN.md`, `aesthetic://{id}/entry.md` and `kit://{id}.css`. In Claude Code, `@internet-aesthetics:aesthetic://frutiger-aero/DESIGN.md` attaches one to the chat. The server speaks protocol 2026-07-28 (stateless, `server/discover`) and every version back to 2024-11-05, and serves the Agent Skill over the Skills extension (`skills/list`, `skill://internet-aesthetics/SKILL.md`), so hosts that support it load the skill straight from the server.
+Resources: `aesthetic://{id}/DESIGN.md` and `aesthetic://{id}/entry.md`. In Claude Code, `@internet-aesthetics:aesthetic://frutiger-aero/DESIGN.md` attaches one to the chat. The server speaks protocol 2026-07-28 (stateless, `server/discover`) and every version back to 2024-11-05, and serves the Agent Skill over the Skills extension (`skills/list`, `skill://internet-aesthetics/SKILL.md`), so hosts that support it load the skill straight from the server.
 
 ## API and files
 
@@ -540,7 +523,6 @@ Plain HTTPS, no key, cached at the edge. Replace `{id}` with an entry's id, like
 | `/api/v1/aesthetics/{id}.json` | One entry in full, with references and prompt templates |
 | [`/api/v1/references.json`](https://internetaesthetics.com/api/v1/references.json) | Every visual reference, with screenshot and thumbnail URLs |
 | [`/api/v1/families.json`](https://internetaesthetics.com/api/v1/families.json) | The families and the entries in each |
-| [`/api/v1/kits.json`](https://internetaesthetics.com/api/v1/kits.json) | Every UI kit with its stylesheet, pictures, fonts and tokens |
 | [`/api/v1/pairs.json`](https://internetaesthetics.com/api/v1/pairs.json) | Pairs people confuse, with notes on telling them apart |
 | [`/skills/internet-aesthetics/SKILL.md`](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) | The Agent Skill |
 

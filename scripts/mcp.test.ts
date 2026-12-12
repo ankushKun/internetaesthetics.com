@@ -1,8 +1,8 @@
 // The remote MCP server against the real built data. Run after `pnpm build`: node --test scripts/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
-import aesthetics from "../src/data/aesthetics.json" with { type: "json" };
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { handle } from "../worker/mcp.ts";
 
 // stands in for the Worker's static assets binding, reading the built site
@@ -54,16 +54,15 @@ test("2026-07-28 requests work without initialize and read the client from _meta
   assert.equal(bad.error!.code, -32022);
 });
 
-test("resources: each look's DESIGN.md and each kit's stylesheet can be attached", async () => {
+test("resources: each look's DESIGN.md and entry can be attached", async () => {
   const t = (await rpc("resources/templates/list")).result;
   assert.ok(t.resourceTemplates.some((x: any) => x.uriTemplate === "aesthetic://{id}/DESIGN.md"));
   const list = (await rpc("resources/list")).result.resources;
-  assert.ok(list.some((x: any) => x.uri === "aesthetic://frutiger-aero/DESIGN.md") && list.some((x: any) => x.uri === "kit://frutiger-aero.css"));
+  assert.ok(list.some((x: any) => x.uri === "aesthetic://frutiger-aero/DESIGN.md"));
   const d = (await rpc("resources/read", { uri: "aesthetic://vaporwave/DESIGN.md" })).result.contents[0];
   assert.match(d.text, /^---\nversion: alpha/);
-  const k = (await rpc("resources/read", { uri: "kit://frutiger-aero.css" })).result.contents[0];
-  assert.equal(k.mimeType, "text/css");
-  assert.match(k.text, /\.ia-frutiger-aero/);
+  const m = (await rpc("resources/read", { uri: "aesthetic://vaporwave/entry.md" })).result.contents[0];
+  assert.match(m.text, /^# Vaporwave/);
   assert.equal((await rpc("resources/read", { uri: "aesthetic://nope/DESIGN.md" })).error!.code, -32602);
 });
 
@@ -83,9 +82,9 @@ test("skills over MCP: the Agent Skill is listed with a manifest that matches wh
   assert.equal((await rpc("skills/get", { uri: "skill://nope/SKILL.md" })).error!.code, -32602);
 });
 
-test("lists ten read-only tools with object schemas", async () => {
+test("lists nine read-only tools with object schemas", async () => {
   const { result } = await rpc("tools/list");
-  assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_kit", "get_moodboard", "get_prompt", "get_references", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);
+  assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_moodboard", "get_prompt", "get_references", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);
   for (const t of result.tools) {
     assert.equal(t.inputSchema.type, "object");
     assert.equal(t.annotations.readOnlyHint, true);
@@ -121,40 +120,13 @@ test("get_prompt fills in the subject", async () => {
   assert.match(r.content[0].text, /^a tea shop menu, in the Vaporwave aesthetic/);
 });
 
-test("get_kit returns the stylesheet, components and a preview image", async () => {
-  const r = await call("get_kit", { id: "frutiger-aero" });
-  assert.equal(r.isError, undefined);
-  assert.match(r.content[0].text, /\.ia-frutiger-aero/);
-  assert.match(r.content[0].text, /class="ia-primary"/);
-  assert.ok(["buttons", "breadcrumbs", "pagination", "dialog", "features", "testimonial", "sign-in"].every((c) => r.structuredContent.components.includes(c)));
-  const tokens = await call("get_kit", { id: "frutiger-aero", part: "tokens", image: false });
-  assert.match(tokens.content[0].text, /@theme/);
-  assert.equal(tokens.structuredContent.tokens["--ia-accent"], "#1f6fd1");
-  assert.match(r.content[0].text, /```css/);
-  const img = r.content.find((c: any) => c.type === "image");
-  assert.equal(img.mimeType, "image/webp");
-  assert.equal(Buffer.from(img.data, "base64").subarray(8, 12).toString(), "WEBP");
-  const plain = await call("get_kit", { id: "frutiger-aero", image: false });
-  assert.ok(!plain.content.some((c: any) => c.type === "image"));
-});
-
-test("get_kit adds the phone-width picture only when asked", async () => {
-  const images = (r: any) => r.content.filter((c: any) => c.type === "image");
-  assert.equal(images(await call("get_kit", { id: "frutiger-aero", part: "tokens" })).length, 1);
-  const both = await call("get_kit", { id: "frutiger-aero", part: "tokens", mobile: true });
-  assert.equal(images(both).length, 2);
-  const phone = Buffer.from(images(both)[1].data, "base64");
-  assert.equal(phone.subarray(8, 12).toString(), "WEBP");
-  assert.match(both.structuredContent.preview_mobile, /\/kits\/mobile\/frutiger-aero\.webp$/);
-});
-
-test("get_kit on a look without a kit names the kits there are", async () => {
-  const kits = new Set(await readdir(new URL("../src/kits", import.meta.url)));
-  const bare = (aesthetics as { id: string }[]).find((a) => !kits.has(a.id));
-  if (!bare) return; // every look has a kit
-  const r = await call("get_kit", { id: bare.id });
-  assert.equal(r.isError, true);
-  assert.match(r.content[0].text, /frutiger-aero/);
+test("UI kits are unpublished: no tool, resource, entry field or file serves one", async () => {
+  const { result } = await rpc("tools/list");
+  assert.ok(!result.tools.some((t: any) => /kit/.test(t.name + t.description)));
+  assert.ok(!(await rpc("resources/list")).result.resources.some((x: any) => x.uri.startsWith("kit://")));
+  const e = await call("get_aesthetic", { id: "frutiger-aero" });
+  assert.ok(!("kit" in e.structuredContent));
+  for (const path of ["../dist/kits", "../dist/api/v1/kits.json"]) assert.ok(!existsSync(new URL(path, import.meta.url)), `${path} is built`);
 });
 
 test("get_references shows a look's references as captioned pictures", async () => {
@@ -181,10 +153,10 @@ test("text-only clients get references without pictures unless they ask", async 
   assert.ok((await ask({ id: "vaporwave", images: true })).content.some((c: any) => c.type === "image"));
 });
 
-test("get_moodboard turns a plain brief into a look with its kit and pictures", async () => {
+test("get_moodboard turns a plain brief into a look with its references and pictures", async () => {
   const r = await call("get_moodboard", { brief: "candlelit library with old serif books" });
   assert.equal(r.structuredContent.id, "dark-academia");
-  assert.ok(r.structuredContent.kit);
+  assert.ok(r.structuredContent.references.length > 0);
   assert.match(r.content[0].text, /## Never/);
   assert.ok(r.content.some((c: any) => c.type === "image"));
 });
@@ -264,11 +236,4 @@ test("a session id that is not ours is kept as is and never breaks a call", asyn
   const r = await send({ jsonrpc: "2.0", id: 1, method: "ping" }, s.track, "someone-elses-session");
   assert.equal(r.status, 200);
   assert.equal(s.seen[0].props.mcp_session, "someone-elses-session");
-});
-
-test("the kits index lists every kit with its contract tokens", async () => {
-  const j = JSON.parse(await readFile(new URL("../dist/api/v1/kits.json", import.meta.url), "utf8"));
-  const dirs = (await readdir(new URL("../src/kits", import.meta.url), { withFileTypes: true })).filter((d) => d.isDirectory());
-  assert.equal(j.count, dirs.length);
-  assert.ok(j.kits.every((k: any) => k.stylesheet.endsWith(`/kits/${k.id}.css`) && Object.values(k.tokens).every((v) => typeof v === "string" && v)));
 });

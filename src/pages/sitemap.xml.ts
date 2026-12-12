@@ -1,7 +1,6 @@
 import type { APIRoute } from "astro";
 import { SITE, UPDATED, all, allFamilies, allPairs, pairId, refsOf } from "../lib/data";
 import { refImage } from "../lib/entry";
-import { hasPreview, kits } from "../lib/kits";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -14,8 +13,6 @@ export const GET: APIRoute = async () => {
     ...allFamilies.map((f) => ({ path: `/families/${f.id}/` })),
     { path: "/compare/" },
     ...allPairs.map((p) => ({ path: `/compare/${pairId(p)}/` })),
-    { path: "/kits/" },
-    ...[...kits.values()].filter(hasPreview).map((k) => ({ path: `/kits/${k.id}/`, images: [`/kits/${k.id}.jpg`] })),
     { path: "/identify/" },
     { path: "/agents/" },
     { path: "/about/" },
