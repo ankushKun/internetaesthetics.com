@@ -277,3 +277,4 @@ Done when:
 - 2026-12-12: merged R8 (17 references; memphis-jr 2 to 4). All design reference batches done: 770 references.
 - 2026-12-12: merged P6 (59 new plus 2 shared; red jelly dropped; blob-world 2, barbiecore 2). 290 images.
 - 2026-12-12: merged P4 (46 new plus 1 shared; pastel-goth and yami-kawaii none fit on Commons; danish-pastel and pastel-southwestern 3). 336 images across 115 entries.
+- 2026-12-12: merged P7 (44 new plus 9 shared; live-laugh-love cover set to the hand-painted sign; curly-girly 1). 380 images across 128 entries.
