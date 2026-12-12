@@ -126,7 +126,7 @@ test("get_kit returns the stylesheet, components and a preview image", async () 
   assert.equal(r.isError, undefined);
   assert.match(r.content[0].text, /\.ia-frutiger-aero/);
   assert.match(r.content[0].text, /class="ia-primary"/);
-  assert.ok(["buttons", "breadcrumbs", "pagination", "dialog"].every((c) => r.structuredContent.components.includes(c)));
+  assert.ok(["buttons", "breadcrumbs", "pagination", "dialog", "features", "testimonial", "sign-in"].every((c) => r.structuredContent.components.includes(c)));
   const tokens = await call("get_kit", { id: "frutiger-aero", part: "tokens", image: false });
   assert.match(tokens.content[0].text, /@theme/);
   assert.equal(tokens.structuredContent.tokens["--ia-accent"], "#1f6fd1");

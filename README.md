@@ -485,7 +485,7 @@ Pass the server as a tool to the Responses API:
   <img alt="Twelve of the UI kits side by side: the same music app in Frutiger Aero, vaporwave, skeuomorphism, dark academia, Y2K futurism, synthwave, cyberpunk, 8-bit, webcore, cottagecore, Bauhaus and cassette futurism" src=".github/readme/kits-light.webp" width="100%">
 </picture>
 
-Every look as one stylesheet, each styling the same plain HTML: buttons, fields, selects, checkboxes, switches, sliders, tables, tabs, windows, cards, heroes, pricing, alerts, menus, tooltips, breadcrumbs, pagination and dialogs. The token names are the same in every kit, so switching looks means switching one link.
+Every look as one stylesheet, each styling the same plain HTML: buttons, fields, selects, checkboxes, switches, sliders, tables, tabs, windows, cards, heroes, pricing, alerts, menus, tooltips, breadcrumbs, pagination, dialogs, feature grids, testimonials and sign-in forms. The token names are the same in every kit, so switching looks means switching one link.
 
 ```html
 <link rel="stylesheet" href="https://internetaesthetics.com/kits/frutiger-aero.css">
