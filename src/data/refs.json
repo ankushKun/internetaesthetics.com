@@ -2995,7 +2995,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Graffiti_spacey_font_artwork_(Unsplash).jpg",
   "aesthetics": [
-   "shibuya-punk"
+   "shibuya-punk",
+   "graffiti-pop"
   ]
  },
  {
@@ -4454,7 +4455,9 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Theo_van_Doesburg_and_Kurt_Schwitters,_Kleine_Dada_Soir%C3%A9e_(Small_Dada_Evening),_1922,_NGA_154076.jpg",
   "aesthetics": [
-   "punk-zine"
+   "punk-zine",
+   "jumbled-font",
+   "corporate-grunge"
   ]
  },
  {
@@ -4490,7 +4493,8 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Kurt_Schwitters_Mz_59_Continental_1926.jpg",
   "aesthetics": [
-   "punk-zine"
+   "punk-zine",
+   "corporate-grunge"
   ]
  },
  {
@@ -4611,6 +4615,704 @@
   "source": "https://commons.wikimedia.org/wiki/File:Lightning_in_Dallas_2015.jpg",
   "aesthetics": [
    "airbrush-surrealism"
+  ]
+ },
+ {
+  "id": "planet-stories-sword-of-fire-1949",
+  "file": "planet-stories-sword-of-fire-1949.jpg",
+  "title": "Planet Stories cover, sword-swinging hero and dragon",
+  "by": "Allen Anderson",
+  "year": "1949",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Planet_stories_1949win.jpg",
+  "aesthetics": [
+   "pulp-fantasy"
+  ]
+ },
+ {
+  "id": "planet-stories-winged-dragon-1941",
+  "file": "planet-stories-winged-dragon-1941.jpg",
+  "title": "Planet Stories cover, winged dragon battle",
+  "by": "Hannes Bok",
+  "year": "1941",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Planet_stories_1941win.jpg",
+  "aesthetics": [
+   "pulp-fantasy"
+  ]
+ },
+ {
+  "id": "john-martin-pandemonium",
+  "file": "john-martin-pandemonium.jpg",
+  "title": "Pandemonium, armoured figure above a lava field",
+  "by": "John Martin",
+  "year": "1841",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Le_Pandemonium_-_John_Martin_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2006_21.jpg",
+  "aesthetics": [
+   "pulp-fantasy"
+  ]
+ },
+ {
+  "id": "amazing-stories-tripods-1927",
+  "file": "amazing-stories-tripods-1927.jpg",
+  "title": "Amazing Stories cover, Martian tripods over a burning town",
+  "by": "Frank R. Paul",
+  "year": "1927",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Amazing_Stories_1927_08.jpg",
+  "aesthetics": [
+   "pulp-fantasy"
+  ]
+ },
+ {
+  "id": "amazing-stories-ringed-comet-1926",
+  "file": "amazing-stories-ringed-comet-1926.jpg",
+  "title": "Amazing Stories first issue, ringed planet over an ice field",
+  "by": "Frank R. Paul",
+  "year": "1926",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Amazing_Stories,_April_1926.jpg",
+  "aesthetics": [
+   "pulp-fantasy"
+  ]
+ },
+ {
+  "id": "schwitters-collage-tram-ticket",
+  "file": "schwitters-collage-tram-ticket.jpg",
+  "title": "Collage with tram ticket and type scraps",
+  "by": "Kurt Schwitters",
+  "year": "1927",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kurt_Schwitters_Ohne_Titel_(Collage_mit_Stra%C3%9Fenbahnbillet).jpg",
+  "aesthetics": [
+   "corporate-grunge"
+  ]
+ },
+ {
+  "id": "dymo-label-maker-1967",
+  "file": "dymo-label-maker-1967.jpg",
+  "title": "Embossing label maker with letter wheel",
+  "by": "Junkyardsparkle",
+  "year": "c. 1967",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dymo_embossing_label_maker_circa_1967.jpg",
+  "aesthetics": [
+   "corporate-grunge"
+  ]
+ },
+ {
+  "id": "schwitters-die-scheuche-1925",
+  "file": "schwitters-die-scheuche-1925.jpg",
+  "title": "Die Scheuche, letters built into a walking figure",
+  "by": "Kurt Schwitters",
+  "year": "1925",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kurt_Schwitters_Die_Scheuche_1925.jpg",
+  "aesthetics": [
+   "jumbled-font"
+  ]
+ },
+ {
+  "id": "neon-boneyard-letters",
+  "file": "neon-boneyard-letters.jpg",
+  "title": "Retired casino sign letters, Neon Boneyard",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Treasure_in_the_Neon_Museum%27s_%22boneyard%22_in_Las_Vegas,_Nevada_LCCN2011634544.tif",
+  "aesthetics": [
+   "jumbled-font"
+  ]
+ },
+ {
+  "id": "fireworks-outlet-decatur",
+  "file": "fireworks-outlet-decatur.jpg",
+  "title": "Fireworks outlet with flags and firecracker posters",
+  "by": "Carol M. Highsmith",
+  "year": "2010",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Fireworks_outlet_near_Decatur,_Alabama_LCCN2010640822.tif",
+  "aesthetics": [
+   "dollar-store-vernacular"
+  ]
+ },
+ {
+  "id": "little-dixie-fireworks-stand",
+  "file": "little-dixie-fireworks-stand.jpg",
+  "title": "Little Dixie fireworks stand, stars and stripes paint",
+  "by": "John Margolies",
+  "year": "1982",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Little_Dixie_Fireworks_Stand,_West_Monroe,_Louisiana_LCCN2017708786.tif",
+  "aesthetics": [
+   "dollar-store-vernacular"
+  ]
+ },
+ {
+  "id": "mystery-hole-roadside-facade",
+  "file": "mystery-hole-roadside-facade.jpg",
+  "title": "Mystery Hole roadside facade with crashed Beetle",
+  "by": "Carol M. Highsmith",
+  "year": "2015",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bizarre_facade_of_the_Mystery_Hole,_near_Ansted,_West_Virginia_LCCN2015634258.tif",
+  "aesthetics": [
+   "dollar-store-vernacular"
+  ]
+ },
+ {
+  "id": "carnival-game-booth-zapata",
+  "file": "carnival-game-booth-zapata.jpg",
+  "title": "County fair game booth, striped tent and prizes",
+  "by": "Carol M. Highsmith",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Carnival_game_at_the_Zapata_County_Fair_in_Zapata,_Texas_LCCN2014631852.tif",
+  "aesthetics": [
+   "dollar-store-vernacular"
+  ]
+ },
+ {
+  "id": "georgetown-park-mall-atrium",
+  "file": "georgetown-park-mall-atrium.jpg",
+  "title": "Georgetown Park mall atrium with garlands and lanterns",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Shops_at_Georgetown_Park_mall_at_Christmas_time,_Washington,_D.C_LCCN2011635620.tif",
+  "aesthetics": [
+   "festival-marketplace"
+  ]
+ },
+ {
+  "id": "mall-food-court-stands",
+  "file": "mall-food-court-stands.jpg",
+  "title": "Skylit mall food court with palms and stalls",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Shopping_mall_food_court_stands_LCCN2011635267.tif",
+  "aesthetics": [
+   "festival-marketplace"
+  ]
+ },
+ {
+  "id": "faneuil-hall-marketplace-carts",
+  "file": "faneuil-hall-marketplace-carts.jpg",
+  "title": "Faneuil Hall Marketplace carts and flower stand",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Faneuil_Hall,_Boston,_Massachusetts_LCCN2011631230.tif",
+  "aesthetics": [
+   "festival-marketplace"
+  ]
+ },
+ {
+  "id": "pike-place-market-sign",
+  "file": "pike-place-market-sign.jpg",
+  "title": "Public Market Center sign with clock, Pike Place",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pike_Place_Market_sign_(%22Public_Market_Center%22)_with_clock,_Seattle,_Washington_LCCN2011630302.tif",
+  "aesthetics": [
+   "festival-marketplace"
+  ]
+ },
+ {
+  "id": "quincy-market-1987",
+  "file": "quincy-market-1987.jpg",
+  "title": "Quincy Market hall and awnings",
+  "by": "Jack Boucher",
+  "year": "1987",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Quincy_Market_south-east_sides.jpg",
+  "aesthetics": [
+   "festival-marketplace"
+  ]
+ },
+ {
+  "id": "royal-barbers-window-mobile",
+  "file": "royal-barbers-window-mobile.jpg",
+  "title": "Sign-painted barber window with flourishes",
+  "by": "Carol M. Highsmith",
+  "year": "2010",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Royal_Barbers_window_on_Royal_Street_in_Mobile,_Alabama_LCCN2010637146.tif",
+  "aesthetics": [
+   "genericana"
+  ]
+ },
+ {
+  "id": "recreated-general-store-shelves",
+  "file": "recreated-general-store-shelves.jpg",
+  "title": "General store counter with tins and flour sacks",
+  "by": "Carol M. Highsmith",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Part_of_an_extensive,_recreated_general_store_at_the_East_Texas_Oil_Museum_on_the_campus_of_Kilgore_College_in_Kilgore,_Texas_LCCN2015630275.tif",
+  "aesthetics": [
+   "genericana"
+  ]
+ },
+ {
+  "id": "harrison-brothers-hardware-wall",
+  "file": "harrison-brothers-hardware-wall.jpg",
+  "title": "Hardware store wall of wooden drawers",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:One_of_many_cluttered_but_nostalgic_walls_inside_the_Harrison_Brothers_Hardware_store,_a_sort_of_classic_general_store_on_the_town_square,_Huntsville,_Alabama_LCCN2011634765.tif",
+  "aesthetics": [
+   "genericana"
+  ]
+ },
+ {
+  "id": "narragansett-park-tobacco-label-1868",
+  "file": "narragansett-park-tobacco-label-1868.jpg",
+  "title": "Tobacco label with Victorian display type",
+  "by": "F. Heppenheimer",
+  "year": "1868",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Narragansett_Park._Manufactured_of_the_finest_selection_of_Vuelta_Abajo_tobacco_by_Reynolds_%26_Salisbury,_...,_Providence,_R.I._-_Lith._of_F._Heppenheimer,_N.Y._LCCN94502421.jpg",
+  "aesthetics": [
+   "genericana"
+  ]
+ },
+ {
+  "id": "buffalo-gap-vintage-barber-shop",
+  "file": "buffalo-gap-vintage-barber-shop.jpg",
+  "title": "Barber shop door with pole and sign",
+  "by": "Carol M. Highsmith",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Vintage_barber_shop_at_the_Buffalo_Gap_Historic_Village_in_the_unincorporated_Taylor_County,_Texas,_town_of_the_same_name,_near_Abilene_LCCN2014631307.tif",
+  "aesthetics": [
+   "genericana"
+  ]
+ },
+ {
+  "id": "graffiti-shutter-in-brick-wall",
+  "file": "graffiti-shutter-in-brick-wall.jpg",
+  "title": "Graffiti shutter in a brick wall",
+  "by": "Tim Gouw",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Graffiti_garage_door_(Unsplash).jpg",
+  "aesthetics": [
+   "graffiti-pop"
+  ]
+ },
+ {
+  "id": "pink-bubble-letter-graffiti",
+  "file": "pink-bubble-letter-graffiti.jpg",
+  "title": "Pink bubble-letter graffiti on concrete",
+  "by": "Elena Schneider",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Graffiti_on_cement_wall_(Unsplash).jpg",
+  "aesthetics": [
+   "graffiti-pop"
+  ]
+ },
+ {
+  "id": "philips-boombox",
+  "file": "philips-boombox.jpg",
+  "title": "Philips D8444 cassette boombox",
+  "by": "Retired electrician",
+  "year": "1980s",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Philips_D8444_(1).jpg",
+  "aesthetics": [
+   "graffiti-pop"
+  ]
+ },
+ {
+  "id": "uncle-daves-roadhouse-sign",
+  "file": "uncle-daves-roadhouse-sign.jpg",
+  "title": "Hand-painted roadhouse sign on a rough wall",
+  "by": "Carol M. Highsmith",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hand-painted_sign_for_a_restaurant_in_Brownwood,_the_seat_of_Brown_County_in_Central_Texas_LCCN2014631501.tif",
+  "aesthetics": [
+   "mission-school"
+  ]
+ },
+ {
+  "id": "daigles-grocery-sign",
+  "file": "daigles-grocery-sign.jpg",
+  "title": "Hand-lettered store hours sign on a corner grocery",
+  "by": "Carol M. Highsmith",
+  "year": "2021",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Daigle%27s_Grocery_Store_sign,_Algiers,_New_Orleans,_23_February_2021.jpg",
+  "aesthetics": [
+   "mission-school"
+  ]
+ },
+ {
+  "id": "vail-graffiti-brooklyn-1974",
+  "file": "vail-graffiti-brooklyn-1974.jpg",
+  "title": "VAIL graffiti piece on a Brooklyn brick wall",
+  "by": "Danny Lyon",
+  "year": "1974",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:GRAFFITI_WITH_A_SUPERGRAPHIC_%22VAIL%22_AND_OTHER_WORDS_ON_A_WALL_IN_BROOKLYN,_NEW_YORK_CITY._THE_INNER_CITY_TODAY_IS_AN..._-_NARA_-_555939.jpg",
+  "aesthetics": [
+   "mission-school",
+   "graffiti-pop"
+  ]
+ },
+ {
+  "id": "bottle-object-with-whimsy",
+  "file": "bottle-object-with-whimsy.jpg",
+  "title": "Glass jug with a carved whimsy inside",
+  "by": "American folk artist",
+  "year": "20th century",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bottle_Object_with_Whimsy_SAAM-1998.84.48_1.jpg",
+  "aesthetics": [
+   "mission-school"
+  ]
+ },
+ {
+  "id": "orange-show-folk-art-site",
+  "file": "orange-show-folk-art-site.jpg",
+  "title": "The Orange Show folk art environment",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:%27Orange_Show%27_art_site,_Houston,_Texas_LCCN2011630874.tif",
+  "aesthetics": [
+   "whimsicraft"
+  ]
+ },
+ {
+  "id": "watts-towers-mosaic-detail",
+  "file": "watts-towers-mosaic-detail.jpg",
+  "title": "Watts Towers mosaic of broken tile and clay faces",
+  "by": "Carol M. Highsmith",
+  "year": "2013",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Artwork_detail_at_the_Watts_Towers,_a_collection_of_structures_and_art_in_the_low-income_Watts_section_of_Los_Angeles,_California_LCCN2013631524.tif",
+  "aesthetics": [
+   "whimsicraft"
+  ]
+ },
+ {
+  "id": "whirligig-jumping-frogs",
+  "file": "whirligig-jumping-frogs.jpg",
+  "title": "Whirligig with jumping frogs",
+  "by": "American folk artist",
+  "year": "after 1900",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Whirligig_with_Jumping_Frogs_SAAM-1986.65.373_1.jpg",
+  "aesthetics": [
+   "whimsicraft"
+  ]
+ },
+ {
+  "id": "woman-and-tree-with-nesting-birds",
+  "file": "woman-and-tree-with-nesting-birds.jpg",
+  "title": "Carved and painted woman in a tree with birds",
+  "by": "American folk artist",
+  "year": "after 1900",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Woman_and_Tree_with_Birds_Nesting_SAAM-1986.65.340_1.jpg",
+  "aesthetics": [
+   "whimsicraft"
+  ]
+ },
+ {
+  "id": "memory-jug-with-finial",
+  "file": "memory-jug-with-finial.jpg",
+  "title": "Memory jug encrusted with found objects",
+  "by": "American folk artist",
+  "year": "20th century",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Memory_Jug_with_Finial-saam_1986.65.310.jpg",
+  "aesthetics": [
+   "whimsicraft",
+   "mission-school"
+  ]
+ },
+ {
+  "id": "bike-against-brick-wall",
+  "file": "bike-against-brick-wall.jpg",
+  "title": "Fixed-gear bike against a brick wall",
+  "by": "Darius Soodmand",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bike_against_brick_wall_(Unsplash).jpg",
+  "aesthetics": [
+   "hipness-purgatory"
+  ]
+ },
+ {
+  "id": "seattle-polaroids",
+  "file": "seattle-polaroids.jpg",
+  "title": "Hand holding a fan of Polaroids",
+  "by": "Nitish Meena",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Seattle_polaroids_(Unsplash).jpg",
+  "aesthetics": [
+   "hipness-purgatory"
+  ]
+ },
+ {
+  "id": "vintage-camera-and-flowers",
+  "file": "vintage-camera-and-flowers.jpg",
+  "title": "Vintage rangefinder camera in faded light",
+  "by": "Anthony Delanoix",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vintage_camera_and_flowers_(Unsplash).jpg",
+  "aesthetics": [
+   "hipness-purgatory"
+  ]
+ },
+ {
+  "id": "flat-lay-with-glasses-and-pinecone",
+  "file": "flat-lay-with-glasses-and-pinecone.jpg",
+  "title": "Desk flat lay with notebooks, glasses and a pinecone",
+  "by": "Dustin Lee",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Typewriter,_pinecone,_book,_and_glass_(Unsplash).jpg",
+  "aesthetics": [
+   "hipness-purgatory"
+  ]
+ },
+ {
+  "id": "market-yarn-skeins",
+  "file": "market-yarn-skeins.jpg",
+  "title": "Hand-spun yarn on spindles with a tiny house",
+  "by": "Julian Mora",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Market_yarn_(Unsplash).jpg",
+  "aesthetics": [
+   "indiecraft"
+  ]
+ },
+ {
+  "id": "paper-theatre-stage",
+  "file": "paper-theatre-stage.jpg",
+  "title": "Paper toy theatre with cut-out figures",
+  "by": "Sargoth",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:MEK_2017_Aug_1st_Paper_theatre.jpg",
+  "aesthetics": [
+   "indiecraft"
+  ]
+ },
+ {
+  "id": "punch-hand-puppet",
+  "file": "punch-hand-puppet.jpg",
+  "title": "Punch hand puppet in faded cloth",
+  "by": "",
+  "year": "late 19th century",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Punch_Hand_Puppet,_late_19th_century_(CH_18384823).jpg",
+  "aesthetics": [
+   "indiecraft"
+  ]
+ },
+ {
+  "id": "toy-grocery-store-model-1870",
+  "file": "toy-grocery-store-model-1870.jpg",
+  "title": "Toy grocery store model with tiny drawers",
+  "by": "",
+  "year": "c. 1870",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Model_Of_Grocery_Store_(USA),_ca._1870_(CH_18563703).jpg",
+  "aesthetics": [
+   "indiecraft"
+  ]
+ },
+ {
+  "id": "ball-of-orange-yarn",
+  "file": "ball-of-orange-yarn.jpg",
+  "title": "Ball of orange yarn",
+  "by": "Philip Estrada",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ball_of_orange_yarn_(Unsplash).jpg",
+  "aesthetics": [
+   "indiecraft"
+  ]
+ },
+ {
+  "id": "be-careful-near-machinery-poster",
+  "file": "be-careful-near-machinery-poster.jpg",
+  "title": "Be Careful Near Machinery, WPA silkscreen poster",
+  "by": "Work Projects Administration",
+  "year": "1936-1941",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Be_careful_near_machinery_LCCN98518717.tif",
+  "aesthetics": [
+   "industrial-americana"
+  ]
+ },
+ {
+  "id": "idle-steel-mill-pueblo",
+  "file": "idle-steel-mill-pueblo.jpg",
+  "title": "Idle brick steel mill with smokestacks",
+  "by": "Carol M. Highsmith",
+  "year": "2015",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Long_idle_parts_of_the_giant_Colorado_Fuel_and_Iron_steel_mill,_founded_in_1881,_in_Pueblo,_Colorado_LCCN2015632683.tif",
+  "aesthetics": [
+   "industrial-americana"
+  ]
+ },
+ {
+  "id": "cass-lumber-mill-building",
+  "file": "cass-lumber-mill-building.jpg",
+  "title": "Rusted lumber mill building in the hills",
+  "by": "Carol M. Highsmith",
+  "year": "2015",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Once_a_symbol_of_the_economic_power_of_timber_and_the_lumber_business_in_early_21st-Century_West_Virginia,_this_mill_building,_just_down_the_track_from_the_Cass_Scenic_Railroad_station_in_Cass,_was_LCCN2015634274.tif",
+  "aesthetics": [
+   "industrial-americana"
+  ]
+ },
+ {
+  "id": "work-with-care-wpa-poster",
+  "file": "work-with-care-wpa-poster.jpg",
+  "title": "Work With Care, WPA poster of a riveter",
+  "by": "Work Projects Administration",
+  "year": "1936",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Work_with_care_LCCN92517365.jpg",
+  "aesthetics": [
+   "industrial-americana"
+  ]
+ },
+ {
+  "id": "kuna-mola-bird",
+  "file": "kuna-mola-bird.jpg",
+  "title": "Kuna mola panel with a red cut-cloth bird",
+  "by": "Kuna artist, Panama",
+  "year": "20th century",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bird_in_Mola_blouse,_Kuna_peoples,_San_Blas_Islands,_Panama,_20th_century,_cotton,_polyester_-_Fernbank_Museum_of_Natural_History_-_DSC09997_(cropped).JPG",
+  "aesthetics": [
+   "new-wave-tropical"
+  ]
+ },
+ {
+  "id": "macaw-on-a-branch",
+  "file": "macaw-on-a-branch.jpg",
+  "title": "Blue and gold macaw on a branch",
+  "by": "Christopher Kuszajewski",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Macaw_parrot_sitting_on_a_tree_branch.jpg_.jpg",
+  "aesthetics": [
+   "new-wave-tropical"
+  ]
+ },
+ {
+  "id": "kuna-mola-fish-panel",
+  "file": "kuna-mola-fish-panel.jpg",
+  "title": "Kuna mola panel with fish and rays",
+  "by": "Kuna artist, Panama",
+  "year": "20th century",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mola_(blouse_panel),_Cuna_(Kuna)_Indians,_Honolulu_Museum_of_Art,_3739.1.JPG",
+  "aesthetics": [
+   "new-wave-tropical"
+  ]
+ },
+ {
+  "id": "neon-palm-tree-sign",
+  "file": "neon-palm-tree-sign.jpg",
+  "title": "Cut-out palm tree sign in the Neon Boneyard",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Remnants_of_famous_signs_at_the_%22Neon_Boneyard%22_in_Las_Vegas,_Nevada_LCCN2011636072.tif",
+  "aesthetics": [
+   "new-wave-tropical"
+  ]
+ },
+ {
+  "id": "hawaiian-quilt-lei-mamo",
+  "file": "hawaiian-quilt-lei-mamo.jpg",
+  "title": "Hawaiian applique quilt, Lei Mamo",
+  "by": "Hawaiian quilter",
+  "year": "late 19th century",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hawaiian_quilt,_%27Lei_Mamo%27,_late_19th_century.JPG",
+  "aesthetics": [
+   "new-wave-tropical"
+  ]
+ },
+ {
+  "id": "stack-of-old-suitcases",
+  "file": "stack-of-old-suitcases.jpg",
+  "title": "Stack of old suitcases with hotel labels",
+  "by": "Erwan Hesry",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stack_of_luggages_(Unsplash).jpg",
+  "aesthetics": [
+   "soft-colonial-wanderlust"
+  ]
+ },
+ {
+  "id": "chart-of-the-bay-of-mexico-1700",
+  "file": "chart-of-the-bay-of-mexico-1700.jpg",
+  "title": "Chart of the Bay of Mexico with compass roses",
+  "by": "Richard Mount, Thomas Page",
+  "year": "1700",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mount_%26_Page_Chart_of_the_Bay_of_Mexico_1700_UTA.jpg",
+  "aesthetics": [
+   "soft-colonial-wanderlust"
+  ]
+ },
+ {
+  "id": "terrestrial-globe-1828",
+  "file": "terrestrial-globe-1828.jpg",
+  "title": "Terrestrial globe on a tripod stand",
+  "by": "James Wilson",
+  "year": "1828",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Terrestrial_Globe_MET_240594.jpg",
+  "aesthetics": [
+   "soft-colonial-wanderlust"
+  ]
+ },
+ {
+  "id": "curtis-botanical-plate-4297",
+  "file": "curtis-botanical-plate-4297.jpg",
+  "title": "Moth orchid plate, Curtis's Botanical Magazine",
+  "by": "William Jackson Hooker (ed.)",
+  "year": "1847",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Curtis%27s_Botanical_Magazine,_Plate_4297_(Volume_73,_1847).jpg",
+  "aesthetics": [
+   "soft-colonial-wanderlust"
+  ]
+ },
+ {
+  "id": "compass-on-a-map",
+  "file": "compass-on-a-map.jpg",
+  "title": "Compass on an old map",
+  "by": "Himesh Kumar Behera",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Top_view_of_a_compass_on_a_map_(Unsplash).jpg",
+  "aesthetics": [
+   "soft-colonial-wanderlust"
   ]
  }
 ]
