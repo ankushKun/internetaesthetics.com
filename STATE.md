@@ -422,3 +422,10 @@ Done when: the generated forms match submit.ts (test), the checklist round-trips
 
 ## Phase 31: Discord community link (2026-12-12)
 - DISCORD in data.ts (https://discord.gg/EUjPc9M7Nq, blurple #5865f2, the Discord mark). Footer on every page: the mark in blurple and discord, first in the second row. About page: a community section above support with the same app-icon gel button as the support links, join the discord. Checker allows discord.gg.
+
+## Deployed (2026-12-12, second time)
+- main fast-forwarded to the submissions branch (phases 21 to 31) and pushed; deployed from this machine with pnpm run deploy, Worker version 78043966-1483-482e-9edd-453de688a28b. Live checks: pages 200, /aesthetics 307 to the slash, /families/* 301, the star count and Discord link, search.json with 168 thumbnails.
+- Repo labels created for the submission bot and forms (submission, reference, image, new-style, correction, accepted, needs-info, the seven decline labels, agents, idea; bug existed).
+- submissions.yml did not parse (a colon in a plain run line); quoted as a block, actionlint clean, pushed as 2efe124.
+- The GitHub deploy workflow builds, checks and tests on each push to main but skips the deploy until the CLOUDFLARE_API_TOKEN repo secret exists.
+- Still open: GITHUB_TOKEN Worker secret (until then the site form hands off to GitHub, filled in), "Allow GitHub Actions to create pull requests" in repo settings (the bot opens PRs), CLOUDFLARE_API_TOKEN repo secret if merges should deploy themselves.
