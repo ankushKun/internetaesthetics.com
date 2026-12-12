@@ -885,6 +885,21 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "bubblegum-bling",
+  "rank": 4,
+  "title": "Slayyyter official store",
+  "kind": "website",
+  "maker": "Slayyyter",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20200115002733/https://slayyyter.com/",
+  "year": "2020",
+  "url": "https://web.archive.org/web/20200115002733/https://slayyyter.com/",
+  "archived": true,
+  "look_for": "Outlined tattoo blackletter logo on white, hot pink translucent vinyl, a glossy pink tanning-bed cover and a slime green chrome script tee",
+  "shot": "bubblegum-bling-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "cassette-futurism",
   "rank": 1,
   "title": "Commodore PET in CHM Revolution",
@@ -1362,6 +1377,36 @@
   "archived": false,
   "look_for": "Contour wireframe lines mapped over a dark stock-style portrait, cold blue light, tagline in small clean type, Template Gothic title",
   "shot": "corporate-cyberspace-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "corporate-cyberspace",
+  "rank": 4,
+  "title": "Teledesic home page",
+  "kind": "website",
+  "maker": "Teledesic",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/19981212033320/http://www.teledesic.com:80/",
+  "year": "1998",
+  "url": "https://web.archive.org/web/19981212033320/http://www.teledesic.com:80/",
+  "archived": true,
+  "look_for": "Deep navy field crossed by thin white orbit rings, a small globe set in wide-spaced ACCESS caps, beveled grey nav buttons",
+  "shot": "corporate-cyberspace-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "corporate-cyberspace",
+  "rank": 5,
+  "title": "Sun Microsystems home page",
+  "kind": "website",
+  "maker": "Sun Microsystems",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/19971211120752/http://www.sun.com:80/",
+  "year": "1997",
+  "url": "https://web.archive.org/web/19971211120752/http://www.sun.com:80/",
+  "archived": true,
+  "look_for": "Periwinkle sidebar and tabs, a rendered globe clock with a red ring, purple server and chrome dollar signs by clean condensed headlines",
+  "shot": "corporate-cyberspace-5.jpg",
   "captured": "2026-12-12"
  },
  {
@@ -1933,6 +1978,21 @@
   "look_for": "Black field with thin circuit-like line tiles, yellow-red Eva logo, anime cast art, glowing pink pixel date banner",
   "shot": "cybercore-5.jpg",
   "captured": "2026-12-11"
+ },
+ {
+  "aesthetic": "cybercore",
+  "rank": 4,
+  "title": "Hoshimachi Suisei official site",
+  "kind": "website",
+  "maker": "Studio STELLAR and COVER Corp.",
+  "maker_verified": true,
+  "credit_source": "https://hoshimachi-suisei.jp/",
+  "year": "current",
+  "url": "https://hoshimachi-suisei.jp/",
+  "archived": false,
+  "look_for": "Monochrome electric blue night scene with a blue-haired anime idol, sparkle crown logo over thin kana and wide caps, solid blue menu tab",
+  "shot": "cybercore-4.jpg",
+  "captured": "2026-12-12"
  },
  {
   "aesthetic": "cyberdelia",
@@ -3120,6 +3180,21 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "four-colors",
+  "rank": 4,
+  "title": "iPod shuffle fourth generation page",
+  "kind": "product",
+  "maker": "Apple",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20101008000916/http://www.apple.com:80/ipodshuffle/",
+  "year": "2010",
+  "url": "https://web.archive.org/web/20101008000916/http://www.apple.com:80/ipodshuffle/",
+  "archived": true,
+  "look_for": "Square anodised shuffles in blue, pink, orange and green beside one silver, scattered on white with a white cord and a Myriad headline",
+  "shot": "four-colors-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "frasurbane",
   "rank": 1,
   "title": "Starbucks newspaper advertisement",
@@ -3553,6 +3628,21 @@
   "look_for": "Signature R4 yellow, stacked car stills with bloomed headlights, small spaced caps labels, dense Japanese spec text",
   "shot": "gen-x-soft-club-5.jpg",
   "captured": "2026-12-11"
+ },
+ {
+  "aesthetic": "gen-x-soft-club",
+  "rank": 4,
+  "title": "All That You Can't Leave Behind album page",
+  "kind": "album",
+  "maker": "Anton Corbijn (cover photograph) for U2",
+  "maker_verified": true,
+  "credit_source": "https://en.wikipedia.org/wiki/All_That_You_Can%27t_Leave_Behind",
+  "year": "2000",
+  "url": "https://www.u2.com/products/all-that-you-can-t-leave-behind",
+  "archived": false,
+  "look_for": "Study the cover only: the band with luggage in a bloomed white airport terminal, a J33-3 gate sign, tiny spaced caps title under the roof",
+  "shot": "gen-x-soft-club-6.jpg",
+  "captured": "2026-12-12"
  },
  {
   "aesthetic": "genericana",
@@ -5910,6 +6000,36 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "metalheart",
+  "rank": 4,
+  "title": "Bicentennial Man title sequence",
+  "kind": "film",
+  "maker": "Imaginary Forces",
+  "maker_verified": true,
+  "credit_source": "https://www.artofthetitle.com/title/bicentennial-man/",
+  "year": "1999",
+  "url": "https://www.artofthetitle.com/title/bicentennial-man/",
+  "archived": false,
+  "look_for": "Stills of blue-lit chrome robot parts and lens eyes in deep black, shallow depth blur, small lowercase credits floating between them",
+  "shot": "metalheart-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "metalheart",
+  "rank": 5,
+  "title": "Xbox logo",
+  "kind": "brand",
+  "maker": "Microsoft",
+  "maker_verified": true,
+  "credit_source": "https://fontsinuse.com/uses/19153/xbox-logo-2001-05-2008-10",
+  "year": "2001",
+  "url": "https://fontsinuse.com/uses/19153/xbox-logo-2001-05-2008-10",
+  "archived": false,
+  "look_for": "Beveled 3D X in acid green with a white glow behind it on black, wide squared tech caps in neon green beside it",
+  "shot": "metalheart-5.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "miami-vice",
   "rank": 1,
   "title": "TIME cover: Miami Vice, Cool Cops, Hot Show",
@@ -6898,6 +7018,66 @@
   "look_for": "Waving-flag GIF header, three-column table layout, small Times text, black label bars and underlined blue links",
   "shot": "old-web-4.jpg",
   "captured": "2026-12-11"
+ },
+ {
+  "aesthetic": "old-web",
+  "rank": 2,
+  "title": "Yahoo! directory home page",
+  "kind": "website",
+  "maker": "Yahoo! (Jerry Yang and David Filo)",
+  "maker_verified": true,
+  "credit_source": "https://en.wikipedia.org/wiki/Yahoo",
+  "year": "1996",
+  "url": "https://web.archive.org/web/19961020022754/http://www9.yahoo.com:80/",
+  "archived": true,
+  "look_for": "Plain white page, red YAHOO! logo between round GIF icons, bold Times category links in underlined blue, one grey search box",
+  "shot": "old-web-2.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "old-web",
+  "rank": 3,
+  "title": "Mars Attacks! movie site",
+  "kind": "website",
+  "maker": "Warner Bros.",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/19961230032822/http://www.marsattacks.com:80/",
+  "year": "1996",
+  "url": "https://web.archive.org/web/19961230032822/http://www.marsattacks.com:80/",
+  "archived": true,
+  "look_for": "Tiled black background of blue starburst lines, yellow US map image map, flame-gradient logo GIF and a blue pill banner in caps",
+  "shot": "old-web-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "old-web",
+  "rank": 4,
+  "title": "Angelfire home page",
+  "kind": "website",
+  "maker": "Angelfire Communications",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/19970605005803/http://www.angelfire.com:80/",
+  "year": "1997",
+  "url": "https://web.archive.org/web/19970605005803/http://www.angelfire.com:80/",
+  "archived": true,
+  "look_for": "Yellow left-border background tile, drop-shadow logo GIF, loud banner ad and bulleted Times links to free home page tools",
+  "shot": "old-web-5.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "old-web",
+  "rank": 5,
+  "title": "The Hampster Dance",
+  "kind": "website",
+  "maker": "Deidre LaCarte",
+  "maker_verified": true,
+  "credit_source": "https://en.wikipedia.org/wiki/Hampster_Dance",
+  "year": "1999",
+  "url": "https://web.archive.org/web/19990423132243/http://www.hampsterdance.com:80/",
+  "archived": true,
+  "look_for": "Rows of looping hamster GIFs repeated edge to edge on white under a bold Times headline and an empty sponsor banner slot",
+  "shot": "old-web-6.jpg",
+  "captured": "2026-12-12"
  },
  {
   "aesthetic": "outrun",
