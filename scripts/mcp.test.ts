@@ -1,7 +1,8 @@
 // The remote MCP server against the real built data. Run after `pnpm build`: node --test scripts/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
+import aesthetics from "../src/data/aesthetics.json" with { type: "json" };
 import { handle } from "../worker/mcp.ts";
 
 // stands in for the Worker's static assets binding, reading the built site
@@ -138,7 +139,10 @@ test("get_kit returns the stylesheet, components and a preview image", async () 
 });
 
 test("get_kit on a look without a kit names the kits there are", async () => {
-  const r = await call("get_kit", { id: "liminal-space" });
+  const kits = new Set(await readdir(new URL("../src/kits", import.meta.url)));
+  const bare = (aesthetics as { id: string }[]).find((a) => !kits.has(a.id));
+  if (!bare) return; // every look has a kit
+  const r = await call("get_kit", { id: bare.id });
   assert.equal(r.isError, true);
   assert.match(r.content[0].text, /frutiger-aero/);
 });
