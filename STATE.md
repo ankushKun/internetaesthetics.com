@@ -214,3 +214,4 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: references round 2: blob-world 4, bubblegum-bling 3, metalheart 3, airbrush-surrealism 3, corporate-cyberspace 3, corporate-grunge 4 = 20 new. 417 references across 98 entries; 70 entries still without. Notes from forks: Web Design Museum and AIGA throw bot checks after repeated requests; Flash-era Wayback captures mostly render blank; Fonts In Use and the People's Graphic Design Archive are reliable, credited sources.
 - 2026-12-12 later: references round 3a: cyberdelia 4, dollar-store-vernacular 3, electroclash 3, four-colors 3 = 13 new; 430 across 102 entries; 66 without.
 - 2026-12-12 later: references 3b: curly-girly 3, cyberbougie 4; 437 across 104 entries; 64 without.
+- 2026-12-12 later: references 4a: health-goth 3, hexatron 4, hipness-purgatory 5, internet-awesomesauce 4 = 16; 453 across 108 entries; 60 without.
