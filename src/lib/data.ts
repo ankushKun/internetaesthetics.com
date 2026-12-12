@@ -129,7 +129,7 @@ export const fontName = (a: Aesthetic) => fontIds[a.id] ?? null;
 export const fontStack = (a: Aesthetic) => (fontOf(a) ? `"${fontOf(a)}",var(--sans)` : "var(--sans)");
 
 /** Who named it, when the research recorded a real name. */
-export const coinedBy = (a: Aesthetic) => (a.coinedBy && !/^n\/a/i.test(a.coinedBy) && !a.coinedBy.includes("(") ? a.coinedBy : "");
+export const coinedBy = (a: Aesthetic) => (a.coinedBy && !/^(n\/a|pending)/i.test(a.coinedBy) && !a.coinedBy.includes("(") ? a.coinedBy : "");
 
 export const url = (a: Aesthetic) => `/aesthetics/${a.id}/`;
 export const familyUrl = (f: Family | string) => `/families/${typeof f === "string" ? f : f.id}/`;
