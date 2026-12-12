@@ -4,7 +4,9 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   site: "https://internetaesthetics.com",
-  trailingSlash: "always",
+  // /x and /x/ are the same page: the dev server serves both, and Cloudflare (auto-trailing-slash) redirects /x to /x/.
+  // Canonical URLs and every link keep the slash.
+  trailingSlash: "ignore",
   build: { format: "directory", inlineStylesheets: "always" },
   compressHTML: true,
   devToolbar: { enabled: false },

@@ -244,6 +244,9 @@ html:has(.sd[open]){overflow:hidden}
 @media(max-width:600px){.sd{width:calc(100% - 20px);margin-top:max(10px,env(safe-area-inset-top,0px))}.sd input{height:52px;font-size:18px}.sd [role=listbox]{max-height:46dvh}}
 
 /* footer */
+/* every page fills the window: short pages keep the footer at the bottom */
+body{display:flex;flex-direction:column;min-height:100dvh}
+main{flex:1 0 auto}
 .ft{border-top:1px solid var(--line);margin-top:40px}
 .ft .wrap{display:grid;gap:14px;padding-block:30px 40px;font-size:14px;color:var(--faint)}
 .ft .r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 28px}
