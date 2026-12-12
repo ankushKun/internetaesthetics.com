@@ -25,7 +25,8 @@ export const load = (onProgress: (share: number) => void) =>
   (loading ??= (async () => {
     const sizes = new Map<string, [number, number]>();
     const progress_callback = (e: { status: string; file?: string; loaded?: number; total?: number }) => {
-      if (e.status !== "progress" || !e.file || !e.total) return;
+      // the model file is nearly all of the download; counting the small config files too reads 100% before it starts
+      if (e.status !== "progress" || !e.file?.endsWith(".onnx") || !e.total) return;
       sizes.set(e.file, [e.loaded ?? 0, e.total]);
       let got = 0, all = 0;
       for (const [l, t] of sizes.values()) (got += l), (all += t);
