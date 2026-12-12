@@ -273,3 +273,4 @@ Done when:
 - 2026-12-12: merged R6 (14 references; all seven at 5). 730 references.
 - 2026-12-12: merged R5 (11 references; Hobby Lobby dropped; live-laugh-love 4; festival-marketplace still 2 after a second full search: best leads are offline print annuals and the Rouse papers). 741 references.
 - 2026-12-12: merged R7 (12 references; Mr. Bolo charm and TMNT storybook dropped; juminocore and neon-ooze at 4). 753 references.
+- 2026-12-12: merged P5 (39 new images plus 2 shared; Organic 96 flyer dropped, doubtful CC0 claim; corporate-scene, indie-sleaze, health-goth at 3). 231 images.
