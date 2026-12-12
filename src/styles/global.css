@@ -138,8 +138,11 @@ mark{background:#fff3a6;color:#0a0a0a;padding:0 2px}
 
 /* thumbnails: a public domain image when there is one, else a poster made from the palette */
 .th{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
-.th picture{display:contents}
 .th img{width:100%;height:100%;object-fit:cover}
+/* a picture sits on a 12px copy of itself and fades in once it loads; the head script marks it, so without script it just shows */
+.pic{display:block;height:100%;background:center/cover no-repeat}
+.pic img{transition:opacity .3s var(--ease)}
+.js .pic img:not([data-loaded]){opacity:0}
 .poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:9% 9% 8%;container-type:inline-size}
 .poster b{font-weight:500;line-height:1;letter-spacing:-.01em;text-wrap:balance}
 .poster b span{white-space:nowrap}
@@ -169,6 +172,7 @@ mark{background:#fff3a6;color:#0a0a0a;padding:0 2px}
 
 /* sky wallpaper panel: a CC0 photo under a blue wash so white text reads */
 .sky{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;color:#fff;background:#3f86d6;box-shadow:var(--shadow)}
+.sky .pic{position:absolute;inset:0;z-index:-2}
 .sky .wall{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 .sky::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(16 74 168 / .8),rgb(16 74 168 / .45) 45%,rgb(16 74 168 / .14) 75%),linear-gradient(180deg,rgb(16 74 168 / .2),rgb(16 74 168 / 0) 40%,rgb(16 74 168 / .3))}
 .sky h2,.sky>.in .lede{color:#fff;text-shadow:0 1px 12px rgb(0 40 110 / .5)}

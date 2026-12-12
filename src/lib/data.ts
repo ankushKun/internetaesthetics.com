@@ -75,6 +75,9 @@ const find = (dir: string, file: string) => {
   if (!m) throw new Error(`missing image ${dir}/${file}`);
   return m.default;
 };
+/** Where an image sits in the repo, for build-time work on its pixels. */
+const paths = new Map(Object.entries(images).map(([k, m]) => [m.default, `src/${k.slice(3)}`]));
+export const pathOf = (src: ImageMetadata) => paths.get(src);
 export const image = (file: string) => find("refs", file);
 export const shotImage = (file: string) => find("shots", file);
 /** An image's licence as a short label, and where it is held; images can carry any licence, always credited. */
