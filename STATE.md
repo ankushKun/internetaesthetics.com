@@ -222,3 +222,4 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: references 6b: shibuya-punk 3, shibuya-kei 3; 499 across 122 entries; 46 without.
 - 2026-12-12 later: references 7a: yume-kawaii 3, austurbane 4; 506 across 124 entries; 44 without.
 - 2026-12-12 later: references 7b: wacky-pomo 3, witch-house 3; 512 across 126 entries; 42 without.
+- 2026-12-12 later: references 7c: urban-grunge 3, utopian-scholastic 4; 519 across 128 entries; 40 without.
