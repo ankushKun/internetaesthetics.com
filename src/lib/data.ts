@@ -6,6 +6,7 @@ import pairs from "../data/pairs.json";
 import trending from "../data/trending.json";
 import refs from "../data/refs.json";
 import covers from "../data/covers.json";
+import tiles from "../data/tiles.json";
 import sky from "../data/sky.json";
 import displayFonts from "../data/display-fonts.json";
 import inspiration from "../data/inspiration.json";
@@ -65,7 +66,7 @@ export const SUPPORT = [
 export const UPDATED = "2026-12-11";
 export const UPDATED_LABEL = "11 december 2026";
 
-const images = import.meta.glob<{ default: ImageMetadata }>("../assets/{refs,shots}/*.{jpg,png,webp}", { eager: true });
+const images = import.meta.glob<{ default: ImageMetadata }>("../assets/{refs,shots,tiles}/*.{jpg,png,webp}", { eager: true });
 const find = (dir: string, file: string) => {
   const m = images[`../assets/${dir}/${file}`];
   if (!m) throw new Error(`missing image ${dir}/${file}`);
@@ -96,8 +97,11 @@ export const get = (id: string) => {
 };
 
 const coverIds = covers as Record<string, string>;
+const tileIds = tiles as Record<string, unknown>;
 const refById = new Map(allRefs.map((r) => [r.id, r]));
 export const coverOf = (a: Aesthetic) => (coverIds[a.id] ? refById.get(coverIds[a.id]) : undefined);
+/** The thumbnail cut from a design reference screenshot (scripts/tiles.mjs), when the look has one. */
+export const tileOf = (a: Aesthetic) => (tileIds[a.id] ? find("tiles", `${a.id}.jpg`) : undefined);
 /** The entry's public domain references, cover first. */
 export const refsOf = (a: Aesthetic) => {
   const c = coverOf(a);
@@ -111,7 +115,7 @@ export const refByFile = (id: string) => {
 };
 
 /** Entries with a real image first, then by how often people look for them. */
-const rank = (a: Aesthetic) => (coverOf(a) ? 10 : 0) + a.popularity;
+const rank = (a: Aesthetic) => (tileOf(a) || coverOf(a) ? 10 : 0) + a.popularity;
 export const ranked = [...all].sort((x, y) => rank(y) - rank(x) || x.name.localeCompare(y.name));
 export const byName = [...all].sort((x, y) => x.name.localeCompare(y.name));
 export const byStart = [...all].sort((x, y) => x.start - y.start || x.name.localeCompare(y.name));

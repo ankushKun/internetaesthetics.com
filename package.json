@@ -15,7 +15,8 @@
     "check": "node scripts/check.mjs dist",
     "test": "node --test scripts/*.test.ts",
     "readme": "node scripts/readme.ts",
-    "fonts": "node scripts/fonts.mjs"
+    "fonts": "node scripts/fonts.mjs",
+    "tiles": "node scripts/tiles.mjs"
   },
   "dependencies": {
     "astro": "7.4.14",
