@@ -5,7 +5,7 @@ import Pic from "../components/Pic.astro";
 import Thumb from "../components/Thumb.astro";
 import FileTile from "../components/FileTile.astro";
 import Sky from "../components/Sky.astro";
-import { all, allFamilies, compactJson, get, image, licenceLabel, ranked, refByFile, familyUrl, url, coverOf, tileOf, hostOf, inspirationOf, shotImage } from "../lib/data";
+import { all, allFamilies, compactJson, get, image, licenceLabel, lum, ranked, rgb, refByFile, familyUrl, url, coverOf, tileOf, hostOf, inspirationOf, shotImage } from "../lib/data";
 import { graph, websiteNodes, page, itemList } from "../lib/seo";
 
 // Every section shows a random handful of the most popular looks. The page carries a pool for each, most popular
@@ -29,6 +29,19 @@ const tallPool = popular.filter(tall);
 const widePool = popular.filter((a) => !tall(a));
 const desk = SLOTS.map((s, i) => ({ a: (s[0] === "p" ? tallPool : widePool)[SLOTS.slice(0, i).filter((x) => x[0] === s[0]).length], style: slotStyle(s), shape: s[0] }));
 const deskRest = [...tallPool.map((a) => ({ a, shape: "p" })), ...widePool.map((a) => ({ a, shape: "l" }))].filter(({ a }) => !desk.some((d) => d.a === a));
+// the folders are the desk styles' families and the stickers colours from their palettes, greys and near-whites
+// last; the hero script picks both again from whichever styles it shows
+const FOLDER: Record<string, string> = {
+  "early-internet-and-y2k": "early internet", "corporate-and-tech": "corporate", "nostalgia-and-dream": "nostalgia",
+  "futures-and-sci-fi": "futures", "nature-and-soft-life": "soft life", "dark-and-gothic": "gothic",
+  "club-rave-and-music": "club and rave", "games-and-3d": "games", "craft-and-print": "craft and print",
+  "art-and-design-history": "art history", "kid-and-teen-pop": "kid pop", "fashion-led": "fashion",
+};
+const chroma = (h: string) => { const c = rgb(h); return (Math.max(...c) - Math.min(...c)) / 255; };
+const swatches = (a: (typeof popular)[number]) => { const ok = a.palette.filter((h) => lum(h) > 0.2 && lum(h) < 0.85), vivid = ok.filter((h) => chroma(h) > 0.25); return vivid.length ? vivid : ok; };
+const deskFams = [...new Set(desk.map((d) => d.a.family))];
+const folders = [...deskFams, ...allFamilies.map((f) => f.id).filter((f) => !deskFams.includes(f))].slice(0, 2);
+const stickers = desk.map((d) => swatches(d.a)[0]).filter(Boolean).slice(0, 2);
 const WALL = 18;
 const wall = popular.slice(0, WALL);
 // one real website per look
@@ -54,21 +67,21 @@ const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description,
       <p>every style the internet has a name for, and how to build it</p>
       <div class="actions"><a class="gel blue" href="/aesthetics/">browse all {all.length} styles</a><a class="gel" href="/agents/">set up your agent</a></div>
     </div>
-    <div class="objs" data-slots={JSON.stringify(SLOTS.map(slotStyle).map((style, i) => [SLOTS[i][0], style]))}>
+    <div class="objs" data-slots={JSON.stringify(SLOTS.map(slotStyle).map((style, i) => [SLOTS[i][0], style]))} data-fams={JSON.stringify(FOLDER)}>
       {[...desk, ...deskRest].map(({ a, shape, style }) => (
-        <div class="obj" data-p={shape} style={style} hidden={!style}>
+        <div class="obj" data-p={shape} data-fam={a.family} data-colors={swatches(a).join(" ")} style={style} hidden={!style}>
           <a class="winlink" href={url(a)}>
             <Win as="span" sm><Thumb a={a} widths={[280, 560]} sizes="(max-width: 1020px) 270px, 265px" /></Win>
             <span class="cap lc">{a.name}</span>
           </a>
         </div>
       ))}
-      <a class="obj deco icon" style="left:20.5%;top:calc(34.4*var(--u))" href={familyUrl("early-internet-and-y2k")}><i class="folder"></i><span>early internet</span></a>
-      <a class="obj deco icon" style="right:19%;top:calc(38.6*var(--u))" href={familyUrl("nostalgia-and-dream")}><i class="folder"></i><span>nostalgia</span></a>
-      <span class="obj deco sticker" style="left:24%;top:calc(5.4*var(--u));transform:rotate(-7deg)" aria-hidden="true"><i style="background:#85ced1"></i>#85ced1</span>
-      <span class="obj deco sticker" style="right:25.5%;top:calc(9.6*var(--u));transform:rotate(6deg)" aria-hidden="true"><i style="background:#ff6fb5"></i>#ff6fb5</span>
+      <a class="obj deco icon" data-folder style="left:20.5%;top:calc(34.4*var(--u))" href={familyUrl(folders[0])}><i class="folder"></i><span>{FOLDER[folders[0]]}</span></a>
+      <a class="obj deco icon" data-folder style="right:19%;top:calc(38.6*var(--u))" href={familyUrl(folders[1])}><i class="folder"></i><span>{FOLDER[folders[1]]}</span></a>
+      <span class="obj deco sticker" data-sticker style="left:24%;top:calc(5.4*var(--u));transform:rotate(-7deg)" aria-hidden="true"><i style={`background:${stickers[0]}`}></i><span>{stickers[0]}</span></span>
+      <span class="obj deco sticker" data-sticker style="right:25.5%;top:calc(9.6*var(--u));transform:rotate(6deg)" aria-hidden="true"><i style={`background:${stickers[1]}`}></i><span>{stickers[1]}</span></span>
     </div>
-    <script is:inline>(()=>{const o=document.currentScript.previousElementSibling,w=[...o.querySelectorAll("[data-p]")],by={p:iaShuffle(w.filter((e)=>e.dataset.p=="p")),l:iaShuffle(w.filter((e)=>e.dataset.p=="l"))},keep=JSON.parse(o.dataset.slots).map(([k,s])=>{const e=by[k].shift();e.style.cssText=s;e.hidden=false;return e});w.forEach((e)=>keep.includes(e)||e.remove());o.prepend(...keep);keep.forEach((e)=>iaSeen.add(e.querySelector("a").getAttribute("href")))})()</script>
+    <script is:inline>(()=>{const o=document.currentScript.previousElementSibling,w=[...o.querySelectorAll("[data-p]")],by={p:iaShuffle(w.filter((e)=>e.dataset.p=="p")),l:iaShuffle(w.filter((e)=>e.dataset.p=="l"))},keep=JSON.parse(o.dataset.slots).map(([k,s])=>{const e=by[k].shift();e.style.cssText=s;e.hidden=false;return e});w.forEach((e)=>keep.includes(e)||e.remove());o.prepend(...keep);keep.forEach((e)=>iaSeen.add(e.querySelector("a").getAttribute("href")));const fams=JSON.parse(o.dataset.fams),mine=[...new Set(keep.map((e)=>e.dataset.fam))],pool=[...iaShuffle(mine),...iaShuffle(Object.keys(fams).filter((f)=>!mine.includes(f)))];o.querySelectorAll("[data-folder]").forEach((a,i)=>{a.href="/aesthetics/"+pool[i]+"/";a.querySelector("span").textContent=fams[pool[i]]});const hues=iaShuffle(keep.map((e)=>e.dataset.colors.split(" ").filter(Boolean)).filter((c)=>c.length)).map((c)=>c[Math.random()*c.length|0]);o.querySelectorAll("[data-sticker]").forEach((t,i)=>{const h=hues[i];if(h){t.querySelector("i").style.background=h;t.querySelector("span").textContent=h}})})()</script>
   </section>
 
   <div class="wrap">

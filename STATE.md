@@ -396,3 +396,7 @@ Done when: the generated forms match submit.ts (test), the checklist round-trips
 ## Phase 24: "look" becomes "style" (2026-12-12)
 - Founder: say style, not look ("every style the internet has a name for, and how to build it"). Changed the noun everywhere people or agents read it: site pages, meta, forms and checklists, the bot's replies and labels (new-style, decline: off-style, decline: style-full), MCP instructions and tool descriptions, SKILL.md, llms.txt, DESIGN.md text, entry Markdown, README, CONTRIBUTING. The verb stays (what to look for, what does it look like, look it up). Identifiers stay (form field id look, type look, look_for, ?look= links) so links and data do not change.
 - README banners (light and dark) and public/og.jpg redrawn with the new line, from the site's own CSS and the same public domain pictures; the og image also drops the old ASCII emoticons and close marks.
+
+
+## Phase 25: hero folders and stickers follow the random styles (2026-12-12)
+- The two folders now open the families of the styles the hero shows (padded with a random other family when they share one), and the two colour stickers carry a palette colour from two of those styles, preferring colourful entries over greys and near-whites. Server defaults match the default desk for no-JS. Checked over four loads in headless Chrome at 1440: every sticker colour came from a shown style and every folder from a shown family.
