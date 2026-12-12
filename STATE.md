@@ -266,3 +266,4 @@ Done when:
 - 2026-12-12: merged P3 (51 images, 14 looks; corporate-memphis none on Commons; flat home icon dropped as generic). 104 images across 52 entries.
 - 2026-12-12: merged P2 (58 images, 14 looks; pixelscape only 1). 162 images across 66 entries.
 - 2026-12-12: merged R4 (13 references; electroclash, health-goth, shibuya-kei, disco-deco, millennium-disco, shibuya-punk at 5, witch-house 4). 678 references.
+- 2026-12-12: merged R3 (14 references; gen-x-home, mallsoft, diner-kitsch, laser-grid, global-village-coffeehouse, nouveau-organic, pastel-southwestern all at 5). 692 references.
