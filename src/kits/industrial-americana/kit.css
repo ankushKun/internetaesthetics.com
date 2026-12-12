@@ -1,0 +1,195 @@
+/* Industrial Americana, the early 1990s Charles S. Anderson look, as a working product: heavy black print on
+   Speckletone-style kraft paper stock, pinned to a poured concrete wall. Rust is the one colour, expanded steel mesh
+   and steel plates are the hardware, and the type is a fat Clarendon, stencil caps and a sturdy American gothic.
+   No gears, factories, tools or clip-art figures: the vernacular is in the paper, the ink and the letters. */
+.ia-industrial-americana {
+  --ia-bg: #a8a091;
+  --ia-concrete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .16 0 0 0 .5 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-formwork: radial-gradient(circle at 75px 60px, #5f5a4f 0 2.5px, #c4bdae 3.5px, transparent 4.5px) 0 0 / 300px 120px, radial-gradient(circle at 225px 60px, #5f5a4f 0 2.5px, #c4bdae 3.5px, transparent 4.5px) 0 0 / 300px 120px, linear-gradient(90deg, rgb(70 64 52 / .28) 1px, transparent 1px) 0 0 / 300px 120px, linear-gradient(180deg, rgb(70 64 52 / .22) 1px, transparent 1px) 0 0 / 300px 120px;
+  --ia-flecks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .2 0 0 0 0 .1 0 0 0 9 -6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --ia-mesh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12'%3E%3Cpath d='M0 6 11 0l11 6-11 6z' fill='none' stroke='%23424038' stroke-width='2'/%3E%3C/svg%3E");
+  --ia-wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .9 0 0 0 7 -4.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  --ia-rust: var(--ia-flecks), linear-gradient(180deg, #c1440e, #8e3a12 70%, #7a4e2d);
+  --ia-steel: repeating-linear-gradient(90deg, transparent 0 3px, rgb(0 0 0 / .28) 3px 4px), linear-gradient(180deg, #d6d3cb, #8d8a82);
+  --ia-surface: #e8d9a8;
+  --ia-surface-2: #f5f1e6;
+  --ia-paper: var(--ia-flecks), #e8d9a8;
+  --ia-text: #1a1a1a;
+  --ia-text-muted: #5b4630;
+  --ia-border: #1a1a1a;
+  --ia-accent: #a8390b;
+  --ia-accent-text: #f5f1e6;
+  --ia-focus: #c1440e;
+  --ia-success: #4a5d23;
+  --ia-warning: #8a5a00;
+  --ia-danger: #8f1d12;
+  --ia-radius: 0px;
+  --ia-shadow: 0 1px 0 rgb(26 26 26 / .4), 0 10px 18px -10px rgb(30 26 18 / .55);
+  --ia-font-body: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+  --ia-font-display: "Ultra", "Clarendon", "Rockwell Extra Bold", Georgia, serif;
+  --ia-font-mono: ui-monospace, "Courier New", monospace;
+  --ia-font-stencil: "Saira Stencil One", "Stencil", Impact, sans-serif;
+  --ia-caps: 800 11.5px/1.2 var(--ia-font-body);
+  color: var(--ia-text);
+  font: 15px/1.55 var(--ia-font-body);
+  background: var(--ia-formwork), var(--ia-concrete), var(--ia-bg);
+}
+
+/* type: a fat Clarendon over a sturdy gothic, stencil caps for small heads */
+.ia-industrial-americana :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-text); letter-spacing: 0; }
+.ia-industrial-americana h1 { font-size: 40px; line-height: 1.05; }
+.ia-industrial-americana h2 { font-size: 24px; line-height: 1.15; }
+.ia-industrial-americana h3 { font: 400 16px/1.2 var(--ia-font-stencil); letter-spacing: .06em; text-transform: uppercase; }
+.ia-industrial-americana a { color: #8e3010; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-industrial-americana a:hover { color: var(--ia-text); }
+.ia-industrial-americana small { color: var(--ia-text-muted); font-size: 12.5px; }
+.ia-industrial-americana strong { font-weight: 800; }
+.ia-industrial-americana code { font: 13.5px var(--ia-font-mono); padding: 0 5px; border: 1px solid #1a1a1a; background: var(--ia-surface-2); }
+.ia-industrial-americana kbd { font: var(--ia-caps); padding: 2px 6px; border: 1.5px solid #1a1a1a; background: var(--ia-surface-2); box-shadow: 0 2px 0 #1a1a1a; }
+.ia-industrial-americana blockquote { margin: 0; padding: 4px 0 4px 14px; border-left: 6px solid #1a1a1a; font-style: italic; color: var(--ia-text-muted); }
+.ia-industrial-americana ul { padding-left: 18px; list-style: square; }
+.ia-industrial-americana ul li::marker { color: #a8390b; }
+.ia-industrial-americana hr { border: 0; height: 6px; width: 100%; background: linear-gradient(#1a1a1a, #1a1a1a) 0 0 / 100% 3px no-repeat, linear-gradient(#1a1a1a, #1a1a1a) 0 5px / 100% 1px no-repeat; }
+.ia-industrial-americana :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: stencilled caps on cream stock; the main action is a rust plate */
+.ia-industrial-americana button { min-height: 36px; padding: 0 16px; border: 2px solid #1a1a1a; border-radius: 0; cursor: pointer; color: var(--ia-text); background: var(--ia-surface-2); font: 400 14px/1 var(--ia-font-stencil); letter-spacing: .07em; text-transform: uppercase; box-shadow: 0 3px 0 #1a1a1a; transition: background-color .12s, translate .08s, box-shadow .08s; }
+.ia-industrial-americana button:hover { background: #fffbf0; }
+.ia-industrial-americana button:active { translate: 0 2px; box-shadow: 0 1px 0 #1a1a1a; }
+.ia-industrial-americana button.ia-primary { color: var(--ia-accent-text); background: var(--ia-accent); }
+.ia-industrial-americana button.ia-primary:hover { background: #8e3010; }
+.ia-industrial-americana button:disabled { cursor: default; translate: none; color: #6f6556; border-style: dashed; border-color: #7d7366; background: #ddd2ad; box-shadow: none; }
+
+/* fields: fresh cream stock in a heavy ink rule */
+.ia-industrial-americana label { font: var(--ia-caps); letter-spacing: .1em; text-transform: uppercase; color: var(--ia-text); }
+.ia-industrial-americana :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 10px; border: 2px solid #1a1a1a; border-radius: 0; background-color: var(--ia-surface-2); color: var(--ia-text); font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; transition: box-shadow .12s; }
+.ia-industrial-americana ::placeholder { color: #776b58; }
+.ia-industrial-americana :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { background-color: #fffbf0; }
+.ia-industrial-americana :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: #1a1a1a; box-shadow: 0 0 0 3px var(--ia-focus); }
+.ia-industrial-americana select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%23f5f1e6'/%3E%3C/svg%3E"), linear-gradient(#1a1a1a, #1a1a1a); background-size: 10px 7px, 26px 100%; background-position: right 8px center, right 0 center; background-repeat: no-repeat; }
+.ia-industrial-americana input[type=search] { padding-left: 32px; background: var(--ia-surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%231a1a1a' stroke-width='2.2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 11px center; }
+.ia-industrial-americana [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #f6e2d6 !important; }
+.ia-industrial-americana .ia-error { color: var(--ia-danger); font-size: 12.5px; font-weight: 700; }
+.ia-industrial-americana :is(input, select, textarea):disabled { color: #6f6556; border-style: dashed; border-color: #7d7366; background-color: #ddd2ad; }
+.ia-industrial-americana fieldset { padding: 12px 14px 14px; border: 2px solid #1a1a1a; border-radius: 0; background: rgb(245 241 230 / .55); }
+.ia-industrial-americana legend { padding: 3px 8px; color: var(--ia-surface-2); background: #1a1a1a; font: 400 12px/1 var(--ia-font-stencil); letter-spacing: .1em; text-transform: uppercase; }
+.ia-industrial-americana fieldset label, .ia-industrial-americana label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; }
+
+/* checkbox, radio and a steel toggle */
+.ia-industrial-americana :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 2px solid #1a1a1a; background: var(--ia-surface-2); cursor: pointer; display: grid; place-content: center; }
+.ia-industrial-americana input[type=checkbox] { border-radius: 0; }
+.ia-industrial-americana input[type=radio] { border-radius: 50%; }
+.ia-industrial-americana :is(input[type=checkbox], input[type=radio]):hover { background: #fffbf0; box-shadow: 0 0 0 2px rgb(168 57 11 / .3); }
+.ia-industrial-americana input[type=checkbox]:checked { background: var(--ia-accent); }
+.ia-industrial-americana input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #f5f1e6; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-industrial-americana input[type=radio]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-accent); }
+.ia-industrial-americana input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 0; background: #b5ad9e; box-shadow: inset 0 2px 0 rgb(0 0 0 / .25); place-content: center start; padding: 0 2px; transition: background-color .15s; }
+.ia-industrial-americana input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 16px; margin: 0; border: 1.5px solid #1a1a1a; rotate: 0deg; background: var(--ia-steel); transition: translate .15s; }
+.ia-industrial-americana input[type=checkbox][role=switch]:checked { background: var(--ia-accent); }
+.ia-industrial-americana input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: an ink bar and a steel plate */
+.ia-industrial-americana input[type=range] { appearance: none; height: 26px; background: transparent; cursor: pointer; }
+.ia-industrial-americana input[type=range]::-webkit-slider-runnable-track { height: 6px; background: #1a1a1a; }
+.ia-industrial-americana input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 24px; margin-top: -9px; border: 2px solid #1a1a1a; background: var(--ia-steel); }
+.ia-industrial-americana input[type=range]::-moz-range-track { height: 6px; background: #1a1a1a; }
+.ia-industrial-americana input[type=range]::-moz-range-thumb { width: 12px; height: 22px; border: 2px solid #1a1a1a; border-radius: 0; background: var(--ia-steel); }
+
+/* progress: rust creeping along a cream channel */
+.ia-industrial-americana progress { appearance: none; height: 14px; border: 2px solid #1a1a1a; border-radius: 0; background: var(--ia-surface-2); overflow: hidden; }
+.ia-industrial-americana progress::-webkit-progress-bar { background: var(--ia-surface-2); }
+.ia-industrial-americana progress::-webkit-progress-value { background: var(--ia-rust); border-right: 2px solid #1a1a1a; }
+.ia-industrial-americana progress::-moz-progress-bar { background: var(--ia-rust); }
+
+/* app bar: black ink over expanded steel mesh */
+.ia-industrial-americana .ia-appbar { min-height: 60px; padding: 0 12px 0 16px; border: 2px solid #1a1a1a; background: var(--ia-wear), var(--ia-mesh), #1a1a1a; box-shadow: var(--ia-shadow); }
+.ia-industrial-americana .ia-brand { display: flex; align-items: center; gap: 10px; color: #f5f1e6; font: 400 24px/1 var(--ia-font-stencil); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.ia-industrial-americana .ia-brand::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #1a1a1a 0 4px, #f5f1e6 4.5px 6px, #c1440e 6.5px); }
+.ia-industrial-americana .ia-brand:hover { color: #fff; }
+.ia-industrial-americana .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-industrial-americana .ia-appbar nav a { padding: 7px 10px; color: #e8d9a8; font: 800 12.5px var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.ia-industrial-americana .ia-appbar nav a:hover { color: #1a1a1a; background: #e8d9a8; }
+.ia-industrial-americana .ia-appbar nav a[aria-current] { color: #1a1a1a; background: #e8d9a8; box-shadow: inset 0 -4px 0 #c1440e; }
+.ia-industrial-americana .ia-appbar input[type=search] { border-color: #f5f1e6; }
+.ia-industrial-americana .ia-appbar button { border-color: #f5f1e6; box-shadow: 0 3px 0 #000; }
+
+/* window: a kraft panel under a rusted steel header */
+.ia-industrial-americana .ia-window { border: 2px solid #1a1a1a; background: var(--ia-paper); box-shadow: var(--ia-shadow); }
+.ia-industrial-americana .ia-window__bar { min-height: 42px; padding: 0 12px 0 16px; border-bottom: 2px solid #1a1a1a; background: var(--ia-wear), var(--ia-flecks), linear-gradient(180deg, #86573a, #6b4126); }
+.ia-industrial-americana .ia-window__title { color: #f5f1e6; font: 400 17px/1 var(--ia-font-stencil); letter-spacing: .08em; text-transform: uppercase; }
+.ia-industrial-americana .ia-window__controls { gap: 6px; }
+.ia-industrial-americana .ia-window__controls button { width: 14px; min-height: 14px; height: 14px; padding: 0; border: 2px solid #f5f1e6; background: transparent; box-shadow: none; }
+.ia-industrial-americana .ia-window__controls button:hover { background: #f5f1e6; }
+.ia-industrial-americana .ia-window__body { padding: 18px 20px 20px; }
+.ia-industrial-americana .ia-window__status { padding: 6px 16px; border-top: 2px solid #1a1a1a; background: var(--ia-surface-2); font: var(--ia-caps); letter-spacing: .1em; text-transform: uppercase; }
+
+/* card: kraft stock in a heavy rule, a short rust bar under the title */
+.ia-industrial-americana .ia-card { padding: 20px; border: 2px solid #1a1a1a; background: var(--ia-paper); box-shadow: var(--ia-shadow); }
+.ia-industrial-americana .ia-card > h2 { padding-bottom: 10px; background: linear-gradient(#a8390b, #a8390b) 0 100% / 48px 5px no-repeat; }
+
+/* tabs: stencil plates, the selected one printed solid */
+.ia-industrial-americana [role=tablist] { gap: 6px; }
+.ia-industrial-americana [role=tab] { min-height: 32px; padding: 0 14px; box-shadow: none; }
+.ia-industrial-americana [role=tab]:hover { background: #fffbf0; }
+.ia-industrial-americana [role=tab]:active { translate: none; }
+.ia-industrial-americana [role=tab][aria-selected=true] { color: #f5f1e6; background: #1a1a1a; }
+
+/* table: a black head band, ruled rows */
+.ia-industrial-americana table { font-size: 14.5px; border: 2px solid #1a1a1a; background: rgb(245 241 230 / .5); }
+.ia-industrial-americana th { padding: 8px 10px; color: #f5f1e6; background: #1a1a1a; font: var(--ia-caps); letter-spacing: .12em; text-transform: uppercase; }
+.ia-industrial-americana td { padding: 8px 10px; border-bottom: 1px solid rgb(26 26 26 / .28); font-variant-numeric: tabular-nums; }
+.ia-industrial-americana tbody tr:last-child td { border-bottom: 0; }
+.ia-industrial-americana tbody tr:hover td { background: #f5f1e6; }
+
+/* badges: inspection tags with a punched hole */
+.ia-industrial-americana .ia-badge { gap: 5px; height: 22px; padding: 0 7px 0 5px; border: 1.5px solid #1a1a1a; color: #1a1a1a; background: var(--ia-surface-2); font: 400 12px/1 var(--ia-font-stencil); letter-spacing: .08em; text-transform: uppercase; }
+.ia-industrial-americana .ia-badge::before { content: ""; width: 6px; height: 6px; border: 1.5px solid #1a1a1a; border-radius: 50%; background: #a8a091; }
+.ia-industrial-americana .ia-badge[data-tone=success] { color: #f5f1e6; background: var(--ia-success); }
+.ia-industrial-americana .ia-badge[data-tone=warning] { color: #1a1a1a; background: #d9a441; }
+.ia-industrial-americana .ia-badge[data-tone=danger] { color: #f5f1e6; background: var(--ia-danger); }
+
+/* alerts: a printed notice with a heavy left bar */
+.ia-industrial-americana .ia-alert { padding: 10px 14px; border: 2px solid #1a1a1a; border-left-width: 8px; background: var(--ia-surface-2); color: var(--ia-text); }
+.ia-industrial-americana .ia-alert[data-tone=danger] { border-color: var(--ia-danger); background: #f6e2d6; color: #6e1a10; }
+
+/* menu */
+.ia-industrial-americana .ia-menu { padding: 4px; border: 2px solid #1a1a1a; background: var(--ia-surface-2); box-shadow: 4px 4px 0 rgb(26 26 26 / .85); font-size: 14.5px; }
+.ia-industrial-americana .ia-menu [role=menuitem] { padding: 7px 10px; }
+.ia-industrial-americana .ia-menu [role=menuitem]:hover { color: #f5f1e6; background: #1a1a1a; }
+.ia-industrial-americana .ia-menu [aria-disabled=true] { color: #7a6f5e; }
+.ia-industrial-americana .ia-menu [aria-disabled=true]:hover { color: #7a6f5e; background: none; }
+.ia-industrial-americana .ia-menu [role=separator] { height: 2px; margin: 4px 6px; background: #1a1a1a; }
+
+/* tooltip */
+.ia-industrial-americana [role=tooltip] { padding: 5px 9px; color: #f5f1e6; background: #1a1a1a; font: 700 12.5px var(--ia-font-body); }
+
+/* disclosure */
+.ia-industrial-americana details { border: 2px solid #1a1a1a; background: var(--ia-paper); }
+.ia-industrial-americana details + details { margin-top: 6px; }
+.ia-industrial-americana summary { padding: 10px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.ia-industrial-americana summary::-webkit-details-marker { display: none; }
+.ia-industrial-americana summary::before { content: "+"; flex: none; display: grid; place-content: center; width: 18px; height: 18px; color: #f5f1e6; background: #1a1a1a; font: 400 15px/1 var(--ia-font-stencil); }
+.ia-industrial-americana details[open] summary::before { content: "-"; }
+.ia-industrial-americana summary:hover { background: rgb(245 241 230 / .7); }
+.ia-industrial-americana details p { margin: 0; padding: 0 14px 12px 42px; color: var(--ia-text-muted); }
+
+/* hero: a kraft poster, a black head band and a mesh strip at the foot */
+.ia-industrial-americana .ia-hero { position: relative; padding: 58px 40px 76px; border: 2px solid #1a1a1a; background: var(--ia-wear) 0 100% / 200px 30px repeat-x, var(--ia-mesh) 0 100% / 22px 12px repeat-x, linear-gradient(#1a1a1a, #1a1a1a) 0 100% / 100% 30px no-repeat, linear-gradient(#1a1a1a, #1a1a1a) 0 0 / 100% 12px no-repeat, linear-gradient(#a8390b, #a8390b) 0 12px / 100% 4px no-repeat, var(--ia-paper); box-shadow: var(--ia-shadow); }
+.ia-industrial-americana .ia-hero h1 { max-width: 20ch; font-size: clamp(32px, 5vw, 52px); }
+.ia-industrial-americana .ia-hero p { max-width: 40ch; font-size: 17px; }
+
+/* pricing: the featured plan is printed in rust */
+.ia-industrial-americana .ia-pricing .ia-card:nth-child(2) { border-width: 3px; box-shadow: inset 0 8px 0 #a8390b, var(--ia-shadow); }
+.ia-industrial-americana .ia-price { font: 400 38px/1 var(--ia-font-display); }
+.ia-industrial-americana .ia-price small { margin-left: 4px; font: 700 13px var(--ia-font-body); }
+.ia-industrial-americana .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 4px; }
+.ia-industrial-americana .ia-pricing li { padding-left: 20px; background: linear-gradient(#a8390b, #a8390b) 2px .5em / 8px 8px no-repeat; }
+
+@media (max-width: 480px) {
+  .ia-industrial-americana .ia-appbar { gap: 8px; padding-left: 12px; }
+  .ia-industrial-americana .ia-brand { font-size: 20px; }
+  .ia-industrial-americana .ia-appbar button { padding-inline: 12px; }
+  .ia-industrial-americana .ia-window__body { padding: 16px; }
+  .ia-industrial-americana .ia-hero { padding: 44px 20px 66px; }
+  .ia-industrial-americana .ia-hero h1 { font-size: 32px; }
+}

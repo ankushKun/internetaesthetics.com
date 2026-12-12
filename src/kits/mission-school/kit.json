@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Londrina Solid", "weights": "400;900" },
+    { "family": "Vollkorn", "weights": "400;600" }
+  ],
+  "notes": [
+    "Paint it by hand on found wood: the page is weathered tan planks (#b59c6e, 72px boards with grain and dark seams), panels are cream house paint (#e9dfc9) brushed over board, and paint chips back to the wood here and there. Flat gallery light, a soft drop and a brown board edge; never gloss.",
+    "Keep the palette muted and urban: tan #c2a878, oxblood #8c3b2e for the main action (cream text, 5.6:1), slate blue #3e5c6b for the app bar and selected states, charcoal #2f2f2f for ink and edges. No neon and no digital vectors.",
+    "Letter like a sign painter: Londrina Solid 900 caps for headings, buttons and painted bands, each with a hard 2px shade (tan on cream, charcoal on colour), Londrina Solid 400 for small labels and tags. Body is Vollkorn 15.5px, warm and readable.",
+    "Corners are hand-cut, never perfect: radii vary by corner (for example 7px 3px 6px 4px). Signs carry a painted pinstripe inset 5px from the edge, oxblood on cream and cream on colour.",
+    "Painted bands show brush streaks: faint horizontal strokes over the flat colour. Window bars are oxblood, the app bar is slate, the status line is a bare wood strip.",
+    "No faces, bottles, tags, hobo symbols or murals: the folk feel is the lettering, the paint and the wood, not pictures."
+  ]
+}

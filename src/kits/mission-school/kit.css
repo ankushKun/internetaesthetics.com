@@ -1,0 +1,186 @@
+/* Mission School, the 1990s San Francisco folk and street painting scene, as a working product: weathered tan
+   planks, cream house paint brushed over board, flat muted colour (oxblood, slate blue, charcoal), sign-painter caps
+   with a hard shade, hand-cut corners and a painted pinstripe. No faces, bottles, tags or murals: the folk feel is
+   the lettering, the paint and the wood. */
+.ia-mission-school {
+  --ia-bg: #b59c6e;
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='144'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .28' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --ia-planks: linear-gradient(180deg, rgb(47 35 20 / .55) 0 2px, rgb(255 240 210 / .12) 2px 3px, transparent 3px) 0 0 / 100% 72px, repeating-linear-gradient(180deg, transparent 0 72px, rgb(70 50 25 / .1) 72px 144px, rgb(255 245 220 / .06) 144px 216px);
+  --ia-chips: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .76 0 0 0 0 .67 0 0 0 0 .5 0 0 0 14 -10.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  --ia-fade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .89 0 0 0 0 .8 0 0 0 .8 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --ia-brush: repeating-linear-gradient(180deg, rgb(255 255 255 / .06) 0 1px, transparent 1px 4px, rgb(0 0 0 / .07) 4px 5px, transparent 5px 9px);
+  --ia-surface: #e9dfc9;
+  --ia-surface-2: #f3ecdc;
+  --ia-text: #2f2f2f;
+  --ia-text-muted: #5c5045;
+  --ia-border: #2f2f2f;
+  --ia-accent: #8c3b2e;
+  --ia-accent-text: #f3ecdc;
+  --ia-focus: #3e5c6b;
+  --ia-success: #4f6b4a;
+  --ia-warning: #8a6418;
+  --ia-danger: #8c3b2e;
+  --ia-radius: 5px;
+  --ia-cut: 7px 3px 6px 4px;
+  --ia-shadow: 3px 4px 0 #6f5a3a, 0 10px 18px -8px rgb(40 30 15 / .5);
+  --ia-font-body: "Vollkorn", Georgia, serif;
+  --ia-font-display: "Londrina Solid", "Arial Black", Impact, sans-serif;
+  --ia-font-mono: ui-monospace, "Courier New", monospace;
+  --ia-pin: inset 0 0 0 5px var(--ia-surface), inset 0 0 0 6.5px #8c3b2e;
+  color: var(--ia-text);
+  font: 15.5px/1.55 var(--ia-font-body);
+  background: var(--ia-planks), var(--ia-grain), var(--ia-bg);
+}
+
+/* type: sign-painter caps with a hard shade over a warm book face */
+.ia-mission-school :is(h1, h2) { font-family: var(--ia-font-display); font-weight: 900; color: var(--ia-text); letter-spacing: .02em; text-transform: uppercase; text-shadow: 2px 2px 0 #c2a878; }
+.ia-mission-school h1 { font-size: 44px; line-height: 1; }
+.ia-mission-school h2 { font-size: 28px; line-height: 1.05; }
+.ia-mission-school h3 { font: 400 18px/1.1 var(--ia-font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--ia-accent); }
+.ia-mission-school a { color: var(--ia-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-mission-school a:hover { color: var(--ia-text); }
+.ia-mission-school small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-mission-school strong { font-weight: 600; }
+.ia-mission-school code { font: 13.5px var(--ia-font-mono); padding: 0 5px; border-radius: 3px 2px 4px 2px; background: #ddd0b2; }
+.ia-mission-school kbd { font: 400 13px var(--ia-font-display); padding: 1px 7px; border: 2px solid #2f2f2f; border-radius: 4px 2px 5px 3px; background: var(--ia-surface-2); }
+.ia-mission-school blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 4px solid #3e5c6b; font-style: italic; color: var(--ia-text-muted); }
+.ia-mission-school ul li::marker { color: var(--ia-accent); }
+.ia-mission-school hr { border: 0; height: 4px; width: 100%; border-radius: 3px 1px 2px 4px; background: #2f2f2f; opacity: .85; }
+.ia-mission-school :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: hand-cut painted plaques */
+.ia-mission-school button { min-height: 38px; padding: 0 18px; border: 2px solid #2f2f2f; border-radius: 7px 3px 6px 4px; cursor: pointer; color: var(--ia-text); background: var(--ia-brush), var(--ia-surface-2); font: 900 16px/1 var(--ia-font-display); letter-spacing: .05em; text-transform: uppercase; box-shadow: 0 3px 0 #2f2f2f; transition: background-color .12s, translate .08s, box-shadow .08s; }
+.ia-mission-school button:hover { background: var(--ia-brush), #fff8e8; }
+.ia-mission-school button:active { translate: 0 2px; box-shadow: 0 1px 0 #2f2f2f; }
+.ia-mission-school button.ia-primary { color: var(--ia-accent-text); background: var(--ia-brush), var(--ia-accent); text-shadow: 1.5px 1.5px 0 #2f2f2f; }
+.ia-mission-school button.ia-primary:hover { background: var(--ia-brush), #7a3024; }
+.ia-mission-school button:disabled { cursor: default; translate: none; color: #6e6457; border-color: #8f8270; border-style: dashed; background: #ddd2ba; box-shadow: none; text-shadow: none; }
+
+/* fields: fresh cream paint in a brushed charcoal edge */
+.ia-mission-school label { font: 400 15px/1.1 var(--ia-font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--ia-text); }
+.ia-mission-school :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 38px; padding: 6px 11px; border: 2px solid #2f2f2f; border-radius: 4px 2px 5px 3px; background-color: var(--ia-surface-2); color: var(--ia-text); font: 400 15.5px var(--ia-font-body); letter-spacing: 0; text-transform: none; transition: box-shadow .12s; }
+.ia-mission-school ::placeholder { color: #807463; }
+.ia-mission-school :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { background-color: #fff8e8; }
+.ia-mission-school :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: 0 0 0 3px var(--ia-focus); }
+.ia-mission-school select { appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 7l5-5.5' fill='none' stroke='%232f2f2f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.ia-mission-school input[type=search] { padding-left: 32px; background: var(--ia-surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%232f2f2f' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 11px center; }
+.ia-mission-school [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #f4dfd4 !important; }
+.ia-mission-school .ia-error { color: var(--ia-danger); font-size: 13px; font-weight: 600; }
+.ia-mission-school :is(input, select, textarea):disabled { color: #6e6457; border-color: #8f8270; border-style: dashed; background-color: #ddd2ba; }
+.ia-mission-school fieldset { padding: 12px 14px 14px; border: 2px solid #2f2f2f; border-radius: 6px 3px 7px 2px; background: rgb(243 236 220 / .5); }
+.ia-mission-school legend { padding: 2px 9px; border-radius: 3px 1px 4px 2px; color: var(--ia-surface-2); background: #3e5c6b; font: 400 14px/1.1 var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; }
+.ia-mission-school fieldset label, .ia-mission-school label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15.5px var(--ia-font-body); letter-spacing: 0; text-transform: none; }
+
+/* checkbox, radio and switch: painted shapes */
+.ia-mission-school :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 19px; height: 19px; border: 2px solid #2f2f2f; background: var(--ia-surface-2); cursor: pointer; display: grid; place-content: center; }
+.ia-mission-school input[type=checkbox] { border-radius: 4px 2px 5px 2px; }
+.ia-mission-school input[type=radio] { border-radius: 50%; }
+.ia-mission-school :is(input[type=checkbox], input[type=radio]):hover { background: #fff8e8; box-shadow: 0 0 0 2px rgb(62 92 107 / .35); }
+.ia-mission-school input[type=checkbox]:checked { background: var(--ia-accent); }
+.ia-mission-school input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2.5px solid #f3ecdc; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-mission-school input[type=radio]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ia-accent); }
+.ia-mission-school input[type=checkbox][role=switch] { width: 46px; height: 25px; border-radius: 13px 11px 12px 13px; background: #c9b997; place-content: center start; padding: 0 2px; transition: background-color .15s; }
+.ia-mission-school input[type=checkbox][role=switch]::before { content: ""; width: 17px; height: 17px; margin: 0; border: 2px solid #2f2f2f; border-radius: 50%; rotate: 0deg; background: var(--ia-surface-2); transition: translate .15s; }
+.ia-mission-school input[type=checkbox][role=switch]:checked { background: var(--ia-brush), #3e5c6b; }
+.ia-mission-school input[type=checkbox][role=switch]:checked::before { translate: 21px 0; }
+
+/* range: a painted line and a dab */
+.ia-mission-school input[type=range] { appearance: none; height: 26px; background: transparent; cursor: pointer; }
+.ia-mission-school input[type=range]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px 1px 2px 3px; background: #2f2f2f; }
+.ia-mission-school input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7.5px; border: 2px solid #2f2f2f; border-radius: 50% 45% 50% 48%; background: var(--ia-accent); box-shadow: inset 0 0 0 3px #f3ecdc; }
+.ia-mission-school input[type=range]::-moz-range-track { height: 5px; background: #2f2f2f; }
+.ia-mission-school input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid #2f2f2f; border-radius: 50%; background: var(--ia-accent); }
+
+/* progress: slate paint along a bare board */
+.ia-mission-school progress { appearance: none; height: 14px; border: 2px solid #2f2f2f; border-radius: 4px 2px 5px 3px; background: #c9b997; overflow: hidden; }
+.ia-mission-school progress::-webkit-progress-bar { background: var(--ia-grain), #c9b997; }
+.ia-mission-school progress::-webkit-progress-value { background: var(--ia-brush), #3e5c6b; }
+.ia-mission-school progress::-moz-progress-bar { background: #3e5c6b; }
+
+/* app bar: a slate sign board */
+.ia-mission-school .ia-appbar { min-height: 62px; padding: 0 12px 0 18px; border-radius: var(--ia-cut); background: var(--ia-fade), var(--ia-brush), #3e5c6b; box-shadow: inset 0 0 0 4px #3e5c6b, inset 0 0 0 5.5px #e9dfc9, var(--ia-shadow); }
+.ia-mission-school .ia-brand { color: #f3ecdc; font: 900 28px/1 var(--ia-font-display); letter-spacing: .03em; text-transform: uppercase; text-decoration: none; text-shadow: 2px 2px 0 #8c3b2e; }
+.ia-mission-school .ia-brand:hover { color: #fff; }
+.ia-mission-school .ia-appbar nav { margin-left: 16px; gap: 4px; }
+.ia-mission-school .ia-appbar nav a { padding: 6px 10px; border-radius: 4px 2px 5px 3px; color: #e9dfc9; font: 400 17px/1 var(--ia-font-display); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; }
+.ia-mission-school .ia-appbar nav a:hover { background: rgb(233 223 201 / .14); }
+.ia-mission-school .ia-appbar nav a[aria-current] { color: #f3ecdc; background: linear-gradient(#c2a878, #c2a878) 10px calc(100% - 2px) / calc(100% - 20px) 4px no-repeat; }
+.ia-mission-school .ia-appbar :focus-visible { outline-color: #f3ecdc; }
+.ia-mission-school .ia-appbar button { border-color: #f3ecdc; box-shadow: 0 3px 0 #22343d; }
+
+/* window: a cream board under an oxblood painted band */
+.ia-mission-school .ia-window { border-radius: var(--ia-cut); background: var(--ia-chips), var(--ia-surface); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-mission-school .ia-window__bar { min-height: 46px; padding: 0 14px 0 18px; background: var(--ia-fade), var(--ia-brush), var(--ia-accent); }
+.ia-mission-school .ia-window__title { color: #f3ecdc; font: 900 21px/1 var(--ia-font-display); letter-spacing: .04em; text-transform: uppercase; text-shadow: 2px 2px 0 #2f2f2f; }
+.ia-mission-school .ia-window__controls { gap: 7px; }
+.ia-mission-school .ia-window__controls button { width: 15px; min-height: 15px; height: 15px; padding: 0; border: 2px solid #f3ecdc; border-radius: 50%; background: transparent; box-shadow: none; }
+.ia-mission-school .ia-window__controls button:hover { background: #f3ecdc; }
+.ia-mission-school .ia-window__body { padding: 18px 20px 20px; }
+.ia-mission-school .ia-window__status { padding: 7px 18px; background: var(--ia-planks), var(--ia-grain), #b59c6e; color: #2a2018; font-style: italic; font-size: 14px; }
+
+/* card: a painted sign with a pinstripe */
+.ia-mission-school .ia-card { padding: 22px; border-radius: var(--ia-cut); background: var(--ia-chips), var(--ia-surface); box-shadow: var(--ia-pin), var(--ia-shadow); }
+
+/* tabs: small plaques; selected is slate */
+.ia-mission-school [role=tablist] { gap: 6px; }
+.ia-mission-school [role=tab] { min-height: 32px; padding: 0 14px; font-size: 15px; box-shadow: none; }
+.ia-mission-school [role=tab]:active { translate: none; }
+.ia-mission-school [role=tab][aria-selected=true] { color: #f3ecdc; background: var(--ia-brush), #3e5c6b; }
+
+/* table: painted caps head, hand-ruled rows */
+.ia-mission-school table { font-size: 15px; }
+.ia-mission-school th { padding: 8px 10px; font: 400 15px var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; border-bottom: 4px solid #8c3b2e; }
+.ia-mission-school td { padding: 8px 10px; border-bottom: 2px dotted rgb(47 47 47 / .35); font-variant-numeric: tabular-nums; }
+.ia-mission-school tbody tr:hover td { background: rgb(243 236 220 / .8); }
+
+/* badges: painted chips */
+.ia-mission-school .ia-badge { height: 23px; padding: 0 9px; border-radius: 5px 2px 4px 3px; color: #f3ecdc; background: #3e5c6b; font: 400 14px/1 var(--ia-font-display); letter-spacing: .06em; text-transform: uppercase; }
+.ia-mission-school .ia-badge[data-tone=success] { background: var(--ia-success); }
+.ia-mission-school .ia-badge[data-tone=warning] { color: #2f2f2f; background: #c9a24a; }
+.ia-mission-school .ia-badge[data-tone=danger] { background: var(--ia-danger); }
+
+/* alerts */
+.ia-mission-school .ia-alert { padding: 10px 14px; border: 2px solid #2f2f2f; border-left-width: 7px; border-left-color: #3e5c6b; border-radius: 6px 3px 5px 2px; background: var(--ia-surface-2); color: var(--ia-text); }
+.ia-mission-school .ia-alert[data-tone=danger] { border-color: var(--ia-danger); background: #f4dfd4; color: #6b2a20; }
+
+/* menu */
+.ia-mission-school .ia-menu { padding: 5px; border: 2px solid #2f2f2f; border-radius: 6px 3px 7px 3px; background: var(--ia-surface-2); box-shadow: 3px 4px 0 #6f5a3a; font-size: 15px; }
+.ia-mission-school .ia-menu [role=menuitem] { padding: 7px 10px; border-radius: 3px; }
+.ia-mission-school .ia-menu [role=menuitem]:hover { color: #f3ecdc; background: #3e5c6b; }
+.ia-mission-school .ia-menu [role=menuitem]:hover kbd { color: var(--ia-text); }
+.ia-mission-school .ia-menu [aria-disabled=true] { color: #7d7262; }
+.ia-mission-school .ia-menu [aria-disabled=true]:hover { color: #7d7262; background: none; }
+.ia-mission-school .ia-menu [role=separator] { height: 0; margin: 5px 8px; border-top: 2px dotted rgb(47 47 47 / .5); }
+
+/* tooltip */
+.ia-mission-school [role=tooltip] { padding: 5px 10px; border-radius: 4px 2px 5px 2px; color: #f3ecdc; background: #2f2f2f; font-size: 13.5px; }
+
+/* disclosure */
+.ia-mission-school details { border: 2px solid #2f2f2f; border-radius: 6px 3px 5px 3px; background: var(--ia-surface); }
+.ia-mission-school details + details { margin-top: 7px; }
+.ia-mission-school summary { padding: 10px 14px; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.ia-mission-school summary::-webkit-details-marker { display: none; }
+.ia-mission-school summary::before { content: "+"; flex: none; width: 14px; color: var(--ia-accent); font: 900 20px/1 var(--ia-font-display); }
+.ia-mission-school details[open] summary::before { content: "-"; }
+.ia-mission-school summary:hover { background: rgb(243 236 220 / .8); }
+.ia-mission-school details p { margin: 0; padding: 0 14px 12px 38px; color: var(--ia-text-muted); }
+
+/* hero: a hand-painted sign on a board, the wood showing at the edge */
+.ia-mission-school .ia-hero { padding: 54px 44px 58px; border: 12px solid transparent; border-radius: 10px 4px 8px 5px; background: var(--ia-chips), var(--ia-fade), linear-gradient(var(--ia-surface), var(--ia-surface)), var(--ia-planks), var(--ia-grain), #8a7350; background-origin: border-box; background-clip: padding-box, padding-box, padding-box, border-box, border-box, border-box, border-box; box-shadow: inset 0 0 0 6px var(--ia-surface), inset 0 0 0 8px #8c3b2e, var(--ia-shadow); }
+.ia-mission-school .ia-hero h1 { max-width: 18ch; font-size: clamp(36px, 5.4vw, 60px); color: var(--ia-accent); text-shadow: 3px 3px 0 #2f2f2f; }
+.ia-mission-school .ia-hero p { max-width: 40ch; font-size: 18px; }
+
+/* pricing: the featured plan gets a slate pinstripe */
+.ia-mission-school .ia-pricing .ia-card:nth-child(2) { box-shadow: inset 0 0 0 5px var(--ia-surface), inset 0 0 0 7px #3e5c6b, var(--ia-shadow); }
+.ia-mission-school .ia-price { font: 900 42px/1 var(--ia-font-display); text-shadow: 2px 2px 0 #c2a878; }
+.ia-mission-school .ia-price small { margin-left: 4px; font: italic 400 14px var(--ia-font-body); text-shadow: none; }
+.ia-mission-school .ia-pricing ul { padding-left: 18px; display: grid; gap: 4px; }
+
+@media (max-width: 480px) {
+  .ia-mission-school .ia-appbar { gap: 8px; padding-left: 14px; }
+  .ia-mission-school .ia-brand { font-size: 24px; }
+  .ia-mission-school .ia-appbar button { padding-inline: 12px; }
+  .ia-mission-school .ia-window__body { padding: 16px; }
+  .ia-mission-school .ia-hero { padding: 36px 20px 40px; border-width: 9px; }
+  .ia-mission-school .ia-hero h1 { font-size: 36px; }
+}

@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Ultra", "weights": "400" },
+    { "family": "Saira Stencil One", "weights": "400" },
+    { "family": "Libre Franklin", "weights": "400;700;800" }
+  ],
+  "notes": [
+    "Print it, then bolt it to the wall: panels are Speckletone-style kraft paper stock (#e8d9a8 with dark fibre flecks) set on a poured concrete ground (#a8a091) with formwork seams and tie holes. Raw warehouse daylight, a soft contact shadow, square corners.",
+    "Ink is near-black #1a1a1a and does the heavy lifting: 2px rules around every panel and control, black bars for the app bar and table head, a thick-thin printed look. Cream #f5f1e6 is the fresh paper for fields and default buttons.",
+    "Use rust as the one colour: the main action is #a8390b with cream text (5.7:1); #c1440e is decoration and the focus ring; #7a4e2d rusted steel colours the window bar. Fill progress with a speckled rust gradient.",
+    "Steel shows only as material: the app bar carries an expanded-metal diamond mesh over black, and the range thumb and switch knob are steel plates with grip lines. No gears, factories, tools or clip-art figures; the vernacular lives in the type and the paper.",
+    "Type is a three-part print job: a fat Clarendon (Ultra) for headings and prices, stencil caps (Saira Stencil One) for buttons, tabs, window titles and tags, and a sturdy American gothic (Libre Franklin) for body at 15px and small 800-weight caps labels.",
+    "Status badges are inspection tags: cream card, 1.5px ink edge, a punched hole and stencil caps. Success is olive drab #4a5d23, warning ochre #8a5a00, danger #8f1d12.",
+    "Avoid pastels, gloss and cute illustration; keep the colour subdued and the edges hard."
+  ]
+}
