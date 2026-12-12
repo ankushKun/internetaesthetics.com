@@ -400,3 +400,4 @@ Done when: the generated forms match submit.ts (test), the checklist round-trips
 
 ## Phase 25: hero folders and stickers follow the random styles (2026-12-12)
 - The two folders now open the families of the styles the hero shows (padded with a random other family when they share one), and the two colour stickers carry a palette colour from two of those styles, preferring colourful entries over greys and near-whites. Server defaults match the default desk for no-JS. Checked over four loads in headless Chrome at 1440: every sticker colour came from a shown style and every folder from a shown family.
+- Menu bar logo is now public/favicon.svg itself (was a CSS gradient copy that lost the green hill at 20px), so the tab icon and the site mark are one drawing.

@@ -13,7 +13,7 @@ const here = (h: string) => (current === h ? "page" : undefined);
 ---
 <header class="mb">
   <div class="in">
-    <a class="brand" href="/"><span class="orb" aria-hidden="true"></span>internet aesthetics</a>
+    <a class="brand" href="/"><img class="orb" src="/favicon.svg" alt="" width="20" height="20" />internet aesthetics</a>
     <nav id="nav" popover aria-label="Main">
       {NAV.map(([n, h]) => <a href={h} aria-current={here(h)}>{n}</a>)}
       <a class="m-only" href="/agents/" aria-current={here("/agents/")}>for agents</a>
