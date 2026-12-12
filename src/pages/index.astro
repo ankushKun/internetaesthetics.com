@@ -17,14 +17,15 @@ const tall = (a: (typeof popular)[number]) => {
   const c = !tileOf(a) && coverOf(a);
   return !!c && image(c.file).height > image(c.file).width;
 };
-const SLOTS: ["p" | "l", string, number][] = [
-  ["p", "left:2.6%;top:calc(4.6*var(--u));width:calc(13.2*var(--u))", 0.24],
-  ["l", "left:34%;top:calc(1.8*var(--u));width:calc(14.9*var(--u))", 0.21],
-  ["l", "right:4%;top:calc(3.6*var(--u));width:calc(18.4*var(--u))", 0.12],
-  ["p", "right:2.6%;top:calc(27.6*var(--u));width:calc(11.7*var(--u))", 0.26],
-  ["l", "left:3%;top:calc(30.6*var(--u));width:calc(17.4*var(--u))", 0.17],
+// each slot opens outward from the title: it starts nearer the title (--from) and later the further away it sits
+const SLOTS: ["p" | "l", string, number, string][] = [
+  ["p", "left:2.6%;top:calc(4.6*var(--u));width:calc(13.2*var(--u))", 0.245, "24px 12px"],
+  ["l", "left:34%;top:calc(1.8*var(--u));width:calc(14.9*var(--u))", 0.14, "4px 20px"],
+  ["l", "right:4%;top:calc(3.6*var(--u));width:calc(18.4*var(--u))", 0.2, "-24px 14px"],
+  ["p", "right:2.6%;top:calc(27.6*var(--u));width:calc(11.7*var(--u))", 0.305, "-24px -10px"],
+  ["l", "left:3%;top:calc(30.6*var(--u));width:calc(17.4*var(--u))", 0.28, "24px -10px"],
 ];
-const slotStyle = ([shape, pos, d]: (typeof SLOTS)[number]) => `${pos};--ar:${shape === "p" ? "3/4" : "4/3"};--d:${d}s`;
+const slotStyle = ([shape, pos, d, from]: (typeof SLOTS)[number]) => `${pos};--ar:${shape === "p" ? "3/4" : "4/3"};--d:${d}s;--from:${from}`;
 const tallPool = popular.filter(tall);
 const widePool = popular.filter((a) => !tall(a));
 const desk = SLOTS.map((s, i) => ({ a: (s[0] === "p" ? tallPool : widePool)[SLOTS.slice(0, i).filter((x) => x[0] === s[0]).length], style: slotStyle(s), shape: s[0] }));
@@ -63,7 +64,7 @@ const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description,
   window.iaPick=(el,n)=>iaShuffle([...el.children]).filter((c)=>iaSeen.has(c.getAttribute("href"))?c.remove():1).forEach((c,i)=>i<n?(c.hidden=false,el.append(c)):c.remove());</script>
   <section class="desk">
     <div class="hello">
-      <h1>internet <br class="brk" />aesthetics</h1>
+      <h1><span>internet</span> <br class="brk" /><span>aesthetics</span></h1>
       <p>every style the internet has a name for, and how to build it</p>
       <div class="actions"><a class="gel blue" href="/aesthetics/">browse all {all.length} styles</a><a class="gel" href="/agents/">set up your agent</a></div>
     </div>
@@ -90,6 +91,7 @@ const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description,
       <div class="pane"><div class="files">{popular.map((a, i) => <FileTile a={a} attrs={i < WALL ? {} : { hidden: "" }} />)}</div><script is:inline>iaPick(document.currentScript.previousElementSibling,18)</script></div>
       <div class="status"><span>{all.length} aesthetics</span><a href="/aesthetics/">open all</a></div>
     </Win>
+    <script is:inline>(()=>{const w=document.currentScript.previousElementSibling,go=(d)=>{w.style.setProperty("--bd",d);w.setAttribute("data-in","")};if(w.getBoundingClientRect().top<innerHeight*.92)go(".38s");else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();go("0s")}},{rootMargin:"0px 0px -8% 0px"}).observe(w)})()</script>
   </div>
 
   <section class="band"><div class="wrap">
@@ -154,17 +156,24 @@ $ curl $ia/aesthetics/{demos[0].id}.json
 .obj:has(.winlink:hover),.obj:has(.winlink:focus-visible){z-index:3}
 .desk .winlink:is(:hover,:focus-visible) .win{box-shadow:inset 0 1px 0 var(--frame-hi),0 1px 1px light-dark(rgb(0 0 0 / .08),rgb(0 0 0 / .5)),0 34px 60px -26px light-dark(rgb(0 0 0 / .5),rgb(0 0 0 / 1))}
 .obj .th{aspect-ratio:var(--ar,4/3)}
-/* the hero enters once, as one wave: title, then line and buttons, then the windows by size; decoration only fades.
-   skipped when the page arrives through a crossfade, so there is one entrance at a time */
+/* the page enters once, as one wave from the title outward: its two words rise out of a blur, the line and buttons
+   follow, the windows open outward from it nearest first, decoration only fades, and the collection window docks
+   last (on load when it is in view, else as it scrolls in). Skipped when the page arrives through a crossfade */
 @keyframes rise{from{opacity:0;translate:0 var(--y,10px)}}
-@keyframes settle{from{opacity:0;translate:0 8px;scale:.97}}
+@keyframes focus{from{opacity:0;translate:0 var(--y);filter:blur(var(--b))}}
+@keyframes open{from{opacity:0;translate:var(--from);scale:.94}}
 @keyframes fade{from{opacity:0}}
-.hello h1{--y:12px;animation:rise .6s var(--ease) backwards}
-.hello p{--y:8px;animation:rise .55s var(--ease) .09s backwards}
-.hello .actions{--y:6px;animation:rise .5s var(--ease) .16s backwards}
-.obj:not(.deco){animation:settle .6s var(--ease) var(--d) backwards}
-.obj.deco{animation:fade .4s ease .32s backwards}
-.vt .desk *{animation:none!important}
+@keyframes dock{from{opacity:0;translate:0 32px;scale:.98}}
+.hello h1 span{display:inline-block;--y:18px;--b:10px;animation:focus .75s var(--ease) backwards}
+.hello h1 span:last-child{animation-delay:.09s}
+.hello p{--y:10px;--b:4px;animation:focus .6s var(--ease) .17s backwards}
+.hello .gel{--y:8px;animation:rise .55s var(--ease) .25s backwards}
+.hello .gel+.gel{animation-delay:.3s}
+.obj:not(.deco){animation:open .7s var(--ease) var(--d) backwards}
+.obj.deco{animation:fade .5s var(--ease) .44s backwards}
+.js:not(.vt) .big:not([data-in]){opacity:0}
+.big[data-in]{animation:dock .75s var(--ease) var(--bd,0s) backwards}
+.vt .desk *,.vt .big{animation:none!important}
 .big{max-width:1100px;margin:clamp(40px,6vw,84px) auto 0}
 .toolbar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);background:light-dark(#fafafa,#232323)}
 .pane{padding:22px 20px 24px}
@@ -182,7 +191,7 @@ $ curl $ia/aesthetics/{demos[0].id}.json
 .sky pre{max-height:300px}
 .sky h2{text-wrap:balance}
 @media(max-width:1140px){.obj.deco{display:none}}
-@media(max-width:1020px){.desk{min-height:0}.hello{padding-top:56px}.hello h1{font-size:clamp(44px,11vw,80px)}.objs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:36px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px;--y:10px;animation:rise .6s var(--ease) .22s backwards}.objs::-webkit-scrollbar{display:none}.obj{position:static!important;flex:none;width:auto!important;scroll-snap-align:start;transform:none!important}.obj:not(.deco){animation:none}.obj .th{height:clamp(150px,44vw,200px);width:auto}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){.desk{min-height:0}.hello{padding-top:56px}.hello h1{font-size:clamp(44px,11vw,80px)}.objs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:36px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px;--y:14px;animation:rise .65s var(--ease) .32s backwards}.objs::-webkit-scrollbar{display:none}.obj{position:static!important;flex:none;width:auto!important;scroll-snap-align:start;transform:none!important}.obj:not(.deco){animation:none}.obj .th{height:clamp(150px,44vw,200px);width:auto}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.brk{display:inline}}
 @media(max-width:760px){.row2,.sky .in{grid-template-columns:minmax(0,1fr)}.pane{padding:16px 12px}.toolbar{padding:8px}}
 @media(max-width:640px){.big .files .file:nth-child(n+9){display:none}}
