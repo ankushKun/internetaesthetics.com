@@ -221,3 +221,4 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: references 6a: silicon-dreams 3 (Myst dropped), sovietwave 4, superflat-pop 4, supergraphic-ultramodern 4; 493 across 120 entries; 48 without.
 - 2026-12-12 later: references 6b: shibuya-punk 3, shibuya-kei 3; 499 across 122 entries; 46 without.
 - 2026-12-12 later: references 7a: yume-kawaii 3, austurbane 4; 506 across 124 entries; 44 without.
+- 2026-12-12 later: references 7b: wacky-pomo 3, witch-house 3; 512 across 126 entries; 42 without.
