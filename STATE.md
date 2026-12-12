@@ -262,7 +262,7 @@ Done when:
 - [x] Entry pages reorganised (final order: the look, websites in the look, design references, images, palette, type, prompts, for agents, related, sources; jump bar) and checked at 1440 and 390. Markdown twin in the same order with screenshot links; DESIGN.md lists websites first. Home has a websites-in-the-look band where kits were.
 - [x] Design reference top-ups merged (R1 to R8): 665 to 770 references; 167 of 168 looks have 4 or 5 (100 at 5, 67 at 4). festival-marketplace stays at 2 after two full searches (leads are offline print annuals and the Rouse papers).
 - [x] Public domain images merged (P1 to P10): 53 to 497 images, 38 to 159 looks with images. 9 looks have none and 58 have 1 to 3 (Commons has no more PD or CC0 that fits; mostly CC BY-SA, in-copyright design, or people as the subject). Looks that already had images before this phase were not topped up.
-- [ ] Deployed (only when the founder asks; CLAUDE.md spend rule).
+- [x] Deployed 2026-12-12 with phases 14 to 20 (Worker version 37245bd5).
 - 2026-12-12: merged P3 (51 images, 14 looks; corporate-memphis none on Commons; flat home icon dropped as generic). 104 images across 52 entries.
 - 2026-12-12: merged P2 (58 images, 14 looks; pixelscape only 1). 162 images across 66 entries.
 - 2026-12-12: merged R4 (13 references; electroclash, health-goth, shibuya-kei, disco-deco, millennium-disco, shibuya-punk at 5, witch-house 4). 678 references.
@@ -350,3 +350,6 @@ Founder: strip and rewrite every piece of text end to end with antislop and huma
 - Rows animate with WAAPI: height 260 ms open, 200 ms close, ease-out cubic-bezier(0.23, 1, 0.32, 1), body fades; one row open at a time (the script replaces the native name group so the closing row animates too); a click mid-animation reverses it; reduced motion toggles instantly. Checked in headless Chrome: 44 to 247 px over about 240 ms, back in 200 ms, only one row open.
 - check.mjs allows each client's site host; dropped hosts no longer linked (insiders.vscode.dev, kiro.dev, lmstudio.ai, block.github.io).
 - Checks: pnpm build, pnpm check ok (196 pages), pnpm test 46/46, screenshots light and dark.
+
+## Deployed (2026-12-12)
+- main at 2d18d84 pushed and deployed with `pnpm run deploy` (Worker version 37245bd5-4e8a-4d0f-9305-bc5cc6a5968c). Checked live: /mcp page for browsers, MCP tools/call, stream GET 405, /families/* 301 to /aesthetics/*, new home copy and random pools, agents list with Construct Computer and logos.
