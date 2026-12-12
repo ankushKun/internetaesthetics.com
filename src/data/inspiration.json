@@ -1905,6 +1905,36 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "curly-girly",
+  "rank": 4,
+  "title": "Girl Talk: The CD-ROM Game of Truth or Dare box",
+  "kind": "game",
+  "maker": "Hasbro Interactive",
+  "maker_verified": true,
+  "credit_source": "https://archive.org/details/girl-talk",
+  "year": "1998",
+  "url": "https://archive.org/details/girl-talk",
+  "archived": false,
+  "look_for": "Bubbly curled Girl Talk logo in purple and pink with a flower, swirling orange and magenta ground and a pack of tween girls",
+  "shot": "curly-girly-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "curly-girly",
+  "rank": 5,
+  "title": "Barbie Magic Hair Styler CD-ROM disc",
+  "kind": "game",
+  "maker": "EAI Interactive for Mattel Media",
+  "maker_verified": true,
+  "credit_source": "https://archive.org/details/barbie-magic-hair-styler",
+  "year": "1997",
+  "url": "https://archive.org/details/barbie-magic-hair-styler",
+  "archived": false,
+  "look_for": "Hot pink disc with curled gold serif title, Barbie script, gold sparkle stars, a bow, hand mirror and comb: girly print in one colour",
+  "shot": "curly-girly-5.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "cyberbougie",
   "rank": 1,
   "title": "Raycast homepage",
@@ -2532,6 +2562,36 @@
   "archived": false,
   "look_for": "Exaggerated gold setback frames on black around chrome inline Deco caps and a winged monogram: Deco as Hollywood spectacle",
   "shot": "decoplex-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "decoplex",
+  "rank": 4,
+  "title": "Hollywood Video homepage",
+  "kind": "website",
+  "maker": "Hollywood Entertainment Corporation",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20000408234944/http://www.hollywoodvideo.com:80/",
+  "year": "2000",
+  "url": "https://web.archive.org/web/20000408234944/http://www.hollywoodvideo.com:80/",
+  "archived": true,
+  "look_for": "Cinema marquee header ringed with bulbs in yellow and gold, teal neon tube nav, a purple searchlight logo and a film reel dial on black",
+  "shot": "decoplex-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "decoplex",
+  "rank": 5,
+  "title": "New York-New York Hotel & Casino homepage",
+  "kind": "website",
+  "maker": "New York-New York Hotel & Casino",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20000303013519/http://www.nynyhotelcasino.com:80/",
+  "year": "2000",
+  "url": "https://web.archive.org/web/20000303013519/http://www.nynyhotelcasino.com:80/",
+  "archived": true,
+  "look_for": "Deco skyline of Empire State and Chrysler towers glowing orange, red neon tube rules, green neon menu on a lamp post, all on black",
+  "shot": "decoplex-5.jpg",
   "captured": "2026-12-12"
  },
  {
@@ -5370,6 +5430,21 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "juminocore",
+  "rank": 4,
+  "title": "Juminocore fish phone charm",
+  "kind": "product",
+  "maker": "Venus&Orion",
+  "maker_verified": false,
+  "credit_source": "https://venusorion.com/products/juminocore-fish-phone-charm",
+  "year": "current",
+  "url": "https://venusorion.com/products/juminocore-fish-phone-charm",
+  "archived": false,
+  "look_for": "Goldfish in clear bags on green bead chains with lily pad leaves and silver clasps, shot in soft daylight on an open book",
+  "shot": "juminocore-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "kawaii",
   "rank": 1,
   "title": "San-X website",
@@ -6915,6 +6990,36 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "neoclassical-pomo",
+  "rank": 4,
+  "title": "AT&T Building presentation elevation",
+  "kind": "print",
+  "maker": "Philip Johnson and John Burgee (Johnson/Burgee Architects)",
+  "maker_verified": true,
+  "credit_source": "https://collections.vam.ac.uk/item/O1178813/design-johnson-philip/",
+  "year": "1978",
+  "url": "https://collections.vam.ac.uk/item/O1178813/design-johnson-philip/",
+  "archived": false,
+  "look_for": "Symmetrical tower in pale pink wash topped by a broken pediment with an oculus over a giant arched entry: a classical cabinet as skyscraper",
+  "shot": "neoclassical-pomo-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "neoclassical-pomo",
+  "rank": 5,
+  "title": "Sheraton chair (model 664)",
+  "kind": "product",
+  "maker": "Robert Venturi for Knoll",
+  "maker_verified": true,
+  "credit_source": "https://www.metmuseum.org/art/collection/search/483896",
+  "year": "1984",
+  "url": "https://www.metmuseum.org/art/collection/search/483896",
+  "archived": false,
+  "look_for": "A Sheraton chair flattened into a black cutout, its back a peach and pale blue urn under a yellow swag: classical ornament as pastel graphic",
+  "shot": "neoclassical-pomo-5.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "neon-ooze",
   "rank": 1,
   "title": "Night of the Slime Creature book cover",
@@ -6957,6 +7062,21 @@
   "archived": false,
   "look_for": "Green mutant hero with a mop, factory smokestacks and toxic fumes: gross-out eco-anxiety cartoon art in green, purple and red",
   "shot": "neon-ooze-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "neon-ooze",
+  "rank": 4,
+  "title": "Todd's Adventures in Slime World box",
+  "kind": "game",
+  "maker": "Epyx, published by Atari",
+  "maker_verified": true,
+  "credit_source": "https://archive.org/details/ToddsAdventuresInSlimeWorldAtariLynxHiResScans",
+  "year": "1990",
+  "url": "https://archive.org/details/ToddsAdventuresInSlimeWorldAtariLynxHiResScans",
+  "archived": false,
+  "look_for": "Yellow slime lettering dripping over red, purple goo monsters with fangs and a hero waist deep in glossy green slime",
+  "shot": "neon-ooze-4.jpg",
   "captured": "2026-12-12"
  },
  {
@@ -8037,6 +8157,36 @@
   "archived": false,
   "look_for": "Showroom built from street rubble, chain link, pipes and hydrants all painted one flat grey, clothes hung on the wreckage",
   "shot": "pomo-faux-ruins-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "pomo-faux-ruins",
+  "rank": 4,
+  "title": "Arca di Noe restaurant, Sapporo",
+  "kind": "brand",
+  "maker": "Nigel Coates (Branson Coates Architecture)",
+  "maker_verified": true,
+  "credit_source": "https://www.nigelcoates.com/projects/project/arca-di-noe",
+  "year": "1987",
+  "url": "https://www.nigelcoates.com/projects/project/arca-di-noe",
+  "archived": false,
+  "look_for": "Temple front with pediment that seems carved from cracked grey rock, sprayed concrete crags uplit at night: a new building staged as ancient ruin",
+  "shot": "pomo-faux-ruins-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "pomo-faux-ruins",
+  "rank": 5,
+  "title": "Ghost Parking Lot, Hamden",
+  "kind": "brand",
+  "maker": "SITE (James Wines) for National Shopping Centers",
+  "maker_verified": true,
+  "credit_source": "https://sitenewyork.com/portfolio-1/project-one-7tnzy-llznb-83lxp-6xw4p-726sh-k86c6-hpckn-gd6a2-c3w5r",
+  "year": "1977",
+  "url": "https://sitenewyork.com/portfolio-1/project-one-7tnzy-llznb-83lxp-6xw4p-726sh-k86c6-hpckn-gd6a2-c3w5r",
+  "archived": false,
+  "look_for": "Twenty cars sunk at graded depths into a mall car park and coated in grey asphalt: decay staged as theatre in a retail setting",
+  "shot": "pomo-faux-ruins-5.jpg",
   "captured": "2026-12-12"
  },
  {
@@ -9942,6 +10092,36 @@
   "archived": false,
   "look_for": "Teal concentric loop supergraphic on acid lime, rounded geometric Meander lettering and tiny Helvetica track list",
   "shot": "ultramodern-revival-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "ultramodern-revival",
+  "rank": 4,
+  "title": "Space Channel 5 Dreamcast manual cover",
+  "kind": "game",
+  "maker": "United Game Artists (Sega)",
+  "maker_verified": true,
+  "credit_source": "https://archive.org/details/SpaceChannel5-Dreamcast-CompleteScans",
+  "year": "1999",
+  "url": "https://archive.org/details/Space_Channel_5_1999_J_color",
+  "archived": false,
+  "look_for": "Pink-haired reporter in orange and white over a silver glitter ground, a blue rounded pill logo with a bold 5: 60s space-age pop redone at Y2K",
+  "shot": "ultramodern-revival-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "ultramodern-revival",
+  "rank": 5,
+  "title": "No One Lives Forever 2 box art",
+  "kind": "game",
+  "maker": "Monolith Productions, published by Sierra",
+  "maker_verified": true,
+  "credit_source": "https://archive.org/details/no-one-lives-forever-2-a-spy-in-h.a.r.m.s-way",
+  "year": "2002",
+  "url": "https://archive.org/details/no-one-lives-forever-2-a-spy-in-h.a.r.m.s-way",
+  "archived": false,
+  "look_for": "Mod spy heroine haloed in orange against navy concentric ring supergraphics, rounded 60s display title in white and orange",
+  "shot": "ultramodern-revival-5.jpg",
   "captured": "2026-12-12"
  },
  {
