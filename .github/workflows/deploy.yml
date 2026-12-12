@@ -28,6 +28,8 @@ jobs:
           key: astro-${{ hashFiles('src/assets/**') }}
           restore-keys: astro-
       - run: pnpm build && pnpm check && pnpm test
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx -y wrangler@4.165.0 deploy
       - if: env.CLOUDFLARE_API_TOKEN == ''
