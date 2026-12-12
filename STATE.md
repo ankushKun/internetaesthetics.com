@@ -282,3 +282,71 @@ Done when:
 - 2026-12-12: merged P9 (29 new plus 2 shared; memphis-milano and superflat-pop none, all in copyright or CC BY; contempo-eclectic and corporate-hippie 2). 467 images across 150 entries.
 - 2026-12-12: merged P10 (30 new plus 5 shared; Camelot still dropped, people as subject). All image batches done: 497 images across 159 entries.
 - 2026-12-12: MCP brief search counts plurals (library finds libraries); covers on 121 more looks had pushed old-money above dark-academia for 'candlelit library'. Named-by 'Pending Research' placeholder hidden (16 entries). Site descriptions mention websites and work in each look.
+
+## Phase 14: copy pass for the real purpose (2026-12-12, unslop polish mode)
+Founder: review every page's copy with unslop, antislop, humanizer, taste and emil skills; cut jargon, subtexts and useless text; make the copy say what the site is for: a big collection of niche art styles from eras of the internet and physical media, with references, guides and rules served to AI agents (MCP, API, Skill) so they can build in those styles in modern interfaces.
+
+Direction (polish mode, Aqua brand kept): product = 168 named styles from the web and print with real references and rules for people and their agents; character = curious, exact, a little nostalgic; world = early-2000s Aqua desktop; moments = hero desk of public domain pictures, screenshots of real sites; signature = every picture in a small Aqua window.
+
+Locked:
+- No new features, no visual redesign. No claim of stylesheets (kits stay unpublished); say palette, type, rules, DESIGN.md.
+- Analytics disclosure on /about/ untouched. Repo description on GitHub not changed without asking (outward facing).
+- Avoid the "give your agent taste" line competitors share (Savee, Details, SpaceDesign).
+
+Plan:
+- [x] Home: tagline names the agent purpose; secondary hero action goes to /agents/; drop "rising now" (trend news, not the purpose); websites section moves above identify, its lede cut; agent band rewritten around MCP and the skill.
+- [x] Entry: cut notes that restate what cards show (websites, images, prompts, sources policy); for agents links to setup.
+- [x] About, agents, browse, timeline, compare, identify, footer: trim ledes; agents foot line removed (it said API images are all PD or CC0, which is wrong for screenshots).
+- [x] Agent-facing: llms.txt, MCP instructions, setup prompt, SKILL.md, README intro, meta descriptions drop "field guide" for the purpose.
+- [x] Verify: pnpm build, pnpm check, pnpm test; screenshots 1440 and 390.
+
+Results (2026-12-12):
+- Home 321 to 258 words. Hero: "every look the internet has a name for, with real references and rules your agent can build from"; actions browse all 168 looks, set up your agent. Order now hero, collection, websites in the look, identify, agent band ("your agent can build in every look"). Rising now removed (trendingList stays in data.ts, unused).
+- Entry notes cut to what cards do not show; for agents note links /agents/. Browse lede removed; timeline lede states the bar encoding; footer links "for agents" and "about", credit line gone.
+- Agents: lede says what an agent gets; foot line removed (wrong about screenshots); "setup by agent"; mcp lede points at get_moodboard, resources and edge-cache jargon cut. Ledes use text-wrap: pretty (no orphan words).
+- Agent-facing: llms.txt, MCP instructions, setup prompt, goose description, SKILL.md, README intro and heading, WebSite JSON-LD, og alt, home, about and agents meta descriptions. README agent block regenerated.
+- Checks: pnpm build, pnpm check ok (195 pages, 770 files), pnpm test 44/44, copy-lint 0 real FAILs (myriad is the Myriad typeface), screenshots 1440, 1100, 390. Not committed, not deployed.
+- Open: GitHub repo description still says "A field guide..." (outward facing; change only when the founder says).
+
+## Phase 15: thumbnails (2026-12-12)
+Founder: check every style's thumbnail and use something that matches the look better; licence does not matter for thumbnails ("can be anything").
+
+- Reviewed all 168 on contact sheets (current cover, the look's other public domain images, its design reference screenshots).
+- 29 covers swapped to a better public domain image the look already had (src/data/covers.json); duplicate covers removed (laser grid, low poly and acid design shared one; 8-bit and pixelscape shared one; outrun and synthwave, groovival and neon ooze, whimsigothic and witchcore). Duplo bricks also tagged kidcore in refs.json.
+- 35 looks now use a tile cut from our own design reference screenshot: src/data/tiles.json (screenshot plus crop in screenshot pixels), `pnpm tiles` writes src/assets/tiles/<id>.jpg. Thumb prefers tile, then cover, then poster. Tiles only change thumbnails (browse, home wall, family pages, related, compare, 404); entry heroes, the images section, share cards and the API keep public domain images.
+- All 9 looks that showed type posters now have pictures. Rank treats a tile like a cover, so order on the wall and browse changed.
+- Checks: pnpm build, pnpm check ok (195 pages), pnpm test 44/44, browse grid reviewed in dark mode at 1440, final contact sheet of all 57 changed thumbnails.
+
+## Phase 16: family pages under /aesthetics/ (2026-12-12)
+- Family pages moved from /families/{id}/ to /aesthetics/{id}/ (src/pages/aesthetics/[family].astro next to [slug].astro), so browse, timeline, families and entries share one path. familyUrl, sitemap, families.json url (and MCP list_families through it), search dialog and analytics pageType updated.
+- data.ts throws if a family id equals an entry id. check.mjs now picks entry pages by id for the Markdown twin rule (family pages have none).
+- Worker answers /families/* with a 301 to /aesthetics/* (test in scripts/analytics.test.ts). Dev server has no redirect; old paths 404 there.
+- Checks: pnpm build, pnpm check ok (195 pages), pnpm test 45/45, dev server serves families, entries, timeline, .md and DESIGN.md under /aesthetics/.
+
+## Phase 17: one-line copy everywhere (2026-12-12)
+Founder: strip and rewrite every piece of text end to end with antislop and humanizer rules; one-line headings and subheadings, minimal words, no jargon.
+
+- Rewritten: home (tagline "every look the internet has a name for, and how to build it"), browse filters (decade, colour, "168 looks"), timeline, entry notes and labels (avoid, main typeface, click to copy, archived copy), compare, identify, search dialog, 404, about (three short blocks), agents (every lede one line, file table in plain words), MCP tool descriptions, llms.txt intro, README intro, meta descriptions, WebSite JSON-LD.
+- Kept: entry data (summaries, markers, references), family notes (already one sentence each), analytics disclosure, client setup steps, SKILL.md body.
+- Research (reference libraries: Are.na, Cosmos, Savee, Mobbin, Recent, SiteInspire, Fonts In Use, CARI, A1, Refero): headings 1 to 7 words, one-sentence sublines, verb plus object buttons, search placeholders as examples ("try y2k, chrome or 1980s"); avoid "give your agent taste", fear framing, superlatives, time promises.
+- Checks: pnpm build, pnpm check ok (195 pages), pnpm test 45/45, copy-lint 0 real FAILs (myriad is the typeface), no dashes in the diff, screenshots of home, agents and about at 1440.
+
+## Phase 18: a page at /mcp (2026-12-12)
+- https://internetaesthetics.com/mcp now shows a page to browsers, curl and web fetch tools: any GET or HEAD that does not ask for text/event-stream gets dist/mcp/index.html (src/pages/mcp.astro); MCP clients keep POSTing JSON-RPC to the same address, and a stream GET still gets 405.
+- The page: connect (add-mcp command, mcp.json, one-click installs, link to the 32 clients), tools with their parameters read from TOOLS, resources, server details (transport, sign-in, access, protocol versions, skill URI), and a curl tools/call that was run through the handler.
+- Linked from /agents/ (tools and details), llms.txt, the README badge and the sitemap. Doc-page styles (.col, .ds, .also, .oneclick) moved to global.css.
+- Checks: pnpm build, pnpm check ok (196 pages), pnpm test 46/46 (new: a browser GET gets the page; refused-request tests now use a stream GET).
+
+## Phase 19: home shows random popular looks (2026-12-12)
+- Every home section now draws from the 43 looks with popularity 4 or 5 and a picture: hero desk (5 windows, two tall slots from 11 portrait covers, three wide from 32), the collection window (18 of the pool, skipping the hero's looks), websites in the look (6 of 18), the identify example (1 of the 6 identify samples, image and answer together) and the agent JSON demo (1 of 16).
+- How: the page carries each pool, most popular first; an inline script right after each pool keeps a random few before first paint and removes the rest (iaPick, iaShuffle, iaSeen defined at the top of the page). Pool images are lazy, so removed ones never load. Without JavaScript the most popular set shows.
+- Trade-off: hero window images are no longer eager or fetchpriority high (the LCP is the h1 text, not a window). Home HTML 133 KB raw, 25 KB gzipped.
+- Checks: pnpm build, pnpm check ok (196 pages), pnpm test 46/46, screenshots of three loads at 1440 and one at 390 (different picks each time, no look in both hero and collection).
+
+## Phase 20: agents list cut down, logos, animated rows (2026-12-12)
+- Founder: colour agent logos, smooth open and close, only the top agents, no Grok API, Construct Computer first with a link.
+- CLIENTS now 11 in three groups, apps first: Construct Computer (site https://construct.computer), Claude, ChatGPT; Claude Code, Codex, OpenCode, Antigravity CLI; Cursor, VS Code with Copilot, Windsurf, Zed. Removed: Gemini CLI, Grok Build, Copilot CLI, Hermes, Amp, Factory Droid, Devin CLI, Qwen, Kiro and Kiro CLI, Auggie, Cline and Cline CLI, Goose, Crush, Roo, Kilo, Trae, Warp, LM Studio, Grok API. ONE_CLICK keeps Cursor and VS Code. README agent block regenerated.
+- Logos in src/assets/agents (vendor marks: Lobe Icons 1.107.0, MIT; Simple Icons 16.40.0 for Zed in its brand blue; VS Code and Construct app icons from their sites, Construct's off-white keyed out). No tile: colour marks show as they are, one-colour marks (fill currentColor) are a CSS mask in the text colour so they read in dark mode.
+- Rows animate with WAAPI: height 260 ms open, 200 ms close, ease-out cubic-bezier(0.23, 1, 0.32, 1), body fades; one row open at a time (the script replaces the native name group so the closing row animates too); a click mid-animation reverses it; reduced motion toggles instantly. Checked in headless Chrome: 44 to 247 px over about 240 ms, back in 200 ms, only one row open.
+- check.mjs allows each client's site host; dropped hosts no longer linked (insiders.vscode.dev, kiro.dev, lmstudio.ai, block.github.io).
+- Checks: pnpm build, pnpm check ok (196 pages), pnpm test 46/46, screenshots light and dark.
