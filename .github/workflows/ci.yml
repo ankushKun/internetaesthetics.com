@@ -1,0 +1,20 @@
+# Pull requests: the same build, page check and tests the deploy runs.
+name: ci
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-${{ hashFiles('src/assets/**') }}
+          restore-keys: astro-
+      - run: pnpm build && pnpm check && pnpm test
