@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Fredoka", "weights": "500;600;700" },
+    { "family": "Nunito", "weights": "400;600;700" },
+    { "family": "Caprasimo", "weights": "400" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Light the page like a seamless studio sweep: lavender wall #e7e0ff into a peach floor #ffe0cc, a soft white key light from the top. Never a harsh black, never a gritty texture, never flat 2D.",
+    "Make every part an inflated object: a white top light inside (inset 0 6px 10px white), a shaded underside (inset 0 -10px 18px lavender), a soft cast shadow below. Panels use organic, slightly uneven radii around 30 to 36px.",
+    "Buttons are balloons: pill shapes with a soft specular highlight top left; they swell to 1.04 on hover and squash to 1.07 by .9 on press with a springy curve. The main action is pink #ff8fab with plum #4a1630 text; others are white into peach.",
+    "Knobs are glossy balls (pink #ff8fab with a white highlight), tracks are lavender noodles, progress is translucent aqua jelly in a soft groove, checkboxes are pillows that fill with mint #caffbf.",
+    "Type: Fredoka 600 for headings, labels and buttons, Caprasimo (the Cooper Black cut) for the hero, the brand and prices, Nunito 400 at 15px for text. The hero h1 is inflated with stacked plum layers and a soft drop shadow.",
+    "Ink is plum #3a2a4d, muted #6b5a7e; all text on pastel candy fills is dark (each pastel against #3a2a4d is above 5:1). Focus is a 3px #6d5cd6 ring offset 3px.",
+    "Keep the softness in the controls themselves: no drawn blobs, limbs, noodles, faces or floating props anywhere."
+  ]
+}

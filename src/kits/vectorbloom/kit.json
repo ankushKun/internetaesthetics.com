@@ -1,0 +1,17 @@
+{
+  "fonts": [
+    { "family": "Righteous", "weights": "400" },
+    { "family": "Outfit", "weights": "400;500;600" },
+    { "family": "Pinyon Script", "weights": "400" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set the page on a saturated violet field (#5a24a6 to #3d1773) lit by dramatic glows: magenta #e0218a from one corner, cyan #2fb5e0 from the opposite, a little lime. Never a muted or earthy ground, and never a sparse white page.",
+    "Panels are crisp white #ffffff at 16px corners with a deep violet shadow and a faint magenta glow. Text is #1d1426, muted #5d5170.",
+    "Blend colour the vector way: two flat colours that meet fast (--ia-sweep, #c8177a held to 30% then into #6a33b4 by 78%). It fills the main action, window title bands, checked controls, the current nav item and hovered menu rows, always with white text.",
+    "Keep the swirl tiny: one curl (a vine ending in a spiral, a lime leaf and a five-petal magenta bloom) at a panel corner at 40 to 58px, a 96px curl in the hero corner, and a bare magenta spiral as bullets, the alert mark and the disclosure arrow. Never a mural, never a figure or silhouette.",
+    "Type: Righteous for headings, legends and table heads (the rounded Bauhaus display), Outfit 400 to 600 for text and controls, Pinyon Script only for the product name in the app bar.",
+    "Badges are flat palette pills with ink #111111 text (cyan, lime, yellow); danger is #c8177a with white. Rules are four hard colour segments: magenta, violet, cyan, lime.",
+    "The app bar and the hero are palette black #111111; ordinary buttons are white pills with a 2px ink edge that turn sun yellow #ffd23f on hover. Focus is a 2px #7a3fc4 ring (cyan on black)."
+  ]
+}
