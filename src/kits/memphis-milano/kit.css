@@ -177,3 +177,6 @@
   .ia-memphis-milano .ia-appbar button { padding-inline: 12px; }
   .ia-memphis-milano .ia-brand { font-size: 18px; }
 }
+
+/* the longest headline word fits a 320 px screen */
+@media (max-width: 360px) { .ia-memphis-milano .ia-hero h1 { font-size: 27px; } }

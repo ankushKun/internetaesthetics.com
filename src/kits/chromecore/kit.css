@@ -164,3 +164,6 @@
   .ia-chromecore [role=tab] { padding: 0 12px; }
   .ia-chromecore .ia-appbar { padding-left: 14px; }
 }
+
+/* the longest headline word fits a 320 px screen */
+@media (max-width: 360px) { .ia-chromecore .ia-hero h1 { font-size: 23px; } }

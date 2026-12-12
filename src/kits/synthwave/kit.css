@@ -165,3 +165,6 @@
 .ia-synthwave summary::before { content: ""; width: 7px; height: 7px; border: solid var(--ia-cyan); border-width: 0 2px 2px 0; rotate: -45deg; transition: rotate .15s; }
 .ia-synthwave details[open] summary::before { rotate: 45deg; }
 .ia-synthwave details p { margin: 0; padding: 0 12px 12px 29px; color: var(--ia-text-muted); }
+
+/* the longest headline word fits a 320 px screen */
+@media (max-width: 360px) { .ia-synthwave .ia-hero h1 { font-size: 27px; } }

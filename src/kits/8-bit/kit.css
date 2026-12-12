@@ -176,3 +176,6 @@
   .ia-8-bit [role=tablist] { flex-wrap: wrap; }
   .ia-8-bit .ia-card { padding: 16px 12px; }
 }
+
+/* the longest headline word fits a 320 px screen */
+@media (max-width: 360px) { .ia-8-bit .ia-hero h1 { font-size: 24px; } }

@@ -178,3 +178,6 @@
   .ia-barbiecore .ia-card { padding: 18px 14px; }
   .ia-barbiecore .ia-window__body { padding: 16px; }
 }
+
+/* the longest headline word fits a 320 px screen */
+@media (max-width: 360px) { .ia-barbiecore .ia-hero h1 { font-size: 42px; } }
