@@ -2716,7 +2716,8 @@
   "source": "https://commons.wikimedia.org/wiki/File:Panton_Chair_by_Verner_Panton.JPG",
   "aesthetics": [
    "shibuya-kei",
-   "supergraphic-ultramodern"
+   "supergraphic-ultramodern",
+   "ultramodern-revival"
   ]
  },
  {
@@ -2742,7 +2743,8 @@
   "source": "https://commons.wikimedia.org/wiki/File:Globe_by_Eero_Aarnio.JPG",
   "aesthetics": [
    "shibuya-kei",
-   "supergraphic-ultramodern"
+   "supergraphic-ultramodern",
+   "ultramodern-revival"
   ]
  },
  {
@@ -3562,7 +3564,8 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Midsummer_Eve_-_Edward_Robert_Hughes_(1908).jpg",
   "aesthetics": [
-   "fairycore"
+   "fairycore",
+   "renaissance-revival"
   ]
  },
  {
@@ -4202,7 +4205,8 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Lava_lamp_blk.jpg",
   "aesthetics": [
-   "neon-ooze"
+   "neon-ooze",
+   "groovival"
   ]
  },
  {
@@ -5494,7 +5498,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Futuro_House_no._001,_bedchairs,_dooropening,_door,_shelves,_fireplace.jpg",
   "aesthetics": [
-   "supergraphic-ultramodern"
+   "supergraphic-ultramodern",
+   "ultramodern-revival"
   ]
  },
  {
@@ -5664,6 +5669,367 @@
   "aesthetics": [
    "decoplex",
    "deco-luxe"
+  ]
+ },
+ {
+  "id": "schonbrunn-roman-ruin",
+  "file": "schonbrunn-roman-ruin.jpg",
+  "title": "Faux Roman ruin of 1778, Schonbrunn gardens",
+  "by": "Gryffindor",
+  "year": "2007",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Roman_ruin_Schoenbrunn_Sept_2007_010.jpg",
+  "aesthetics": [
+   "pomo-faux-ruins"
+  ]
+ },
+ {
+  "id": "national-capitol-columns",
+  "file": "national-capitol-columns.jpg",
+  "title": "National Capitol Columns staged as a ruin, US National Arboretum",
+  "by": "Carol M. Highsmith",
+  "year": "1990-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Capitol_columns_at_the_Washington_Arboretum,_Washington,_D.C_LCCN2011632072.tif",
+  "aesthetics": [
+   "pomo-faux-ruins"
+  ]
+ },
+ {
+  "id": "louvre-grande-galerie-in-ruins",
+  "file": "louvre-grande-galerie-in-ruins.jpg",
+  "title": "Imaginary view of the Grande Galerie of the Louvre in ruins",
+  "by": "Hubert Robert",
+  "year": "1796",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hubert_Robert_View_of_the_Grande_Galerie_in_Ruins.jpg",
+  "aesthetics": [
+   "pomo-faux-ruins"
+  ]
+ },
+ {
+  "id": "cracked-plaster-over-brick",
+  "file": "cracked-plaster-over-brick.jpg",
+  "title": "Cracked plaster peeling off brick",
+  "by": "Brucetobo",
+  "year": "2024",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Retro_Wall.jpg",
+  "aesthetics": [
+   "pomo-faux-ruins"
+  ]
+ },
+ {
+  "id": "piazza-d-italia",
+  "file": "piazza-d-italia.jpg",
+  "title": "Piazza d'Italia, New Orleans, by Charles Moore",
+  "by": "Daquella manera",
+  "year": "2023",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Piazza_d%27Italia_New_Orleans_July_2023.jpg",
+  "aesthetics": [
+   "neoclassical-pomo",
+   "pomo-faux-ruins"
+  ]
+ },
+ {
+  "id": "pediment-inside-glass-atrium",
+  "file": "pediment-inside-glass-atrium.jpg",
+  "title": "Classical pediment inside a glass office atrium",
+  "by": "Carol M. Highsmith",
+  "year": "1980-1990",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Office_building_atrium_LCCN2011635905.tif",
+  "aesthetics": [
+   "neoclassical-pomo"
+  ]
+ },
+ {
+  "id": "trafford-centre-entrance",
+  "file": "trafford-centre-entrance.jpg",
+  "title": "Trafford Centre entrance with banded columns and statues",
+  "by": "No more horses",
+  "year": "2026",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Main_Entrance_of_The_Trafford_Centre_05.jpg",
+  "aesthetics": [
+   "neoclassical-pomo"
+  ]
+ },
+ {
+  "id": "njcu-karnoutsos",
+  "file": "njcu-karnoutsos.jpg",
+  "title": "Karnoutsos Hall, NJCU, by Michael Graves",
+  "by": "Djflem",
+  "year": "2013",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:NJCU.Karnoutsos.Building.jpg",
+  "aesthetics": [
+   "neoclassical-pomo"
+  ]
+ },
+ {
+  "id": "vaulted-glass-atrium-with-oculus",
+  "file": "vaulted-glass-atrium-with-oculus.jpg",
+  "title": "Barrel-vaulted glass atrium with an oculus window",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Atrium_architectural_details_LCCN2011635654.tif",
+  "aesthetics": [
+   "neoclassical-pomo"
+  ]
+ },
+ {
+  "id": "neue-staatsgalerie-stuttgart",
+  "file": "neue-staatsgalerie-stuttgart.jpg",
+  "title": "Neue Staatsgalerie, Stuttgart, by James Stirling",
+  "by": "wkrauth",
+  "year": "2020",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Landappbw_183697_1819_Staatsgalerie_Stuttgart.jpg",
+  "aesthetics": [
+   "factory-pomo"
+  ]
+ },
+ {
+  "id": "uc-engineering-research-center",
+  "file": "uc-engineering-research-center.jpg",
+  "title": "Engineering Research Center, University of Cincinnati, by Michael Graves",
+  "by": "Brettg102",
+  "year": "2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Engineering_Research_Center_at_the_University_of_Cincinnati.jpg",
+  "aesthetics": [
+   "factory-pomo"
+  ]
+ },
+ {
+  "id": "popova-painterly-force-construction",
+  "file": "popova-painterly-force-construction.jpg",
+  "title": "Painterly-Force Construction",
+  "by": "Lyubov Popova",
+  "year": "1921",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Painterly-Force_Construction_by_Lyubov_Popova,_1921.jpg",
+  "aesthetics": [
+   "factory-pomo"
+  ]
+ },
+ {
+  "id": "haer-creque-machinery",
+  "file": "haer-creque-machinery.jpg",
+  "title": "Machinery elevation with gears, Creque Marine Railway",
+  "by": "Kathleen Hoeft, HAER",
+  "year": "1977",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Machinery,_Elevation_and_Plans_-_Creque_Marine_Railway,_Charlotte_Amalie,_St._Thomas,_VI_HAER_VI,3-HASI,1-_(sheet_7_of_9).tif",
+  "aesthetics": [
+   "factory-pomo"
+  ]
+ },
+ {
+  "id": "blueprint-coaling-trestle",
+  "file": "blueprint-coaling-trestle.jpg",
+  "title": "Blueprint of a coal chute trestle, Scranton rail yard",
+  "by": "Steamtown NHS Museum Collection",
+  "year": "1900-1906",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Blueprint_diagrams_of_coaling_docktrestle,_DL%26W_Railroad_yard,_Scranton,_1900-1906._%22Elevation_on_Coal_Chute_andSand_Chute_(7984018c-b9d2-4045-b7f9-57b14a708354).jpg",
+  "aesthetics": [
+   "factory-pomo"
+  ]
+ },
+ {
+  "id": "dome-bar-camino-real",
+  "file": "dome-bar-camino-real.jpg",
+  "title": "Tiffany glass dome over the Dome Bar, Hotel Camino Real, El Paso",
+  "by": "Carol M. Highsmith",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Tiffany_glass_dome_in_the_Dome_Bar_of_the_Hotel_Camino_Real_in_El_Paso,_Texas_LCCN2014630865.tif",
+  "aesthetics": [
+   "gay-nineties-revival"
+  ]
+ },
+ {
+  "id": "tiffany-daffodil-lamp",
+  "file": "tiffany-daffodil-lamp.jpg",
+  "title": "Daffodil lamp in leaded glass and bronze",
+  "by": "Tiffany Studios, The Met",
+  "year": "c. 1904-24",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Daffodil%22_lamp_MET_DP-16377-001.jpg",
+  "aesthetics": [
+   "gay-nineties-revival"
+  ]
+ },
+ {
+  "id": "molly-brown-parlor",
+  "file": "molly-brown-parlor.jpg",
+  "title": "Victorian parlor, Molly Brown House, Denver",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Victorian_parlor_of_the_Molly_Brown_House_and_Museum_in_Denver,_Colorado_LCCN2011631827.tif",
+  "aesthetics": [
+   "gay-nineties-revival"
+  ]
+ },
+ {
+  "id": "columbia-bicycles-poster",
+  "file": "columbia-bicycles-poster.jpg",
+  "title": "Columbia Bicycles poster with swash lettering",
+  "by": "Will H. Bradley",
+  "year": "1895",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Columbia_bicycles._Pope_Manufacturing_Co_Hartford,_Conn._1895.jpg",
+  "aesthetics": [
+   "gay-nineties-revival"
+  ]
+ },
+ {
+  "id": "penny-farthing-raahe",
+  "file": "penny-farthing-raahe.jpg",
+  "title": "Penny-farthing under a street lamp, Raahe Museum",
+  "by": "Estormiz",
+  "year": "2013",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bicycle_Raahe_Museum_20130511.JPG",
+  "aesthetics": [
+   "gay-nineties-revival"
+  ]
+ },
+ {
+  "id": "jumers-castle",
+  "file": "jumers-castle.jpg",
+  "title": "Jumer's Castle Lodge, half-timbered, Peoria",
+  "by": "John Margolies",
+  "year": "1980",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jumer%27s_Castle,_Western_Avenue,_Peoria,_Illinois_LCCN2017703034.tif",
+  "aesthetics": [
+   "mid-century-medieval"
+  ]
+ },
+ {
+  "id": "wyeth-boys-king-arthur-cover",
+  "file": "wyeth-boys-king-arthur-cover.jpg",
+  "title": "The Boy's King Arthur, cover",
+  "by": "N. C. Wyeth",
+  "year": "1922",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Boys_King_Arthur_-_N._C._Wyeth_-_cover.jpg",
+  "aesthetics": [
+   "mid-century-medieval"
+  ]
+ },
+ {
+  "id": "giant-chest-of-drawers",
+  "file": "giant-chest-of-drawers.jpg",
+  "title": "Giant chest of drawers with socks, High Point",
+  "by": "John Margolies",
+  "year": "2001",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Giant_chest_of_drawers,_High_point,_North_Carolina_LCCN2017707291.tif",
+  "aesthetics": [
+   "radical-surrealism"
+  ]
+ },
+ {
+  "id": "big-do-nut-inglewood",
+  "file": "big-do-nut-inglewood.jpg",
+  "title": "Giant doughnut on the Big Do-Nut Drive-in, Inglewood",
+  "by": "John Margolies",
+  "year": "1976",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Big_Do-Nut_Drive-in,_Inglewood,_California_LCCN2017709531.tif",
+  "aesthetics": [
+   "radical-surrealism"
+  ]
+ },
+ {
+  "id": "teapot-building-chester",
+  "file": "teapot-building-chester.jpg",
+  "title": "Giant red and white teapot, Chester, West Virginia",
+  "by": "John Margolies",
+  "year": "1995",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Teapot_building,_Chester,_West_Virginia_LCCN2017704039.tif",
+  "aesthetics": [
+   "radical-surrealism"
+  ]
+ },
+ {
+  "id": "twistee-treat-stand",
+  "file": "twistee-treat-stand.jpg",
+  "title": "Ice cream stand shaped as a soft-serve cone",
+  "by": "John Margolies",
+  "year": "1996",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Twistee_Treat_Ice_Cream_Stand,_Saint_Joseph,_Missouri_LCCN2017709534.tif",
+  "aesthetics": [
+   "radical-surrealism"
+  ]
+ },
+ {
+  "id": "raphael-sistine-madonna-cherubs",
+  "file": "raphael-sistine-madonna-cherubs.jpg",
+  "title": "Cherubs from the Sistine Madonna",
+  "by": "Raphael",
+  "year": "1512-1513",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Sanzio,_Raffaello_-_Putti_(Madonna_Sistina)_-_1512-1513.jpg",
+  "aesthetics": [
+   "renaissance-revival"
+  ]
+ },
+ {
+  "id": "botticelli-idealized-portrait-of-a-lady",
+  "file": "botticelli-idealized-portrait-of-a-lady.jpg",
+  "title": "Idealized portrait of a lady with braided pearls",
+  "by": "Sandro Botticelli",
+  "year": "c. 1480-1485",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Idealized_Portrait_of_a_Lady_(Portrait_of_Simonetta_Vespucci_as_Nymph)_-_Google_Art_Project.jpg",
+  "aesthetics": [
+   "renaissance-revival"
+  ]
+ },
+ {
+  "id": "hilliard-young-man-among-roses",
+  "file": "hilliard-young-man-among-roses.jpg",
+  "title": "Young Man Among Roses, Elizabethan miniature",
+  "by": "Nicholas Hilliard",
+  "year": "1587",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Nicholas_Hilliard_013.jpg",
+  "aesthetics": [
+   "renaissance-revival"
+  ]
+ },
+ {
+  "id": "ortelius-typus-orbis-terrarum",
+  "file": "ortelius-typus-orbis-terrarum.jpg",
+  "title": "Typus Orbis Terrarum world map with scroll cartouches",
+  "by": "Abraham Ortelius",
+  "year": "1570",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:OrteliusWorldMap.jpeg",
+  "aesthetics": [
+   "renaissance-revival"
+  ]
+ },
+ {
+  "id": "lava-lamp-red-wax",
+  "file": "lava-lamp-red-wax.jpg",
+  "title": "Lava lamp with red wax rising",
+  "by": "TheMexican",
+  "year": "2007",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lava_lamp_operating.jpg",
+  "aesthetics": [
+   "ultramodern-revival"
   ]
  }
 ]
