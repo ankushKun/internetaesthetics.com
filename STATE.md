@@ -353,3 +353,36 @@ Founder: strip and rewrite every piece of text end to end with antislop and huma
 
 ## Deployed (2026-12-12)
 - main at 2d18d84 pushed and deployed with `pnpm run deploy` (Worker version 37245bd5-4e8a-4d0f-9305-bc5cc6a5968c). Checked live: /mcp page for browsers, MCP tools/call, stream GET 405, /families/* 301 to /aesthetics/*, new home copy and random pools, agents list with Construct Computer and logos.
+
+## Phase 21: submissions (started 2026-12-12)
+Founder: anyone can submit any website, image or reference with proper links and credits. Decisions: GitHub issue forms plus a no-account form on the site (Worker files the same issue, Turnstile against spam); on `accepted` a bot opens a PR, the founder merges; images under any licence as long as maker and source are credited; merging into main deploys.
+
+Plan:
+- [x] src/lib/submit.ts: the four forms (reference, image, look, correction) in one place: fields, the issue body GitHub writes, a parser for it, validation.
+- [x] .github/ISSUE_TEMPLATE: four issue forms plus config.yml (blank issues off; takedowns and credit fixes go to email). A test keeps form ids in step with submit.ts.
+- [ ] Labels: submission, reference, image, new-look, correction, accepted, needs-info, and decline reasons (duplicate, off-look, not-original, no-maker, ai-generated, broken-link, look-full).
+- [x] .github/workflows/submissions.yml + scripts/submissions.ts: check on open (link loads, look exists, not a duplicate, host not blocked) and comment; on `accepted` take our screenshot or fetch the image, add the entry, run build, check and test, open a PR; on a decline label comment the reason and close as not planned.
+- [x] Worker POST /api/submit: Turnstile check, files the issue with the same body; 503 with GitHub links when secrets are missing. Tests with a mocked fetch.
+- [x] /submit/ page (no account) with the GitHub forms as the other way; "suggest" links on look pages, about, footer and the search's empty state.
+- [x] Images under any licence: free-text licence, credit and source link on the card, JSON-LD licence only for PD and CC0, checker allows each image's source host.
+- [x] "suggested by" credit on cards when the submitter asks for it.
+- [x] .github/workflows/deploy.yml (push to main: build, check, test, wrangler deploy) and ci.yml (pull requests: build, check, test). CONTRIBUTING.md.
+- [ ] From the founder: a GitHub token (issues write on this repo) and Turnstile keys for the Worker; a Cloudflare API token as a repo secret for deploys.
+
+Done when: a test submission through the site form and one through GitHub each become an issue, get checked, and on `accepted` become a PR that builds; a decline label closes with the reason; merging deploys; pnpm build, check and test pass.
+- 2026-12-12: built and checked locally, not pushed. Bot dry-runs with a fake gh: check passes a new link, flags a duplicate (through Wayback and :80) and adds needs-info; accept takes a 1280x800 screenshot with headless Chrome and writes the entry and PR text; image accept saves the file (960x705) and a CC BY 4.0 credit. Test data restored after. Links that answer 403, 429 or 5xx become a reviewer note, only 404, 410 and no answer count as broken.
+- Also: trailingSlash "ignore" so the dev server serves /x and /x/ (Cloudflare still redirects to the slash); body is a flex column with min-height 100dvh so short pages keep the footer at the bottom.
+- Waiting on the founder: go-ahead to push and deploy; labels and "Actions can open pull requests" on the repo; a GitHub token (issues write) and Turnstile keys for the Worker; CLOUDFLARE_API_TOKEN repo secret. TURNSTILE_SITE_KEY in src/lib/submit.ts is empty until then, so /submit/ offers GitHub only.
+- 2026-12-12: README rewritten: one banner, a one-line summary, one row of links (website, browse, agent setup, MCP, submit, sponsor), then about, agent setup, API, contribute, develop, support, credits. 282 to 98 lines. scripts/readme.ts now writes only the prompt and the two commands, with a link to /agents/ for each agent. Unused README images deleted (wall, search GIFs, kit previews). Checked through GitHub's Markdown renderer. The README links /submit/, which is not live until this batch deploys.
+
+## Phase 22: templates for everything submitted (2026-12-12)
+Founder: well-defined templates for everything people send, on GitHub or the site; and the /submit/ form should show.
+
+Plan:
+- [x] Submission forms get a required "Before you send" checklist (not already there; maker's own page or original source; licence on the source; made by people). Site and GitHub write the same "- [X]" lines; the check and the Worker refuse unticked ones.
+- [x] GitHub-only forms, written by scripts/forms.ts: site problem (bug), agent, MCP or API problem (agents, with a code block for logs), idea. Blank issues off; contact links for the site form and for credits and takedowns.
+- [x] .github/pull_request_template.md and SECURITY.md (email, not a public issue).
+- [x] The bot comments on the issue with the pull request link when it opens one.
+- [x] /submit/ always shows the form. Without the Turnstile key, or when /api/submit is not set up, sending opens the GitHub form with the answers filled in.
+Done when: the generated forms match submit.ts (test), the checklist round-trips and blocks unticked submissions (test), the form shows in dev and its fallback opens a filled GitHub link, build, check and test pass.
+- 2026-12-12: checked in headless Chrome on the dev server: the form shows without a key, sending is blocked until the checklist is ticked, then it opens the GitHub reference form with link, look, title, maker and what to look for filled in. 53 tests. Labels to create with the push: submission, reference, image, new-look, correction, accepted, needs-info, the seven "decline: ..." labels, bug, agents, idea.
