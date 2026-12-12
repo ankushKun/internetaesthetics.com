@@ -341,7 +341,8 @@
   "source": "https://commons.wikimedia.org/wiki/File:GreenWireframeObjectsRenderedInBlender%27sEeveeEngine.png",
   "aesthetics": [
    "low-poly-art",
-   "laser-grid"
+   "laser-grid",
+   "acid-design"
   ]
  },
  {
@@ -2009,7 +2010,9 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Mandelbrot_Set_Image_53.png",
   "aesthetics": [
-   "cyberdelia"
+   "cyberdelia",
+   "rave-flyer",
+   "acid-design"
   ]
  },
  {
@@ -2326,6 +2329,482 @@
   "source": "https://commons.wikimedia.org/wiki/File:Old_packard_bell_pc.jpg",
   "aesthetics": [
    "old-web"
+  ]
+ },
+ {
+  "id": "guitar-in-flames-on-black",
+  "file": "guitar-in-flames-on-black.jpg",
+  "title": "Guitar in flames on black",
+  "by": "Dark Rider",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Guitar_on_fire_(Unsplash).jpg",
+  "aesthetics": [
+   "acid-design"
+  ]
+ },
+ {
+  "id": "roland-tb-303-bass-line",
+  "file": "roland-tb-303-bass-line.jpg",
+  "title": "Roland TB-303 Bass Line, the acid house machine",
+  "by": "Steve Sims",
+  "year": "1981",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Roland_TB-303_Panel.jpg",
+  "aesthetics": [
+   "rave-flyer"
+  ]
+ },
+ {
+  "id": "glow-sticks-on-black",
+  "file": "glow-sticks-on-black.jpg",
+  "title": "Glow sticks fluorescing on black",
+  "by": "Pixelmaniac pictures",
+  "year": "2011",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fluorescence_in_glow_sticks_that_are_yet_to_be_activated.JPG",
+  "aesthetics": [
+   "cybergoth",
+   "rave-flyer",
+   "acid-design"
+  ]
+ },
+ {
+  "id": "fluorescent-rocks-under-uv",
+  "file": "fluorescent-rocks-under-uv.jpg",
+  "title": "Rocks glowing green and red under shortwave UV",
+  "by": "Thomas Farley",
+  "year": "2020",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Group_of_Rocks_under_Shortwave_UV_from_a_Mine_Dump_Near_Darwin.jpg",
+  "aesthetics": [
+   "cybergoth"
+  ]
+ },
+ {
+  "id": "afghanite-and-lazurite-under-uv",
+  "file": "afghanite-and-lazurite-under-uv.jpg",
+  "title": "Afghanite and lazurite glowing under UV",
+  "by": "Parent Gery",
+  "year": "2011",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Afghanite_et_lazurite_sous_UV_(Afghanistan).JPG",
+  "aesthetics": [
+   "cybergoth"
+  ]
+ },
+ {
+  "id": "pink-leopard-and-studded-belts",
+  "file": "pink-leopard-and-studded-belts.jpg",
+  "title": "Pink leopard print with studded belts and chains",
+  "by": "Sand",
+  "year": "2005",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Punk_accessories-01.jpg",
+  "aesthetics": [
+   "corporate-scene"
+  ]
+ },
+ {
+  "id": "rainbow-checkerboard",
+  "file": "rainbow-checkerboard.jpg",
+  "title": "Checkerboard over a rainbow gradient",
+  "by": "Davest3r08",
+  "year": "2023",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Scenecore_checkerboard.png",
+  "aesthetics": [
+   "corporate-scene",
+   "glitchcore"
+  ]
+ },
+ {
+  "id": "kandi-bead-bracelets",
+  "file": "kandi-bead-bracelets.jpg",
+  "title": "Kandi bead bracelets under night flash",
+  "by": "Charity Davenport",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kandi_for_rave.jpg",
+  "aesthetics": [
+   "corporate-scene"
+  ]
+ },
+ {
+  "id": "video-decoding-error-macroblocks",
+  "file": "video-decoding-error-macroblocks.jpg",
+  "title": "Video decoding error in coloured macroblocks",
+  "by": "PantheraLeo1359531",
+  "year": "2023",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Decodierfehler_Videowiedergabe_4K-Video_20230824.png",
+  "aesthetics": [
+   "glitchcore"
+  ]
+ },
+ {
+  "id": "rgb-led-matrix",
+  "file": "rgb-led-matrix.jpg",
+  "title": "RGB LED matrix, close up",
+  "by": "Komatta",
+  "year": "2010",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:LED_RGB_matrix.jpg",
+  "aesthetics": [
+   "glitchcore",
+   "cybergoth"
+  ]
+ },
+ {
+  "id": "glitched-video-frame-blue",
+  "file": "glitched-video-frame-blue.jpg",
+  "title": "Glitched frame from a panoramic video",
+  "by": "PantheraLeo1359531",
+  "year": "2026",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:2026-04-03_Glitch_art_von_einem_Panoramavideo_Vlcsnap-2026-04-03-10h49m51s567.png",
+  "aesthetics": [
+   "glitchcore"
+  ]
+ },
+ {
+  "id": "prism-rainbow-on-black",
+  "file": "prism-rainbow-on-black.jpg",
+  "title": "Prism splitting light into a rainbow",
+  "by": "Kelvinsong",
+  "year": "2013",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Prism_flat_rainbow_(cropped).jpg",
+  "aesthetics": [
+   "glitchcore"
+  ]
+ },
+ {
+  "id": "full-moon-in-inky-clouds",
+  "file": "full-moon-in-inky-clouds.jpg",
+  "title": "Full moon in deep blue night clouds",
+  "by": "Gabriel Santiago",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Moon_on_an_inky_cludy_sky_(Unsplash).jpg",
+  "aesthetics": [
+   "nightcore"
+  ]
+ },
+ {
+  "id": "supermoon-in-dark-clouds",
+  "file": "supermoon-in-dark-clouds.jpg",
+  "title": "Supermoon glowing through dark clouds",
+  "by": "NASA Glenn Research Center, Jef Janis",
+  "year": "2024",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Supermoon_(GRC-2024-C-10116).jpg",
+  "aesthetics": [
+   "nightcore"
+  ]
+ },
+ {
+  "id": "purple-milky-way",
+  "file": "purple-milky-way.jpg",
+  "title": "Purple Milky Way over mountains",
+  "by": "Nathan Anderson",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Purple_Milky_Way_Silverthorne_(Unsplash).jpg",
+  "aesthetics": [
+   "nightcore"
+  ]
+ },
+ {
+  "id": "supermoon-on-deep-blue",
+  "file": "supermoon-on-deep-blue.jpg",
+  "title": "Supermoon on a deep blue sky",
+  "by": "Tim McCartney",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Super_moon_at_Footscray_(Unsplash).jpg",
+  "aesthetics": [
+   "nightcore"
+  ]
+ },
+ {
+  "id": "lasers-under-the-milky-way",
+  "file": "lasers-under-the-milky-way.jpg",
+  "title": "Blue and green lasers under the Milky Way",
+  "by": "Tobias Cornille",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stars_%26_lasers_(Unsplash).jpg",
+  "aesthetics": [
+   "nightcore"
+  ]
+ },
+ {
+  "id": "steichen-the-pond-moonlight",
+  "file": "steichen-the-pond-moonlight.jpg",
+  "title": "The Pond, Moonlight",
+  "by": "Edward Steichen",
+  "year": "1904",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Edward_Steichen_-_Moonlight_-_The_Pond_-_Google_Art_Project.jpg",
+  "aesthetics": [
+   "witch-house"
+  ]
+ },
+ {
+  "id": "foggy-road-bare-trees",
+  "file": "foggy-road-bare-trees.jpg",
+  "title": "Bare trees over a road in fog",
+  "by": "Annie Spratt",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fog_(Unsplash_7CME6Wlgrdk).jpg",
+  "aesthetics": [
+   "witch-house"
+  ]
+ },
+ {
+  "id": "spruce-shadows-in-heavy-fog",
+  "file": "spruce-shadows-in-heavy-fog.jpg",
+  "title": "Spruce shadows in heavy fog",
+  "by": "Artem Sapegin",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shadows_of_spruce_trees_in_heavy_fog_(Unsplash).jpg",
+  "aesthetics": [
+   "witch-house"
+  ]
+ },
+ {
+  "id": "musician-in-red-smoke",
+  "file": "musician-in-red-smoke.jpg",
+  "title": "Musician backlit in red and grey smoke",
+  "by": "Austin Neill",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Musician_in_white_and_red_smoke_(Unsplash).jpg",
+  "aesthetics": [
+   "witch-house"
+  ]
+ },
+ {
+  "id": "korg-ms-20-synthesizer",
+  "file": "korg-ms-20-synthesizer.jpg",
+  "title": "Korg MS-20 synthesizer on black",
+  "by": "Wilfredo Rodriguez",
+  "year": "1978",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Korg_Synthesizer_MS-20.jpg",
+  "aesthetics": [
+   "electroclash"
+  ]
+ },
+ {
+  "id": "crumar-ds-2-synthesizer",
+  "file": "crumar-ds-2-synthesizer.jpg",
+  "title": "Crumar DS-2 synthesizer",
+  "by": "PerfectCircuit",
+  "year": "1978",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crumar_Digital_Synthesizer_DS2_(front).jpg",
+  "aesthetics": [
+   "electroclash"
+  ]
+ },
+ {
+  "id": "disco-star-ride-seaside-heights",
+  "file": "disco-star-ride-seaside-heights.jpg",
+  "title": "Disco Star ride, Seaside Heights",
+  "by": "John Margolies",
+  "year": "1978",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Disco_star_ride,_Seaside_Heights,_New_Jersey_LCCN2017711737.tif",
+  "aesthetics": [
+   "disco-deco"
+  ]
+ },
+ {
+  "id": "radio-city-music-hall-proscenium",
+  "file": "radio-city-music-hall-proscenium.jpg",
+  "title": "Radio City Music Hall proscenium arches",
+  "by": "Myunknownside000",
+  "year": "2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Radio_City_Music_Hall_New_York.jpg",
+  "aesthetics": [
+   "disco-deco"
+  ]
+ },
+ {
+  "id": "disco-star-ride-bulb-sunburst",
+  "file": "disco-star-ride-bulb-sunburst.jpg",
+  "title": "Disco Star ride canopy, sunburst of bulbs",
+  "by": "John Margolies",
+  "year": "1978",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Disco_star_ride,_Seaside_Heights,_New_Jersey_LCCN2017711757.tif",
+  "aesthetics": [
+   "disco-deco"
+  ]
+ },
+ {
+  "id": "mirror-ball-light-rays",
+  "file": "mirror-ball-light-rays.jpg",
+  "title": "Mirror ball throwing light rays",
+  "by": "Greyson Joralemon",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Disco_Ball_(Unsplash).jpg",
+  "aesthetics": [
+   "disco-deco",
+   "millennium-disco"
+  ]
+ },
+ {
+  "id": "roller-disco-hall",
+  "file": "roller-disco-hall.jpg",
+  "title": "Roller disco hall with neon sign and mirror ball",
+  "by": "Charlotte Coneybeer",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Roller_Disco_(Unsplash).jpg",
+  "aesthetics": [
+   "millennium-disco"
+  ]
+ },
+ {
+  "id": "glitter-platform-boots-zeki-muren",
+  "file": "glitter-platform-boots-zeki-muren.jpg",
+  "title": "Silver glitter platform boots and sequin stage costumes of Zeki Muren",
+  "by": "Hamdigumus",
+  "year": "1970s",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bodrum_%22%C4%B0%C5%9Fte_Benim_Zeki_M%C3%BCren%22_Sergisi_Ayakkab%C4%B1lar_2015.jpg",
+  "aesthetics": [
+   "millennium-disco",
+   "electroclash"
+  ]
+ },
+ {
+  "id": "orange-vinyl-and-stylus",
+  "file": "orange-vinyl-and-stylus.jpg",
+  "title": "Orange vinyl record under the stylus",
+  "by": "Samuel Zeller",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Orange_vinyl_and_stylus_(Unsplash).jpg",
+  "aesthetics": [
+   "shibuya-kei"
+  ]
+ },
+ {
+  "id": "panton-chair-blue",
+  "file": "panton-chair-blue.jpg",
+  "title": "Panton Chair by Verner Panton, glossy blue",
+  "by": "Tokumeigakarinoaoshima",
+  "year": "1967",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panton_Chair_by_Verner_Panton.JPG",
+  "aesthetics": [
+   "shibuya-kei"
+  ]
+ },
+ {
+  "id": "spinning-record-teal-label",
+  "file": "spinning-record-teal-label.jpg",
+  "title": "Spinning record with a teal and orange label",
+  "by": "Jack Hamilton",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spinnin%27_Record_(Unsplash).jpg",
+  "aesthetics": [
+   "shibuya-kei",
+   "millennium-disco"
+  ]
+ },
+ {
+  "id": "aarnio-globe-chair",
+  "file": "aarnio-globe-chair.jpg",
+  "title": "Globe chair by Eero Aarnio",
+  "by": "Tokumeigakarinoaoshima",
+  "year": "1963",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Globe_by_Eero_Aarnio.JPG",
+  "aesthetics": [
+   "shibuya-kei"
+  ]
+ },
+ {
+  "id": "crowdsurfer-at-a-gig",
+  "file": "crowdsurfer-at-a-gig.jpg",
+  "title": "Crowdsurfer in fishnets and studded boots",
+  "by": "lifesimply.rocks",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crowdsurfing_man_(Unsplash).jpg",
+  "aesthetics": [
+   "indie-sleaze",
+   "electroclash"
+  ]
+ },
+ {
+  "id": "fujifilm-disposable-camera",
+  "file": "fujifilm-disposable-camera.jpg",
+  "title": "Fujifilm disposable camera with flash",
+  "by": "TTTNIS",
+  "year": "2008",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Utsurundesu_Slim_1000.JPG",
+  "aesthetics": [
+   "indie-sleaze"
+  ]
+ },
+ {
+  "id": "cigarette-in-glass-ashtray",
+  "file": "cigarette-in-glass-ashtray.jpg",
+  "title": "Cigarette in a glass ashtray, direct flash",
+  "by": "Kiwiev",
+  "year": "2005",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cigarette_in_ashtray_(option_1_of_2).JPG",
+  "aesthetics": [
+   "indie-sleaze"
+  ]
+ },
+ {
+  "id": "black-sneakers-on-black-cubes",
+  "file": "black-sneakers-on-black-cubes.jpg",
+  "title": "Black and white sneakers on black cubes",
+  "by": "Tom Sodoge",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sneakers_on_black_cubes_(Unsplash).jpg",
+  "aesthetics": [
+   "health-goth"
+  ]
+ },
+ {
+  "id": "gym-lockers-grey",
+  "file": "gym-lockers-grey.jpg",
+  "title": "Grey gym lockers and benches",
+  "by": "Jan Laugesen",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_box_room_at_the_gym_Repeat_Fitness.jpg",
+  "aesthetics": [
+   "health-goth"
+  ]
+ },
+ {
+  "id": "iron-dumbbells-grey",
+  "file": "iron-dumbbells-grey.jpg",
+  "title": "Iron dumbbells on grey",
+  "by": "Singlespeedfahrer",
+  "year": "2021",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kurzhanteln_2_x_15_kg_2v2.jpg",
+  "aesthetics": [
+   "health-goth"
   ]
  }
 ]
