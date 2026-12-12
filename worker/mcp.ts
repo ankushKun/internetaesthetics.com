@@ -17,10 +17,10 @@ const CAPS = { tools: { listChanged: false }, resources: {}, extensions: { "io.m
 const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
 const INSTRUCTIONS =
   "Visual styles from the web and print that the internet has names for (Frutiger Aero, vaporwave, liminal space and over 160 more), with the rules and real references to build in them. To design in a look, start with get_moodboard and a plain brief: " +
-  "it returns the look, its rules and pictures of real work in it. get_references shows more: websites, products, print and public domain images. " +
+  "it returns the look, its rules and pictures of real work in it. get_references shows more: websites, products, print and images. " +
   "Before designing anything in a named look, search for it, then get the entry: use its palette and type, include its markers and motifs, " +
   "and stay away from everything under avoid. Study the references for material, type and layout, then make your own design rather than copying one. " +
-  "Images in entries are public domain or CC0 and must keep their credits.";
+  "Images in entries must keep their maker, licence and source when you show them.";
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "POST, GET, OPTIONS",
@@ -146,7 +146,7 @@ export const TOOLS = [
   {
     name: "get_aesthetic",
     title: "Get an aesthetic",
-    description: "One look in full, as JSON, Markdown or DESIGN.md: what it is, origin, markers, motifs, palette, type, light, what to avoid, related looks, references, public domain images, prompts and sources.",
+    description: "One look in full, as JSON, Markdown or DESIGN.md: what it is, origin, markers, motifs, palette, type, light, what to avoid, related looks, references, images, prompts and sources.",
     inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, format: { type: "string", enum: ["json", "markdown", "design"], default: "json", description: "design returns a DESIGN.md: tokens in YAML plus do's and don'ts" } }, required: ["id"] },
     annotations: { title: "Get an aesthetic", ...ro },
   },
@@ -174,7 +174,7 @@ export const TOOLS = [
   {
     name: "get_references",
     title: "Get visual references",
-    description: "Pictures of real work in a look: sites, products, album art and public domain images, each with what to notice and a source link. Pass a look id, a query like \"glass music player\", or both.",
+    description: "Pictures of real work in a look: sites, products, album art and images, each with what to notice and a source link. Pass a look id, a query like \"glass music player\", or both.",
     inputSchema: { type: "object", properties: { id: { type: "string", description: 'An aesthetic id such as "frutiger-aero"' }, query: { type: "string", description: "What you want to see" }, source: { type: "string", enum: ["all", "design", "public domain"], default: "all" }, limit: { type: "integer", minimum: 1, maximum: 12, default: 6 }, images: { type: "boolean", description: "Include pictures of the first four (about 340 tokens each); off by default for text-only clients" } } },
     annotations: { title: "Get visual references", ...ro },
   },
@@ -210,7 +210,7 @@ type Ctx = { images: boolean };
 const wants = (a: Json, ctx: Ctx) => (typeof a.images === "boolean" ? a.images : ctx.images);
 const MAX_PICS = 4;
 const refLine = (r: Json, i: number) =>
-  `${i + 1}. ${r.title}, ${r.maker ?? "unknown maker"}${r.year ? ` (${r.year})` : ""}. ${r.aesthetic.name}, ${r.source === "design" ? r.kind : `public domain image, ${r.licence}`}.${r.look_for ? `\n   Look for: ${r.look_for}` : ""}\n   Source: ${r.url}\n   Picture: ${r.screenshot}`;
+  `${i + 1}. ${r.title}, ${r.maker ?? "unknown maker"}${r.year ? ` (${r.year})` : ""}. ${r.aesthetic.name}, ${r.source === "design" ? r.kind : `image, ${r.licence}`}.${r.look_for ? `\n   Look for: ${r.look_for}` : ""}\n   Source: ${r.url}\n   Picture: ${r.screenshot}`;
 const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> = {
   async search_aesthetics(a, assets) {
     const q = str(a, "query")!;

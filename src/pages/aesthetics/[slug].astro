@@ -5,7 +5,7 @@ import Pic from "../../components/Pic.astro";
 import Poster from "../../components/Poster.astro";
 import FileTile from "../../components/FileTile.astro";
 import DesignRefs from "../../components/DesignRefs.astro";
-import { all, coinedBy, familyById, familyUrl, fontName, fontStack, get, hostOf, image, inspirationOf, shotImage, pairId, pairsOf, refsOf, UPDATED_LABEL, type Aesthetic } from "../../lib/data";
+import { all, coinedBy, familyById, familyUrl, fontName, fontStack, get, hostOf, image, inspirationOf, isFree, licenceLabel, shotImage, sourceLabel, pairId, pairsOf, refsOf, UPDATED_LABEL, type Aesthetic } from "../../lib/data";
 import { DEFAULT_SUBJECT, SUBJECT, TARGETS, prompts } from "../../lib/prompts";
 import { citation, crumbs, graph, imageNode, page, term } from "../../lib/seo";
 import { refImage, shareCard, shortSummary } from "../../lib/entry";
@@ -105,7 +105,7 @@ const jsonld = graph(
 
   {sites.length > 0 && (
     <section class="sec" id="websites"><div class="wrap">
-      <div><h2>websites in the look</h2></div>
+      <div><h2>websites in the look</h2><p class="note"><a href={`/submit/?look=${a.id}`}>suggest one</a></p></div>
       <DesignRefs refs={sites} />
     </div></section>
   )}
@@ -119,12 +119,12 @@ const jsonld = graph(
 
   {refs.length > 0 && (
   <section class="sec" id="images"><div class="wrap">
-    <div><h2>images</h2></div>
+    <div><h2>images</h2><p class="note"><a href={`/submit/?type=image&look=${a.id}`}>suggest one</a></p></div>
     <div class="refs">
       {refs.map((r) => (
         <figure>
           <Win sm><span class="th" style={`aspect-ratio:${ratio(r.file)}`}><Pic file={r.file} alt={r.title} widths={[300, 600]} sizes="(max-width: 600px) 92vw, 240px" /></span></Win>
-          <figcaption class="cap"><b>{r.title}</b>{[r.by, r.year].filter(Boolean).join(", ").toLowerCase()}<br /><span class="badge ok">{r.licence === "CC0" ? "cc0" : "public domain"}</span> <a href={r.source}>wikimedia commons</a></figcaption>
+          <figcaption class="cap"><b>{r.title}</b>{[r.by, r.year].filter(Boolean).join(", ").toLowerCase()}<br /><span class:list={["badge", { ok: isFree(r) }]}>{licenceLabel(r)}</span> <a href={r.source}>{sourceLabel(r)}</a>{r.suggested_by && <span class="sugg">suggested by {r.suggested_by}</span>}</figcaption>
         </figure>
       ))}
     </div>

@@ -1,0 +1,36 @@
+# Contributing
+
+Anyone can send a website, design work, image, new look or correction. Anything public is welcome with a link and a credit.
+
+## Send something
+
+- On the site, no account needed: https://internetaesthetics.com/submit/
+- On GitHub, as an issue: [website or design work](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=reference.yml), [image](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=image.yml), [new look](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=look.yml), [correction](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=correction.yml)
+
+Every look page also has a "suggest one" link with the look filled in. Each form ends with a short checklist; the bot won't review a submission until every box is ticked.
+
+Problems and ideas have their own forms: [site problem](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=bug.yml), [agent, MCP or API problem](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=agents.yml), [idea](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=idea.yml). Credit changes, takedowns and security problems go to aesthetics@ankush.one, not to a public issue (see [SECURITY.md](SECURITY.md)).
+
+## What gets in
+
+- The maker's own page or the original publication. Reposts on Pinterest, Tumblr, Reddit or fan wikis are only a lead.
+- Someone who knows the look would name it at a glance.
+- The maker is known and credited. Images also name their licence and link to their source.
+- The link loads, or there is a Wayback Machine copy.
+- It isn't already in the collection. A look holds about five references, so a new one has to beat the weakest.
+- Made by people, not generated.
+
+## What happens next
+
+1. A bot checks the issue (link, look, duplicates) and comments. Fix anything it lists by editing the issue.
+2. A maintainer adds `accepted`, or a `decline: ...` label with the reason; a declined issue closes with that reason.
+3. On `accepted`, the bot takes our own screenshot (or saves the image), adds the entry and opens a pull request. Merging it deploys the site.
+
+New looks and corrections need research, so an editor adds those by hand.
+
+## Pull requests by hand
+
+- References: add an entry to `src/data/inspiration.json` next to the look's others, with a 1280 by 800 JPEG screenshot in `src/assets/shots/<look>-<n>.jpg`.
+- Images: add an entry to `src/data/refs.json` and the file to `src/assets/refs/`.
+- Forms: edit `src/lib/submit.ts`, then run `pnpm forms` to rewrite `.github/ISSUE_TEMPLATE`.
+- Before you open it: `pnpm build && pnpm check && pnpm test`. The pull request template has the checklist.

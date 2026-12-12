@@ -1,0 +1,49 @@
+# Written by scripts/forms.ts. Edit there, then run pnpm forms.
+name: "Agent, MCP or API problem"
+description: "The MCP server, the Agent Skill or the JSON and Markdown files misbehave"
+title: "Agents: "
+labels: ["agents"]
+body:
+  - type: markdown
+    attributes:
+      value: "Setup for each agent is at https://internetaesthetics.com/agents/ and the MCP tools are listed at https://internetaesthetics.com/mcp"
+  - type: dropdown
+    id: agent
+    attributes:
+      label: "Agent"
+      options:
+        - "Construct Computer"
+        - "Claude (claude.ai and Claude Desktop)"
+        - "ChatGPT"
+        - "Claude Code"
+        - "Codex"
+        - "OpenCode"
+        - "Antigravity CLI"
+        - "Cursor"
+        - "VS Code with Copilot"
+        - "Windsurf"
+        - "Zed"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: call
+    attributes:
+      label: "What you called"
+      description: "a tool like get_moodboard, or a file like /api/v1/aesthetics.json"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened"
+      description: "paste the reply or the error"
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What you expected"
+    validations:
+      required: false

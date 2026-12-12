@@ -1,0 +1,12 @@
+# Written by scripts/forms.ts. Every issue starts from a form.
+blank_issues_enabled: false
+contact_links:
+  - name: "Submit without a GitHub account"
+    url: "https://internetaesthetics.com/submit/"
+    about: "The same forms on the site"
+  - name: "Change a credit or take something down"
+    url: "https://internetaesthetics.com/about/#rights"
+    about: "Email us; we act within two working days"
+  - name: "Report a security problem"
+    url: "https://github.com/ankushKun/internetaesthetics.com/security/policy"
+    about: "Privately, by email, not in a public issue"

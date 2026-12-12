@@ -1,0 +1,56 @@
+# Written by scripts/forms.ts from src/lib/submit.ts. Edit there, then run pnpm forms.
+name: "New look"
+description: "A named look the collection is missing"
+title: "New look: unnamed"
+labels: ["submission", "new-look"]
+body:
+  - type: markdown
+    attributes:
+      value: "Anything public in a look is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site."
+  - type: input
+    id: name
+    attributes:
+      label: "Name"
+    validations:
+      required: true
+  - type: input
+    id: aliases
+    attributes:
+      label: "Other names"
+    validations:
+      required: false
+  - type: input
+    id: era
+    attributes:
+      label: "Era"
+      description: "when it started and when it peaked"
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: "Examples"
+      description: "three links to real work in the look, one per line"
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: "How it differs"
+      description: "from the closest look already in the collection"
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "Credit me as"
+      description: "a name or @handle, shown as suggested by"
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "I searched the collection and it isn't there under another name"
+          required: true

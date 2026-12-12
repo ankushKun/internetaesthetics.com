@@ -5,7 +5,7 @@ import Pic from "../components/Pic.astro";
 import Thumb from "../components/Thumb.astro";
 import FileTile from "../components/FileTile.astro";
 import Sky from "../components/Sky.astro";
-import { all, allFamilies, compactJson, get, image, ranked, refByFile, familyUrl, url, coverOf, tileOf, hostOf, inspirationOf, shotImage } from "../lib/data";
+import { all, allFamilies, compactJson, get, image, licenceLabel, ranked, refByFile, familyUrl, url, coverOf, tileOf, hostOf, inspirationOf, shotImage } from "../lib/data";
 import { graph, websiteNodes, page, itemList } from "../lib/seo";
 
 // Every section shows a random handful of the most popular looks. The page carries a pool for each, most popular
@@ -99,7 +99,7 @@ const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description,
     <div>{ID_SAMPLES.map((r, i) => (
       <figure data-k={i} hidden={i > 0}>
         <Win title="identify"><Pic file={r.file} alt={r.title} widths={[640, 1100]} sizes="(max-width: 760px) 92vw, 640px" class="wide" /></Win>
-        <figcaption class="cap">{r.title.toLowerCase()}, by {r.by.toLowerCase()}, {r.licence === "CC0" ? "cc0" : "public domain"}</figcaption>
+        <figcaption class="cap">{r.title.toLowerCase()}, by {r.by.toLowerCase()}, {licenceLabel(r)}</figcaption>
       </figure>
     ))}</div>
   </div></section>

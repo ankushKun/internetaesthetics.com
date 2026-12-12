@@ -21,13 +21,14 @@ ${fams}
 - [MCP server](${SITE}/mcp/): remote MCP at ${SITE}/mcp (Streamable HTTP, no key, read only). Tools: get_moodboard, get_references, search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_prompt, match_palette, compare_aesthetics
 - [All entries as JSON](${SITE}/api/v1/aesthetics.json): short form of every entry
 - [Families as JSON](${SITE}/api/v1/families.json): the families and the entries in each
-- [References as JSON](${SITE}/api/v1/references.json): every visual reference (design work and public domain images) with screenshot and thumbnail URLs
+- [References as JSON](${SITE}/api/v1/references.json): every visual reference (design work and images) with screenshot and thumbnail URLs
 - [Pairs as JSON](${SITE}/api/v1/pairs.json): pairs of aesthetics people confuse, with notes on telling them apart
 - [Everything in one file](${SITE}/llms-full.txt): every entry as Markdown
 
 ## Optional
 
 - [About and image rights](${SITE}/about/): how entries are written and where images come from
+- [Submit](${SITE}/submit/): send a website, image, new look or correction; anything public with a link and a credit
 - [Support](${SITE}/about/#support): GitHub Sponsors, Ko-fi or Buy Me a Coffee keep the site, API and MCP server free
 - [Compare](${SITE}/compare/): pairs of aesthetics that get confused, and how to tell them apart
 `;

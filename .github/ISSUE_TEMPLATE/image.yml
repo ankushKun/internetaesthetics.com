@@ -1,0 +1,76 @@
+# Written by scripts/forms.ts from src/lib/submit.ts. Edit there, then run pnpm forms.
+name: "Image"
+description: "A photo, painting, scan or illustration in a look, with its maker and source"
+title: "Image (look)"
+labels: ["submission", "image"]
+body:
+  - type: markdown
+    attributes:
+      value: "Anything public in a look is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site."
+  - type: input
+    id: image
+    attributes:
+      label: "Image link"
+      description: "a direct link to the image file"
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Source page"
+      description: "where the image is published with its credit"
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: input
+    id: look
+    attributes:
+      label: "Look"
+      description: "the look's id from its address, like frutiger-aero"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: "Title"
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: "Made by"
+      description: "photographer, artist or studio"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: "Year"
+    validations:
+      required: false
+  - type: input
+    id: licence
+    attributes:
+      label: "Licence"
+      description: "like public domain, CC0, CC BY 4.0 or all rights reserved"
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "Credit me as"
+      description: "a name or @handle, shown as suggested by"
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "It isn't already on the look's page"
+          required: true
+        - label: "The source page names the maker and the licence"
+          required: true
+        - label: "It was made by people, not generated"
+          required: true

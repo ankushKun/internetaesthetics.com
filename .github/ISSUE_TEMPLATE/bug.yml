@@ -1,0 +1,35 @@
+# Written by scripts/forms.ts. Edit there, then run pnpm forms.
+name: "Site problem"
+description: "A page that breaks, looks wrong or says something wrong"
+title: "Site: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "For a wrong fact, credit or colour in a look, the correction form is quicker."
+  - type: input
+    id: page
+    attributes:
+      label: "Page"
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What you expected"
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: "Device and browser"
+      description: "like iPhone 16, Safari"
+    validations:
+      required: false

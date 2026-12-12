@@ -115,7 +115,7 @@ const draw = () => {
     groups(q, hits)
       .filter(([, rows]) => rows.length)
       .map(([label, rows], g) => `<div role="group" aria-labelledby="sg${g}"><div class="gh" id="sg${g}" role="presentation">${label}</div>${rows.map(({ item, alias }) => `<a class="opt" role="option" id="so${k++}" href="${item.href}" tabindex="-1" aria-selected="false" data-kind="${item.kind}" data-id="${esc(item.id)}" data-g="${label}"${alias ? ` data-alias="${esc(alias)}"` : ""}>${icon(item)}<span class="nm">${mark(item.name, alias ? "" : q)}</span><span class="sub">${esc(alias ? `also called ${alias}` : item.sub)}</span><kbd class="ret" aria-hidden="true">↵</kbd></a>`).join("")}</div>`)
-      .join("") || `<div class="state">nothing for “${esc(q.trim())}”. <a href="/aesthetics/">browse all</a> or <a href="/about/#contact">suggest it</a></div>`;
+      .join("") || `<div class="state">nothing for “${esc(q.trim())}”. <a href="/aesthetics/">browse all</a> or <a href="/submit/?type=look">suggest it</a></div>`;
   opts = [...sr.querySelectorAll<HTMLAnchorElement>(".opt")];
   select(Math.min(sel, opts.length - 1));
   const n = hits.length;

@@ -10,7 +10,8 @@ export const LICENCE = {
   "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
   CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
 } as const;
-export const licenceUrl = (r: Pick<Ref, "licence">) => LICENCE[r.licence as keyof typeof LICENCE] ?? LICENCE["Public domain"];
+/** The licence deed for public domain and CC0 images; other licences have none here and are named in text. */
+export const licenceUrl = (r: Pick<Ref, "licence">): string | undefined => LICENCE[r.licence as keyof typeof LICENCE];
 
 export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
 
@@ -93,9 +94,9 @@ export const imageNode = (r: Ref, src: string, width: number, height: number) =>
   name: r.title,
   ...(r.by ? { creator: { "@type": "Person", name: r.by }, creditText: r.by } : {}),
   ...(r.year ? { dateCreated: r.year } : {}),
-  license: licenceUrl(r),
+  ...(licenceUrl(r) ? { license: licenceUrl(r) } : {}),
   acquireLicensePage: r.source,
-  copyrightNotice: r.licence === "CC0" ? "CC0 1.0, no rights reserved" : "Public domain",
+  copyrightNotice: r.licence === "CC0" ? "CC0 1.0, no rights reserved" : r.licence,
 });
 
 /** A design reference as a cited work, so answer engines can see where the advice points. */

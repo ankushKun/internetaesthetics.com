@@ -251,6 +251,7 @@ html:has(.sd[open]){overflow:hidden}
 .ft a{color:var(--sub);text-decoration:none;transition:color .15s ease}
 .ft .brand{color:var(--ink);font-weight:500}
 .ft .r+.r{font-size:13px}
+.sugg{display:block;font-size:12.5px;color:var(--faint)}
 .ft .end{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
 @media(max-width:700px){.ft nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0 16px}.ft nav a{padding-block:8px}}
 

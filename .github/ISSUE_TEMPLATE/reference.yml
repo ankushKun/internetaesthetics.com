@@ -1,0 +1,85 @@
+# Written by scripts/forms.ts from src/lib/submit.ts. Edit there, then run pnpm forms.
+name: "Website or design work"
+description: "A site, app, product, print, poster, album, film, brand or game that shows a look"
+title: "Reference (look)"
+labels: ["submission", "reference"]
+body:
+  - type: markdown
+    attributes:
+      value: "Anything public in a look is welcome with a link and a credit. A bot checks it here, and once accepted it opens a pull request that adds it to the site."
+  - type: input
+    id: url
+    attributes:
+      label: "Link"
+      description: "the page that shows the work; a Wayback Machine link is fine for old sites"
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: input
+    id: look
+    attributes:
+      label: "Look"
+      description: "the look's id from its address, like frutiger-aero"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: "Title"
+      description: "what it is, like Windows Vista product page"
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: "Made by"
+      description: "studio, company or person"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: "Year"
+    validations:
+      required: false
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "Kind"
+      options:
+        - "website"
+        - "app"
+        - "product"
+        - "print"
+        - "poster"
+        - "album"
+        - "film"
+        - "brand"
+        - "game"
+    validations:
+      required: true
+  - type: textarea
+    id: look_for
+    attributes:
+      label: "What to look for"
+      description: "one line on what makes it this look"
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "Credit me as"
+      description: "a name or @handle, shown as suggested by"
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "It isn't already on the look's page"
+          required: true
+        - label: "The link is the maker's own page or the original publication, not a repost"
+          required: true
+        - label: "It was made by people, not generated"
+          required: true

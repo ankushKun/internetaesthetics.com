@@ -2,11 +2,12 @@
 // served straight from the assets (run_worker_first in wrangler.jsonc); everything else passes through here so agent
 // files, API calls, MCP calls and visits from crawlers and tools can be counted. Events go to PostHog after the
 // response, only from the live domain.
-import { handle, type Assets } from "./mcp.ts";
+import { handle } from "./mcp.ts";
+import { submit, type SubmitEnv } from "./submit.ts";
 import { context, kindOf, reported, sender } from "./analytics.ts";
 import { SITE_HOST } from "../src/lib/analytics.ts";
 
-type Env = { ASSETS: Assets };
+type Env = SubmitEnv;
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 
 export default {
@@ -18,7 +19,7 @@ export default {
     // family pages moved from /families/{id}/ to /aesthetics/{id}/ on 2026-12-12
     if (url.pathname.startsWith("/families/")) return Response.redirect(new URL(url.pathname.replace(/^\/families\//, "/aesthetics/") + url.search, url), 301);
     const mcp = url.pathname === "/mcp" || url.pathname === "/mcp/";
-    const res = mcp ? await handle(req, env.ASSETS, out.track) : await env.ASSETS.fetch(req);
+    const res = mcp ? await handle(req, env.ASSETS, out.track) : url.pathname.replace(/\/$/, "") === "/api/submit" ? await submit(req, env) : await env.ASSETS.fetch(req);
     const type = res.headers.get("content-type");
     const kind = kindOf(url.pathname, type);
     if (reported(kind, agent.kind))

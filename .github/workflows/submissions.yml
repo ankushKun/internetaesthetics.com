@@ -1,0 +1,74 @@
+# Submissions from the issue forms and the form on /submit/ (scripts/submissions.ts does the work).
+# Opened or edited: check it and keep one comment up to date. Labeled accepted: add it and open a pull request.
+# Labeled "decline: ...": say why and close. Only people with triage access can add labels.
+name: submissions
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  N: ${{ github.event.issue.number }}
+jobs:
+  check:
+    if: (github.event.action == 'opened' || github.event.action == 'edited') && github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/submissions.ts check "$N"
+
+  accept:
+    if: github.event.action == 'labeled' && github.event.label.name == 'accepted' && (contains(github.event.issue.labels.*.name, 'reference') || contains(github.event.issue.labels.*.name, 'image'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-${{ hashFiles('src/assets/**') }}
+          restore-keys: astro-
+      - run: node scripts/submissions.ts accept "$N"
+      - run: pnpm build && pnpm check && pnpm test
+      - name: Open the pull request
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "submission/$N"
+          git add src/data src/assets
+          git commit -m "$(cat "$RUNNER_TEMP/pr-title.txt")"
+          git push -u origin "submission/$N"
+          url=$(gh pr create --title "$(cat "$RUNNER_TEMP/pr-title.txt")" --body-file "$RUNNER_TEMP/pr-body.md")
+          gh issue comment "$N" --body "Accepted, thanks. It goes live when $url is merged."
+      - if: failure()
+        run: gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "The bot could not add this one. Run log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  accept-by-hand:
+    if: github.event.action == 'labeled' && github.event.label.name == 'accepted' && (contains(github.event.issue.labels.*.name, 'new-look') || contains(github.event.issue.labels.*.name, 'correction'))
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "Accepted. New looks and corrections need research, so an editor adds them by hand and closes this issue."
+
+  decline:
+    if: github.event.action == 'labeled' && startsWith(github.event.label.name, 'decline:')
+    runs-on: ubuntu-latest
+    env:
+      LABEL: ${{ github.event.label.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/submissions.ts decline "$N" "$LABEL"

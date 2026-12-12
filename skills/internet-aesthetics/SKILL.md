@@ -14,7 +14,7 @@ Use the MCP server when it is connected (`https://internetaesthetics.com/mcp`):
 | Tool | Use it to |
 | --- | --- |
 | `get_moodboard` | start here: a plain brief in, the look that fits out, with its rules and pictures of real work |
-| `get_references` | pictures of real sites, products and public domain images in a look, or matching a query, each with what to look for |
+| `get_references` | pictures of real sites, products and images in a look, or matching a query, each with what to look for |
 | `search_aesthetics` | find ids by name, alias, era, colour or motif; typos are fine |
 | `get_aesthetic` | read one entry in full (`format: "markdown"` reads best; `format: "design"` gives a DESIGN.md of tokens and rules) |
 | `get_prompt` | get a ready prompt with your subject filled in (`image`, `midjourney`, `design`, `css`) |
@@ -75,6 +75,6 @@ When asked what aesthetic something is, pull its main colours as hex and call `m
 
 ## Keep it honest
 
-- Images in entries are public domain or CC0. Keep the maker and licence when you show one.
+- Images in entries carry their maker, licence and source. Keep all three when you show one.
 - Entries cite their research by name. Do not invent sources, dates or who coined a name.
 - If no entry fits, say so, offer the closest ones, and point to `https://internetaesthetics.com/about/#contact` to suggest the look.

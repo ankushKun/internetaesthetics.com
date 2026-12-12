@@ -1,0 +1,22 @@
+# Written by scripts/forms.ts. Edit there, then run pnpm forms.
+name: "Idea"
+description: "Something the site, the agent tools or the collection could do"
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: "One idea per issue, please."
+  - type: textarea
+    id: idea
+    attributes:
+      label: "The idea"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "Why it helps"
+      description: "who it is for and what it makes easier"
+    validations:
+      required: false

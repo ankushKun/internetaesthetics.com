@@ -12,6 +12,7 @@ const ALLOWED = new Set(["internetaesthetics.com", "commons.wikimedia.org", "cre
 const inspiration = JSON.parse(await readFile(new URL("../src/data/inspiration.json", import.meta.url), "utf8"));
 const entryPages = new Set(JSON.parse(await readFile(new URL("../src/data/aesthetics.json", import.meta.url), "utf8")).map((a) => `/aesthetics/${a.id}/index.html`));
 for (const r of inspiration) ALLOWED.add(new URL(r.url).hostname);
+for (const r of JSON.parse(await readFile(new URL("../src/data/refs.json", import.meta.url), "utf8"))) ALLOWED.add(new URL(r.source).hostname); // each image's source page
 ALLOWED.add("web.archive.org");
 ALLOWED.add("www.w3.org"); // xmlns in inline SVG, not a link
 ALLOWED.add("github.com"); // the site's own repository and its sponsors page

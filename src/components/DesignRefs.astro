@@ -15,6 +15,7 @@ const { refs } = Astro.props;
         <span>{r.maker}{r.year ? `, ${r.year}` : ""}</span>
         <span class="look">{r.look_for}</span>
         <span class="meta"><span class="badge">{r.kind}</span><a href={r.url} rel="noopener">{r.archived ? "archived copy" : "visit"}</a></span>
+        {r.suggested_by && <span class="sugg">suggested by {r.suggested_by}</span>}
       </figcaption>
     </figure>
   ))}

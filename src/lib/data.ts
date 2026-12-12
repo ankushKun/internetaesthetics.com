@@ -13,7 +13,8 @@ import inspiration from "../data/inspiration.json";
 
 export type Aesthetic = (typeof aesthetics)[number];
 export type Family = (typeof families)[number];
-export type Ref = (typeof refs)[number];
+/** An image: maker, licence and source; suggested_by credits the person who sent it in. */
+export type Ref = (typeof refs)[number] & { suggested_by?: string };
 export type Pair = (typeof pairs)[number];
 /** A design reference: someone else's work, credited, linked, shown through our own screenshot of its page. */
 export type Inspiration = {
@@ -30,6 +31,8 @@ export type Inspiration = {
   look_for: string;
   shot: string;
   captured: string;
+  /** who sent it in, when they asked to be credited */
+  suggested_by?: string;
 };
 
 export const SITE = "https://internetaesthetics.com";
@@ -74,6 +77,13 @@ const find = (dir: string, file: string) => {
 };
 export const image = (file: string) => find("refs", file);
 export const shotImage = (file: string) => find("shots", file);
+/** An image's licence as a short label, and where it is held; images can carry any licence, always credited. */
+export const isFree = (r: Pick<Ref, "licence">) => r.licence === "CC0" || r.licence === "Public domain";
+export const licenceLabel = (r: Pick<Ref, "licence">) => (r.licence === "CC0" ? "cc0" : r.licence.toLowerCase());
+export const sourceLabel = (r: Pick<Ref, "source">) => {
+  const h = new URL(r.source).hostname.replace(/^www\./, "");
+  return h === "commons.wikimedia.org" ? "wikimedia commons" : h;
+};
 
 export const all: Aesthetic[] = aesthetics;
 export const allFamilies: Family[] = families;

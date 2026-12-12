@@ -1,0 +1,180 @@
+---
+// Submit a reference, image, new look or correction. The fields come from src/lib/submit.ts, the same ones as the
+// GitHub issue forms; the Worker (POST /api/submit) files the issue. Without a Turnstile key, or while the Worker is not set
+// up, sending opens the GitHub form with the answers filled in.
+import Base from "../layouts/Base.astro";
+import Win from "../components/Win.astro";
+import { all } from "../lib/data";
+import { graph, page } from "../lib/seo";
+import { FORMS, TURNSTILE_SITE_KEY, githubUrl, type Field } from "../lib/submit";
+
+const open = !!TURNSTILE_SITE_KEY;
+const title = "Submit a website, image or look to Internet Aesthetics";
+const description = `Send a website, design work, image, new look or correction for the ${all.length} internet aesthetics. Anything public with a link and a credit; we review every one.`;
+const jsonld = graph(page("WebPage", "/submit/", title, description));
+const hintId = (f: string, x: Field) => `${f}-${x.id}-hint`;
+---
+<Base title={title} description={description} path="/submit/" nav="/about/" jsonld={jsonld}>
+  <div class="wrap">
+    <div class="head"><h1>submit</h1><p class="lede">anything public in a look, with a link and a credit</p></div>
+    <div class="col">
+      {(
+        <section class="ds" id="form">
+          <Win title="submission">
+            <form class="subform" id="sub" novalidate>
+              <fieldset class="types">
+                <legend class="sr">what are you sending</legend>
+                {FORMS.map((f, i) => <label class="chip"><input type="radio" name="type" value={f.type} checked={i === 0} />{f.name.toLowerCase()}</label>)}
+              </fieldset>
+              {FORMS.map((f, i) => (
+                <div class="fields" data-form={f.type} hidden={i > 0}>
+                  {f.fields.map((x) => {
+                    const id = `${f.type}-${x.id}`;
+                    const attrs = { id, name: x.id, required: x.required, maxlength: x.max, disabled: i > 0, "aria-describedby": x.hint ? hintId(f.type, x) : undefined };
+                    if (x.type === "checks")
+                      return (
+                        <fieldset class="row checks">
+                          <legend class="lc">{x.label}</legend>
+                          {x.options!.map((o) => <label class="check"><input type="checkbox" name={x.id} value={o} required disabled={i > 0} /><span>{o}</span></label>)}
+                        </fieldset>
+                      );
+                    return (
+                      <div class="row">
+                        <label for={id} class="lc">{x.label}{!x.required && <span class="opt"> optional</span>}</label>
+                        {x.hint && <span class="hint" id={hintId(f.type, x)}>{x.hint}</span>}
+                        {x.type === "textarea" ? <textarea {...attrs} rows="3"></textarea>
+                          : x.type === "select" ? <select {...attrs}>{x.options!.map((o) => <option>{o}</option>)}</select>
+                          : <input {...attrs} type={x.type === "url" ? "url" : "text"} list={x.id === "look" ? "looks" : undefined} placeholder={x.type === "url" ? "https://" : undefined} autocomplete="off" />}
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+              <datalist id="looks">{all.map((a) => <option value={a.id}>{a.name}</option>)}</datalist>
+              <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              {open && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="auto"></div>}
+              <div class="send"><button class="gel blue sm" type="submit">{open ? "send" : "continue on github"}</button><p class="out" id="out" role="status" aria-live="polite">{!open && "opens github with your answers filled in"}</p></div>
+            </form>
+          </Win>
+        </section>
+      )}
+      <section class="ds" id="github">
+        <h2>or on github</h2>
+        <p class="lede">the same forms, as a public issue</p>
+        <div class="oneclick">{FORMS.map((f) => <a class="chip" href={githubUrl(f.type)} data-gh={f.type}>{f.name.toLowerCase()}</a>)}</div>
+      </section>
+      <section class="ds" id="after">
+        <h2>what happens next</h2>
+        <p class="lede">we check the link and the credit, then add it or say why not</p>
+        <p class="center sub small">credit changes and takedowns go to <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a></p>
+      </section>
+    </div>
+  </div>
+  {open && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Base>
+
+<script>
+  // Prefill from the address (/submit/?type=reference&look=vaporwave), switch forms, then send: to the Worker when the
+  // form is set up (Turnstile key and Worker secrets), otherwise to the GitHub form with the answers filled in.
+  import { TURNSTILE_SITE_KEY, checklist, form as formOf, githubUrl, type FormType, type Values } from "../lib/submit";
+  const q = new URLSearchParams(location.search);
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("#github [data-gh]")) {
+    const u = new URL(a.href);
+    if (q.get("look")) u.searchParams.set("look", q.get("look")!);
+    a.href = u.href;
+  }
+  const form = document.getElementById("sub") as HTMLFormElement;
+  const out = document.getElementById("out")!;
+  const sets = [...form.querySelectorAll<HTMLElement>("[data-form]")];
+  const current = () => form.querySelector<HTMLInputElement>("input[name=type]:checked")!.value as FormType;
+  const show = (type: string) => {
+    for (const s of sets) {
+      const on = s.dataset.form === type;
+      s.hidden = !on;
+      for (const el of s.querySelectorAll<HTMLInputElement>("input,textarea,select")) el.disabled = !on;
+    }
+  };
+  const radio = form.querySelector<HTMLInputElement>(`input[name=type][value="${q.get("type")}"]`);
+  if (radio) radio.checked = true;
+  show(current());
+  for (const [k, v] of q) for (const el of form.querySelectorAll<HTMLInputElement>(`[data-form] [name="${CSS.escape(k)}"]:not([type=checkbox])`)) el.value = v;
+  form.addEventListener("change", (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === "type") show(t.value);
+  });
+
+  // the active form's answers, checklists written the way GitHub writes them
+  const answers = (type: FormType): Values => {
+    const set = sets.find((s) => s.dataset.form === type)!;
+    const v: Values = {};
+    for (const x of formOf(type)!.fields) {
+      if (x.type === "checks") v[x.id] = checklist(x.options!, (o) => !!set.querySelector<HTMLInputElement>(`input[name="${x.id}"][value="${CSS.escape(o)}"]:checked`));
+      else v[x.id] = set.querySelector<HTMLInputElement>(`[name="${x.id}"]`)?.value.trim() ?? "";
+    }
+    return v;
+  };
+  // GitHub fills text fields by id; the kind and the checklist are picked there
+  const toGitHub = (type: FormType, v: Values) => {
+    const text = Object.fromEntries(formOf(type)!.fields.filter((x) => x.type !== "checks" && x.type !== "select" && v[x.id]).map((x) => [x.id, v[x.id]]));
+    const url = githubUrl(type, text);
+    out.innerHTML = "";
+    out.append("your answers are filled in on ", Object.assign(document.createElement("a"), { href: url, textContent: "github" }), ". check the boxes there and submit");
+    window.open(url, "_blank", "noopener");
+  };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const type = current();
+    const v = answers(type);
+    if (!TURNSTILE_SITE_KEY) return toGitHub(type, v);
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const token = form.querySelector<HTMLInputElement>("[name=cf-turnstile-response]")?.value ?? "";
+    const trap = form.querySelector<HTMLInputElement>("[name=website]")!.value;
+    button.disabled = true;
+    out.textContent = "sending";
+    try {
+      const res = await fetch("/api/submit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type, ...v, token, website: trap }) });
+      if ([404, 405, 503].includes(res.status)) return toGitHub(type, v);
+      const body = await res.json();
+      if (res.status === 201) {
+        out.innerHTML = "";
+        out.append("sent, thanks. follow it at ", Object.assign(document.createElement("a"), { href: body.url, textContent: `issue #${body.number}` }));
+        form.reset();
+        form.querySelector<HTMLInputElement>(`input[name=type][value="${type}"]`)!.checked = true;
+        show(type);
+      } else {
+        out.textContent = [body.error, ...(body.problems ?? [])].filter(Boolean).join(". ").toLowerCase();
+        if (body.github) out.append(" ", Object.assign(document.createElement("a"), { href: body.github, textContent: "send it on github" }));
+      }
+    } catch {
+      out.textContent = "it didn't send. check your connection and try again";
+    } finally {
+      button.disabled = false;
+      (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset();
+    }
+  });
+</script>
+
+<style is:global>
+.subform{display:grid;gap:18px;padding:clamp(18px,3vw,28px)}
+.subform .types{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}
+.subform .types label{position:relative}
+.subform .types input{position:absolute;opacity:0;pointer-events:none}
+.subform .types label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.subform .types label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.subform .fields{display:grid;gap:16px}
+.subform .row{display:grid;gap:4px}
+.subform .row label{font-size:14.5px;font-weight:500}
+.subform .opt{font-weight:400;color:var(--faint)}
+.subform .hint{font-size:13px;color:var(--faint)}
+.subform .checks{border:0;margin:0;padding:0;gap:8px}
+.subform .checks legend{font-size:14.5px;font-weight:500;margin-bottom:6px;padding:0}
+.subform .check{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--sub);cursor:pointer}
+.subform .check span{text-transform:lowercase}
+.subform .check input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.subform input:not([type=radio]):not([type=checkbox]),.subform textarea,.subform select{font:16px var(--sans);padding:9px 11px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.subform textarea{resize:vertical;min-height:72px}
+.subform .trap{position:absolute;left:-9999px;width:1px;height:1px}
+.subform .send{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.subform .out{font-size:14.5px;color:var(--sub)}
+</style>
