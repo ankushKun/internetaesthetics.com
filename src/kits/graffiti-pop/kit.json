@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Bungee", "weights": "400" },
+    { "family": "Allerta Stencil", "weights": "400" },
+    { "family": "Figtree", "weights": "400;500;600;700" }
+  ],
+  "notes": [
+    "Set the page on a painted grey brick wall (#7a7a7a bricks, #686868 mortar, a running bond) with soft pink, blue and green overspray clouds in the corners. Content never sits on the bricks; it sits on buffed white panels (#fbfaf5).",
+    "Outline every panel and control with a 3px #141414 marker line and drop it on a hard 4 to 6px #141414 block shadow, like the 3D side of a throw-up letter. Around panels, add a soft overspray halo in one pop colour (0 0 26px 4px at 30 to 50% alpha).",
+    "Use the four pop paints exactly: red #e4002b (main action, white text), blue #0057b8 (title bands, selected tabs, white text), neon green #39ff14 (hover, checked, success, ink text) and hot pink #ff2eb5 (current nav, progress, focus ring, ink text). Grey belongs to the wall only.",
+    "Drips are tiny accents only: three short rounded drips (6 to 7px wide, 12 to 16px long) under the hero and the window title band. Never drip buttons, text or every edge.",
+    "Type is Bungee for display, prices and buttons (a 1980s urban signage cap; the hero headline is neon green with an ink stroke and an ink, red, ink stacked block shadow), Allerta Stencil for labels, legends, tabs, table heads and badges, and Figtree at 15px for reading. Never set body text in a display face.",
+    "Badges are slapped stickers: square corners, a 2px ink edge and a small tilt (-2 to 2 degrees). Pressed buttons sink 3px into their shadow.",
+    "No drawn tags, wildstyle words, characters, spray cans, boomboxes or fences: the street lives in the paint, outlines and type."
+  ]
+}

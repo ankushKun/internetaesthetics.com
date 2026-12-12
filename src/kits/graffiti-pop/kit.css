@@ -1,0 +1,209 @@
+/* Graffiti pop: the sanitised street art of 1980s and early 1990s ads, toys and TV idents, as a working interface.
+   A painted grey brick wall, white buffed panels with a black marker outline and a soft overspray halo, bold pop
+   paint (red, blue, neon green, hot pink), chunky signage caps with a 3D block shadow like a throw-up, stencil
+   labels, and a few tiny drips. No drawn tags, characters, cans or boomboxes: the paint, not the props. */
+.ia-graffiti-pop {
+  --ia-bg: #7a7a7a;
+  --ia-bg-image: radial-gradient(ellipse 34% 26% at 6% 4%, rgb(255 46 181 / .30), transparent 70%), radial-gradient(ellipse 30% 24% at 96% 96%, rgb(57 255 20 / .22), transparent 70%), radial-gradient(ellipse 40% 30% at 88% 0%, rgb(0 87 184 / .30), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23686868'/%3E%3Cg fill='%237d7d7d'%3E%3Crect x='1' y='1' width='58' height='27' rx='1'/%3E%3Crect x='61' y='1' width='58' height='27' fill='%23777' rx='1'/%3E%3Crect x='-29' y='31' width='58' height='27' fill='%23818181' rx='1'/%3E%3Crect x='31' y='31' width='58' height='27' fill='%23787878' rx='1'/%3E%3Crect x='91' y='31' width='58' height='27' fill='%23818181' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+  --ia-surface: #fbfaf5;
+  --ia-surface-2: #eeede6;
+  --ia-text: #141414;
+  --ia-text-muted: #4f4f4f;
+  --ia-border: #141414;
+  --ia-accent: #e4002b;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #ff2eb5;
+  --ia-success: #1f8a00;
+  --ia-warning: #c4127e;
+  --ia-danger: #c40025;
+  --ia-radius: 8px;
+  --ia-shadow: 6px 6px 0 #141414;
+  --ia-font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-display: "Bungee", "Arial Black", Impact, sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-font-stencil: "Allerta Stencil", "Stencil", "Arial Narrow", sans-serif;
+  --ia-red: #e4002b;
+  --ia-blue: #0057b8;
+  --ia-green: #39ff14;
+  --ia-pink: #ff2eb5;
+  --ia-ink: #141414;
+  --ia-line: 3px solid #141414;
+  /* overspray: the soft fuzzy edge a can leaves around a hard outline */
+  --ia-spray-pink: 0 0 18px 2px rgb(255 46 181 / .55);
+  --ia-spray-blue: 0 0 18px 2px rgb(0 87 184 / .5);
+  --ia-spray-green: 0 0 18px 2px rgb(57 255 20 / .6);
+  color: var(--ia-text);
+  font: 400 15px/1.55 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: signage caps with a throw-up block shadow for display, stencil for labels, a clean sans for reading */
+.ia-graffiti-pop :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-ink); letter-spacing: .01em; }
+.ia-graffiti-pop h1 { font-size: 40px; line-height: 1.05; }
+.ia-graffiti-pop h2 { font-size: 22px; line-height: 1.15; text-shadow: 2px 2px 0 var(--ia-green); }
+.ia-graffiti-pop h3 { font-size: 16px; line-height: 1.2; }
+.ia-graffiti-pop a { color: #0050aa; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--ia-pink); }
+.ia-graffiti-pop a:hover { color: var(--ia-ink); background: rgb(57 255 20 / .45); text-decoration-color: var(--ia-ink); }
+.ia-graffiti-pop small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-graffiti-pop strong { font-weight: 700; }
+.ia-graffiti-pop code { font: 13px var(--ia-font-mono); padding: 1px 6px; border: 2px solid var(--ia-ink); border-radius: 4px; background: #fff; white-space: nowrap; }
+.ia-graffiti-pop kbd { font: 12px var(--ia-font-stencil); padding: 1px 7px; border: 2px solid var(--ia-ink); border-radius: 4px; background: #fff; box-shadow: 2px 2px 0 var(--ia-ink); }
+.ia-graffiti-pop blockquote { margin: 0; padding: 10px 16px; border-left: 6px solid var(--ia-blue); background: #eef3fb; box-shadow: -6px 0 12px -4px rgb(0 87 184 / .55); font-weight: 600; }
+.ia-graffiti-pop hr { border: 0; height: 4px; width: 100%; border-radius: 2px; background: var(--ia-ink); box-shadow: 0 0 8px 1px rgb(255 46 181 / .6); }
+.ia-graffiti-pop :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: chunky marker-outlined blocks with a hard 3D drop like a throw-up letter; the main action is red paint */
+.ia-graffiti-pop button { height: 40px; padding: 0 18px; border: var(--ia-line); border-radius: 8px; cursor: pointer; color: var(--ia-ink); background: #fff; box-shadow: 4px 4px 0 var(--ia-ink); font: 400 14px/1 var(--ia-font-display); letter-spacing: .02em; transition: background-color .12s, box-shadow .12s, translate .08s; }
+.ia-graffiti-pop button:hover { background: var(--ia-green); box-shadow: 4px 4px 0 var(--ia-ink), var(--ia-spray-green); }
+.ia-graffiti-pop button:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--ia-ink); }
+.ia-graffiti-pop button.ia-primary { color: #fff; background: var(--ia-red); }
+.ia-graffiti-pop button.ia-primary:hover { background: #ff1744; color: #fff; box-shadow: 4px 4px 0 var(--ia-ink), var(--ia-spray-pink); }
+.ia-graffiti-pop button.ia-primary:active { box-shadow: 1px 1px 0 var(--ia-ink); }
+.ia-graffiti-pop button:disabled { cursor: default; translate: none; color: #5c5c5c; border-style: dashed; border-color: #8a8a8a; background: #e6e5df; box-shadow: none; }
+
+/* fields: white buffed boxes with a marker edge; focus sprays pink round the edge */
+.ia-graffiti-pop label { font: 400 13px/1.3 var(--ia-font-stencil); letter-spacing: .04em; color: var(--ia-ink); }
+.ia-graffiti-pop label:has(> input[type=checkbox], > input[type=radio]) { font: 500 15px/1.3 var(--ia-font-body); letter-spacing: 0; }
+.ia-graffiti-pop :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 2.5px solid var(--ia-ink); border-radius: 6px; background-color: #fff; color: var(--ia-text); font: 400 15px var(--ia-font-body); letter-spacing: 0; transition: box-shadow .15s; }
+.ia-graffiti-pop :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { box-shadow: 3px 3px 0 var(--ia-ink); }
+.ia-graffiti-pop :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: 3px 3px 0 var(--ia-ink), var(--ia-spray-pink); }
+.ia-graffiti-pop ::placeholder { color: #6b6b6b; }
+.ia-graffiti-pop select { appearance: none; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23141414' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.ia-graffiti-pop input[type=search] { padding-left: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23141414' stroke-width='2.5'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 15 15' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-graffiti-pop [aria-invalid=true] { border-color: var(--ia-red) !important; background-color: #fff2f4 !important; box-shadow: 3px 3px 0 var(--ia-red) !important; }
+.ia-graffiti-pop .ia-error { color: var(--ia-danger); font: 700 13px var(--ia-font-body); }
+.ia-graffiti-pop :is(input, select, textarea):disabled { color: #5c5c5c; border-style: dashed; border-color: #8a8a8a; background-color: #e6e5df; box-shadow: none; }
+.ia-graffiti-pop fieldset { padding: 12px 16px 14px; border: 2.5px dashed var(--ia-ink); border-radius: 8px; }
+.ia-graffiti-pop legend { padding: 2px 10px; border: 2.5px solid var(--ia-ink); border-radius: 4px; background: var(--ia-pink); color: var(--ia-ink); font: 400 12px var(--ia-font-stencil); letter-spacing: .06em; }
+
+/* checkbox and radio: marker boxes and dots, filled with paint when chosen */
+.ia-graffiti-pop :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: 2.5px solid var(--ia-ink); background: #fff; cursor: pointer; display: grid; place-content: center; transition: box-shadow .12s; }
+.ia-graffiti-pop input[type=checkbox] { border-radius: 5px; }
+.ia-graffiti-pop input[type=radio] { border-radius: 50%; }
+.ia-graffiti-pop :is(input[type=checkbox], input[type=radio]):hover { box-shadow: 2px 2px 0 var(--ia-ink); }
+.ia-graffiti-pop input[type=checkbox]:checked { background: var(--ia-green); }
+.ia-graffiti-pop input[type=checkbox]:checked::before { content: ""; width: 11px; height: 6px; margin-top: -3px; border: 3px solid var(--ia-ink); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-graffiti-pop input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-red); box-shadow: 0 0 5px 1px rgb(228 0 43 / .6); }
+
+/* switch: a marker capsule that fills with neon green paint */
+.ia-graffiti-pop input[type=checkbox][role=switch] { width: 46px; height: 26px; border-radius: 13px; background: #dcdbd4; place-content: center start; padding: 0 2px; transition: background-color .15s; }
+.ia-graffiti-pop input[type=checkbox][role=switch]::before { content: ""; width: 17px; height: 17px; margin: 0; border: 2.5px solid var(--ia-ink); border-radius: 50%; rotate: 0deg; background: #fff; transition: translate .15s; }
+.ia-graffiti-pop input[type=checkbox][role=switch]:checked { background: var(--ia-green); }
+.ia-graffiti-pop input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a sprayed blue line with soft edges, a red marker cap for the thumb */
+.ia-graffiti-pop input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-graffiti-pop input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ia-blue); box-shadow: 0 0 8px 2px rgb(0 87 184 / .45); }
+.ia-graffiti-pop input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border: 2.5px solid var(--ia-ink); border-radius: 50%; background: var(--ia-red); box-shadow: 2px 2px 0 var(--ia-ink); }
+.ia-graffiti-pop input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--ia-blue); }
+.ia-graffiti-pop input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 2.5px solid var(--ia-ink); border-radius: 50%; background: var(--ia-red); }
+
+/* progress: a marker-outlined tube sprayed pink */
+.ia-graffiti-pop progress { appearance: none; height: 16px; border: 2.5px solid var(--ia-ink); border-radius: 8px; background: #fff; overflow: hidden; }
+.ia-graffiti-pop progress::-webkit-progress-bar { background: #fff; }
+.ia-graffiti-pop progress::-webkit-progress-value { background: radial-gradient(circle at 100% 50%, rgb(255 255 255 / .55) 0 3px, transparent 7px), var(--ia-pink); }
+.ia-graffiti-pop progress::-moz-progress-bar { background: var(--ia-pink); }
+
+/* app bar: a black painted strip with the name in green signage caps */
+.ia-graffiti-pop .ia-appbar { height: 64px; padding: 0 12px 0 18px; border: var(--ia-line); border-radius: 10px; background: var(--ia-ink); box-shadow: 6px 6px 0 var(--ia-red); color: #fff; }
+.ia-graffiti-pop .ia-brand { color: var(--ia-green); font: 400 24px/1 var(--ia-font-display); text-decoration: none; text-shadow: 2px 2px 0 var(--ia-red), 0 0 14px rgb(57 255 20 / .55); }
+.ia-graffiti-pop .ia-brand:hover { color: var(--ia-green); background: none; }
+.ia-graffiti-pop .ia-appbar nav { margin-left: 10px; gap: 6px; }
+.ia-graffiti-pop .ia-appbar nav a { padding: 7px 14px; border: 2.5px solid transparent; border-radius: 6px; color: #fff; font: 400 14px var(--ia-font-stencil); letter-spacing: .05em; text-decoration: none; }
+.ia-graffiti-pop .ia-appbar nav a:hover { color: #fff; background: none; border-color: #fff; }
+.ia-graffiti-pop .ia-appbar nav a[aria-current] { color: var(--ia-ink); background: var(--ia-pink); border-color: var(--ia-pink); box-shadow: var(--ia-spray-pink); }
+.ia-graffiti-pop .ia-appbar input[type=search] { border-color: #fff; }
+.ia-graffiti-pop .ia-appbar button { box-shadow: 3px 3px 0 #fff; }
+.ia-graffiti-pop .ia-appbar button:active { box-shadow: 1px 1px 0 #fff; }
+
+/* window: a buffed white panel with a blue painted title band that drips a little onto the panel */
+.ia-graffiti-pop .ia-window { border: var(--ia-line); border-radius: 10px; background: var(--ia-surface); box-shadow: var(--ia-shadow), 0 0 26px 4px rgb(0 87 184 / .35); }
+.ia-graffiti-pop .ia-window__bar { position: relative; min-height: 48px; padding: 0 12px 0 18px; border-bottom: var(--ia-line); border-radius: 7px 7px 0 0; background: var(--ia-blue); }
+.ia-graffiti-pop .ia-window__bar::after { content: ""; position: absolute; left: 30px; top: calc(100% - 3px); width: 240px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22'%3E%3Cg fill='%230057b8'%3E%3Cpath d='M8 0h9v11h-9z'/%3E%3Ccircle cx='12.5' cy='12' r='5'/%3E%3Cpath d='M92 0h5v7h-5z'/%3E%3Ccircle cx='94.5' cy='8' r='3.2'/%3E%3Cpath d='M196 0h7v14h-7z'/%3E%3Ccircle cx='199.5' cy='15' r='4.4'/%3E%3C/g%3E%3C/svg%3E") no-repeat; pointer-events: none; }
+.ia-graffiti-pop .ia-window__title { font: 400 17px var(--ia-font-display); color: #fff; text-shadow: 2px 2px 0 var(--ia-ink); }
+.ia-graffiti-pop .ia-window__controls { gap: 8px; }
+.ia-graffiti-pop .ia-window__controls button { width: 20px; height: 20px; padding: 0; border-width: 2.5px; border-radius: 50%; box-shadow: none; background: var(--ia-green); }
+.ia-graffiti-pop .ia-window__controls button:nth-child(2) { background: var(--ia-pink); }
+.ia-graffiti-pop .ia-window__controls button:last-child { background: var(--ia-red); }
+.ia-graffiti-pop .ia-window__controls button:hover { box-shadow: 0 0 10px 2px rgb(255 255 255 / .7); }
+.ia-graffiti-pop .ia-window__body { padding: 22px 20px 18px; }
+.ia-graffiti-pop .ia-window__status { padding: 8px 18px; border-top: 2.5px dashed var(--ia-ink); color: var(--ia-text-muted); font: 400 12px var(--ia-font-stencil); letter-spacing: .05em; }
+
+/* card: a buffed white panel, marker outline, hard drop and a pink overspray halo */
+.ia-graffiti-pop .ia-card { padding: 22px; border: var(--ia-line); border-radius: 10px; background: var(--ia-surface); box-shadow: var(--ia-shadow), 0 0 26px 4px rgb(255 46 181 / .3); }
+.ia-graffiti-pop .ia-stack > .ia-card:nth-child(2) { box-shadow: var(--ia-shadow), 0 0 26px 4px rgb(57 255 20 / .35); }
+
+/* tabs: stencil chips; the current one is sprayed blue */
+.ia-graffiti-pop [role=tablist] { gap: 10px; flex-wrap: wrap; }
+.ia-graffiti-pop [role=tab] { height: 36px; padding: 0 16px; border-width: 2.5px; box-shadow: 3px 3px 0 var(--ia-ink); font: 400 13px var(--ia-font-stencil); letter-spacing: .05em; }
+.ia-graffiti-pop [role=tab][aria-selected=true] { color: #fff; background: var(--ia-blue); box-shadow: 3px 3px 0 var(--ia-ink), var(--ia-spray-blue); }
+
+/* table: a stencil head in black paint, marker-ruled rows */
+.ia-graffiti-pop table { font-size: 14px; border: var(--ia-line); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: hidden; background: #fff; }
+.ia-graffiti-pop th { padding: 9px 12px; color: var(--ia-green); background: var(--ia-ink); font: 400 12.5px var(--ia-font-stencil); letter-spacing: .06em; }
+.ia-graffiti-pop td { padding: 9px 12px; border-top: 2px solid #d9d8d0; }
+.ia-graffiti-pop tbody tr:hover td { background: #edffe6; }
+
+/* badges: slapped stickers with a marker edge */
+.ia-graffiti-pop .ia-badge { height: 24px; padding: 0 10px; border: 2px solid var(--ia-ink); border-radius: 4px; color: #fff; background: var(--ia-blue); font: 400 11.5px var(--ia-font-stencil); letter-spacing: .05em; rotate: -2deg; }
+.ia-graffiti-pop .ia-badge[data-tone=success] { color: var(--ia-ink); background: var(--ia-green); rotate: 1.5deg; }
+.ia-graffiti-pop .ia-badge[data-tone=warning] { color: var(--ia-ink); background: var(--ia-pink); rotate: -1deg; }
+.ia-graffiti-pop .ia-badge[data-tone=danger] { color: #fff; background: var(--ia-red); rotate: 2deg; }
+
+/* alerts: white slips with a sprayed dot marker */
+.ia-graffiti-pop .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: var(--ia-line); border-radius: 8px; background: #fff; box-shadow: 4px 4px 0 var(--ia-ink); font-weight: 600; }
+.ia-graffiti-pop .ia-alert::before { content: ""; flex: none; width: 16px; height: 16px; border: 2.5px solid var(--ia-ink); border-radius: 50%; background: var(--ia-blue); box-shadow: 0 0 10px 3px rgb(0 87 184 / .5); }
+.ia-graffiti-pop .ia-alert[data-tone=danger] { background: #fff2f4; color: #8f001b; }
+.ia-graffiti-pop .ia-alert[data-tone=danger]::before { background: var(--ia-red); box-shadow: 0 0 10px 3px rgb(228 0 43 / .5); }
+
+/* menu */
+.ia-graffiti-pop .ia-menu { padding: 6px; border: var(--ia-line); border-radius: 8px; background: #fff; box-shadow: 5px 5px 0 var(--ia-ink); font-size: 15px; }
+.ia-graffiti-pop .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 5px; }
+.ia-graffiti-pop .ia-menu [role=menuitem]:hover { background: var(--ia-green); }
+.ia-graffiti-pop .ia-menu [aria-disabled=true] { color: #6b6b6b; }
+.ia-graffiti-pop .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-graffiti-pop .ia-menu [role=separator] { height: 3px; margin: 6px 8px; border-radius: 2px; background: var(--ia-ink); box-shadow: 0 0 6px rgb(255 46 181 / .6); }
+.ia-graffiti-pop .ia-menu kbd { box-shadow: none; }
+
+/* tooltip: a black paint chip with green type */
+.ia-graffiti-pop [role=tooltip] { padding: 6px 12px; border-radius: 6px; background: var(--ia-ink); color: var(--ia-green); font: 700 13px var(--ia-font-body); box-shadow: 3px 3px 0 var(--ia-pink); }
+
+/* disclosure */
+.ia-graffiti-pop details { border: var(--ia-line); border-radius: 8px; background: #fff; }
+.ia-graffiti-pop details + details { margin-top: 10px; }
+.ia-graffiti-pop summary { padding: 11px 16px; list-style: none; display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.ia-graffiti-pop summary::-webkit-details-marker { display: none; }
+.ia-graffiti-pop summary::before { content: "+"; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 2.5px solid var(--ia-ink); border-radius: 50%; background: var(--ia-green); font: 400 14px/1 var(--ia-font-display); }
+.ia-graffiti-pop details[open] summary::before { content: "-"; color: #fff; background: var(--ia-red); }
+.ia-graffiti-pop summary:hover { background: #f1f0ea; }
+.ia-graffiti-pop details p { margin: 0; padding: 0 18px 14px 50px; color: var(--ia-text-muted); }
+
+/* hero: a wall section sprayed blue with soft pink and green overspray clouds, throw-up headline, three small drips */
+.ia-graffiti-pop .ia-hero { position: relative; padding: 44px 40px 48px; border: var(--ia-line); border-radius: 12px; color: #fff; background: radial-gradient(ellipse 40% 60% at 100% 0%, rgb(255 46 181 / .75), transparent 70%), radial-gradient(ellipse 34% 50% at 96% 100%, rgb(57 255 20 / .5), transparent 70%), var(--ia-blue); box-shadow: var(--ia-shadow); }
+.ia-graffiti-pop .ia-hero::after { content: ""; position: absolute; left: 10%; top: 100%; width: 240px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22'%3E%3Cg fill='%230057b8'%3E%3Cpath d='M8 0h9v11h-9z'/%3E%3Ccircle cx='12.5' cy='12' r='5'/%3E%3Cpath d='M92 0h5v7h-5z'/%3E%3Ccircle cx='94.5' cy='8' r='3.2'/%3E%3Cpath d='M196 0h7v14h-7z'/%3E%3Ccircle cx='199.5' cy='15' r='4.4'/%3E%3C/g%3E%3C/svg%3E") no-repeat; pointer-events: none; }
+/* overspray speckle: fine paint dots that thin out away from the clouds */
+.ia-graffiti-pop .ia-hero::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.18 0 0 0 0 0.71 9 0 0 0 -5.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 1 0 0 0 0 0.08 9 0 0 0 -5.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 37px 61px; -webkit-mask: radial-gradient(ellipse 46% 70% at 100% 0%, #000 10%, transparent 70%), radial-gradient(ellipse 40% 60% at 100% 100%, rgb(0 0 0 / .7) 10%, transparent 70%); mask: radial-gradient(ellipse 46% 70% at 100% 0%, #000 10%, transparent 70%), radial-gradient(ellipse 40% 60% at 100% 100%, rgb(0 0 0 / .7) 10%, transparent 70%); }
+.ia-graffiti-pop .ia-hero > * { position: relative; }
+.ia-graffiti-pop .ia-hero h1 { max-width: 15ch; color: var(--ia-green); font-size: clamp(34px, 5vw, 54px); -webkit-text-stroke: 1.5px var(--ia-ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ia-ink), 5px 5px 0 var(--ia-red), 6px 6px 0 var(--ia-ink), 0 0 22px rgb(57 255 20 / .45); }
+.ia-graffiti-pop .ia-hero p { max-width: 36ch; font-size: 18px; font-weight: 600; }
+.ia-graffiti-pop .ia-hero .ia-actions { gap: 14px; margin-top: 6px; }
+
+/* pricing: buffed panels with a sprayed colour cap that fades out softly */
+.ia-graffiti-pop .ia-pricing .ia-card { padding-top: 34px; box-shadow: var(--ia-shadow); background: linear-gradient(180deg, var(--ia-blue) 0 12px, rgb(0 87 184 / .35) 15px, transparent 22px), var(--ia-surface); }
+.ia-graffiti-pop .ia-pricing .ia-card:nth-child(2) { background: linear-gradient(180deg, var(--ia-red) 0 12px, rgb(228 0 43 / .35) 15px, transparent 22px), var(--ia-surface); box-shadow: var(--ia-shadow), 0 0 28px 5px rgb(255 46 181 / .5); }
+.ia-graffiti-pop .ia-pricing .ia-card:nth-child(3) { background: linear-gradient(180deg, var(--ia-green) 0 12px, rgb(57 255 20 / .4) 15px, transparent 22px), var(--ia-surface); }
+.ia-graffiti-pop .ia-price { font: 400 44px/1 var(--ia-font-display); }
+.ia-graffiti-pop .ia-price small { font: 600 14px var(--ia-font-body); }
+.ia-graffiti-pop .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-graffiti-pop .ia-pricing li { position: relative; padding-left: 22px; }
+.ia-graffiti-pop .ia-pricing li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 10px; border: 2px solid var(--ia-ink); border-radius: 50%; background: var(--ia-pink); }
+
+@media (max-width: 480px) {
+  .ia-graffiti-pop h1 { font-size: 32px; }
+  .ia-graffiti-pop .ia-appbar { gap: 8px; padding-left: 12px; }
+  .ia-graffiti-pop .ia-brand { font-size: 20px; }
+  .ia-graffiti-pop .ia-appbar button { padding-inline: 12px; }
+  .ia-graffiti-pop .ia-window__body { padding: 18px 16px; }
+  .ia-graffiti-pop .ia-hero { padding: 32px 20px 36px; }
+  .ia-graffiti-pop .ia-hero h1 { font-size: 32px; }
+}

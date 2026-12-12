@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Urbanist", "weights": "200;300;400;500;600;700" },
+    { "family": "Syncopate", "weights": "400;700" },
+    { "family": "DM Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set everything on pure black #000000. Colour arrives only as soft ink clouds: layered elliptical radial gradients of pink #ff006e, violet #8338ec, blue #3a86ff, green #06d6a0 and yellow #ffbe0b at 20 to 70% alpha that fade to transparent and overlap, so the hues melt where they meet, like ink in water lit from behind.",
+    "Panels are near-black slabs (#0b0a10, 1px white 9% edge, 14 to 22px corners) each lit by one ink blooming in from a corner: the window blue, the library pink, storage green. Never put a full rainbow on one surface; an ink blends only into its neighbour (pink into violet, blue into violet, blue into green).",
+    "Colour codes controls: the main action is the pink to violet blend (#c2006a to #7a2ee0) with white text and a pink glow; checkboxes are blue, radios pink, the switch green, the range yellow, progress blue into violet, focus a 2px yellow ring.",
+    "Keep text off the clouds: body #eeebf7 and muted #a8a3bd sit on black or near-black, never over a bright bloom. The hero puts its words on the dark left and lets the burst fill the right.",
+    "Type is Urbanist, thin (200 for the hero and prices, 300 for section heads) with tight tracking, and 400 at 15px for reading; Syncopate in wide caps tracked .16 to .28em for labels, buttons, table heads, the window title and the brand; DM Mono for status lines and code.",
+    "No drawn splashes, droplets, smoke shapes or paint explosions as objects: the effect is soft light in the material."
+  ]
+}
