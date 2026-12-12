@@ -69,7 +69,9 @@ export const googleFonts = (k: Kit) => (k.fonts.length ? `https://fonts.googleap
 /** The stylesheet to drop into any project: fonts from Google Fonts, the shared structure, then the kit. */
 export const exportCss = (k: Kit) => {
   const fonts = googleFonts(k);
-  return `/* ${k.id} UI kit from https://internetaesthetics.com/kits/${k.id}/\n   Put class="ia-${k.id}" on <body> or a wrapper. It styles plain HTML (buttons, inputs, selects, checkboxes, tables,\n   details, progress) and the ia- classes: ia-appbar, ia-window, ia-card, ia-badge, ia-alert, ia-menu, ia-tip. */\n${fonts ? `@import url("${fonts}");\n` : ""}\n${kitCss(k)}`;
+  return `/* ${k.id} UI kit from https://internetaesthetics.com/kits/${k.id}/\n   Put class="ia-${k.id}" on <body> or a wrapper. It styles plain HTML (buttons, inputs, selects, checkboxes, tables,\n   details, progress) and the ia- classes: ia-appbar, ia-hero, ia-window, ia-card, ia-pricing, ia-primary, ia-badge, ia-alert,
+   ia-menu, ia-tip. The root's background is a backdrop; put text on ia-hero, ia-card or ia-window. Markup for every part:
+   https://internetaesthetics.com/kits/${k.id}/ or get_kit on the MCP server. */\n${fonts ? `@import url("${fonts}");\n` : ""}\n${kitCss(k)}`;
 };
 
 /** Tokens for Tailwind v4: an @theme block whose names follow Tailwind's namespaces where one fits. */

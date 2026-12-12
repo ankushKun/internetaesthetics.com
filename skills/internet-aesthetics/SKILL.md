@@ -61,6 +61,15 @@ Before you call it done:
 
 If any answer is no, fix that first.
 
+## Common mistakes
+
+- Text straight on the kit root. The root's background is a backdrop (sky, wallpaper, felt); put text on `ia-hero`, `ia-card` or `ia-window`, which carry the contrast.
+- Hand-written markup the kit does not target. Kits style plain elements and the `ia-` classes; copy the markup from `get_kit` (`part: "components"`) or the kit page, then change the words. Mark the main action `ia-primary`.
+- Colours picked from the preview picture. Take them from the kit tokens or the entry palette; JPEG and screens shift them.
+- Two looks blended into one. Pick one entry; borrow from a related look only when the user asks, and say so.
+
+Skip this skill for plain modern UI with no named look or era.
+
 ## Name a look
 
 When asked what aesthetic something is, pull its main colours as hex and call `match_palette`, then check the top matches' markers against what you see. Say how sure you are. People can also drop an image at `https://internetaesthetics.com/identify/`.
