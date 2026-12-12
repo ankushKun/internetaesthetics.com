@@ -1420,7 +1420,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Ninna-ji_and_Ryoan-ji,_Kyoto_-_Ryoanji7753.jpg",
   "aesthetics": [
-   "technozen"
+   "technozen",
+   "zen-x"
   ]
  },
  {
@@ -3516,6 +3517,559 @@
   "source": "https://commons.wikimedia.org/wiki/File:White_daisies_in_dry_grass_(Unsplash).jpg",
   "aesthetics": [
    "soft-grunge"
+  ]
+ },
+ {
+  "id": "anderson-take-the-fair-face-of-woman",
+  "file": "anderson-take-the-fair-face-of-woman.jpg",
+  "title": "Take the Fair Face of Woman, fairy with butterfly crown",
+  "by": "Sophie Gengembre Anderson",
+  "year": "c. 1869",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:SophieAndersonTakethefairfaceofWomanFXD.jpg",
+  "aesthetics": [
+   "fairycore"
+  ]
+ },
+ {
+  "id": "rheam-the-fairy-wood",
+  "file": "rheam-the-fairy-wood.jpg",
+  "title": "The Fairy Wood, bluebell glade",
+  "by": "Henry Meynell Rheam",
+  "year": "1903",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Henry_Meynell_Rheam_-_The_Fairy_Wood.jpg",
+  "aesthetics": [
+   "fairycore"
+  ]
+ },
+ {
+  "id": "hughes-midsummer-eve",
+  "file": "hughes-midsummer-eve.jpg",
+  "title": "Midsummer Eve, fairies in a glade",
+  "by": "Edward Robert Hughes",
+  "year": "1908",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Midsummer_Eve_-_Edward_Robert_Hughes_(1908).jpg",
+  "aesthetics": [
+   "fairycore"
+  ]
+ },
+ {
+  "id": "tiny-mushroom-moss",
+  "file": "tiny-mushroom-moss.jpg",
+  "title": "Tiny mushroom on backlit moss",
+  "by": "Michael Fertig",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tiny_mushroom_on_moss_(Unsplash).jpg",
+  "aesthetics": [
+   "fairycore"
+  ]
+ },
+ {
+  "id": "butterfly-pink-flowers",
+  "file": "butterfly-pink-flowers.jpg",
+  "title": "Butterfly on pink flowers, soft focus",
+  "by": "Boris Smokrovic",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Butterfly_on_pink_flowers_(Unsplash).jpg",
+  "aesthetics": [
+   "fairycore"
+  ]
+ },
+ {
+  "id": "blue-dream-catcher",
+  "file": "blue-dream-catcher.jpg",
+  "title": "Dreamcatcher in faded golden light",
+  "by": "Frankie K.",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Blue_dream_catcher_(Unsplash).jpg",
+  "aesthetics": [
+   "boho-chic"
+  ]
+ },
+ {
+  "id": "golden-hour-roadtrips",
+  "file": "golden-hour-roadtrips.jpg",
+  "title": "Camper van in hazy golden-hour sun",
+  "by": "Olaf Huttemann",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_Hour_Road_Trips_(Unsplash).jpg",
+  "aesthetics": [
+   "boho-chic"
+  ]
+ },
+ {
+  "id": "shirvan-kilim",
+  "file": "shirvan-kilim.jpg",
+  "title": "Shirvan kilim with stepped diamond bands",
+  "by": "Shirvan weavers",
+  "year": "19th century",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Second_half_19th_century_Shirvan_Kilim.png",
+  "aesthetics": [
+   "boho-chic"
+  ]
+ },
+ {
+  "id": "dreamcatcher-feathers",
+  "file": "dreamcatcher-feathers.jpg",
+  "title": "Beaded dreamcatcher with feathers",
+  "by": "Megan Hodges",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dreamcatcher_with_feathers_(Unsplash).jpg",
+  "aesthetics": [
+   "boho-chic"
+  ]
+ },
+ {
+  "id": "suzani-wedding-coverlet",
+  "file": "suzani-wedding-coverlet.jpg",
+  "title": "Suzani wedding coverlet, silk embroidery",
+  "by": "",
+  "year": "19th century",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Wedding_coverlet_%22suzani%22.jpg",
+  "aesthetics": [
+   "boho-chic"
+  ]
+ },
+ {
+  "id": "kiss-of-pink",
+  "file": "kiss-of-pink.jpg",
+  "title": "Pale pink tulips in a white jug",
+  "by": "Brooke Lark",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Kiss_of_Pink_(Unsplash).jpg",
+  "aesthetics": [
+   "danish-pastel"
+  ]
+ },
+ {
+  "id": "pink-balloon-white-chair",
+  "file": "pink-balloon-white-chair.jpg",
+  "title": "Pink balloon on a white chair",
+  "by": "Florian Klauer",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pink_balloon_on_a_white_chair.jpg",
+  "aesthetics": [
+   "danish-pastel"
+  ]
+ },
+ {
+  "id": "tulip-windowsill",
+  "file": "tulip-windowsill.jpg",
+  "title": "Tulips in white bud vases on a windowsill",
+  "by": "Kari Shea",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tulip_on_a_windowsill_(Unsplash).jpg",
+  "aesthetics": [
+   "danish-pastel"
+  ]
+ },
+ {
+  "id": "kite-print-sun-moon",
+  "file": "kite-print-sun-moon.jpg",
+  "title": "Hand-coloured kite print with sun and moon faces",
+  "by": "Rijksmuseum",
+  "year": "1848-1881",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aan_uwen_blijden_vliegertijd,_Is,_lieve_jeugd_deez%27_prent_gewijd,_RP-P-OB-207.262.jpg",
+  "aesthetics": [
+   "global-village-coffeehouse"
+  ]
+ },
+ {
+  "id": "gable-stone-sun",
+  "file": "gable-stone-sun.jpg",
+  "title": "Gilded sun face gable stone, Amsterdam",
+  "by": "Alf van Beem",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gevelsteen_Herengracht,_afbeelding_van_een_zon_met_gezicht.JPG",
+  "aesthetics": [
+   "global-village-coffeehouse"
+  ]
+ },
+ {
+  "id": "kokopelli-cave",
+  "file": "kokopelli-cave.jpg",
+  "title": "Flute player pictograph, Canyon de Chelly",
+  "by": "National Park Service",
+  "year": "",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:CACH-kokopelli_cave_9a391904f5614f7a8afcb37a0b24b88e.jpg",
+  "aesthetics": [
+   "global-village-coffeehouse"
+  ]
+ },
+ {
+  "id": "heijnsbroek-landscape-sun",
+  "file": "heijnsbroek-landscape-sun.jpg",
+  "title": "Abstract landscape with sun, acrylic",
+  "by": "Fons Heijnsbroek",
+  "year": "1990",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:%27Abstract_landscape_with_sun%27_-_large_acrylic_painting_on_canvas,_painted_in_1990_by_Dutch_artist_Fons_Heijnsbroek,_free_image_of_art_in_high_resolutions.jpg",
+  "aesthetics": [
+   "global-village-coffeehouse"
+  ]
+ },
+ {
+  "id": "hedgerow-basket",
+  "file": "hedgerow-basket.jpg",
+  "title": "Wicker basket of hedgerow finds on stone",
+  "by": "Annie Spratt",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Basket_of_hedgerow_finds_(Unsplash_P43nxvIHnag).jpg",
+  "aesthetics": [
+   "eco-beige"
+  ]
+ },
+ {
+  "id": "basket-chair",
+  "file": "basket-chair.jpg",
+  "title": "Seagrass basket and chair in a white room",
+  "by": "Sarah Dorweiler",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Minimalist_Basket_Chair_(Unsplash).jpg",
+  "aesthetics": [
+   "eco-beige"
+  ]
+ },
+ {
+  "id": "knotted-rope",
+  "file": "knotted-rope.jpg",
+  "title": "Knotted natural-fibre rope",
+  "by": "Tim Boote",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Knotted_rope_(Unsplash).jpg",
+  "aesthetics": [
+   "eco-beige"
+  ]
+ },
+ {
+  "id": "round-pebble-pattern",
+  "file": "round-pebble-pattern.jpg",
+  "title": "Round beach pebbles",
+  "by": "Jarren Simmons",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Round_pebble_pattern_(Unsplash).jpg",
+  "aesthetics": [
+   "eco-beige"
+  ]
+ },
+ {
+  "id": "batllo-masked-balcony",
+  "file": "batllo-masked-balcony.jpg",
+  "title": "Bone-like balcony and mosaic, Casa Batllo",
+  "by": "cogdogblog",
+  "year": "1906",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:2009-365-292_Masked_Balcony_Casa_Batll%C3%B3_(4027008035).jpg",
+  "aesthetics": [
+   "nouveau-organic"
+  ]
+ },
+ {
+  "id": "haeckel-discomedusae-8",
+  "file": "haeckel-discomedusae-8.jpg",
+  "title": "Discomedusae, jellyfish plate",
+  "by": "Ernst Haeckel",
+  "year": "1904",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_8.jpg",
+  "aesthetics": [
+   "nouveau-organic"
+  ]
+ },
+ {
+  "id": "casa-mila-rooftop",
+  "file": "casa-mila-rooftop.jpg",
+  "title": "Sculpted chimneys on the Casa Mila roof",
+  "by": "Shkermaker",
+  "year": "1910",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Casa_Mila_Rooftop.jpg",
+  "aesthetics": [
+   "nouveau-organic"
+  ]
+ },
+ {
+  "id": "galle-autumn-crocus-vase",
+  "file": "galle-autumn-crocus-vase.jpg",
+  "title": "Autumn Crocus vase, cameo glass",
+  "by": "Studio of Emile Galle",
+  "year": "c. 1900",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Autumn_Crocus%22_Vase_MET_DT1081.jpg",
+  "aesthetics": [
+   "nouveau-organic"
+  ]
+ },
+ {
+  "id": "nautilus-shell-cut",
+  "file": "nautilus-shell-cut.jpg",
+  "title": "Cut nautilus shell",
+  "by": "Daderot",
+  "year": "2012",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nautilus_pompilius_-_Fernbank_Museum_of_Natural_History_-_DSC00294_cutted.JPG",
+  "aesthetics": [
+   "nouveau-organic"
+  ]
+ },
+ {
+  "id": "white-sands-pastel-clouds",
+  "file": "white-sands-pastel-clouds.jpg",
+  "title": "Pastel clouds over White Sands dunes",
+  "by": "National Park Service",
+  "year": "2009",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pastel_clouds_(fc5784c0-155d-451f-6733-da7b04839b66).JPG",
+  "aesthetics": [
+   "pastel-southwestern"
+  ]
+ },
+ {
+  "id": "blue-mesa-painted-desert",
+  "file": "blue-mesa-painted-desert.jpg",
+  "title": "Lilac and peach bands, Blue Mesa, Painted Desert",
+  "by": "VALOHAZ",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Blue_Mesa,_Painted_Desert,_Petrified_Forest_National_Park,_Arizona.jpg",
+  "aesthetics": [
+   "pastel-southwestern"
+  ]
+ },
+ {
+  "id": "acoma-water-jar-met",
+  "file": "acoma-water-jar-met.jpg",
+  "title": "Acoma Pueblo water jar",
+  "by": "",
+  "year": "c. 1880",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Water_Jar_MET_DP242328.jpg",
+  "aesthetics": [
+   "pastel-southwestern"
+  ]
+ },
+ {
+  "id": "zen-garden-pepe-nero",
+  "file": "zen-garden-pepe-nero.jpg",
+  "title": "Raked gravel, moss and bamboo, Tokyo",
+  "by": "pepe nero",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Zen_Garden_(Unsplash).jpg",
+  "aesthetics": [
+   "zen-x"
+  ]
+ },
+ {
+  "id": "pebble-tower",
+  "file": "pebble-tower.jpg",
+  "title": "Stacked pebble tower on a beach",
+  "by": "Jeremy Thomas",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pebble_tower_(Unsplash).jpg",
+  "aesthetics": [
+   "zen-x",
+   "eco-beige"
+  ]
+ },
+ {
+  "id": "japanese-garden-lewis",
+  "file": "japanese-garden-lewis.jpg",
+  "title": "Silky cascade in a Japanese garden",
+  "by": "Mike Lewis",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Japanese_Garden_(Unsplash).jpg",
+  "aesthetics": [
+   "zen-x"
+  ]
+ },
+ {
+  "id": "arashiyama-bamboo-ahmed",
+  "file": "arashiyama-bamboo-ahmed.jpg",
+  "title": "Arashiyama bamboo grove",
+  "by": "Erol Ahmed",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arashiyama_Bamboo_Grove_(Unsplash).jpg",
+  "aesthetics": [
+   "zen-x"
+  ]
+ },
+ {
+  "id": "haeckel-acanthophracta",
+  "file": "haeckel-acanthophracta.jpg",
+  "title": "Acanthophracta, spiked radiolarians on black",
+  "by": "Ernst Haeckel",
+  "year": "1904",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Acanthophracta.jpg",
+  "aesthetics": [
+   "cybersigilism"
+  ]
+ },
+ {
+  "id": "haeckel-cyrtoidea",
+  "file": "haeckel-cyrtoidea.jpg",
+  "title": "Cyrtoidea, spined lattice radiolarians",
+  "by": "Ernst Haeckel",
+  "year": "1904",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Cyrtoidea.jpg",
+  "aesthetics": [
+   "cybersigilism"
+  ]
+ },
+ {
+  "id": "blackwork-carteron-oval",
+  "file": "blackwork-carteron-oval.jpg",
+  "title": "Blackwork print with fine foliate scrolls",
+  "by": "Etienne Carteron",
+  "year": "1615",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Blackwork_Print_with_Foliate_Scrolls_in_an_Oval_at_Center,_from_a_Series_of_Blackwork_Prints_for_Goldsmiths%27_Work_MET_DP837325.jpg",
+  "aesthetics": [
+   "cybersigilism"
+  ]
+ },
+ {
+  "id": "blackwork-allover-schweifwerk",
+  "file": "blackwork-allover-schweifwerk.jpg",
+  "title": "Blackwork print with hooked scrollwork",
+  "by": "Claes Jansz. Visscher",
+  "year": "c. 1620",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Blackwork_Print_with_an_All-Over_Schweifwerk_Pattern_MET_DP827192.jpg",
+  "aesthetics": [
+   "cybersigilism"
+  ]
+ },
+ {
+  "id": "spike-band",
+  "file": "spike-band.jpg",
+  "title": "Leather spike wristband under flash",
+  "by": "Orlovic",
+  "year": "2007",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Spike_band.JPG",
+  "aesthetics": [
+   "mallgoth"
+  ]
+ },
+ {
+  "id": "skull-ring",
+  "file": "skull-ring.jpg",
+  "title": "Silver skull ring on black",
+  "by": "Office of Public Affairs",
+  "year": "2016",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Skull-ring_(27595059351).jpg",
+  "aesthetics": [
+   "mallgoth"
+  ]
+ },
+ {
+  "id": "buffalo-platform-boot-black",
+  "file": "buffalo-platform-boot-black.jpg",
+  "title": "Black Buffalo platform boot",
+  "by": "Kuchen",
+  "year": "2005",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Platform_boot_Buffalo_black.jpg",
+  "aesthetics": [
+   "mallgoth"
+  ]
+ },
+ {
+  "id": "chain-link-dykstra",
+  "file": "chain-link-dykstra.jpg",
+  "title": "Dark steel chain",
+  "by": "Kaley Dykstra",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chain_link_(Unsplash).jpg",
+  "aesthetics": [
+   "mallgoth"
+  ]
+ },
+ {
+  "id": "rehoboth-bascule-gears",
+  "file": "rehoboth-bascule-gears.jpg",
+  "title": "Bascule bridge gears in a riveted machinery room",
+  "by": "Historic American Engineering Record",
+  "year": "",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:DETAIL_OF_BASCULE_MACHINERY,_GEARS_ON_SOUTH_SIDE_-_Rehoboth_Avenue_Bridge,_State_Route_1A_(Rehoboth_Avenue)_over_Lewes_and_Rehoboth_Canal,_Rehoboth_Beach,_Sussex_County,_DE_HAER_DEL,3-REHOB,2-20.tif",
+  "aesthetics": [
+   "industrial-gothic"
+  ]
+ },
+ {
+  "id": "bone-boiler-room-battleship",
+  "file": "bone-boiler-room-battleship.jpg",
+  "title": "The Boiler Room of a Battleship",
+  "by": "Muirhead Bone",
+  "year": "1917",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Boiler_Room_of_a_Battleship_-_Sir_Muirhead_Bone_-_52_1918_6.jpg",
+  "aesthetics": [
+   "industrial-gothic"
+  ]
+ },
+ {
+  "id": "abandoned-libusin",
+  "file": "abandoned-libusin.jpg",
+  "title": "Derelict factory hall, Libusin",
+  "by": "Hieu Vu Minh",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Abandoned_Libu%C5%A1%C3%ADn_building_(Unsplash).jpg",
+  "aesthetics": [
+   "industrial-gothic"
+  ]
+ },
+ {
+  "id": "uk-gas-mask-ww1",
+  "file": "uk-gas-mask-ww1.jpg",
+  "title": "British First World War gas mask",
+  "by": "Daderot",
+  "year": "1910s",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:UK_gas_mask_-_National_World_War_I_Museum_-_Kansas_City,_MO_-_DSC07570.JPG",
+  "aesthetics": [
+   "industrial-gothic"
+  ]
+ },
+ {
+  "id": "refining-mill-ring-gear",
+  "file": "refining-mill-ring-gear.jpg",
+  "title": "Ring gear on a rotary dryer, refining mill",
+  "by": "Richard Collier, HAER",
+  "year": "1989",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:INTERIOR_VIEW_OF_REFINING_MILL,_SHOWING_RING_GEAR_ON_ROTARY_DRYER_-_Clay_Spur_Bentonite_Plant_and_Camp,_Refining_Mill,_Clay_Spur_Siding_on_Burlington_Northern_Railroad,_Osage_HAER_WYO,23-OSAG.V,1-O-20.tif",
+  "aesthetics": [
+   "industrial-gothic"
   ]
  }
 ]
