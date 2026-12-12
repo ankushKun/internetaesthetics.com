@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Questrial", "weights": "400" },
+    { "family": "Mr Dafoe", "weights": "400" }
+  ],
+  "notes": [
+    "Light it like a 1980s gallery showroom: a dove grey wall #e7e5eb under three warm track light pools, with white plinth panels that stand on a solid black lacquer base (an 8px #2e2e2e bottom edge) and cast a soft shadow downward.",
+    "Use the entry's pastel and black: pink #f4b6c2, sky #7fc8f8, butter #f9e79f and lavender #a29bfe against charcoal #2e2e2e. Text on every pastel is near black #1f1f23; never white on pastel.",
+    "Commercial abstract art is airbrush, not drawing: a soft pink, lavender and sky sweep fills the main action, the on switch, progress and the popular plan's edge, and soft pastel clouds are sprayed into one corner of each card and across the hero.",
+    "Glass block is the architectural material: a tile of rippled pale blue blocks in grey mortar for the window title band, the progress track and the alert's lead strip.",
+    "One pink neon tube #ff8fb1 with a glow runs under the app bar, across the hero foot, as the rule and the menu separator; the range knob glows the same pink. Never more neon than that.",
+    "Type is Avant Garde style geometric sans (Questrial standing in for ITC Avant Garde): headings large and light at -.02 to -.035em, labels, buttons, tabs and table heads in capitals tracked .12 to .18em, body 15px. The brand alone is a brush script (Mr Dafoe) in pink neon on the black app bar.",
+    "Postmodern mix in small structural moves: a black segmented tab rail, a black vertical bar crossing the hero print, window controls as circle, square and circle, a disclosure square that turns into a pink diamond. No Memphis squiggles, confetti or black outlines on every panel, and no rustic or grunge texture."
+  ]
+}

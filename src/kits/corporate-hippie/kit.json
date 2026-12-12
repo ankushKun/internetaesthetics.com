@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Sonsie One", "weights": "400" },
+    { "family": "Caprasimo", "weights": "400" },
+    { "family": "Fraunces", "weights": "300;400" }
+  ],
+  "notes": [
+    "Read it as a 1970 soda or bank advert, not a festival poster: a sunlit cream page #fff2d4 with a warm yellow glow and faint orange rays fanning from the top right corner, tidy rounded TV screen panels (28px by 24px corners) in cream #fffaf0, and flat saturated inks with no gloss, chrome or cold blue.",
+    "The signature is the contour line, the multi outline trace of 70s ad lettering applied to shapes: a 2px grape #2b1238 edge, then 3px rings of yellow #ffd600, orange #ff6f00 and magenta #d81b60 around the window, the hero and the popular plan; two rings on cards; one ring on buttons, menus and tooltips. Rings follow the corner radius, never straight stripe bands.",
+    "Small round marks repeat the contour as a bullseye: the brand mark, the chosen radio, the range knob, the select button, the alert mark and the disclosure marker. Do not draw the entry's flowers, peace signs, rainbows or butterflies.",
+    "Inks have roles: magenta #d81b60 with white Cooper Black is the main action (about 5:1); grape #6a1b9a with sunny yellow type is the window band, the chosen tab, the current nav item and the tooltip; sun orange is the app bar and the on switch; green #7cb342 heads the table and fills checks; yellow carries the status bar, hover and the hero.",
+    "Type does the psychedelic work: Sonsie One (a 70s bubble script) for the h1, brand and prices, the hero h1 in grape with stacked orange and magenta drops; Caprasimo (Cooper Black) for h2, h3, labels, buttons, tabs, badges and table heads; Fraunces 400 at 15.5px (a soft Souvenir style serif) for reading.",
+    "Text is deep grape #2b1238 on cream and on every warm ink except magenta and grape; muted #5f3f66. Focus is a 3px grape ring 4px out. Hover warms surfaces to yellow and adds an orange ring; press drops 2px."
+  ]
+}

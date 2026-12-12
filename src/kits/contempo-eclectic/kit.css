@@ -1,0 +1,215 @@
+/* Contempo Eclectic: the mid 80s to mid 90s postmodern mix gone mainstream. A dove grey gallery wall under track
+   light pools, white plinth panels on black lacquer bases, glass block bands, airbrushed pastel colour fields from
+   commercial abstract art, a pink neon tube, Avant Garde style geometric type and one brush script for the brand. */
+.ia-contempo-eclectic {
+  --ia-bg: #e7e5eb;
+  --ia-bg-image: radial-gradient(16% 34% at 14% 0%, rgb(255 252 244 / .9), transparent 72%), radial-gradient(16% 34% at 50% 0%, rgb(255 252 244 / .8), transparent 72%), radial-gradient(16% 34% at 86% 0%, rgb(255 252 244 / .9), transparent 72%), linear-gradient(180deg, transparent 70%, rgb(46 46 46 / .07));
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f4f2f7;
+  --ia-text: #1f1f23;
+  --ia-text-muted: #57555f;
+  --ia-heading: #1f1f23;
+  --ia-border: #d8d5df;
+  --ia-black: #2e2e2e;
+  --ia-pink: #f4b6c2;
+  --ia-sky: #7fc8f8;
+  --ia-butter: #f9e79f;
+  --ia-lavender: #a29bfe;
+  --ia-neon: #ff8fb1;
+  --ia-accent: #a29bfe;
+  --ia-accent-text: #1f1f23;
+  --ia-focus: #5b4fe0;
+  --ia-success: #2b7a4b;
+  --ia-warning: #7d5f00;
+  --ia-danger: #b8325a;
+  --ia-radius: 10px;
+  --ia-shadow: 0 22px 34px -20px rgb(40 30 70 / .45), 0 1px 0 rgb(0 0 0 / .04);
+  --ia-airbrush: linear-gradient(100deg, var(--ia-pink) 0%, #c9b6f4 42%, var(--ia-lavender) 58%, var(--ia-sky) 100%);
+  --ia-glass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6fcff'/%3E%3Cstop offset='.55' stop-color='%23d3ebfa'/%3E%3Cstop offset='1' stop-color='%23e9f6fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' fill='%23b7c6d3'/%3E%3Crect x='1' y='1' width='22' height='22' rx='2.5' fill='url(%23g)'/%3E%3Cpath d='M4 13c3-4.5 13-4.5 16 0' stroke='%23fff' stroke-width='1.4' fill='none' opacity='.9'/%3E%3Cpath d='M4 16c3-3 13-3 16 0' stroke='%239fc3dc' stroke-width='.8' fill='none' opacity='.7'/%3E%3C/svg%3E");
+  --ia-font-body: "Questrial", "ITC Avant Garde Gothic", "Century Gothic", system-ui, sans-serif;
+  --ia-font-display: "Questrial", "ITC Avant Garde Gothic", "Century Gothic", system-ui, sans-serif;
+  --ia-font-script: "Mr Dafoe", "Brush Script MT", cursive;
+  --ia-font-mono: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ia-text);
+  font: 15px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Avant Garde style geometric sans, set large and light, with capitals tracked wide for labels */
+.ia-contempo-eclectic :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-heading); letter-spacing: -.02em; }
+.ia-contempo-eclectic h1 { font-size: 44px; line-height: 1.04; letter-spacing: -.035em; }
+.ia-contempo-eclectic h2 { font-size: 28px; line-height: 1.15; }
+.ia-contempo-eclectic h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
+.ia-contempo-eclectic a { color: #4b3fcf; text-decoration: underline; text-decoration-color: var(--ia-pink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.ia-contempo-eclectic a:hover { color: var(--ia-text); text-decoration-color: var(--ia-sky); }
+.ia-contempo-eclectic small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-contempo-eclectic strong { font-weight: 400; color: var(--ia-text); background: linear-gradient(transparent 62%, var(--ia-butter) 62%); }
+.ia-contempo-eclectic code { font: 13px var(--ia-font-mono); padding: 1px 7px; border-radius: 4px; background: #efecf4; color: #3a3550; }
+.ia-contempo-eclectic kbd { font: 12px var(--ia-font-mono); padding: 1px 7px; border-radius: 4px; background: var(--ia-black); color: var(--ia-butter); }
+.ia-contempo-eclectic blockquote { margin: 0; padding: 14px 18px 14px 22px; border-left: 6px solid var(--ia-black); background: linear-gradient(100deg, rgb(244 182 194 / .35), rgb(127 200 248 / .3)); color: var(--ia-text); font: 20px/1.4 var(--ia-font-display); letter-spacing: -.01em; }
+.ia-contempo-eclectic hr { width: 100%; height: 3px; border: 0; border-radius: 2px; background: var(--ia-neon); box-shadow: 0 0 6px rgb(255 143 177 / .9), 0 0 14px rgb(255 143 177 / .5); }
+.ia-contempo-eclectic :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: white pills edged in black; the main action is an airbrushed pastel sweep with black type */
+.ia-contempo-eclectic button { height: 42px; padding: 0 22px; border: 1.5px solid var(--ia-black); border-radius: 999px; background: #fff; color: var(--ia-text); font: 13px var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: translate .12s, box-shadow .2s, background-color .15s; }
+.ia-contempo-eclectic button:hover { background: linear-gradient(#fff, #fff) padding-box, var(--ia-airbrush) border-box; border-color: transparent; box-shadow: 0 6px 16px -6px rgb(162 155 254 / .7); }
+.ia-contempo-eclectic button:active { translate: 0 1px; box-shadow: none; }
+.ia-contempo-eclectic button.ia-primary { border-color: transparent; background: var(--ia-airbrush); color: var(--ia-accent-text); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); }
+.ia-contempo-eclectic button.ia-primary:hover { background: linear-gradient(100deg, #f8c8d1 0%, #d4c4f7 42%, #b2acff 58%, #93d2fa 100%); box-shadow: 0 0 0 3px rgb(162 155 254 / .25), 0 8px 20px -6px rgb(162 155 254 / .8); }
+.ia-contempo-eclectic button.ia-primary:active { box-shadow: inset 0 2px 4px rgb(46 46 46 / .25); }
+.ia-contempo-eclectic button:disabled { cursor: default; translate: none; border-color: #cfccd6; background: #efedf2; color: #85828d; box-shadow: none; }
+
+/* fields: white wells with a soft grey edge that turns lavender in focus */
+.ia-contempo-eclectic label { font: 12px var(--ia-font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ia-text-muted); }
+.ia-contempo-eclectic label:has(> input[type=checkbox], > input[type=radio]) { font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+.ia-contempo-eclectic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 14px; border: 1.5px solid #bdb9c6; border-radius: 8px; background-color: #fff; color: var(--ia-text); font: 15px var(--ia-font-body); letter-spacing: 0; text-transform: none; }
+.ia-contempo-eclectic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-black); }
+.ia-contempo-eclectic :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-focus); box-shadow: 0 0 0 4px rgb(162 155 254 / .35); }
+.ia-contempo-eclectic ::placeholder { color: #85828d; }
+.ia-contempo-eclectic select:not([multiple]) { appearance: none; padding-right: 44px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232e2e2e' stroke-width='1.8'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E") no-repeat right 16px center / 12px 8px; }
+.ia-contempo-eclectic input[type=search] { padding-left: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%232e2e2e' stroke-width='1.8'%3E%3Ccircle cx='6.5' cy='6.5' r='4.8'/%3E%3Cpath d='M10 10l3.6 3.6'/%3E%3C/svg%3E") no-repeat 14px center; }
+.ia-contempo-eclectic [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fff2f5 !important; }
+.ia-contempo-eclectic .ia-error { color: var(--ia-danger); font-size: 13px; }
+.ia-contempo-eclectic :is(input, select, textarea):disabled { background: #efedf2; color: #85828d; border-color: #dcd9e1; }
+.ia-contempo-eclectic fieldset { padding: 12px 16px 14px; border: 1.5px solid var(--ia-border); border-radius: var(--ia-radius); background: linear-gradient(160deg, rgb(127 200 248 / .12), rgb(244 182 194 / .14)); }
+.ia-contempo-eclectic legend { padding: 2px 10px; border-radius: 3px; background: var(--ia-black); color: #fff; font: 11px var(--ia-font-body); letter-spacing: .18em; text-transform: uppercase; }
+
+/* checkbox and radio: black squares and circles; the chosen radio holds an airbrushed dot */
+.ia-contempo-eclectic :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--ia-black); background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-contempo-eclectic input[type=checkbox] { border-radius: 3px; }
+.ia-contempo-eclectic input[type=radio] { border-radius: 50%; }
+.ia-contempo-eclectic :is(input[type=checkbox], input[type=radio]):hover { box-shadow: 0 0 0 4px rgb(162 155 254 / .25); }
+.ia-contempo-eclectic input[type=checkbox]:checked { background: var(--ia-black); }
+.ia-contempo-eclectic input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -2px; border: 2px solid var(--ia-butter); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-contempo-eclectic input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-airbrush); box-shadow: 0 0 0 1.5px var(--ia-black); }
+
+/* switch: a grey track that fills with the airbrush sweep under a black knob */
+.ia-contempo-eclectic input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; background: #dcd9e1; place-content: center start; padding: 0 3px; transition: background-color .2s; }
+.ia-contempo-eclectic input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: var(--ia-black); transition: translate .2s; }
+.ia-contempo-eclectic input[type=checkbox][role=switch]:checked { background: var(--ia-airbrush); }
+.ia-contempo-eclectic input[type=checkbox][role=switch]:checked::before { translate: 21px 0; }
+
+/* range: a black hairline with a glowing neon knob */
+.ia-contempo-eclectic input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-contempo-eclectic input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--ia-black); }
+.ia-contempo-eclectic input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border: 2px solid var(--ia-black); border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff 0 18%, var(--ia-neon) 45%, #ff6f9c); box-shadow: 0 0 10px rgb(255 143 177 / .8); }
+.ia-contempo-eclectic input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ia-black); }
+.ia-contempo-eclectic input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid var(--ia-black); border-radius: 50%; background: var(--ia-neon); }
+
+/* progress: a run of glass block filled with the airbrush sweep */
+.ia-contempo-eclectic progress { appearance: none; height: 16px; border: 0; border-radius: 3px; background: var(--ia-glass) left center / 16px 16px; overflow: hidden; }
+.ia-contempo-eclectic progress::-webkit-progress-bar { background: var(--ia-glass) left center / 16px 16px; }
+.ia-contempo-eclectic progress::-webkit-progress-value { background: var(--ia-airbrush); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); }
+.ia-contempo-eclectic progress::-moz-progress-bar { background: var(--ia-airbrush); }
+
+/* app bar: a black lacquer band with the brand in pink neon script over a neon tube */
+.ia-contempo-eclectic .ia-appbar { position: relative; height: 66px; padding: 0 12px 0 22px; border-radius: var(--ia-radius); background: linear-gradient(180deg, #3a3a3d, var(--ia-black) 55%, #262628); box-shadow: var(--ia-shadow); }
+.ia-contempo-eclectic .ia-appbar::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 7px; height: 2px; border-radius: 1px; background: var(--ia-neon); box-shadow: 0 0 6px rgb(255 143 177 / .9), 0 0 14px rgb(255 143 177 / .45); pointer-events: none; }
+.ia-contempo-eclectic .ia-brand { color: #ffc4d4; font: 34px/1 var(--ia-font-script); text-decoration: none; text-shadow: 0 0 6px rgb(255 143 177 / .9), 0 0 18px rgb(255 143 177 / .5); }
+.ia-contempo-eclectic .ia-brand:hover { color: #fff; }
+.ia-contempo-eclectic .ia-appbar nav { margin-left: 14px; gap: 4px; }
+.ia-contempo-eclectic .ia-appbar nav a { padding: 6px 14px; border-radius: 999px; color: #e9e7ee; font: 12px var(--ia-font-body); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.ia-contempo-eclectic .ia-appbar nav a:hover { background: rgb(255 255 255 / .1); color: #fff; }
+.ia-contempo-eclectic .ia-appbar nav a[aria-current] { background: var(--ia-butter); color: var(--ia-black); }
+.ia-contempo-eclectic .ia-appbar input[type=search] { border-color: transparent; }
+.ia-contempo-eclectic .ia-appbar :focus-visible { outline-color: var(--ia-butter); }
+
+/* window: a white plinth under a glass block band, on a black lacquer base */
+.ia-contempo-eclectic .ia-window { border-radius: var(--ia-radius); background: #fff; border-bottom: 8px solid var(--ia-black); box-shadow: var(--ia-shadow); overflow: hidden; }
+.ia-contempo-eclectic .ia-window__bar { min-height: 52px; padding: 8px 14px 8px 20px; background: linear-gradient(180deg, rgb(255 255 255 / .35), rgb(255 255 255 / 0)), var(--ia-glass) left top / 26px 26px; border-bottom: 1.5px solid var(--ia-black); }
+.ia-contempo-eclectic .ia-window__title { padding: 3px 12px; border-radius: 3px; background: rgb(255 255 255 / .82); font: 12px var(--ia-font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--ia-text); }
+.ia-contempo-eclectic .ia-window__controls { gap: 7px; }
+.ia-contempo-eclectic .ia-window__controls button { width: 16px; height: 16px; padding: 0; border: 1.5px solid var(--ia-black); border-radius: 50%; background: var(--ia-pink); box-shadow: none; }
+.ia-contempo-eclectic .ia-window__controls button:nth-child(2) { border-radius: 2px; background: var(--ia-butter); }
+.ia-contempo-eclectic .ia-window__controls button:nth-child(3) { background: var(--ia-sky); }
+.ia-contempo-eclectic .ia-window__controls button:hover { box-shadow: 0 0 8px rgb(162 155 254 / .8); background-image: none; border-color: var(--ia-black); }
+.ia-contempo-eclectic .ia-window__body { padding: 20px 22px; }
+.ia-contempo-eclectic .ia-window__status { padding: 8px 22px; background: var(--ia-surface-2); border-top: 1px solid var(--ia-border); color: var(--ia-text-muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+/* card: a white plinth on a black base with an airbrushed pastel cloud sprayed into one corner */
+.ia-contempo-eclectic .ia-card { padding: 26px 24px 24px; border-radius: var(--ia-radius); border-bottom: 8px solid var(--ia-black); background: radial-gradient(120px 90px at 94% 14%, rgb(244 182 194 / .9), transparent 72%), radial-gradient(110px 80px at 80% 8%, rgb(162 155 254 / .5), transparent 72%), radial-gradient(90px 70px at 97% 34%, rgb(249 231 159 / .8), transparent 72%), radial-gradient(100px 70px at 70% 4%, rgb(127 200 248 / .45), transparent 72%), #fff; box-shadow: var(--ia-shadow); }
+
+/* tabs: a black segmented rail; the chosen tab is lit white */
+.ia-contempo-eclectic [role=tablist] { gap: 4px; flex-wrap: wrap; width: fit-content; max-width: 100%; padding: 4px; border-radius: 999px; background: var(--ia-black); }
+.ia-contempo-eclectic [role=tab] { height: 32px; padding: 0 16px; border: 0; background: transparent; color: #e9e7ee; font-size: 12px; }
+.ia-contempo-eclectic [role=tab]:hover { background: rgb(255 255 255 / .12); box-shadow: none; }
+.ia-contempo-eclectic [role=tab][aria-selected=true] { background: #fff; color: var(--ia-black); box-shadow: inset 0 -3px 0 var(--ia-pink); }
+.ia-contempo-eclectic [role=tab]:focus-visible { outline-color: var(--ia-butter); outline-offset: 1px; }
+
+/* table: a black head with tracked capitals over hairline rows */
+.ia-contempo-eclectic table { font-size: 14.5px; }
+.ia-contempo-eclectic thead th { padding: 9px 12px; background: var(--ia-black); color: #fff; font: 11px var(--ia-font-body); letter-spacing: .16em; text-transform: uppercase; }
+.ia-contempo-eclectic thead th:first-child { border-radius: 4px 0 0 4px; }
+.ia-contempo-eclectic thead th:last-child { border-radius: 0 4px 4px 0; }
+.ia-contempo-eclectic td { padding: 9px 12px; border-bottom: 1px solid var(--ia-border); }
+.ia-contempo-eclectic tbody tr:hover td { background: #f6f2fb; }
+
+/* badges: pastel pills with black type */
+.ia-contempo-eclectic .ia-badge { height: 22px; padding: 0 10px; border-radius: 999px; background: var(--ia-sky); color: var(--ia-text); font: 11px var(--ia-font-body); letter-spacing: .1em; text-transform: uppercase; }
+.ia-contempo-eclectic .ia-badge[data-tone=success] { background: #b9e6c9; }
+.ia-contempo-eclectic .ia-badge[data-tone=warning] { background: var(--ia-butter); }
+.ia-contempo-eclectic .ia-badge[data-tone=danger] { background: var(--ia-pink); }
+
+/* alert: a white slab led by a strip of glass block */
+.ia-contempo-eclectic .ia-alert { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 0; border-radius: 8px; background: #fff; color: var(--ia-text); box-shadow: inset 0 0 0 1px var(--ia-border); overflow: hidden; }
+.ia-contempo-eclectic .ia-alert::before { content: ""; flex: none; align-self: stretch; width: 22px; margin: -12px 0; background: var(--ia-glass) left top / 22px 22px; }
+.ia-contempo-eclectic .ia-alert[data-tone=danger] { background: #fff3f6; color: #7a1d3a; box-shadow: inset 0 0 0 1px #f2c3cf; }
+.ia-contempo-eclectic .ia-alert[data-tone=danger]::before { background: var(--ia-pink); }
+
+/* menu: a white plinth; hover washes a row with the airbrush sweep */
+.ia-contempo-eclectic .ia-menu { padding: 6px; border-radius: var(--ia-radius); border-bottom: 5px solid var(--ia-black); background: #fff; box-shadow: var(--ia-shadow), inset 0 0 0 1px var(--ia-border); }
+.ia-contempo-eclectic .ia-menu [role=menuitem] { padding: 8px 12px; border-radius: 6px; }
+.ia-contempo-eclectic .ia-menu [role=menuitem]:hover { background: linear-gradient(100deg, rgb(244 182 194 / .55), rgb(162 155 254 / .45), rgb(127 200 248 / .5)); }
+.ia-contempo-eclectic .ia-menu [aria-disabled=true] { color: #85828d; }
+.ia-contempo-eclectic .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-contempo-eclectic .ia-menu [role=separator] { height: 2px; margin: 6px 10px; border-radius: 1px; background: var(--ia-neon); box-shadow: 0 0 5px rgb(255 143 177 / .8); }
+
+/* tooltip: black with butter type */
+.ia-contempo-eclectic [role=tooltip] { padding: 6px 12px; border-radius: 6px; background: var(--ia-black); color: var(--ia-butter); font: 13px var(--ia-font-body); box-shadow: 0 8px 18px -8px rgb(0 0 0 / .5); }
+
+/* disclosure: hairline rows; a black square turns into a pink diamond when open */
+.ia-contempo-eclectic details { border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--ia-border); }
+.ia-contempo-eclectic details + details { margin-top: 8px; }
+.ia-contempo-eclectic summary { padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: var(--ia-heading); font: 17px var(--ia-font-display); letter-spacing: -.01em; list-style: none; }
+.ia-contempo-eclectic summary::-webkit-details-marker { display: none; }
+.ia-contempo-eclectic summary::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--ia-black); transition: rotate .2s, background-color .2s; }
+.ia-contempo-eclectic details[open] summary::before { rotate: 45deg; background: var(--ia-neon); }
+.ia-contempo-eclectic summary:hover { color: #4b3fcf; }
+.ia-contempo-eclectic details p { margin: 0; padding: 0 16px 14px 38px; color: var(--ia-text-muted); }
+
+/* hero: a framed airbrush print under a track light, crossed by a black bar and a pink neon tube */
+.ia-contempo-eclectic .ia-hero { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 52px); padding-bottom: clamp(44px, 6vw, 64px); border: 3px solid var(--ia-black); border-radius: 4px; box-shadow: var(--ia-shadow), inset 0 0 0 8px #fff; background:
+  radial-gradient(40% 70% at 24% 0%, rgb(255 255 255 / .9), transparent 70%),
+  radial-gradient(26% 46% at 82% 24%, rgb(244 182 194 / .95), transparent 70%),
+  radial-gradient(24% 44% at 68% 80%, rgb(127 200 248 / .85), transparent 70%),
+  radial-gradient(20% 36% at 96% 78%, rgb(249 231 159 / .95), transparent 70%),
+  radial-gradient(24% 40% at 58% 36%, rgb(162 155 254 / .55), transparent 70%),
+  linear-gradient(var(--ia-black), var(--ia-black)) right 30% top 0 / 14px 100% no-repeat,
+  #fbfaf8; }
+.ia-contempo-eclectic .ia-hero::after { content: ""; position: absolute; left: 8%; right: 34%; bottom: 22px; height: 4px; border-radius: 2px; background: var(--ia-neon); box-shadow: 0 0 8px rgb(255 143 177 / .95), 0 0 22px rgb(255 143 177 / .55); pointer-events: none; }
+.ia-contempo-eclectic .ia-hero h1 { font-size: clamp(36px, 5.6vw, 60px); max-width: 15ch; }
+.ia-contempo-eclectic .ia-hero p { max-width: 32ch; font-size: 17px; color: #3f3d47; }
+
+/* pricing: plinths; the popular plan is edged in the airbrush sweep */
+.ia-contempo-eclectic .ia-pricing .ia-card { background: #fff; }
+.ia-contempo-eclectic .ia-pricing .ia-card:nth-child(2) { border: 3px solid transparent; border-bottom: 8px solid var(--ia-black); background: radial-gradient(150px 110px at 100% 0%, rgb(244 182 194 / .55), transparent 70%) padding-box, linear-gradient(#fff, #fff) padding-box, var(--ia-airbrush) border-box; }
+.ia-contempo-eclectic .ia-price { font: 400 42px/1 var(--ia-font-display); letter-spacing: -.04em; color: var(--ia-text); }
+.ia-contempo-eclectic .ia-price small { font: 12px var(--ia-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ia-text-muted); margin-left: 4px; }
+.ia-contempo-eclectic .ia-pricing ul { padding-left: 18px; color: var(--ia-text-muted); list-style: square; }
+.ia-contempo-eclectic .ia-pricing li::marker { color: var(--ia-lavender); }
+
+@media (max-width: 480px) {
+  .ia-contempo-eclectic .ia-appbar { gap: 10px; padding: 0 8px 0 14px; }
+  .ia-contempo-eclectic .ia-appbar::after { left: 14px; right: 14px; }
+  .ia-contempo-eclectic .ia-brand { font-size: 28px; }
+  .ia-contempo-eclectic .ia-window__body, .ia-contempo-eclectic .ia-card { padding-left: 16px; padding-right: 16px; }
+  .ia-contempo-eclectic [role=tab] { padding: 0 12px; }
+  .ia-contempo-eclectic .ia-hero { background:
+    radial-gradient(60% 30% at 100% 100%, rgb(244 182 194 / .8), transparent 70%),
+    radial-gradient(50% 26% at 70% 100%, rgb(127 200 248 / .7), transparent 70%),
+    radial-gradient(40% 22% at 100% 70%, rgb(249 231 159 / .8), transparent 70%),
+    linear-gradient(var(--ia-black), var(--ia-black)) right 10% bottom 0 / 10px 40% no-repeat,
+    #fbfaf8; }
+  .ia-contempo-eclectic .ia-hero::after { right: 24%; bottom: 16px; }
+  .ia-contempo-eclectic .ia-hero h1 { font-size: 34px; }
+}

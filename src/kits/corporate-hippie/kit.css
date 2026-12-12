@@ -1,0 +1,200 @@
+/* Corporate Hippie: late 60s to mid 70s flower power repackaged by soda, car and bank advertising. A sunlit cream
+   page under warm rays, rounded TV screen panels traced by contour rings of yellow, orange and magenta, a sun orange
+   app bar, a grape window band, bubble script and Cooper Black type, all in flat saturated ad inks. */
+.ia-corporate-hippie {
+  --ia-bg: #fff2d4;
+  --ia-bg-image: radial-gradient(55% 60% at 100% 0%, rgb(255 214 0 / .55), transparent 70%), radial-gradient(45% 50% at 0% 100%, rgb(255 111 0 / .18), transparent 70%), repeating-conic-gradient(from 90deg at 100% 0%, rgb(255 168 0 / .09) 0 4deg, transparent 4deg 8deg);
+  --ia-surface: #fffaf0;
+  --ia-surface-2: #fff0d2;
+  --ia-text: #2b1238;
+  --ia-text-muted: #5f3f66;
+  --ia-heading: #2b1238;
+  --ia-border: #efcf9b;
+  --ia-orange: #ff6f00;
+  --ia-yellow: #ffd600;
+  --ia-magenta: #d81b60;
+  --ia-green: #7cb342;
+  --ia-grape: #6a1b9a;
+  --ia-accent: #d81b60;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #6a1b9a;
+  --ia-success: #3c6a12;
+  --ia-warning: #8a4300;
+  --ia-danger: #b0124f;
+  --ia-radius: 22px;
+  --ia-shadow: 0 16px 28px -16px rgb(150 60 0 / .4);
+  --ia-rings: 0 0 0 2px var(--ia-text), 0 0 0 5px var(--ia-yellow), 0 0 0 8px var(--ia-orange), 0 0 0 11px var(--ia-magenta);
+  --ia-rings-sm: 0 0 0 2px var(--ia-text), 0 0 0 5px var(--ia-yellow), 0 0 0 8px var(--ia-orange);
+  --ia-font-body: "Fraunces", "ITC Souvenir", "Souvenir", Georgia, serif;
+  --ia-font-display: "Caprasimo", "Cooper Black", "Cooper Std", Georgia, serif;
+  --ia-font-script: "Sonsie One", "Caprasimo", "Cooper Black", Georgia, serif;
+  --ia-font-mono: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ia-text);
+  font: 15.5px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: bubble script for the big moments, Cooper Black for headings and labels, a soft Souvenir style serif to read */
+.ia-corporate-hippie :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-heading); letter-spacing: 0; }
+.ia-corporate-hippie h1 { font: 400 40px/1.15 var(--ia-font-script); color: var(--ia-grape); text-shadow: 3px 3px 0 var(--ia-orange), 6px 6px 0 var(--ia-magenta); }
+.ia-corporate-hippie h2 { font-size: 28px; line-height: 1.15; }
+.ia-corporate-hippie h3 { font-size: 20px; line-height: 1.25; }
+.ia-corporate-hippie a { color: #a3104a; text-decoration: underline; text-decoration-color: var(--ia-orange); text-decoration-thickness: 2.5px; text-underline-offset: 3px; }
+.ia-corporate-hippie a:hover { color: var(--ia-grape); text-decoration-color: var(--ia-yellow); }
+.ia-corporate-hippie small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-corporate-hippie strong { font: 400 1.02em var(--ia-font-display); }
+.ia-corporate-hippie code { font: 13px var(--ia-font-mono); padding: 1px 7px; border-radius: 8px; background: #ffe9a6; color: #5a2a00; }
+.ia-corporate-hippie kbd { font: 12px var(--ia-font-display); padding: 0 8px; border-radius: 8px; background: var(--ia-grape); color: var(--ia-yellow); }
+.ia-corporate-hippie blockquote { margin: 0; padding: 14px 20px; border-radius: var(--ia-radius); background: var(--ia-yellow); color: var(--ia-text); font: 400 20px/1.35 var(--ia-font-display); box-shadow: inset 0 0 0 2px var(--ia-text), 0 0 0 3px var(--ia-orange); }
+.ia-corporate-hippie hr { width: 100%; height: 11px; border: 0; border-radius: 6px; background: linear-gradient(var(--ia-yellow) 0 33%, var(--ia-orange) 33% 66%, var(--ia-magenta) 66%); }
+.ia-corporate-hippie :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 4px; }
+
+/* buttons: cream pills outlined in grape; the main action is magenta, ringed in sun yellow */
+.ia-corporate-hippie button { height: 44px; padding: 0 22px; border: 2px solid var(--ia-text); border-radius: 999px; background: var(--ia-surface); color: var(--ia-text); font: 400 16px var(--ia-font-display); cursor: pointer; transition: translate .12s, box-shadow .15s, background-color .15s; }
+.ia-corporate-hippie button:hover { background: var(--ia-yellow); box-shadow: 0 0 0 3px var(--ia-orange); }
+.ia-corporate-hippie button:active { translate: 0 2px; box-shadow: none; }
+.ia-corporate-hippie button.ia-primary { background: var(--ia-magenta); color: var(--ia-accent-text); box-shadow: 0 0 0 3px var(--ia-yellow); }
+.ia-corporate-hippie button.ia-primary:hover { background: #c2134f; box-shadow: 0 0 0 3px var(--ia-yellow), 0 0 0 6px var(--ia-orange); }
+.ia-corporate-hippie button.ia-primary:active { box-shadow: 0 0 0 2px var(--ia-yellow); }
+.ia-corporate-hippie button:disabled { cursor: default; translate: none; border-color: #d9c3a6; background: #f6ecd9; color: #8f7a72; box-shadow: none; }
+
+/* fields: cream wells outlined in grape that take a sunny ring in focus */
+.ia-corporate-hippie label { font: 400 15px var(--ia-font-display); color: var(--ia-text); }
+.ia-corporate-hippie label:has(> input[type=checkbox], > input[type=radio]) { font: 15.5px var(--ia-font-body); }
+.ia-corporate-hippie :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 44px; padding: 8px 16px; border: 2px solid var(--ia-text); border-radius: 16px; background-color: #fff; color: var(--ia-text); font: 15.5px var(--ia-font-body); }
+.ia-corporate-hippie :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { background-color: #fffbe8; }
+.ia-corporate-hippie :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; box-shadow: 0 0 0 3px var(--ia-yellow), 0 0 0 6px var(--ia-orange); }
+.ia-corporate-hippie ::placeholder { color: #8a6d80; }
+.ia-corporate-hippie select:not([multiple]) { appearance: none; padding-right: 50px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232b1238' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6.5l4.5-5'/%3E%3C/svg%3E"), radial-gradient(circle, var(--ia-yellow) 0 9px, var(--ia-orange) 9.5px 12px, transparent 12.5px); background-repeat: no-repeat; background-position: right 16px center, right 6px center; background-size: 12px 8px, 32px 32px; }
+.ia-corporate-hippie input[type=search] { padding-left: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%232b1238' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='4.8'/%3E%3Cpath d='M10 10l3.6 3.6'/%3E%3C/svg%3E") no-repeat 15px center; }
+.ia-corporate-hippie [aria-invalid=true] { border-color: var(--ia-magenta) !important; background-color: #fff0f5 !important; }
+.ia-corporate-hippie .ia-error { color: var(--ia-danger); font: 400 14px var(--ia-font-display); }
+.ia-corporate-hippie :is(input, select, textarea):disabled { background: #f6ecd9; color: #8f7a72; border-color: #d9c3a6; }
+.ia-corporate-hippie fieldset { padding: 12px 16px 14px; border: 2px solid var(--ia-text); border-radius: var(--ia-radius); background: #fff6db; }
+.ia-corporate-hippie legend { padding: 1px 14px; border-radius: 999px; background: var(--ia-green); color: var(--ia-text); font: 400 15px var(--ia-font-display); box-shadow: inset 0 0 0 2px var(--ia-text); }
+
+/* checkbox and radio: grape outlined; checks fill green, the chosen radio becomes a little sun of rings */
+.ia-corporate-hippie :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: 2px solid var(--ia-text); background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-corporate-hippie input[type=checkbox] { border-radius: 7px; }
+.ia-corporate-hippie input[type=radio] { border-radius: 50%; }
+.ia-corporate-hippie :is(input[type=checkbox], input[type=radio]):hover { background: #fff3b0; }
+.ia-corporate-hippie input[type=checkbox]:checked { background: var(--ia-green); }
+.ia-corporate-hippie input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -2px; border: 2.5px solid var(--ia-text); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-corporate-hippie input[type=radio]:checked { background: radial-gradient(circle, var(--ia-yellow) 0 3px, var(--ia-orange) 3.5px 6px, var(--ia-magenta) 6.5px); }
+
+/* switch: a cream track that turns sun orange */
+.ia-corporate-hippie input[type=checkbox][role=switch] { width: 50px; height: 28px; border-radius: 14px; background: #f6e3c0; place-content: center start; padding: 0 3px; transition: background-color .2s; }
+.ia-corporate-hippie input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 2px solid var(--ia-text); border-radius: 50%; rotate: 0deg; background: #fff; transition: translate .2s; }
+.ia-corporate-hippie input[type=checkbox][role=switch]:checked { background: var(--ia-orange); }
+.ia-corporate-hippie input[type=checkbox][role=switch]:checked::before { translate: 22px 0; background: var(--ia-yellow); }
+
+/* range: a three line contour track with a bullseye knob */
+.ia-corporate-hippie input[type=range] { appearance: none; height: 28px; background: transparent; }
+.ia-corporate-hippie input[type=range]::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; border: 2px solid var(--ia-text); background: linear-gradient(var(--ia-yellow) 0 33%, var(--ia-orange) 33% 66%, var(--ia-magenta) 66%); }
+.ia-corporate-hippie input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -9px; border: 2px solid var(--ia-text); border-radius: 50%; background: radial-gradient(circle, var(--ia-yellow) 0 4px, #fff 4.5px 7px, var(--ia-grape) 7.5px); }
+.ia-corporate-hippie input[type=range]::-moz-range-track { height: 12px; border-radius: 6px; border: 2px solid var(--ia-text); background: var(--ia-orange); }
+.ia-corporate-hippie input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 2px solid var(--ia-text); border-radius: 50%; background: var(--ia-grape); }
+
+/* progress: a cream groove filled with three flowing contour lines */
+.ia-corporate-hippie progress { appearance: none; height: 18px; border: 2px solid var(--ia-text); border-radius: 10px; background: #fff; overflow: hidden; }
+.ia-corporate-hippie progress::-webkit-progress-bar { background: #fff; }
+.ia-corporate-hippie progress::-webkit-progress-value { border-radius: 0 8px 8px 0; background: linear-gradient(var(--ia-yellow) 0 33%, var(--ia-orange) 33% 66%, var(--ia-magenta) 66%); }
+.ia-corporate-hippie progress::-moz-progress-bar { background: linear-gradient(var(--ia-yellow) 0 33%, var(--ia-orange) 33% 66%, var(--ia-magenta) 66%); }
+
+/* app bar: a sun orange band; the brand is bubble script in cream with a grape drop */
+.ia-corporate-hippie .ia-appbar { height: 68px; padding: 0 14px 0 22px; border-radius: 999px; background: var(--ia-orange); box-shadow: inset 0 0 0 2px var(--ia-text), 0 0 0 3px var(--ia-yellow), var(--ia-shadow); }
+.ia-corporate-hippie .ia-brand { display: flex; align-items: center; gap: 10px; color: #fffaf0; font: 400 24px var(--ia-font-script); text-decoration: none; text-shadow: 2px 2px 0 var(--ia-grape); }
+.ia-corporate-hippie .ia-brand::before { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle, var(--ia-yellow) 0 5px, #fff 5.5px 8px, var(--ia-magenta) 8.5px 11px, var(--ia-grape) 11.5px); box-shadow: 0 0 0 2px var(--ia-text); }
+.ia-corporate-hippie .ia-brand:hover { color: var(--ia-yellow); }
+.ia-corporate-hippie .ia-appbar nav { margin-left: 16px; gap: 6px; }
+.ia-corporate-hippie .ia-appbar nav a { padding: 5px 15px; border-radius: 999px; color: var(--ia-text); font: 400 16px var(--ia-font-display); text-decoration: none; }
+.ia-corporate-hippie .ia-appbar nav a:hover { background: rgb(255 214 0 / .7); }
+.ia-corporate-hippie .ia-appbar nav a[aria-current] { background: var(--ia-grape); color: var(--ia-yellow); }
+.ia-corporate-hippie .ia-appbar input[type=search] { border-radius: 999px; }
+.ia-corporate-hippie .ia-appbar button.ia-primary { box-shadow: 0 0 0 2px var(--ia-text), 0 0 0 5px var(--ia-yellow); }
+.ia-corporate-hippie .ia-appbar :focus-visible { outline-color: var(--ia-text); }
+
+/* window: a rounded TV screen panel traced by contour rings, under a grape band with sunny Cooper Black */
+.ia-corporate-hippie .ia-window { border-radius: 28px / 24px; background: var(--ia-surface); box-shadow: var(--ia-rings), 0 22px 30px -14px rgb(150 60 0 / .45); overflow: hidden; }
+.ia-corporate-hippie .ia-window__bar { min-height: 56px; padding: 8px 16px 8px 22px; background: var(--ia-grape); border-bottom: 2px solid var(--ia-text); }
+.ia-corporate-hippie .ia-window__title { font: 400 20px var(--ia-font-display); color: var(--ia-yellow); }
+.ia-corporate-hippie .ia-window__controls { gap: 7px; }
+.ia-corporate-hippie .ia-window__controls button { width: 18px; height: 18px; padding: 0; border: 2px solid var(--ia-text); border-radius: 50%; background: var(--ia-yellow); box-shadow: none; }
+.ia-corporate-hippie .ia-window__controls button:nth-child(2) { background: var(--ia-orange); }
+.ia-corporate-hippie .ia-window__controls button:nth-child(3) { background: var(--ia-magenta); }
+.ia-corporate-hippie .ia-window__controls button:hover { scale: 1.15; box-shadow: none; }
+.ia-corporate-hippie .ia-window__body { padding: 20px 22px; }
+.ia-corporate-hippie .ia-window__status { padding: 9px 22px; background: var(--ia-yellow); border-top: 2px solid var(--ia-text); color: var(--ia-text); font: 400 14px var(--ia-font-display); }
+
+/* card: a cream TV screen panel with two contour rings */
+.ia-corporate-hippie .ia-card { padding: 24px; border-radius: 28px / 24px; background: radial-gradient(70% 50% at 100% 0%, rgb(255 214 0 / .22), transparent 70%), var(--ia-surface); box-shadow: var(--ia-rings-sm), var(--ia-shadow); }
+
+/* tabs: Cooper Black pills; the chosen tab is grape with sunny type */
+.ia-corporate-hippie [role=tablist] { gap: 8px; flex-wrap: wrap; }
+.ia-corporate-hippie [role=tab] { height: 38px; padding: 0 18px; font-size: 15px; }
+.ia-corporate-hippie [role=tab][aria-selected=true] { background: var(--ia-grape); color: var(--ia-yellow); box-shadow: 0 0 0 3px var(--ia-orange); }
+
+/* table: a green head in Cooper Black over warm rows */
+.ia-corporate-hippie table { font-size: 15px; }
+.ia-corporate-hippie thead th { padding: 9px 12px; background: var(--ia-green); color: var(--ia-text); font: 400 16px var(--ia-font-display); }
+.ia-corporate-hippie thead th:first-child { border-radius: 16px 0 0 16px; }
+.ia-corporate-hippie thead th:last-child { border-radius: 0 16px 16px 0; }
+.ia-corporate-hippie td { padding: 9px 12px; border-bottom: 1.5px solid var(--ia-border); }
+.ia-corporate-hippie tbody tr:hover td { background: #fff3b0; }
+
+/* badges: saturated ink pills */
+.ia-corporate-hippie .ia-badge { height: 24px; padding: 0 11px; border: 2px solid var(--ia-text); border-radius: 999px; background: var(--ia-yellow); color: var(--ia-text); font: 400 13px var(--ia-font-display); }
+.ia-corporate-hippie .ia-badge[data-tone=success] { background: var(--ia-green); }
+.ia-corporate-hippie .ia-badge[data-tone=warning] { background: var(--ia-orange); }
+.ia-corporate-hippie .ia-badge[data-tone=danger] { background: var(--ia-magenta); color: #fff; }
+
+/* alert: a sunny slab led by a bullseye */
+.ia-corporate-hippie .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border: 2px solid var(--ia-text); border-radius: var(--ia-radius); background: #fff3b0; color: var(--ia-text); }
+.ia-corporate-hippie .ia-alert::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, var(--ia-yellow) 0 4px, var(--ia-orange) 4.5px 8px, var(--ia-green) 8.5px); box-shadow: 0 0 0 2px var(--ia-text); }
+.ia-corporate-hippie .ia-alert[data-tone=danger] { background: #ffe1ea; color: #7a0c35; }
+.ia-corporate-hippie .ia-alert[data-tone=danger]::before { background: radial-gradient(circle, var(--ia-yellow) 0 4px, var(--ia-orange) 4.5px 8px, var(--ia-magenta) 8.5px); }
+
+/* menu: a cream panel with one sunny ring */
+.ia-corporate-hippie .ia-menu { padding: 7px; border: 2px solid var(--ia-text); border-radius: 20px; background: var(--ia-surface); box-shadow: 0 0 0 3px var(--ia-yellow), var(--ia-shadow); }
+.ia-corporate-hippie .ia-menu [role=menuitem] { padding: 8px 14px; border-radius: 14px; }
+.ia-corporate-hippie .ia-menu [role=menuitem]:hover { background: var(--ia-yellow); }
+.ia-corporate-hippie .ia-menu [aria-disabled=true] { color: #8f7a72; }
+.ia-corporate-hippie .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-corporate-hippie .ia-menu [role=separator] { height: 8px; margin: 5px 10px; border-radius: 4px; background: linear-gradient(var(--ia-yellow) 0 33%, var(--ia-orange) 33% 66%, var(--ia-magenta) 66%); }
+
+/* tooltip: grape with sunny type */
+.ia-corporate-hippie [role=tooltip] { padding: 6px 14px; border-radius: 14px; background: var(--ia-grape); color: var(--ia-yellow); font: 400 14px var(--ia-font-display); box-shadow: 0 0 0 2px var(--ia-text), 0 0 0 4px var(--ia-orange); }
+
+/* disclosure: cream rows; the marker is a bullseye that turns as it opens */
+.ia-corporate-hippie details { border: 2px solid var(--ia-text); border-radius: var(--ia-radius); background: var(--ia-surface); }
+.ia-corporate-hippie details + details { margin-top: 10px; }
+.ia-corporate-hippie summary { padding: 11px 16px; display: flex; align-items: center; gap: 12px; color: var(--ia-heading); font: 400 18px var(--ia-font-display); list-style: none; }
+.ia-corporate-hippie summary::-webkit-details-marker { display: none; }
+.ia-corporate-hippie summary::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, var(--ia-yellow) 0 3px, var(--ia-orange) 3.5px 6px, var(--ia-magenta) 6.5px); box-shadow: 0 0 0 2px var(--ia-text); transition: scale .2s; }
+.ia-corporate-hippie details[open] summary::before { scale: 1.2; background: radial-gradient(circle, var(--ia-yellow) 0 3px, var(--ia-green) 3.5px 6px, var(--ia-grape) 6.5px); }
+.ia-corporate-hippie summary:hover { color: var(--ia-magenta); }
+.ia-corporate-hippie details p { margin: 0; padding: 0 16px 14px 48px; color: var(--ia-text-muted); }
+
+/* hero: a sun yellow ad panel with orange rays fanning from one corner, traced by contour rings */
+.ia-corporate-hippie .ia-hero { padding: clamp(28px, 5vw, 52px); border-radius: 36px / 30px; box-shadow: var(--ia-rings), 0 24px 34px -16px rgb(150 60 0 / .45); background: radial-gradient(75% 140% at 0% 30%, var(--ia-yellow) 42%, rgb(255 214 0 / 0) 78%), radial-gradient(40% 70% at 100% 100%, rgb(255 111 0 / .5), transparent 70%), repeating-conic-gradient(from 270deg at 100% 100%, rgb(255 111 0 / .55) 0 5deg, transparent 5deg 10deg), var(--ia-yellow); }
+.ia-corporate-hippie .ia-hero h1 { font-size: clamp(34px, 5.2vw, 56px); max-width: 16ch; }
+.ia-corporate-hippie .ia-hero p { max-width: 34ch; font-size: 18px; color: var(--ia-text); }
+.ia-corporate-hippie .ia-hero button:not(.ia-primary) { background: #fffaf0; }
+
+/* pricing: TV screen panels; the popular plan carries the full contour */
+.ia-corporate-hippie .ia-pricing { gap: 26px; }
+.ia-corporate-hippie .ia-pricing .ia-card:nth-child(2) { background: #fff3b0; box-shadow: var(--ia-rings), var(--ia-shadow); }
+.ia-corporate-hippie .ia-price { font: 400 40px/1 var(--ia-font-script); color: var(--ia-magenta); text-shadow: 2px 2px 0 var(--ia-yellow); }
+.ia-corporate-hippie .ia-price small { font: 400 14px var(--ia-font-display); color: var(--ia-text-muted); text-shadow: none; margin-left: 4px; }
+.ia-corporate-hippie .ia-pricing ul { padding-left: 20px; color: var(--ia-text-muted); }
+.ia-corporate-hippie .ia-pricing li::marker { color: var(--ia-orange); }
+
+@media (max-width: 480px) {
+  .ia-corporate-hippie .ia-appbar { gap: 8px; padding: 0 8px 0 14px; }
+  .ia-corporate-hippie .ia-brand { font-size: 19px; gap: 8px; }
+  .ia-corporate-hippie .ia-brand::before { width: 22px; height: 22px; }
+  .ia-corporate-hippie .ia-window__body, .ia-corporate-hippie .ia-card { padding-left: 16px; padding-right: 16px; }
+  .ia-corporate-hippie [role=tab] { padding: 0 13px; }
+  .ia-corporate-hippie .ia-hero { background: radial-gradient(130% 90% at 0% 0%, var(--ia-yellow) 50%, rgb(255 214 0 / 0) 80%), repeating-conic-gradient(from 270deg at 100% 100%, rgb(255 111 0 / .55) 0 6deg, transparent 6deg 12deg), var(--ia-yellow); }
+  .ia-corporate-hippie .ia-hero h1 { font-size: 30px; }
+}
