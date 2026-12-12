@@ -258,8 +258,8 @@ Locked:
 - Research runs in delegated agents working only in the scratchpad (briefs: scratchpad refbrief.md, pdbrief.md; batches: batches.txt). This session reviews every contact sheet and merges with scratchpad tools/mergerefs.mjs and tools/mergeimgs.mjs.
 
 Done when:
-- [ ] No kit anywhere in dist/ or MCP output; pnpm build, pnpm check and pnpm test pass.
-- [ ] Entry pages reorganised and checked at 1440 and 390.
+- [x] No kit anywhere in dist/ or MCP output; pnpm build, pnpm check and pnpm test pass (44 tests). Commit 02c1e11 is the unpublish; to bring kits back, revert its kit parts and move src/kits/_previews to public/kits and src/kits/_fonts to public/fonts/kits.
+- [x] Entry pages reorganised (final order: the look, websites in the look, design references, images, palette, type, prompts, for agents, related, sources; jump bar) and checked at 1440 and 390. Markdown twin in the same order with screenshot links; DESIGN.md lists websites first. Home has a websites-in-the-look band where kits were.
 - [ ] Design reference top-ups merged (R1 to R8).
 - [ ] Public domain images merged (P1 to P10).
-- [ ] Deployed.
+- [ ] Deployed (only when the founder asks; CLAUDE.md spend rule).
