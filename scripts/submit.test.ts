@@ -46,11 +46,11 @@ test("a link matches the one in the collection through Wayback, www and slashes;
 const assets = { fetch: async () => Response.json({ aesthetics: [...looks].map((id) => ({ id })) }) };
 const env = { ASSETS: assets, GITHUB_TOKEN: "t", TURNSTILE_SECRET: "s" };
 const post = (body: unknown) => new Request("https://internetaesthetics.com/api/submit", { method: "POST", body: JSON.stringify(body) });
-const fake = (human: boolean) => {
+const fake = (human: boolean, hostname = "internetaesthetics.com") => {
   const seen: { url: string; init?: RequestInit }[] = [];
   const f = (async (url: string, init?: RequestInit) => {
     seen.push({ url: String(url), init });
-    if (String(url).includes("turnstile")) return Response.json({ success: human });
+    if (String(url).includes("turnstile")) return Response.json({ success: human, hostname });
     return Response.json({ html_url: "https://github.com/x/y/issues/7", number: 7 }, { status: 201 });
   }) as typeof fetch;
   return { f, seen };
@@ -69,6 +69,7 @@ test("the site form files the same issue GitHub would, with labels", async () =>
 
 test("the site form refuses bots, bad fields and missing setup, and points to GitHub when it is not set up", async () => {
   assert.equal((await submit(post({ type: "reference", ...good }), env, fake(false).f)).status, 403);
+  assert.equal((await submit(post({ type: "reference", ...good }), env, fake(true, "elsewhere.example").f)).status, 403);
   assert.equal((await submit(post({ type: "reference", ...good, website: "spam" }), env, fake(true).f)).status, 400);
   const bad = await submit(post({ type: "reference", ...good, look: "nope" }), env, fake(true).f);
   assert.equal(bad.status, 422);

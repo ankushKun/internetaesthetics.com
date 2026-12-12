@@ -3,6 +3,7 @@
 // and TURNSTILE_SECRET. Without them the form answers 503 and points to the GitHub forms.
 import { REPO, form, githubUrl, issueBody, problems, type FormType, type Values } from "../src/lib/submit.ts";
 import type { Assets } from "./mcp.ts";
+import { SITE_HOST } from "../src/lib/analytics.ts";
 
 export type SubmitEnv = { ASSETS: Assets; GITHUB_TOKEN?: string; TURNSTILE_SECRET?: string };
 type Fetch = typeof fetch;
@@ -34,7 +35,9 @@ export const submit = async (req: Request, env: SubmitEnv, fetcher: Fetch = fetc
     method: "POST",
     body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(data.token ?? ""), remoteip: req.headers.get("cf-connecting-ip") ?? "" }),
   });
-  if (!((await check.json()) as { success?: boolean }).success) return reply(403, { error: "the spam check failed; reload the page and try again" });
+  // a token only counts when Turnstile issued it for this site
+  const verdict = (await check.json()) as { success?: boolean; hostname?: string };
+  if (!verdict.success || verdict.hostname !== SITE_HOST) return reply(403, { error: "the spam check failed; reload the page and try again" });
 
   const res = await fetcher(`https://api.github.com/repos/${REPO}/issues`, {
     method: "POST",

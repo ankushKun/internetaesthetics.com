@@ -2,8 +2,10 @@
 // (the Worker files the same issue). One definition here, so the forms, the issue text, the bot that reads it
 // (scripts/submissions.ts) and the Worker never drift apart.
 export const REPO = "ankushKun/internetaesthetics.com";
-/** Cloudflare Turnstile site key for /submit/ (public by design). Empty until the widget exists: the form then hands off to GitHub, filled in. */
-export const TURNSTILE_SITE_KEY = "";
+/** Cloudflare Turnstile site key for /submit/ (public by design): the "internetaesthetics.com submissions" widget, made
+ *  with `cf turnstile widgets create`, accepting internetaesthetics.com only. The dev server uses Cloudflare's always-pass
+ *  test key. Empty would make the form hand off to GitHub, filled in. */
+export const TURNSTILE_SITE_KEY = (import.meta as { env?: { DEV?: boolean } }).env?.DEV ? "1x00000000000000000000AA" : "0x4AAAAAAGse3mV4qoYur7gz";
 
 export const KINDS = ["website", "app", "product", "print", "poster", "album", "film", "brand", "game"] as const;
 
