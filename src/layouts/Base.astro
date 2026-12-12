@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import MenuBar from "../components/MenuBar.astro";
 import Footer from "../components/Footer.astro";
-import { NAME, allFamilies, fontOf, inFamily, type Aesthetic } from "../lib/data";
+import { NAME, UPDATED, allFamilies, familyById, fontOf, inFamily, type Aesthetic } from "../lib/data";
 import { abs, fit } from "../lib/seo";
 import { POSTHOG_HOST, POSTHOG_KEY, POSTHOG_UI, SITE_HOST, pageType } from "../lib/analytics";
 import { BUILD } from "../lib/build";
@@ -27,6 +27,8 @@ const faces = [...new Map([...(hero ? [hero] : []), ...fonts].filter((a) => font
 const faceCss = faces.map((a) => `@font-face{font-family:"${fontOf(a)}";src:url(/fonts/display/${a.id}.woff2) format("woff2");font-display:swap}`).join("");
 const SPECULATION = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
 const heroFont = hero && fontOf(hero) ? `/fonts/display/${hero.id}.woff2` : null;
+const ogType = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" }[og.src.split(".").pop()!.toLowerCase()];
+const summary = fit(description);
 // analytics: what this page is, on every event it sends
 const ph = {
   key: POSTHOG_KEY,
@@ -37,7 +39,7 @@ const ph = {
     site: SITE_HOST,
     page_type: pageType(path),
     aesthetic_id: hero?.id ?? null,
-    family_id: path.match(/^\/families\/([^/]+)\//)?.[1] ?? null,
+    family_id: allFamilies.find((f) => path === `/aesthetics/${f.id}/`)?.id ?? null,
     compare_pair: path.match(/^\/compare\/([^/]+)\//)?.[1] ?? null,
     build: BUILD,
   },
@@ -49,12 +51,21 @@ const ph = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={fit(description)} />
+    <meta name="description" content={summary} />
     <link rel="canonical" href={abs(path)} />
     <meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     {heroFont && <link rel="preload" href={heroFont} as="font" type="font/woff2" crossorigin />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title={NAME} />
+    <meta name="application-name" content={NAME} />
+    <meta name="apple-mobile-web-app-title" content={NAME} />
+    <meta name="author" content={NAME} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
     {md && <link rel="alternate" type="text/markdown" href={md} title="Markdown version" />}
@@ -62,13 +73,22 @@ const ph = {
     <meta property="og:type" content={hero ? "article" : "website"} />
     <meta property="og:site_name" content={NAME} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={fit(description)} />
+    <meta property="og:description" content={summary} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={abs(path)} />
     <meta property="og:image" content={abs(og.src)} />
     <meta property="og:image:width" content={String(og.width)} />
     <meta property="og:image:height" content={String(og.height)} />
     <meta property="og:image:alt" content={og.alt} />
+    {ogType && <meta property="og:image:type" content={ogType} />}
+    {hero && <meta property="article:modified_time" content={UPDATED} />}
+    {hero && <meta property="article:section" content={familyById.get(hero.family)?.name} />}
+    {hero && [hero.name, ...hero.aliases].slice(0, 6).map((t) => <meta property="article:tag" content={t} />)}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={summary} />
+    <meta name="twitter:image" content={abs(og.src)} />
+    <meta name="twitter:image:alt" content={og.alt} />
     {faceCss && <style is:inline set:html={faceCss} />}
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <script is:inline type="speculationrules" set:html={SPECULATION} />

@@ -15,6 +15,7 @@ for (const r of inspiration) ALLOWED.add(new URL(r.url).hostname);
 for (const r of JSON.parse(await readFile(new URL("../src/data/refs.json", import.meta.url), "utf8"))) ALLOWED.add(new URL(r.source).hostname); // each image's source page
 ALLOWED.add("web.archive.org");
 ALLOWED.add("www.w3.org"); // xmlns in inline SVG, not a link
+ALLOWED.add("a9.com"); // the OpenSearch xmlns in opensearch.xml, not a link
 ALLOWED.add("github.com"); // the site's own repository and its sponsors page
 for (const h of ["ko-fi.com", "buymeacoffee.com"]) ALLOWED.add(h); // support links on the about page
 ALLOWED.add("discord.gg"); // the community server, in the footer and on the about page

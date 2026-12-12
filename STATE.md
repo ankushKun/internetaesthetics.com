@@ -440,3 +440,7 @@ Done when: the generated forms match submit.ts (test), the checklist round-trips
 - CLOUDFLARE_API_TOKEN repo secret: the cf CLI's OAuth cannot request account-api-tokens.write (Cloudflare does not let it mint tokens), so the founder made one from the Edit Cloudflare Workers template; verified active, piped into gh secret set, never printed. Every push to main now deploys through deploy.yml.
 - GITHUB_TOKEN Worker secret: fine-grained token, this repo only, Issues read and write, 1 year (renew by 2027-12); checked it reads the repo and issues (200), piped into wrangler secret put with logs off. /api/submit now answers 403 at the spam check for a fake token, where it answered 503 before.
 - The star count refreshes on each deploy, so now on every merge to main.
+
+## Phase 33: every meta tag on every page (2026-12-13)
+- Base adds: favicon.ico (16, 32, 48), apple-touch-icon (orb on the page colour), web app manifest (192, 512 and a maskable 512), OpenSearch (browsers can add the site as a search engine, template /aesthetics/?q=), application-name, apple-mobile-web-app-title, author, color-scheme, format-detection (no phone links on years), og:locale, og:image:type, explicit twitter title, description, image and alt, and on style pages article modified time, section (family) and tags (name and aliases). Icons come from public/favicon.svg through scripts/icons.mjs (pnpm icons). Checked: all 198 pages carry the full set.
+- Fixed on the way: the analytics family_id still matched the old /families/ URLs, so family pages reported none since the move.

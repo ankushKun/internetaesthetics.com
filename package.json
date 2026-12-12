@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
+    "icons": "node scripts/icons.mjs",
     "check": "node scripts/check.mjs dist",
     "test": "node --test scripts/*.test.ts",
     "readme": "node scripts/readme.ts",
