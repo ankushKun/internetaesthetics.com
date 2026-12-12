@@ -144,7 +144,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Marble_bust_of_Herodotos_MET_DT11742_(cropped).jpg",
   "aesthetics": [
-   "vaporwave"
+   "vaporwave",
+   "utopian-scholastic"
   ]
  },
  {
@@ -648,6 +649,620 @@
   "source": "https://commons.wikimedia.org/wiki/File:Static_viewed_on_a_cathode_ray_tube_television_from_close_up.jpg",
   "aesthetics": [
    "crt-vhs"
+  ]
+ },
+ {
+  "id": "leger-les-plongeurs",
+  "file": "leger-les-plongeurs.jpg",
+  "title": "Les Plongeurs, gouache",
+  "by": "Fernand Leger",
+  "year": "1942",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Les_Plongeurs,_1942_-_Fernand_L%C3%A9ger.jpg",
+  "aesthetics": [
+   "neobrutalism"
+  ]
+ },
+ {
+  "id": "mondrian-composition-ii-red-blue-yellow",
+  "file": "mondrian-composition-ii-red-blue-yellow.jpg",
+  "title": "Composition II in Red, Blue and Yellow",
+  "by": "Piet Mondrian",
+  "year": "1930",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg",
+  "aesthetics": [
+   "neobrutalism"
+  ]
+ },
+ {
+  "id": "technics-rs-1500u-tape-deck",
+  "file": "technics-rs-1500u-tape-deck.jpg",
+  "title": "Technics RS-1500U reel-to-reel tape deck",
+  "by": "",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Technics_U-38_RS-1500U_Stereo_Tape_Deck_(1976)_Isolated_Loop%EF%BC%8FDirect_Drive%EF%BC%8FQuartz_Lock%EF%BC%8FIC_Logic_Control%EF%BC%8FTension_Control_(2016-01-22_10.52.32_piqsels.com_en).jpg",
+  "aesthetics": [
+   "skeuomorphism"
+  ]
+ },
+ {
+  "id": "leather-car-interior",
+  "file": "leather-car-interior.jpg",
+  "title": "Stitched leather car interior with chrome gauges",
+  "by": "Pietro De Grandi",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leather_car_interior_(Unsplash).jpg",
+  "aesthetics": [
+   "skeuomorphism"
+  ]
+ },
+ {
+  "id": "atari-2600-woodgrain-console",
+  "file": "atari-2600-woodgrain-console.jpg",
+  "title": "Atari 2600 with wood veneer front",
+  "by": "Evan Amos",
+  "year": "2011",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Atari-2600-Wood-4Sw-Set.jpg",
+  "aesthetics": [
+   "skeuomorphism"
+  ]
+ },
+ {
+  "id": "leather-duffel-bag",
+  "file": "leather-duffel-bag.jpg",
+  "title": "Stitched leather duffel bag",
+  "by": "Harsh Jadav",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leather_duffel_bag_on_the_ground_(Unsplash).jpg",
+  "aesthetics": [
+   "skeuomorphism"
+  ]
+ },
+ {
+  "id": "wooden-bookshelf",
+  "file": "wooden-bookshelf.jpg",
+  "title": "Wooden bookshelf",
+  "by": "kazuend",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bookshelf_(Unsplash).jpg",
+  "aesthetics": [
+   "skeuomorphism"
+  ]
+ },
+ {
+  "id": "lamps-on-a-blue-wall",
+  "file": "lamps-on-a-blue-wall.jpg",
+  "title": "Two lamps on a flat blue wall",
+  "by": "Kyaw Tun",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Minimalism_(Unsplash).jpg",
+  "aesthetics": [
+   "vector-minimalism"
+  ]
+ },
+ {
+  "id": "minimal-pencils-on-yellow",
+  "file": "minimal-pencils-on-yellow.jpg",
+  "title": "Pencils on a flat yellow field",
+  "by": "Joanna Kosinska",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Minimal_pencils_on_yellow_(Unsplash).jpg",
+  "aesthetics": [
+   "vector-minimalism"
+  ]
+ },
+ {
+  "id": "first-website-worldwideweb",
+  "file": "first-website-worldwideweb.jpg",
+  "title": "The first website in the WorldWideWeb browser",
+  "by": "Tim Berners-Lee, CERN",
+  "year": "c. 1991",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:W3_First_Website.png",
+  "aesthetics": [
+   "web-brutalism"
+  ]
+ },
+ {
+  "id": "level-d1-concrete-staircase",
+  "file": "level-d1-concrete-staircase.jpg",
+  "title": "Concrete staircase with a level D1 marker",
+  "by": "Tobias van Schneider",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Level_D1_Concrete_Staircase_(Unsplash).jpg",
+  "aesthetics": [
+   "nu-brutalism"
+  ]
+ },
+ {
+  "id": "first-website-info-cern",
+  "file": "first-website-info-cern.jpg",
+  "title": "info.cern.ch in default browser styles",
+  "by": "Tim Berners-Lee, CERN",
+  "year": "2025",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_website,_info.cern.ch,_in_2025.PNG",
+  "aesthetics": [
+   "web-brutalism"
+  ]
+ },
+ {
+  "id": "boston-city-hall",
+  "file": "boston-city-hall.jpg",
+  "title": "Boston City Hall",
+  "by": "Daderot",
+  "year": "2013",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Boston_City_Hall_-_Boston,_MA_-_DSC04704_(cropped).JPG",
+  "aesthetics": [
+   "web-brutalism",
+   "nu-brutalism"
+  ]
+ },
+ {
+  "id": "concrete-cylinder",
+  "file": "concrete-cylinder.jpg",
+  "title": "Concrete cylinder seen from below",
+  "by": "Mikkel Schmidt",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Concrete_Cylinder_(Unsplash).png",
+  "aesthetics": [
+   "web-brutalism"
+  ]
+ },
+ {
+  "id": "lissitzky-typographic-design",
+  "file": "lissitzky-typographic-design.jpg",
+  "title": "Typographic design in black and red",
+  "by": "El Lissitzky",
+  "year": "1922",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Design_by_El_Lissitzky_1922.jpg",
+  "aesthetics": [
+   "nu-brutalism"
+  ]
+ },
+ {
+  "id": "concrete-arrow",
+  "file": "concrete-arrow.jpg",
+  "title": "Arrow cast in board-formed concrete",
+  "by": "Steinar Engeland",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Concrete_arrow_(Unsplash).jpg",
+  "aesthetics": [
+   "nu-brutalism"
+  ]
+ },
+ {
+  "id": "lissitzky-for-the-voice",
+  "file": "lissitzky-for-the-voice.jpg",
+  "title": "For the Voice, book spreads",
+  "by": "El Lissitzky",
+  "year": "1923",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lissitzky%27s_design_of_the_book_For_The_Voice_by_Mayakovsky.jpg",
+  "aesthetics": [
+   "nu-brutalism"
+  ]
+ },
+ {
+  "id": "fogged-glass-red-and-blue-light",
+  "file": "fogged-glass-red-and-blue-light.jpg",
+  "title": "Fogged glass over red and blue light",
+  "by": "Wenniel Lun",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Foggy_glass_unsplash_5.jpg",
+  "aesthetics": [
+   "glassmorphism"
+  ]
+ },
+ {
+  "id": "rain-on-glass-over-blurred-lights",
+  "file": "rain-on-glass-over-blurred-lights.jpg",
+  "title": "Rain on glass over blurred lights",
+  "by": "Mario Calvo",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Foggy_glass_unsplash_3.jpg",
+  "aesthetics": [
+   "glassmorphism"
+  ]
+ },
+ {
+  "id": "mottled-glass",
+  "file": "mottled-glass.jpg",
+  "title": "Mottled glass over a red pot",
+  "by": "Craig Whitehead",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mottled_glass_(Unsplash).jpg",
+  "aesthetics": [
+   "glassmorphism"
+  ]
+ },
+ {
+  "id": "rain-on-glass-teal-and-peach-orbs",
+  "file": "rain-on-glass-teal-and-peach-orbs.jpg",
+  "title": "Wet glass with teal blur and peach orbs",
+  "by": "Gabriele Diwald",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Foggy_glass_unsplash_2.jpg",
+  "aesthetics": [
+   "glassmorphism"
+  ]
+ },
+ {
+  "id": "white-architecture-concept",
+  "file": "white-architecture-concept.jpg",
+  "title": "Soft white surface with an inset form",
+  "by": "Tobias van Schneider",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:White_architecture_concept_(Unsplash).jpg",
+  "aesthetics": [
+   "neumorphism"
+  ]
+ },
+ {
+  "id": "pure-white-stairway",
+  "file": "pure-white-stairway.jpg",
+  "title": "All-white stairway",
+  "by": "Liane Metzler",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pure_white_stairway_(Unsplash).jpg",
+  "aesthetics": [
+   "neumorphism"
+  ]
+ },
+ {
+  "id": "white-media-remote",
+  "file": "white-media-remote.jpg",
+  "title": "White media remote",
+  "by": "Evan Amos",
+  "year": "2016",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-360-Remote-White-Long.jpg",
+  "aesthetics": [
+   "neumorphism"
+  ]
+ },
+ {
+  "id": "white-cassette-on-white",
+  "file": "white-cassette-on-white.jpg",
+  "title": "White cassette on white",
+  "by": "Imani Bahati",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Imani-bahati-white-cassette-tape-with-white-background.jpg",
+  "aesthetics": [
+   "neumorphism"
+  ]
+ },
+ {
+  "id": "total-solar-eclipse-2017",
+  "file": "total-solar-eclipse-2017.jpg",
+  "title": "Total solar eclipse corona",
+  "by": "NASA, Carla Thomas",
+  "year": "2017",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:2017_Total_Solar_Eclipse_(AFRC2017-0233-006).jpg",
+  "aesthetics": [
+   "cyberbougie"
+  ]
+ },
+ {
+  "id": "atmospheric-limb-from-the-iss",
+  "file": "atmospheric-limb-from-the-iss.jpg",
+  "title": "Atmospheric limb glow from the ISS",
+  "by": "NASA",
+  "year": "2020",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:ISS062-E-98264_-_View_of_atmospheric_limb.jpg",
+  "aesthetics": [
+   "cyberbougie"
+  ]
+ },
+ {
+  "id": "artemis-ii-solar-eclipse",
+  "file": "artemis-ii-solar-eclipse.jpg",
+  "title": "Eclipse glow behind the Moon from Orion",
+  "by": "NASA",
+  "year": "2026",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Artemis_II_Total_Solar_Eclipse,_Partial_Frame_(art002e009298).jpg",
+  "aesthetics": [
+   "cyberbougie"
+  ]
+ },
+ {
+  "id": "desk-under-purple-light",
+  "file": "desk-under-purple-light.jpg",
+  "title": "Desk under purple backlight",
+  "by": "Redd Angelo",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Desktop_purple_neon_light_(Unsplash).jpg",
+  "aesthetics": [
+   "cyberbougie"
+  ]
+ },
+ {
+  "id": "leather-bound-books",
+  "file": "leather-bound-books.jpg",
+  "title": "Leather-bound books on a wooden table",
+  "by": "Chris Lawton",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leather_bound_books_(Unsplash).jpg",
+  "aesthetics": [
+   "frasurbane"
+  ]
+ },
+ {
+  "id": "roger-fenton-still-life-with-fruit-and-decanter",
+  "file": "roger-fenton-still-life-with-fruit-and-decanter.jpg",
+  "title": "Still life with fruit and decanter",
+  "by": "Roger Fenton",
+  "year": "1860",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Roger_Fenton_(English_-_Still_Life_with_Fruit_and_Decanter_-_Google_Art_Project.jpg",
+  "aesthetics": [
+   "frasurbane"
+  ]
+ },
+ {
+  "id": "coleman-hawkins-at-the-spotlite",
+  "file": "coleman-hawkins-at-the-spotlite.jpg",
+  "title": "Coleman Hawkins at the Spotlite",
+  "by": "William P. Gottlieb",
+  "year": "1946",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:(Portrait_of_Coleman_Hawkins,_Spotlite_(Club),_New_York,_N.Y.,_ca._Sept._1946)_(LOC)_(4843746292).jpg",
+  "aesthetics": [
+   "frasurbane"
+  ]
+ },
+ {
+  "id": "vintage-lamp-and-books",
+  "file": "vintage-lamp-and-books.jpg",
+  "title": "Lamp, books and a silver jug",
+  "by": "Jez Timms",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vintage_lamp_and_books_(Unsplash).jpg",
+  "aesthetics": [
+   "frasurbane"
+  ]
+ },
+ {
+  "id": "dow-the-long-road-argilla-road",
+  "file": "dow-the-long-road-argilla-road.jpg",
+  "title": "The Long Road, Argilla Road, Ipswich",
+  "by": "Arthur Wesley Dow",
+  "year": "c. 1898",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Long_Road_%E2%80%93_Argilla_Road,_Ipswich_MET_DP838314.jpg",
+  "aesthetics": [
+   "paperback-chic"
+  ]
+ },
+ {
+  "id": "dow-marsh-creek",
+  "file": "dow-marsh-creek.jpg",
+  "title": "Marsh Creek",
+  "by": "Arthur Wesley Dow",
+  "year": "c. 1907",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Marsh_Creek_MET_DP870277.jpg",
+  "aesthetics": [
+   "paperback-chic"
+  ]
+ },
+ {
+  "id": "montreal-peach-apple-watercolor",
+  "file": "montreal-peach-apple-watercolor.jpg",
+  "title": "Montreal Peach apple, pomological watercolor",
+  "by": "Deborah Griscom Passmore",
+  "year": "1894",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pomological_Watercolor_POM00002690.jpg",
+  "aesthetics": [
+   "paperback-chic"
+  ]
+ },
+ {
+  "id": "dow-the-big-sky",
+  "file": "dow-the-big-sky.jpg",
+  "title": "The Big Sky, or Marshes",
+  "by": "Arthur Wesley Dow",
+  "year": "c. 1912",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Big_Sky,_or_Marshes_MET_DP861597.jpg",
+  "aesthetics": [
+   "paperback-chic"
+  ]
+ },
+ {
+  "id": "terrestrial-globe-rijksmuseum",
+  "file": "terrestrial-globe-rijksmuseum.jpg",
+  "title": "Terrestrial globe",
+  "by": "Rijksmuseum",
+  "year": "1645-1648",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aardglobe,_NG-C-2014-2-1.jpg",
+  "aesthetics": [
+   "utopian-scholastic"
+  ]
+ },
+ {
+  "id": "microscope-met",
+  "file": "microscope-met.jpg",
+  "title": "Gilt bronze microscope",
+  "by": "Claude-Simeon Passemant, The Met",
+  "year": "c. 1750",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Microscope_MET_DP108688.jpg",
+  "aesthetics": [
+   "utopian-scholastic"
+  ]
+ },
+ {
+  "id": "the-blue-marble",
+  "file": "the-blue-marble.jpg",
+  "title": "The Blue Marble",
+  "by": "NASA, Apollo 17 crew",
+  "year": "1972",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+  "aesthetics": [
+   "utopian-scholastic"
+  ]
+ },
+ {
+  "id": "coffee-on-a-concrete-surface",
+  "file": "coffee-on-a-concrete-surface.jpg",
+  "title": "Latte on a concrete surface, from above",
+  "by": "Ali Inay",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coffee_on_a_concrete_surface_(Unsplash).jpg",
+  "aesthetics": [
+   "austurbane"
+  ]
+ },
+ {
+  "id": "large-ceramic-bottles",
+  "file": "large-ceramic-bottles.jpg",
+  "title": "Glazed ceramic bottles",
+  "by": "Jessica Ruscello",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash).jpg",
+  "aesthetics": [
+   "austurbane"
+  ]
+ },
+ {
+  "id": "ceramic-pots",
+  "file": "ceramic-pots.jpg",
+  "title": "Stacked terracotta pots in hard light",
+  "by": "Annie Spratt",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ceramic_pots_(Unsplash).jpg",
+  "aesthetics": [
+   "austurbane"
+  ]
+ },
+ {
+  "id": "monochrome-coffee-and-pencil",
+  "file": "monochrome-coffee-and-pencil.jpg",
+  "title": "Black coffee and pencil, from above",
+  "by": "PICSELI",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Monochrome_coffee_and_pencil_(Unsplash).jpg",
+  "aesthetics": [
+   "austurbane",
+   "frasurbane"
+  ]
+ },
+ {
+  "id": "gerbera-daisies-on-white",
+  "file": "gerbera-daisies-on-white.jpg",
+  "title": "Red gerbera daisies on white",
+  "by": "Mustang Joe",
+  "year": "2024",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gerbera_Daisies_(53623030821).jpg",
+  "aesthetics": [
+   "gen-x-home"
+  ]
+ },
+ {
+  "id": "colourful-gerbera-bouquet",
+  "file": "colourful-gerbera-bouquet.jpg",
+  "title": "Gerbera bouquet in a glass vase",
+  "by": "David Condrey",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flower_Bouquet-2.jpg",
+  "aesthetics": [
+   "gen-x-home"
+  ]
+ },
+ {
+  "id": "wine-glasses-with-coloured-stems",
+  "file": "wine-glasses-with-coloured-stems.jpg",
+  "title": "Wine glasses with coloured stems",
+  "by": "Socket0",
+  "year": "2024",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colourful_glasses.jpg",
+  "aesthetics": [
+   "gen-x-home"
+  ]
+ },
+ {
+  "id": "starting-line",
+  "file": "starting-line.jpg",
+  "title": "Numbered lanes at a track start line",
+  "by": "Kolleen Gladden",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Starting_line_(Unsplash).jpg",
+  "aesthetics": [
+   "sportsbrut"
+  ]
+ },
+ {
+  "id": "relay-runner",
+  "file": "relay-runner.jpg",
+  "title": "Relay runner in the blocks",
+  "by": "Braden Collum",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Relay_runner_(Unsplash).jpg",
+  "aesthetics": [
+   "sportsbrut"
+  ]
+ },
+ {
+  "id": "basketball-under-the-overpass",
+  "file": "basketball-under-the-overpass.jpg",
+  "title": "Basketball hoop under a concrete overpass",
+  "by": "Ian Simmonds",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Basketball_under_the_overpass_(Unsplash).jpg",
+  "aesthetics": [
+   "sportsbrut"
+  ]
+ },
+ {
+  "id": "well-lit-soccer-stadium",
+  "file": "well-lit-soccer-stadium.jpg",
+  "title": "Floodlit football stadium",
+  "by": "Mario Klassen",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Well_lit_soccer_stadium_(Unsplash).jpg",
+  "aesthetics": [
+   "sportsbrut"
   ]
  }
 ]
