@@ -270,3 +270,4 @@ Done when:
 - 2026-12-12: merged P1 (30 images, 10 looks; mercury drop dropped; webcore, vectorheart, frutiger-metro none on Commons; old-web 1, four-colors 2, mcbling 3, neo-y2k 3). 192 images across 76 entries.
 - 2026-12-12: merged R1 (12 references; old-web 1 to 5; Lost in Translation poster dropped, off palette; cybercore, bubblegum-bling, four-colors, gen-x-soft-club at 4). 704 references.
 - 2026-12-12: merged R2 (12 references; Overwatch dropped from dorfic; vectorbloom and dorfic at 4, the rest at 5). 716 references.
+- 2026-12-12: merged R6 (14 references; all seven at 5). 730 references.
