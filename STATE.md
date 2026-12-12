@@ -260,7 +260,7 @@ Locked:
 Done when:
 - [x] No kit anywhere in dist/ or MCP output; pnpm build, pnpm check and pnpm test pass (44 tests). Commit 02c1e11 is the unpublish; to bring kits back, revert its kit parts and move src/kits/_previews to public/kits and src/kits/_fonts to public/fonts/kits.
 - [x] Entry pages reorganised (final order: the look, websites in the look, design references, images, palette, type, prompts, for agents, related, sources; jump bar) and checked at 1440 and 390. Markdown twin in the same order with screenshot links; DESIGN.md lists websites first. Home has a websites-in-the-look band where kits were.
-- [ ] Design reference top-ups merged (R1 to R8).
+- [x] Design reference top-ups merged (R1 to R8): 665 to 770 references; 167 of 168 looks have 4 or 5 (100 at 5, 67 at 4). festival-marketplace stays at 2 after two full searches (leads are offline print annuals and the Rouse papers).
 - [ ] Public domain images merged (P1 to P10).
 - [ ] Deployed (only when the founder asks; CLAUDE.md spend rule).
 - 2026-12-12: merged P3 (51 images, 14 looks; corporate-memphis none on Commons; flat home icon dropped as generic). 104 images across 52 entries.
@@ -274,3 +274,4 @@ Done when:
 - 2026-12-12: merged R5 (11 references; Hobby Lobby dropped; live-laugh-love 4; festival-marketplace still 2 after a second full search: best leads are offline print annuals and the Rouse papers). 741 references.
 - 2026-12-12: merged R7 (12 references; Mr. Bolo charm and TMNT storybook dropped; juminocore and neon-ooze at 4). 753 references.
 - 2026-12-12: merged P5 (39 new images plus 2 shared; Organic 96 flyer dropped, doubtful CC0 claim; corporate-scene, indie-sleaze, health-goth at 3). 231 images.
+- 2026-12-12: merged R8 (17 references; memphis-jr 2 to 4). All design reference batches done: 770 references.
