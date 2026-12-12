@@ -29,6 +29,7 @@ Without MCP, the same data is plain HTTPS, no key:
 - One entry as Markdown: `https://internetaesthetics.com/aesthetics/{id}.md`
 - One entry as JSON: `https://internetaesthetics.com/api/v1/aesthetics/{id}.json`
 - One entry as a DESIGN.md: `https://internetaesthetics.com/aesthetics/{id}/DESIGN.md`
+- Every kit with its tokens and pictures, to pick one by colour or type: `https://internetaesthetics.com/api/v1/kits.json`
 - A look's UI kit: `https://internetaesthetics.com/kits/{id}.css`, live at `https://internetaesthetics.com/kits/{id}/`
 - Search index: `https://internetaesthetics.com/search.json`
 - Pairs people confuse: `https://internetaesthetics.com/api/v1/pairs.json`

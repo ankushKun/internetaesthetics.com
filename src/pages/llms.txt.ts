@@ -19,8 +19,9 @@ ${fams}
 - [Set up an agent](${SITE}/agents/#setup): one prompt that installs the skill and connects the MCP server, with the command for each client
 - [Agent Skill](${SITE}/skills/internet-aesthetics/SKILL.md): when to use the guide and how to apply an entry. Install with \`npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics\`
 - [MCP server](${SITE}/agents/#mcp): remote MCP at ${SITE}/mcp (Streamable HTTP, no key, read only). Tools: get_moodboard, get_references, search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_kit, get_prompt, match_palette, compare_aesthetics
-- [UI kits](${SITE}/kits/): a stylesheet per look that styles plain HTML and a few shared ia- classes under one root class, with the same token names in every kit, at ${SITE}/kits/{id}.css; entries with a kit have a \`kit\` field in their JSON
+- [UI kits](${SITE}/kits/): a stylesheet per look that styles plain HTML and a few shared ia- classes under one root class, with the same token names in every kit, at ${SITE}/kits/{id}.css; every entry has one
 - [All entries as JSON](${SITE}/api/v1/aesthetics.json): short form of every entry
+- [All UI kits as JSON](${SITE}/api/v1/kits.json): every kit with its stylesheet, desktop and phone pictures, fonts and tokens, to pick one by colour or type
 - [Families as JSON](${SITE}/api/v1/families.json): the families and the entries in each
 - [References as JSON](${SITE}/api/v1/references.json): every visual reference (design work and public domain images) with screenshot and thumbnail URLs
 - [Pairs as JSON](${SITE}/api/v1/pairs.json): pairs of aesthetics people confuse, with notes on telling them apart

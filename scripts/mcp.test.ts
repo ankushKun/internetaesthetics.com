@@ -265,3 +265,10 @@ test("a session id that is not ours is kept as is and never breaks a call", asyn
   assert.equal(r.status, 200);
   assert.equal(s.seen[0].props.mcp_session, "someone-elses-session");
 });
+
+test("the kits index lists every kit with its contract tokens", async () => {
+  const j = JSON.parse(await readFile(new URL("../dist/api/v1/kits.json", import.meta.url), "utf8"));
+  const dirs = (await readdir(new URL("../src/kits", import.meta.url), { withFileTypes: true })).filter((d) => d.isDirectory());
+  assert.equal(j.count, dirs.length);
+  assert.ok(j.kits.every((k: any) => k.stylesheet.endsWith(`/kits/${k.id}.css`) && Object.values(k.tokens).every((v) => typeof v === "string" && v)));
+});

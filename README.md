@@ -540,6 +540,7 @@ Plain HTTPS, no key, cached at the edge. Replace `{id}` with an entry's id, like
 | `/api/v1/aesthetics/{id}.json` | One entry in full, with references and prompt templates |
 | [`/api/v1/references.json`](https://internetaesthetics.com/api/v1/references.json) | Every visual reference, with screenshot and thumbnail URLs |
 | [`/api/v1/families.json`](https://internetaesthetics.com/api/v1/families.json) | The families and the entries in each |
+| [`/api/v1/kits.json`](https://internetaesthetics.com/api/v1/kits.json) | Every UI kit with its stylesheet, pictures, fonts and tokens |
 | [`/api/v1/pairs.json`](https://internetaesthetics.com/api/v1/pairs.json) | Pairs people confuse, with notes on telling them apart |
 | [`/skills/internet-aesthetics/SKILL.md`](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) | The Agent Skill |
 
