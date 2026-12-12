@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Federant", "weights": "400" },
+    { "family": "Antonio", "weights": "600;700" },
+    { "family": "Spectral", "weights": "400;600" }
+  ],
+  "notes": [
+    "Paint the page as a paperback dusk sky: near black #110c12 at the top through plum #3b1c32 and oxblood to rust #c84b31 and amber at the horizon, with a horizontal brushwork texture (stretched noise) over it. It is a colour field, never a scene: no moons, ships, swords, dragons or figures.",
+    "Set content on cheap pulp paper: yellowed #f1e4c3 with dark fibre flecks and a faint foxed edge, a 2px #191919 ink rule, 2px corners and a deep chiaroscuro drop (0 28px 44px -18px at 78% black). Nothing is glossy or pastel.",
+    "Paint the title bands: window bars are navy #2d4263 with brushwork and a rust glow in one corner, the app bar and status line are black, and the app bar foot carries a rust and amber stripe like a paperback's top strip.",
+    "Overprint like a cheap press: display type and badges carry a second ink a couple of pixels out of register (amber title, rust offset #9e2a18), and raised controls sit on a hard 3px ink shadow.",
+    "The main action is a painted rust field (#c04a2e to #8f3220) with cream #fbf1d8 condensed caps; on the dark hero it flips to amber with ink text. Other buttons are pulp paper that turn amber on hover and press into their shadow.",
+    "Type: Federant (a stand-in for ITC Benguiat) for h1, h2, the brand and window titles in plum or amber; Antonio condensed caps tracked .06em to .12em for labels, buttons, tabs, table heads, badges and prices; Spectral 15.5px for reading.",
+    "Sunset is the one gradient: plum to rust to amber, used for the range track, progress fill, hr and menu separator. Focus is a 3px navy ring, amber on black."
+  ]
+}

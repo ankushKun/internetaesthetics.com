@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Cinzel", "weights": "400;600" },
+    { "family": "Sorts Mill Goudy", "weights": "400" },
+    { "family": "Pinyon Script", "weights": "400" }
+  ],
+  "notes": [
+    "Light everything like a 1990s sepia photograph: the page is a warm vignette, #c9a777 in the middle darkening through #a8845a to #6b4f3a at the edges, with a faint parchment mottle over it. Never neon, chrome, flat vector or cold colour.",
+    "Content sits on parchment leaves: #f1e3c2 with a low brown mottle, edges burnt with a 26px inset brown shadow, a 1px #5e4632 edge and a gold hairline frame set 7px inside. Corners stay at 3px.",
+    "Burgundy velvet (#84222f to #561520) woven with a tone-on-tone ogee damask carries the app bar, window title bands, the main action, the checked switch and menu selection, always trimmed with a gold hairline set inside its edge.",
+    "Gold is foil, not flat: #f6e19a through #d6b13e to #9c7716 for the hero title, the app bar's primary button, warning ribbons and coin-like knobs. Gold lettering on velvet is #f3dc8f (about 8:1).",
+    "Type: Cinzel (the Trajan stand-in) capitals for headings, labels, tabs, table heads and buttons, tracked .1em to .18em; Sorts Mill Goudy at 16.5px for reading; Pinyon Script only for the brand and quotations.",
+    "Ornament is typographic: printers' flowers (hedera) as list bullets and the disclosure marker, a gold lozenge in the hr and alerts, double rules under tabs and table heads, notched ribbon banners for badges. Never draw fairies, cherubs, corsets, scrolls or figures.",
+    "The main action is burgundy velvet lettered in gold; on velvet grounds (app bar, hero) it flips to gold foil lettered in burgundy. Focus is a 2px burgundy ring offset 3px, gold on velvet."
+  ]
+}

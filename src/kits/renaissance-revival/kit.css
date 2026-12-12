@@ -1,0 +1,222 @@
+/* Renaissance revival, the 1990s ren faire and Elizabethan book-jacket look, as a working interface: a warm sepia
+   vignette for the page, mottled parchment leaves with burnt edges, burgundy velvet bands woven with a tone-on-tone
+   damask, gold foil hairlines and coin-like knobs, Trajan capitals for titles, Goudy for reading and a calligraphic
+   script for the brand and quotations. Printers' flowers are the only ornament. No fairies, cherubs, corsets or
+   painted figures: the parchment, the velvet and the gold. */
+.ia-renaissance-revival {
+  --ia-bg: #6b4f3a;
+  --ia-surface: #f1e3c2;
+  --ia-surface-2: #e7d4aa;
+  --ia-text: #2b1d14;
+  --ia-text-muted: #5e4632;
+  --ia-border: #8a6d4a;
+  --ia-accent: #7a1f2b;
+  --ia-accent-text: #f3dc8f;
+  --ia-focus: #7a1f2b;
+  --ia-success: #4d5e2a;
+  --ia-warning: #8a6414;
+  --ia-danger: #8f1d1d;
+  --ia-radius: 3px;
+  --ia-shadow: 0 18px 36px -16px rgb(40 22 10 / .6), 0 2px 4px rgb(40 22 10 / .25);
+  --ia-font-body: "Sorts Mill Goudy", "Goudy Old Style", Garamond, Georgia, serif;
+  --ia-font-display: "Cinzel", "Trajan Pro", "Trajan", Georgia, serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-font-script: "Pinyon Script", "Edwardian Script ITC", "Snell Roundhand", cursive;
+  --ia-ink: #2b1d14;
+  --ia-brown: #6b4f3a;
+  --ia-burgundy: #7a1f2b;
+  --ia-gold: #c9a227;
+  --ia-gold-light: #f3dc8f;
+  --ia-parchment: #f1e3c2;
+  --ia-vellum: #fbf3df;
+  --ia-foil: linear-gradient(180deg, #f6e19a 0%, #d6b13e 42%, #9c7716 56%, #d9b84a 80%, #f0d77a 100%);
+  --ia-foil-x: linear-gradient(90deg, #9c7716, #e9cf6a 30%, #fff1b8 50%, #d6b13e 70%, #9c7716);
+  --ia-velvet: radial-gradient(120% 140% at 30% 0%, #93303c, transparent 60%), linear-gradient(180deg, #84222f, #6a1a25 60%, #561520);
+  /* damask: a tone-on-tone ogee lattice, the brocade of a gown or a book-jacket ground */
+  --ia-damask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='60'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.2' stroke-width='1.4'%3E%3Cpath d='M22 0c0 10-14 14-14 30s14 20 14 30M22 0c0 10 14 14 14 30S22 50 22 60'/%3E%3Cpath d='M0 0c0 10 8 14 8 30S0 50 0 60M44 0c0 10-8 14-8 30s8 20 8 30' stroke-opacity='.12'/%3E%3C/g%3E%3Cpath d='M22 24l4 6-4 6-4-6z' fill='%23fff' fill-opacity='.09'/%3E%3C/svg%3E");
+  /* parchment: low mottling and fine fibre, the 1990s desktop parchment fill */
+  --ia-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 0 0 0 .85 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --ia-burn: inset 0 0 0 1px rgb(107 79 58 / .55), inset 0 0 26px rgb(120 72 24 / .32), inset 0 0 4px rgb(90 50 15 / .35);
+  color: var(--ia-text);
+  font: 400 16.5px/1.55 var(--ia-font-body);
+  background:
+    var(--ia-mottle),
+    radial-gradient(1300px 900px at 50% 360px, #c9a777 0%, #a8845a 42%, #7d5d40 74%, transparent 100%),
+    linear-gradient(180deg, #7d5d40 0, #6b4f3a 900px, #574030 100%);
+}
+
+/* type: Trajan capitals for titles, Goudy for reading, a calligraphic hand for quotation */
+.ia-renaissance-revival :is(h1, h2, h3) { font-family: var(--ia-font-display); color: var(--ia-ink); letter-spacing: .04em; }
+.ia-renaissance-revival h1 { font-size: 38px; font-weight: 400; line-height: 1.15; }
+.ia-renaissance-revival h2 { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.ia-renaissance-revival h3 { font-size: 15px; font-weight: 600; letter-spacing: .1em; color: var(--ia-burgundy); }
+.ia-renaissance-revival a { color: var(--ia-burgundy); text-decoration: underline; text-decoration-color: rgb(201 162 39 / .9); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.ia-renaissance-revival a:hover { color: #561520; text-decoration-color: var(--ia-burgundy); }
+.ia-renaissance-revival small { color: var(--ia-text-muted); font-size: 14.5px; }
+.ia-renaissance-revival strong { font-weight: 400; color: var(--ia-burgundy); letter-spacing: .01em; text-shadow: .35px 0 0 currentColor; }
+.ia-renaissance-revival code { font: 13px var(--ia-font-mono); padding: 1px 5px; background: rgb(107 79 58 / .1); border: 1px solid rgb(107 79 58 / .25); border-radius: 2px; white-space: nowrap; }
+.ia-renaissance-revival kbd { font: 600 11px/1 var(--ia-font-display); letter-spacing: .08em; padding: 3px 7px; border: 1px solid var(--ia-border); border-radius: 2px; background: var(--ia-vellum); box-shadow: inset 0 -2px 0 rgb(107 79 58 / .25); }
+.ia-renaissance-revival blockquote { margin: 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--ia-gold); font: 400 26px/1.3 var(--ia-font-script); color: var(--ia-burgundy); }
+.ia-renaissance-revival hr { border: 0; height: 14px; width: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 1l5 6-5 6-5-6z' fill='%23c9a227' stroke='%236b4f3a' stroke-width='.8'/%3E%3C/svg%3E") center / 14px no-repeat, linear-gradient(90deg, transparent, #a98549 12%, #a98549 calc(50% - 14px), transparent calc(50% - 14px), transparent calc(50% + 14px), #a98549 calc(50% + 14px), #a98549 88%, transparent) center / 100% 1px no-repeat; }
+.ia-renaissance-revival ul { padding-left: 22px; }
+.ia-renaissance-revival li::marker { content: "\2767  "; color: #a07c1e; }
+.ia-renaissance-revival :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: parchment plates with a gold hairline set inside; the main action is burgundy velvet lettered in gold */
+.ia-renaissance-revival button { height: 40px; padding: 0 18px; border: 1px solid #7d6040; border-radius: var(--ia-radius); cursor: pointer; color: var(--ia-ink); background: linear-gradient(180deg, #fbf3df, #ecdcb6); box-shadow: inset 0 0 0 2px #fbf3df, inset 0 0 0 3px rgb(201 162 39 / .7), 0 1px 2px rgb(60 35 15 / .25); font: 600 12.5px/1 var(--ia-font-display); text-transform: uppercase; letter-spacing: .14em; transition: background-color .15s, border-color .15s, box-shadow .15s, translate .1s; }
+.ia-renaissance-revival button:hover { border-color: var(--ia-burgundy); background: linear-gradient(180deg, #fffaea, #f3e5c2); }
+.ia-renaissance-revival button:active { translate: 0 1px; box-shadow: inset 0 0 0 2px #f1e3c2, inset 0 0 0 3px rgb(201 162 39 / .7), inset 0 2px 4px rgb(60 35 15 / .2); }
+.ia-renaissance-revival button.ia-primary { color: var(--ia-gold-light); border-color: #4a1018; background: var(--ia-damask), var(--ia-velvet); box-shadow: inset 0 0 0 2px #6a1a25, inset 0 0 0 3px rgb(233 207 106 / .75), 0 2px 4px rgb(60 20 15 / .35); text-shadow: 0 1px 1px rgb(30 5 8 / .6); }
+.ia-renaissance-revival button.ia-primary:hover { background: var(--ia-damask), radial-gradient(120% 140% at 30% 0%, #a53a47, transparent 60%), linear-gradient(180deg, #922735, #741c29 60%, #5e1722); }
+.ia-renaissance-revival button:disabled { cursor: default; translate: none; color: #75664f; border-color: #b8a582; background: #e4d8bf; box-shadow: none; text-shadow: none; }
+
+/* fields: fresh vellum in a brown rule, a gold glow on focus */
+.ia-renaissance-revival label { font: 600 11.5px/1.3 var(--ia-font-display); text-transform: uppercase; letter-spacing: .14em; color: var(--ia-text-muted); }
+.ia-renaissance-revival label:has(> input[type=checkbox], > input[type=radio]) { font: 400 16.5px/1.3 var(--ia-font-body); text-transform: none; letter-spacing: 0; color: var(--ia-ink); }
+.ia-renaissance-revival :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1px solid var(--ia-border); border-bottom-color: #5e4632; border-radius: var(--ia-radius); background-color: var(--ia-vellum); color: var(--ia-ink); font: 400 16.5px var(--ia-font-body); text-transform: none; letter-spacing: 0; box-shadow: inset 0 1px 3px rgb(107 79 58 / .18); transition: border-color .15s, box-shadow .15s; }
+.ia-renaissance-revival :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-burgundy); }
+.ia-renaissance-revival :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-burgundy); box-shadow: 0 0 0 3px rgb(201 162 39 / .5); }
+.ia-renaissance-revival ::placeholder { color: #8a7458; font-style: italic; }
+.ia-renaissance-revival select { appearance: none; padding-right: 36px; background: var(--ia-vellum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 6 5-6' fill='none' stroke='%237a1f2b' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 13px center; }
+.ia-renaissance-revival input[type=search] { padding-left: 36px; background: var(--ia-vellum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236b4f3a' stroke-width='1.7'%3E%3Ccircle cx='6.5' cy='6.5' r='4.8'/%3E%3Cpath d='M10.2 10.2 14.5 14.5'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-renaissance-revival [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #f8e4dc !important; }
+.ia-renaissance-revival .ia-error { color: var(--ia-danger); font: italic 400 15px var(--ia-font-body); }
+.ia-renaissance-revival :is(input, select, textarea):disabled { color: #75664f; border-color: #c4b291; background: #e8dcc2; box-shadow: none; }
+.ia-renaissance-revival fieldset { padding: 10px 16px 14px; border: 1px solid #a98549; border-radius: var(--ia-radius); box-shadow: inset 0 0 0 3px var(--ia-parchment), inset 0 0 0 4px rgb(169 133 73 / .45); }
+.ia-renaissance-revival legend { padding: 0 8px; color: var(--ia-burgundy); font: 600 12px/1 var(--ia-font-display); text-transform: uppercase; letter-spacing: .16em; }
+
+/* checkbox and radio: gold-ruled boxes; the chosen radio holds a garnet */
+.ia-renaissance-revival :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 19px; height: 19px; border: 1.5px solid #8a6d4a; background: var(--ia-vellum); box-shadow: inset 0 0 0 2px var(--ia-vellum), inset 0 0 0 3px rgb(201 162 39 / .45); cursor: pointer; display: grid; place-content: center; transition: background-color .12s, border-color .12s; }
+.ia-renaissance-revival input[type=checkbox] { border-radius: 2px; }
+.ia-renaissance-revival input[type=radio] { border-radius: 50%; }
+.ia-renaissance-revival :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-burgundy); }
+.ia-renaissance-revival input[type=checkbox]:checked { border-color: #4a1018; background: var(--ia-velvet); box-shadow: inset 0 0 0 1px rgb(233 207 106 / .7); }
+.ia-renaissance-revival input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: 2px solid var(--ia-gold-light); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-renaissance-revival input[type=radio]:checked { border-color: #9c7716; box-shadow: inset 0 0 0 1px #f0d77a; }
+.ia-renaissance-revival input[type=radio]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3a0a8 0 14%, #a32a3a 45%, #5a1019); box-shadow: 0 0 0 1px #9c7716; }
+
+/* switch: a parchment slot that turns to velvet; the knob is a gold coin */
+.ia-renaissance-revival input[type=checkbox][role=switch] { width: 44px; height: 24px; border-radius: 12px; background: #e2d0a6; box-shadow: inset 0 1px 3px rgb(90 55 20 / .3); place-content: center start; padding: 0 2px; transition: background-color .2s; }
+.ia-renaissance-revival input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 1px solid #7d5c12; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle at 50% 50%, transparent 0 52%, rgb(125 92 18 / .5) 54% 58%, transparent 60%), radial-gradient(circle at 35% 30%, #fff3c2, #e2c055 45%, #a5801c); box-shadow: 0 1px 2px rgb(60 35 10 / .4); transition: translate .2s; }
+.ia-renaissance-revival input[type=checkbox][role=switch]:checked { border-color: #4a1018; background: var(--ia-damask), var(--ia-velvet); box-shadow: inset 0 1px 3px rgb(30 5 8 / .45); }
+.ia-renaissance-revival input[type=checkbox][role=switch]:checked::before { translate: 20px 0; }
+
+/* range: a gold foil ribbon and a seal for the thumb */
+.ia-renaissance-revival input[type=range] { appearance: none; height: 24px; background: transparent; }
+.ia-renaissance-revival input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--ia-foil-x); box-shadow: 0 0 0 1px rgb(107 79 58 / .55); }
+.ia-renaissance-revival input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border: 1px solid #4a1018; border-radius: 50%; background: radial-gradient(circle at 50% 50%, transparent 0 46%, rgb(243 220 143 / .7) 48% 54%, transparent 56%), radial-gradient(circle at 35% 30%, #a93545, #7a1f2b 55%, #4a1018); box-shadow: 0 2px 3px rgb(40 15 8 / .45); }
+.ia-renaissance-revival input[type=range]::-moz-range-track { height: 4px; background: var(--ia-foil-x); }
+.ia-renaissance-revival input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 1px solid #4a1018; border-radius: 50%; background: #7a1f2b; }
+
+/* progress: velvet filling a ruled slot, a gold hairline along its top */
+.ia-renaissance-revival progress { appearance: none; height: 12px; border: 1px solid #8a6d4a; border-radius: 6px; background: #e2d0a6; overflow: hidden; }
+.ia-renaissance-revival progress::-webkit-progress-bar { background: #e2d0a6; box-shadow: inset 0 1px 2px rgb(90 55 20 / .25); }
+.ia-renaissance-revival progress::-webkit-progress-value { background: linear-gradient(180deg, rgb(243 220 143 / .7) 0 1px, transparent 1px), var(--ia-velvet); }
+.ia-renaissance-revival progress::-moz-progress-bar { background: var(--ia-velvet); }
+
+/* app bar: a burgundy velvet band woven with damask, trimmed in gold; the brand is written by hand */
+.ia-renaissance-revival .ia-appbar { min-height: 58px; padding: 0 10px 0 18px; border: 1px solid #3d0c13; border-radius: var(--ia-radius); background: var(--ia-damask), var(--ia-velvet); box-shadow: inset 0 0 0 3px #6a1a25, inset 0 0 0 4px rgb(233 207 106 / .7), var(--ia-shadow); color: #f1e3c2; }
+.ia-renaissance-revival .ia-brand { color: var(--ia-gold-light); font: 400 34px/1 var(--ia-font-script); text-decoration: none; text-shadow: 0 1px 1px rgb(30 5 8 / .7); padding-top: 4px; }
+.ia-renaissance-revival .ia-brand:hover { color: #fff1c4; text-decoration: none; }
+.ia-renaissance-revival .ia-appbar nav { margin-left: 18px; gap: 6px; }
+.ia-renaissance-revival .ia-appbar nav a { padding: 8px 10px 6px; color: #f1e3c2; font: 600 12px/1 var(--ia-font-display); text-transform: uppercase; letter-spacing: .16em; text-decoration: none; border-bottom: 2px solid transparent; }
+.ia-renaissance-revival .ia-appbar nav a:hover { color: var(--ia-gold-light); border-bottom-color: rgb(233 207 106 / .45); }
+.ia-renaissance-revival .ia-appbar nav a[aria-current] { color: var(--ia-gold-light); border-image: var(--ia-foil-x) 1; border-bottom-width: 2px; border-bottom-style: solid; }
+.ia-renaissance-revival .ia-appbar input[type=search] { border-color: #3d0c13; }
+.ia-renaissance-revival .ia-appbar :focus-visible { outline-color: var(--ia-gold-light); }
+.ia-renaissance-revival .ia-appbar button.ia-primary { color: #4a1018; border-color: #7d5c12; background: var(--ia-foil); box-shadow: inset 0 0 0 1px rgb(255 245 200 / .6), 0 2px 4px rgb(20 5 5 / .4); text-shadow: 0 1px 0 rgb(255 240 190 / .6); }
+.ia-renaissance-revival .ia-appbar button.ia-primary:hover { filter: brightness(1.07); }
+
+/* window: a parchment leaf with burnt edges under a velvet title band */
+.ia-renaissance-revival .ia-window { border: 1px solid #5e4632; border-radius: var(--ia-radius); background: var(--ia-mottle), var(--ia-parchment); box-shadow: var(--ia-burn), var(--ia-shadow); overflow: hidden; }
+.ia-renaissance-revival .ia-window__bar { min-height: 46px; padding: 0 14px 0 18px; background: var(--ia-damask), var(--ia-velvet); box-shadow: inset 0 -3px 0 #6a1a25, inset 0 -4px 0 rgb(233 207 106 / .75); }
+.ia-renaissance-revival .ia-window__title { font: 600 13.5px/1.2 var(--ia-font-display); text-transform: uppercase; letter-spacing: .18em; color: var(--ia-gold-light); text-shadow: 0 1px 1px rgb(30 5 8 / .7); }
+.ia-renaissance-revival .ia-window__controls { gap: 9px; }
+.ia-renaissance-revival .ia-window__controls button { width: 11px; height: 11px; padding: 0; border: 1px solid #f0d77a; border-radius: 1px; rotate: 45deg; background: radial-gradient(circle at 35% 30%, #c04a58, #6a1a25 70%); box-shadow: 0 0 0 1px #3d0c13; }
+.ia-renaissance-revival .ia-window__controls button:first-child { background: radial-gradient(circle at 35% 30%, #fff3c2, #d6b13e 60%, #9c7716); }
+.ia-renaissance-revival .ia-window__controls button:nth-child(2) { background: radial-gradient(circle at 35% 30%, #9fb06a, #4d5e2a 70%); }
+.ia-renaissance-revival .ia-window__controls button:hover { filter: brightness(1.2); }
+.ia-renaissance-revival .ia-window__controls button:active { translate: 0 0; box-shadow: 0 0 0 1px #3d0c13, inset 0 1px 2px rgb(0 0 0 / .4); }
+.ia-renaissance-revival .ia-window__body { padding: 20px 20px 22px; }
+.ia-renaissance-revival .ia-window__status { padding: 8px 18px; border-top: 3px double #a98549; background: rgb(169 133 73 / .14); color: var(--ia-text-muted); font: 600 10.5px/1.3 var(--ia-font-display); text-transform: uppercase; letter-spacing: .16em; }
+
+/* card: a parchment leaf, burnt at the edges, ruled with a gold double frame */
+.ia-renaissance-revival .ia-card { padding: 22px; border: 1px solid #5e4632; border-radius: var(--ia-radius); background: var(--ia-mottle), var(--ia-parchment); box-shadow: var(--ia-burn), inset 0 0 0 7px transparent, var(--ia-shadow); outline: 1px solid rgb(169 133 73 / .6); outline-offset: -7px; }
+.ia-renaissance-revival .ia-card > h2::after { content: " \2766"; color: #a07c1e; font: 400 .8em var(--ia-font-body); letter-spacing: 0; }
+
+/* tabs: Trajan capitals over a double rule; the open tab is burgundy, underlined in gold */
+.ia-renaissance-revival [role=tablist] { gap: 4px; border-bottom: 3px double #a98549; }
+.ia-renaissance-revival [role=tab] { height: 36px; padding: 0 14px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ia-text-muted); font-size: 12px; }
+.ia-renaissance-revival [role=tab]:hover { background: rgb(201 162 39 / .14); color: var(--ia-ink); }
+.ia-renaissance-revival [role=tab]:active { translate: 0; box-shadow: none; }
+.ia-renaissance-revival [role=tab][aria-selected=true] { color: var(--ia-burgundy); box-shadow: inset 0 -2px 0 var(--ia-gold); }
+
+/* table: small capitals in burgundy over a double rule; hairline rows */
+.ia-renaissance-revival table { font-size: 16px; }
+.ia-renaissance-revival th { padding: 9px 12px; color: var(--ia-burgundy); border-bottom: 3px double #a98549; font: 600 11.5px/1.2 var(--ia-font-display); text-transform: uppercase; letter-spacing: .14em; }
+.ia-renaissance-revival td { padding: 9px 12px; border-bottom: 1px solid rgb(107 79 58 / .22); }
+.ia-renaissance-revival tbody tr:hover td { background: rgb(201 162 39 / .14); }
+
+/* badges: little ribbon banners with notched ends */
+.ia-renaissance-revival .ia-badge { height: 22px; padding: 0 13px; color: #f6ead0; background: var(--ia-brown); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 50%, 100% 100%, 0 100%, 6px 50%); font: 600 10.5px/1 var(--ia-font-display); text-transform: uppercase; letter-spacing: .12em; }
+.ia-renaissance-revival .ia-badge[data-tone=success] { background: var(--ia-success); }
+.ia-renaissance-revival .ia-badge[data-tone=warning] { color: var(--ia-ink); background: var(--ia-foil); }
+.ia-renaissance-revival .ia-badge[data-tone=danger] { color: var(--ia-gold-light); background: var(--ia-velvet); }
+
+/* alert: a vellum slip with a gold lozenge, garnet when something went wrong */
+.ia-renaissance-revival .ia-alert { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border: 1px solid #a98549; border-radius: var(--ia-radius); background: var(--ia-vellum); color: var(--ia-ink); box-shadow: inset 0 0 14px rgb(150 100 40 / .14); }
+.ia-renaissance-revival .ia-alert::before { content: ""; flex: none; width: 10px; height: 10px; rotate: 45deg; background: var(--ia-foil); box-shadow: 0 0 0 1px #7d5c12; }
+.ia-renaissance-revival .ia-alert[data-tone=danger] { border-color: #a8505a; background: #f8e4dc; color: #5e1018; }
+.ia-renaissance-revival .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 35% 30%, #c04a58, #6a1a25 70%); box-shadow: 0 0 0 1px #3d0c13; }
+
+/* menu: a parchment slip with a gold rule inside; the chosen line turns to velvet */
+.ia-renaissance-revival .ia-menu { padding: 6px; border: 1px solid #5e4632; border-radius: var(--ia-radius); background: var(--ia-mottle), var(--ia-parchment); box-shadow: inset 0 0 0 3px var(--ia-parchment), inset 0 0 0 4px rgb(169 133 73 / .5), var(--ia-shadow); font-size: 16px; }
+.ia-renaissance-revival .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 2px; }
+.ia-renaissance-revival .ia-menu [role=menuitem]:hover { color: var(--ia-gold-light); background: var(--ia-damask), var(--ia-velvet); }
+.ia-renaissance-revival .ia-menu [aria-disabled=true] { color: #8a7458; font-style: italic; }
+.ia-renaissance-revival .ia-menu [aria-disabled=true]:hover { color: #8a7458; background: none; }
+.ia-renaissance-revival .ia-menu [role=separator] { height: 1px; margin: 6px 10px; background: linear-gradient(90deg, transparent, #a98549 20%, #a98549 80%, transparent); }
+.ia-renaissance-revival .ia-menu [role=menuitem]:hover kbd { color: var(--ia-ink); }
+
+/* tooltip: a velvet tag lettered in gold */
+.ia-renaissance-revival [role=tooltip] { padding: 6px 11px; border: 1px solid #3d0c13; border-radius: 2px; background: var(--ia-velvet); color: var(--ia-gold-light); font: 400 15px/1.2 var(--ia-font-body); box-shadow: inset 0 0 0 1px rgb(233 207 106 / .5), 0 4px 10px rgb(40 15 8 / .35); }
+
+/* disclosure: a printer's flower turns to point at the open answer */
+.ia-renaissance-revival details { border-top: 1px solid #a98549; }
+.ia-renaissance-revival details:last-of-type { border-bottom: 1px solid #a98549; }
+.ia-renaissance-revival details + details { margin-top: 0; }
+.ia-renaissance-revival summary { padding: 10px 4px; color: var(--ia-ink); font: 400 17.5px/1.3 var(--ia-font-body); list-style: none; display: flex; align-items: center; gap: 10px; }
+.ia-renaissance-revival summary::-webkit-details-marker { display: none; }
+.ia-renaissance-revival summary::before { content: "\2767"; flex: none; color: #a07c1e; font-size: 18px; line-height: 1; transition: rotate .2s; }
+.ia-renaissance-revival details[open] summary::before { rotate: 90deg; }
+.ia-renaissance-revival summary:hover { color: var(--ia-burgundy); }
+.ia-renaissance-revival details p { margin: 0; padding: 0 8px 12px 32px; color: var(--ia-text-muted); }
+
+/* hero: an Elizabethan book jacket: damask velvet in a gold foil frame, Trajan capitals in gold leaf */
+.ia-renaissance-revival .ia-hero { position: relative; padding: 60px 56px 62px; border: 1px solid #3d0c13; border-radius: var(--ia-radius); color: #f1e3c2; background: radial-gradient(90% 120% at 50% 0%, rgb(255 200 140 / .14), transparent 60%), radial-gradient(130% 120% at 50% 50%, transparent 55%, rgb(20 4 6 / .55)), var(--ia-damask), var(--ia-velvet); box-shadow: inset 0 0 0 10px #5e1520, inset 0 0 0 11px rgb(233 207 106 / .85), inset 0 0 0 14px #5e1520, inset 0 0 0 15px rgb(233 207 106 / .5), var(--ia-shadow); }
+.ia-renaissance-revival .ia-hero h1 { max-width: 18ch; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1; letter-spacing: .05em; text-wrap: balance; color: var(--ia-gold-light); background: var(--ia-foil); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 1px rgb(30 5 8 / .7)); }
+.ia-renaissance-revival .ia-hero p { max-width: 36ch; font-size: 20px; color: #f1e3c2; }
+.ia-renaissance-revival .ia-hero .ia-actions { gap: 14px; margin-top: 8px; }
+.ia-renaissance-revival .ia-hero button.ia-primary { color: #4a1018; border-color: #7d5c12; background: var(--ia-foil); box-shadow: inset 0 0 0 1px rgb(255 245 200 / .6), 0 2px 5px rgb(20 5 5 / .5); text-shadow: 0 1px 0 rgb(255 240 190 / .6); }
+.ia-renaissance-revival .ia-hero button.ia-primary:hover { filter: brightness(1.07); }
+.ia-renaissance-revival .ia-hero button:not(.ia-primary) { color: var(--ia-gold-light); border-color: rgb(233 207 106 / .75); background: rgb(40 8 12 / .3); box-shadow: none; }
+.ia-renaissance-revival .ia-hero button:not(.ia-primary):hover { background: rgb(233 207 106 / .14); }
+.ia-renaissance-revival .ia-hero :focus-visible { outline-color: var(--ia-gold-light); }
+
+/* pricing: parchment leaves; the chosen plan is framed in gold foil */
+.ia-renaissance-revival .ia-pricing .ia-card { text-align: center; justify-items: center; align-items: center; }
+.ia-renaissance-revival .ia-pricing .ia-card > h3 { justify-content: center; }
+.ia-renaissance-revival .ia-pricing .ia-card > button { align-self: center; }
+.ia-renaissance-revival .ia-pricing .ia-card:nth-child(2) { border-color: #7d5c12; box-shadow: var(--ia-burn), 0 0 0 2px #d6b13e, var(--ia-shadow); outline-color: rgb(169 133 73 / .9); }
+.ia-renaissance-revival .ia-price { font: 400 42px/1 var(--ia-font-display); color: var(--ia-ink); letter-spacing: .02em; }
+.ia-renaissance-revival .ia-price small { font: italic 400 16px var(--ia-font-body); letter-spacing: 0; }
+.ia-renaissance-revival .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 4px; }
+.ia-renaissance-revival .ia-pricing li::marker { content: none; }
+
+@media (max-width: 560px) {
+  .ia-renaissance-revival .ia-hero { padding: 42px 28px 46px; }
+  .ia-renaissance-revival .ia-hero h1 { font-size: 30px; }
+  .ia-renaissance-revival .ia-hero p { font-size: 18px; }
+  .ia-renaissance-revival .ia-brand { font-size: 30px; }
+  .ia-renaissance-revival .ia-window__title { letter-spacing: .12em; }
+}
