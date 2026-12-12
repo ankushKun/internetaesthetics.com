@@ -64,7 +64,7 @@ const jsonld = graph(
 
 <script>
   import { track } from "../scripts/track.ts";
-  type Entry = { i: string; n: string; e: string; p: string[]; t: string };
+  type Entry = { i: string; n: string; e: string; p: string[]; m?: string; t: string };
   type RGB = [number, number, number];
   const $ = (id: string) => document.getElementById(id)!;
   const img = $("subject") as HTMLImageElement;
@@ -148,7 +148,7 @@ const jsonld = graph(
         duration_ms: Math.round(performance.now() - started),
       });
     hits.innerHTML = ranked
-      .map(({ a, score }, i) => `<a class="hit" href="/aesthetics/${a.i}/" data-id="${a.i}" data-pos="${i}" data-score="${score.toFixed(0)}"><span class="sw" style="background:linear-gradient(135deg,${a.p.join(",")})"></span><span><b>${esc(a.n)}</b><span class="meter"><i style="width:${score.toFixed(0)}%"></i></span></span><span class="p">${score.toFixed(0)}%</span></a>`)
+      .map(({ a, score }, i) => `<a class="hit" href="/aesthetics/${a.i}/" data-id="${a.i}" data-pos="${i}" data-score="${score.toFixed(0)}"><img class="sw" src="${a.m}" alt="" width="44" height="32" decoding="async"><span><b>${esc(a.n)}</b><span class="meter"><i style="width:${score.toFixed(0)}%"></i></span></span><span class="p">${score.toFixed(0)}%</span></a>`)
       .join("");
   };
   let known: string[] = (samples[0]?.dataset.a ?? "").split(" ");
@@ -207,7 +207,7 @@ const jsonld = graph(
 .found i{height:100%}
 .hits{margin-top:18px;min-height:300px}
 .hit{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
-.hit .sw{width:44px;height:32px;border-radius:5px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15)}
+.hit .sw{width:44px;height:32px;border-radius:5px;object-fit:cover;background:var(--card);outline:1px solid rgb(0 0 0 / .15);outline-offset:-1px}
 .hit b{font-weight:500;text-transform:lowercase;letter-spacing:-.01em}
 .hit:hover b{color:var(--blue)}
 .hit .p{font:500 13px var(--mono);color:var(--sub)}

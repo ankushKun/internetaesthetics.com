@@ -117,6 +117,8 @@ const refById = new Map(allRefs.map((r) => [r.id, r]));
 export const coverOf = (a: Aesthetic) => (coverIds[a.id] ? refById.get(coverIds[a.id]) : undefined);
 /** The thumbnail cut from a design reference screenshot (scripts/tiles.mjs), when the look has one. */
 export const tileOf = (a: Aesthetic) => (tileIds[a.id] ? find("tiles", `${a.id}.jpg`) : undefined);
+/** The picture that stands for an entry wherever it appears small: its tile, else its cover reference. */
+export const pictureOf = (a: Aesthetic) => tileOf(a) ?? (coverOf(a) && image(coverOf(a)!.file));
 /** The entry's public domain references, cover first. */
 export const refsOf = (a: Aesthetic) => {
   const c = coverOf(a);

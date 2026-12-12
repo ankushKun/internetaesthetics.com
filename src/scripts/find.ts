@@ -1,5 +1,5 @@
 // Ranking for the spotlight search. Pure, so it runs in the page and in node's test runner.
-export type Item = { kind: "look" | "family" | "page"; id: string; name: string; href: string; sub: string; aliases: string[]; words: string; p?: string[] };
+export type Item = { kind: "look" | "family" | "page"; id: string; name: string; href: string; sub: string; aliases: string[]; words: string; m?: string };
 /** alias: the alias that matched, when the name itself did not */
 export type Hit = { item: Item; score: number; alias?: string };
 type Name = { name: string; c: string; w: string[] };

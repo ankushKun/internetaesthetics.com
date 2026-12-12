@@ -7,7 +7,7 @@ import { entryId, settle, track } from "./track.ts";
 if (!/mac|iphone|ipad/i.test(navigator.platform)) document.querySelectorAll(".mb kbd").forEach((k) => (k.textContent = "ctrl k"));
 
 // ---- spotlight search ----
-type Look = { i: string; n: string; e: string; p: string[]; t: string; a?: string[]; y?: number };
+type Look = { i: string; n: string; e: string; m?: string; t: string; a?: string[]; y?: number };
 type Row = { item: Item; alias?: string };
 const PAGES: [string, string, string][] = [
   ["all aesthetics", "/aesthetics/", "browse collection everything list"],
@@ -42,7 +42,7 @@ const load = (trigger: string) => {
   return (loading = fetch("/search.json")
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d: Look[]) => {
-      looks = d.map((x) => ({ kind: "look", id: x.i, name: x.n, href: `/aesthetics/${x.i}/`, sub: x.y ? `${Math.floor(x.y / 10) * 10}s` : x.e, aliases: x.a ?? [], words: x.t, p: x.p }));
+      looks = d.map((x) => ({ kind: "look", id: x.i, name: x.n, href: `/aesthetics/${x.i}/`, sub: x.y ? `${Math.floor(x.y / 10) * 10}s` : x.e, aliases: x.a ?? [], words: x.t, m: x.m }));
       all = index([...looks, ...families, ...pages]);
       track("search_index_loaded", { trigger, duration_ms: Math.round(performance.now() - t0), dialog_open: sd.open });
     })
@@ -78,7 +78,7 @@ const mark = (name: string, q: string) => {
   }
   return out + esc(name.slice(at));
 };
-const icon = (it: Item) => (it.kind === "look" ? `<span class="ic" style="background:linear-gradient(135deg,${it.p!.join(",")})"></span>` : `<span class="ic ${it.kind}"></span>`);
+const icon = (it: Item) => (it.kind === "look" ? `<img class="ic" src="${it.m}" alt="" width="24" height="24" decoding="async">` : `<span class="ic ${it.kind}"></span>`);
 
 // with no query: recent looks, popular looks, the main pages. With one: each kind in its own group, best group first
 const groups = (q: string, hits: Hit[]): [string, Row[]][] => {
