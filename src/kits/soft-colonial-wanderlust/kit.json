@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    { "family": "Holtwood One SC", "weights": "400" },
+    { "family": "Newsreader", "weights": "400;600" },
+    { "family": "Special Elite", "weights": "400" }
+  ],
+  "notes": [
+    "Build it from neutral travel ephemera only, the paper goods of a journey: aged map paper with a faint graticule and fold creases for the page #dcc8a8, cream ticket and stamp paper #f7f0e3 for panels, sepia and slate ink, engraved double rules, luggage label tags, postage perforations and a rubber postmark. The look is faded sepia daylight with no gloss, plastic or neon.",
+    "Do not romanticise the colonial gaze the entry warns about: no portraits or people, no named or exoticised places, no flags, no maps of real coastlines, no pith helmets, no steamers or balloons drawn. The map is only a blank graticule and folds; the journey lives in the paper, the ink and the type.",
+    "Materials by part: cards are postage stamps with a perforated edge (a mask of half holes every 16px) and an engraved double frame inside; the window is a steamer ticket with bitten corners, a slate #3e4e50 header and a perforated tear line above its stub; badges are manila luggage tags with a punched eyelet; the hero is a large ticket with a dashed tear line and a faint postmark; the range is a dashed route with a rust marker ring.",
+    "Inks have roles: rust #9a4036 with cream type is the main action (about 5.8:1); slate #3e4e50 with cream is the window header, the chosen tab, checked controls, progress hatching and tooltips; brown #8b6b4a is every rule and outline; manila #ead7a4 fills tags and hover.",
+    "Type is steamer ticket print: Holtwood One SC (wide Victorian woodtype) for headings, the brand and prices; Newsreader 400 at 16px for reading, and 600 uppercase tracked .14em for labels, nav and table heads; Special Elite as the clerk's typewriter for the status line, alerts, tooltips and code.",
+    "Text is sepia ink #2b2620 on cream, muted #6b5843 (about 5.9:1). Focus is a 2px slate ring 2px out. Corners are square or bitten, never rounded pills; panels sit flat on the map with no drop shadow."
+  ]
+}

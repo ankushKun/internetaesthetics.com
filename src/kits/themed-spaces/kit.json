@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    { "family": "Luckiest Guy", "weights": "400" },
+    { "family": "Nunito", "weights": "400;700;900" }
+  ],
+  "notes": [
+    "Read it as the collateral of a 1990s themed venue (a rainforest cafe, a space play centre) turned into product UI, not as a mural: a dark venue floor #111111 under theatrical coloured spot pools, sculpted signboards, moulded fibreglass rockwork and candy striped rounded columns. Saturated primaries only, never muted or neutral.",
+    "Rockwork is the signature material: a sandstone fibreglass rock frame (an SVG noise height map lit from the top left) around the window, the hero and the popular plan. Everything else is a cream signboard #fffbea with a 3px #111 outline, 18px corners and a hard coloured offset shadow, as if lit by one coloured spot.",
+    "Candy stripe is the second material: red #e52521 and white diagonal stripes in rounded tubes for the app bar foot, the range track, progress, rules and the menu separator. Do not draw animals, jungle leaves, planets, rockets or animatronics; the stage lighting, rock and stripes carry the theme.",
+    "Inks have roles: red #d01f1b with white type is the main action (about 5:1); yellow #f7d917 with ink type is every other button, hover and the status band; royal blue #1e4fd8 with white is the app bar, the table head, the chosen tab and checked controls; jungle green #13702f with yellow is the window band; black #111 outlines every sign.",
+    "Type is bouncy and sculpted: Luckiest Guy for headings, the brand, buttons, window titles and prices, in yellow with a black stroke and a red extrusion on the big moments; Nunito 900 caps for labels and table heads; Nunito 400 at 15.5px for reading.",
+    "Text is #111 on cream and yellow, white on red, blue and green. Focus is a 3px royal blue ring 3px out. Buttons are moulded signs that sit on a 4px black base, lift on hover and press flat."
+  ]
+}

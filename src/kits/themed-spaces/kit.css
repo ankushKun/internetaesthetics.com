@@ -1,0 +1,201 @@
+/* Themed Spaces: the collateral of a 1990s themed venue (rainforest cafe, space play centre) as a working product.
+   A dark venue floor under theatrical coloured spot pools, cream signboards outlined in black and lit by one
+   coloured spot each, moulded fibreglass rockwork framing the big pieces, candy striped rounded columns as rails,
+   saturated primaries and bouncy sculpted type. No animals, leaves, planets or props: lighting and materials only. */
+.ia-themed-spaces {
+  --ia-bg: #111111;
+  --ia-bg-image: radial-gradient(38% 42% at 8% 4%, rgb(30 79 216 / .7), transparent 72%), radial-gradient(34% 40% at 96% 8%, rgb(229 37 33 / .55), transparent 72%), radial-gradient(40% 44% at 4% 100%, rgb(27 163 74 / .55), transparent 72%), radial-gradient(36% 42% at 100% 96%, rgb(247 217 23 / .4), transparent 72%);
+  --ia-surface: #fffbea;
+  --ia-surface-2: #fff3c4;
+  --ia-text: #111111;
+  --ia-text-muted: #4a4536;
+  --ia-heading: #111111;
+  --ia-border: #e7dcb4;
+  --ia-blue: #1e4fd8;
+  --ia-yellow: #f7d917;
+  --ia-red: #e52521;
+  --ia-green: #1ba34a;
+  --ia-jungle: #13702f;
+  --ia-accent: #d01f1b;
+  --ia-accent-text: #ffffff;
+  --ia-focus: #1e4fd8;
+  --ia-success: #12692c;
+  --ia-warning: #7a5a00;
+  --ia-danger: #b5151a;
+  --ia-radius: 18px;
+  --ia-shadow: 6px 6px 0 var(--ia-blue);
+  --ia-rock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='4' diffuseConstant='1.2'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+  --ia-rock-tint: linear-gradient(160deg, #e9b273, #c07a40 55%, #94552a);
+  --ia-candy: repeating-linear-gradient(-45deg, var(--ia-red) 0 7px, #fff 7px 14px);
+  --ia-font-body: "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --ia-font-display: "Luckiest Guy", "Cooper Black", Impact, sans-serif;
+  --ia-font-mono: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ia-text);
+  font: 400 15.5px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: sculpted bouncy display, rounded sans to read */
+.ia-themed-spaces :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-heading); letter-spacing: .01em; }
+.ia-themed-spaces h1 { font-size: 44px; line-height: 1.05; color: var(--ia-yellow); -webkit-text-stroke: 2px #111; paint-order: stroke fill; text-shadow: 3px 3px 0 #111, 5px 5px 0 var(--ia-red), 7px 7px 0 #111; }
+.ia-themed-spaces h2 { font-size: 30px; line-height: 1.1; }
+.ia-themed-spaces h3 { font-size: 21px; line-height: 1.2; }
+.ia-themed-spaces a { color: #1740b0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--ia-yellow); text-underline-offset: 3px; }
+.ia-themed-spaces a:hover { color: var(--ia-red); text-decoration-color: var(--ia-red); }
+.ia-themed-spaces small { color: var(--ia-text-muted); font-size: 13px; }
+.ia-themed-spaces strong { font-weight: 900; }
+.ia-themed-spaces code { font: 13px var(--ia-font-mono); padding: 1px 7px; border: 2px solid #111; border-radius: 8px; background: var(--ia-yellow); color: #111; }
+.ia-themed-spaces kbd { font: 13px var(--ia-font-display); padding: 1px 8px 0; border-radius: 8px; background: var(--ia-blue); color: #fff; box-shadow: 0 3px 0 #111; }
+.ia-themed-spaces blockquote { margin: 0; padding: 14px 20px; border: 3px solid #111; border-radius: var(--ia-radius); background: var(--ia-yellow); color: #111; font: 400 21px/1.25 var(--ia-font-display); box-shadow: 5px 5px 0 var(--ia-red); }
+.ia-themed-spaces hr { width: 100%; height: 12px; border: 2px solid #111; border-radius: 8px; background: var(--ia-candy); }
+.ia-themed-spaces :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: moulded signs on a black base; yellow by default, red for the main action */
+.ia-themed-spaces button { height: 44px; padding: 3px 22px 0; border: 3px solid #111; border-radius: 14px; background: var(--ia-yellow); color: #111; font: 400 17px var(--ia-font-display); letter-spacing: .03em; cursor: pointer; box-shadow: 0 4px 0 #111; transition: translate .12s, box-shadow .12s, background-color .15s; }
+.ia-themed-spaces button:hover { translate: 0 -2px; box-shadow: 0 6px 0 #111; background: #ffe745; }
+.ia-themed-spaces button:active { translate: 0 4px; box-shadow: 0 0 0 #111; }
+.ia-themed-spaces button.ia-primary { background: var(--ia-accent); color: #fff; }
+.ia-themed-spaces button.ia-primary:hover { background: #e52521; }
+.ia-themed-spaces button:disabled { cursor: default; translate: none; border-color: #8d8775; background: #e9e3cf; color: #6b6553; box-shadow: 0 4px 0 #8d8775; }
+
+/* fields: cream wells outlined in black; focus brings up the blue spot */
+.ia-themed-spaces label { font: 900 13px var(--ia-font-body); text-transform: uppercase; letter-spacing: .08em; color: #111; }
+.ia-themed-spaces label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15.5px var(--ia-font-body); text-transform: none; letter-spacing: 0; }
+.ia-themed-spaces :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 44px; padding: 8px 14px; border: 3px solid #111; border-radius: 12px; background-color: #fff; color: #111; font: 400 15.5px var(--ia-font-body); box-shadow: inset 0 3px 0 rgb(17 17 17 / .1); }
+.ia-themed-spaces :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { background-color: #fffdf3; }
+.ia-themed-spaces :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-blue); box-shadow: 0 0 0 4px rgb(30 79 216 / .3); }
+.ia-themed-spaces ::placeholder { color: #6f6955; }
+.ia-themed-spaces select:not([multiple]) { appearance: none; padding-right: 50px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6.5l4.5-5'/%3E%3C/svg%3E"), linear-gradient(var(--ia-blue), var(--ia-blue)); background-repeat: no-repeat; background-position: right 13px center, right 0 center; background-size: 12px 8px, 38px 100%; }
+.ia-themed-spaces input[type=search] { padding-left: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%23111' stroke-width='2.4'%3E%3Ccircle cx='6.5' cy='6.5' r='4.8'/%3E%3Cpath d='M10 10l3.6 3.6'/%3E%3C/svg%3E") no-repeat 14px center; }
+.ia-themed-spaces [aria-invalid=true] { border-color: var(--ia-red) !important; background-color: #fff0ee !important; }
+.ia-themed-spaces .ia-error { color: var(--ia-danger); font: 900 14px var(--ia-font-body); }
+.ia-themed-spaces :is(input, select, textarea):disabled { border-color: #8d8775; background: #ece6d2; color: #6b6553; }
+.ia-themed-spaces fieldset { padding: 12px 16px 14px; border: 3px solid #111; border-radius: var(--ia-radius); background: #fff3c4; }
+.ia-themed-spaces legend { padding: 3px 12px 0; border: 3px solid #111; border-radius: 10px; background: var(--ia-green); color: #fff; font: 400 15px var(--ia-font-display); letter-spacing: .04em; }
+
+/* checkbox and radio: chunky outlined; checked turns royal blue */
+.ia-themed-spaces :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 24px; height: 24px; border: 3px solid #111; background: #fff; cursor: pointer; display: grid; place-content: center; }
+.ia-themed-spaces input[type=checkbox] { border-radius: 7px; }
+.ia-themed-spaces input[type=radio] { border-radius: 50%; }
+.ia-themed-spaces :is(input[type=checkbox], input[type=radio]):hover { background: #fff3a8; }
+.ia-themed-spaces input[type=checkbox]:checked { background: var(--ia-blue); }
+.ia-themed-spaces input[type=checkbox]:checked::before { content: ""; width: 10px; height: 6px; margin-top: -3px; border: 3px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-themed-spaces input[type=radio]:checked { background: radial-gradient(circle, var(--ia-yellow) 0 4px, var(--ia-blue) 4.5px); }
+
+/* switch: a black slot; on, it fills jungle green with a yellow knob */
+.ia-themed-spaces input[type=checkbox][role=switch] { width: 54px; height: 30px; border-radius: 15px; background: #3a3a3a; place-content: center start; padding: 0 3px; transition: background-color .2s; }
+.ia-themed-spaces input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 3px solid #111; border-radius: 50%; rotate: 0deg; background: #fff; transition: translate .2s; }
+.ia-themed-spaces input[type=checkbox][role=switch]:checked { background: var(--ia-green); }
+.ia-themed-spaces input[type=checkbox][role=switch]:checked::before { translate: 24px 0; background: var(--ia-yellow); }
+
+/* range: a candy striped column laid flat with a red ball knob */
+.ia-themed-spaces input[type=range] { appearance: none; height: 30px; background: transparent; }
+.ia-themed-spaces input[type=range]::-webkit-slider-runnable-track { height: 14px; border: 3px solid #111; border-radius: 8px; background: var(--ia-candy); }
+.ia-themed-spaces input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 3px solid #111; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #ff8a80 0 3px, var(--ia-red) 7px, #9e1210); box-shadow: 0 3px 0 #111; }
+.ia-themed-spaces input[type=range]::-moz-range-track { height: 10px; border: 3px solid #111; border-radius: 8px; background: var(--ia-candy); }
+.ia-themed-spaces input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 3px solid #111; border-radius: 50%; background: var(--ia-red); }
+
+/* progress: a candy striped tube filling a black groove */
+.ia-themed-spaces progress { appearance: none; height: 20px; border: 3px solid #111; border-radius: 11px; background: #2a2a2a; overflow: hidden; }
+.ia-themed-spaces progress::-webkit-progress-bar { background: #2a2a2a; }
+.ia-themed-spaces progress::-webkit-progress-value { border-radius: 0 8px 8px 0; background: linear-gradient(rgb(255 255 255 / .35), transparent 45%, rgb(0 0 0 / .18)), var(--ia-candy); }
+.ia-themed-spaces progress::-moz-progress-bar { background: var(--ia-candy); }
+
+/* app bar: a royal blue sign over a candy striped column; the brand is a sculpted yellow logotype */
+.ia-themed-spaces .ia-appbar { height: 70px; padding: 0 14px 6px 20px; border: 3px solid #111; border-radius: 20px; background: linear-gradient(transparent calc(100% - 9px), #111 calc(100% - 9px) calc(100% - 7px), transparent calc(100% - 7px)), var(--ia-candy) bottom / 100% 7px no-repeat, linear-gradient(#2a5fe8, var(--ia-blue) 60%, #173fb0); box-shadow: 0 6px 0 #111; }
+.ia-themed-spaces .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-yellow); font: 400 27px var(--ia-font-display); letter-spacing: .02em; text-decoration: none; -webkit-text-stroke: 1.5px #111; paint-order: stroke fill; text-shadow: 2px 2px 0 #111, 3px 3px 0 var(--ia-red); }
+.ia-themed-spaces .ia-brand::before { content: ""; flex: none; width: 26px; height: 26px; border: 3px solid #111; border-radius: 8px; background: var(--ia-candy); }
+.ia-themed-spaces .ia-brand:hover { color: #fff; }
+.ia-themed-spaces .ia-appbar nav { margin-left: 16px; gap: 6px; }
+.ia-themed-spaces .ia-appbar nav a { padding: 6px 14px 4px; border-radius: 10px; color: #fff; font: 400 17px var(--ia-font-display); letter-spacing: .04em; text-decoration: none; }
+.ia-themed-spaces .ia-appbar nav a:hover { background: rgb(255 255 255 / .16); }
+.ia-themed-spaces .ia-appbar nav a[aria-current] { background: var(--ia-yellow); color: #111; box-shadow: inset 0 0 0 3px #111; }
+.ia-themed-spaces .ia-appbar input[type=search] { border-radius: 12px; }
+.ia-themed-spaces .ia-appbar :focus-visible { outline-color: var(--ia-yellow); }
+
+/* window: a cream signboard set in moulded fibreglass rockwork under a jungle green band */
+.ia-themed-spaces .ia-window { border: 14px solid transparent; border-radius: 32px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-rock-tint) border-box, var(--ia-rock) border-box; background-blend-mode: normal, multiply, normal; box-shadow: inset 0 0 0 3px #111, 0 0 0 3px #111, 0 18px 40px -10px rgb(0 0 0 / .7); overflow: hidden; }
+.ia-themed-spaces .ia-window__bar { min-height: 56px; padding: 8px 14px 6px 20px; background: linear-gradient(#1a8a3d, var(--ia-jungle)); border: 3px solid #111; border-width: 3px 3px 3px; border-radius: 18px 18px 0 0; }
+.ia-themed-spaces .ia-window__title { font: 400 21px var(--ia-font-display); letter-spacing: .03em; color: var(--ia-yellow); -webkit-text-stroke: 1px #111; paint-order: stroke fill; text-shadow: 2px 2px 0 #111; }
+.ia-themed-spaces .ia-window__controls { gap: 7px; }
+.ia-themed-spaces .ia-window__controls button { width: 20px; height: 20px; padding: 0; border: 3px solid #111; border-radius: 50%; background: var(--ia-yellow); box-shadow: none; }
+.ia-themed-spaces .ia-window__controls button:nth-child(2) { background: var(--ia-blue); }
+.ia-themed-spaces .ia-window__controls button:nth-child(3) { background: var(--ia-red); }
+.ia-themed-spaces .ia-window__controls button:hover { translate: none; scale: 1.15; box-shadow: none; }
+.ia-themed-spaces .ia-window__body { padding: 20px 22px; border-inline: 3px solid #111; }
+.ia-themed-spaces .ia-window__status { padding: 9px 20px 7px; background: var(--ia-yellow); border: 3px solid #111; border-radius: 0 0 18px 18px; color: #111; font: 400 15px var(--ia-font-display); letter-spacing: .04em; }
+
+/* card: a cream signboard outlined in black, lit by one coloured spot from the top corner */
+.ia-themed-spaces .ia-card { padding: 24px; border: 3px solid #111; border-radius: var(--ia-radius); background: radial-gradient(70% 55% at 100% 0%, rgb(247 217 23 / .28), transparent 70%), var(--ia-surface); box-shadow: 7px 7px 0 var(--ia-blue), 7px 7px 0 3px #111; }
+.ia-themed-spaces .ia-card:nth-of-type(2n) { box-shadow: 7px 7px 0 var(--ia-red), 7px 7px 0 3px #111; }
+
+/* tabs: chunky sign pills; the chosen one is royal blue */
+.ia-themed-spaces [role=tablist] { gap: 8px; flex-wrap: wrap; }
+.ia-themed-spaces [role=tab] { height: 40px; padding: 3px 18px 0; font-size: 16px; background: #fff; }
+.ia-themed-spaces [role=tab][aria-selected=true] { background: var(--ia-blue); color: #fff; }
+
+/* table: a royal blue head in caps over cream rows */
+.ia-themed-spaces table { font-size: 15px; border-collapse: separate; border-spacing: 0; }
+.ia-themed-spaces thead th { padding: 10px 12px; background: var(--ia-blue); color: #fff; font: 900 12.5px var(--ia-font-body); text-transform: uppercase; letter-spacing: .1em; border-block: 3px solid #111; }
+.ia-themed-spaces thead th:first-child { border-left: 3px solid #111; border-radius: 12px 0 0 12px; }
+.ia-themed-spaces thead th:last-child { border-right: 3px solid #111; border-radius: 0 12px 12px 0; }
+.ia-themed-spaces td { padding: 9px 12px; border-bottom: 2px dashed var(--ia-border); }
+.ia-themed-spaces tbody tr:hover td { background: #fff3a8; }
+
+/* badges: sculpted primary chips */
+.ia-themed-spaces .ia-badge { height: 26px; padding: 2px 11px 0; border: 2.5px solid #111; border-radius: 9px; background: var(--ia-yellow); color: #111; font: 400 13px var(--ia-font-display); letter-spacing: .05em; box-shadow: 0 2px 0 #111; }
+.ia-themed-spaces .ia-badge[data-tone=success] { background: var(--ia-green); color: #111; }
+.ia-themed-spaces .ia-badge[data-tone=warning] { background: #ff9f1a; }
+.ia-themed-spaces .ia-badge[data-tone=danger] { background: var(--ia-accent); color: #fff; }
+
+/* alert: a yellow caution sign led by a blue spot */
+.ia-themed-spaces .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border: 3px solid #111; border-radius: var(--ia-radius); background: #fff3a8; color: #111; box-shadow: 4px 4px 0 #111; }
+.ia-themed-spaces .ia-alert::before { content: ""; flex: none; width: 24px; height: 24px; border: 3px solid #111; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #8fb0ff 0 3px, var(--ia-blue) 7px); }
+.ia-themed-spaces .ia-alert[data-tone=danger] { background: #ffe1de; color: #7c0d0b; }
+.ia-themed-spaces .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 35% 32%, #ff8a80 0 3px, var(--ia-red) 7px); }
+
+/* menu: a cream sign with a candy striped separator */
+.ia-themed-spaces .ia-menu { padding: 7px; border: 3px solid #111; border-radius: 16px; background: var(--ia-surface); box-shadow: 6px 6px 0 var(--ia-green), 6px 6px 0 3px #111; }
+.ia-themed-spaces .ia-menu [role=menuitem] { padding: 8px 14px; border-radius: 10px; font-weight: 700; }
+.ia-themed-spaces .ia-menu [role=menuitem]:hover { background: var(--ia-yellow); }
+.ia-themed-spaces .ia-menu [aria-disabled=true] { color: #6b6553; font-weight: 400; }
+.ia-themed-spaces .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-themed-spaces .ia-menu [role=separator] { height: 8px; margin: 5px 8px; border: 2px solid #111; border-radius: 5px; background: var(--ia-candy); }
+
+/* tooltip: a black sign with yellow type */
+.ia-themed-spaces [role=tooltip] { padding: 7px 14px 5px; border-radius: 10px; background: #111; color: var(--ia-yellow); font: 400 15px var(--ia-font-display); letter-spacing: .04em; box-shadow: 3px 3px 0 var(--ia-red); }
+
+/* disclosure: cream sign rows; the marker is a red ball that turns blue when open */
+.ia-themed-spaces details { border: 3px solid #111; border-radius: 14px; background: var(--ia-surface); }
+.ia-themed-spaces details + details { margin-top: 10px; }
+.ia-themed-spaces summary { padding: 12px 16px 10px; display: flex; align-items: center; gap: 12px; color: #111; font: 400 18px var(--ia-font-display); letter-spacing: .03em; list-style: none; }
+.ia-themed-spaces summary::-webkit-details-marker { display: none; }
+.ia-themed-spaces summary::before { content: ""; flex: none; width: 20px; height: 20px; border: 3px solid #111; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #ff8a80 0 2px, var(--ia-red) 6px); transition: scale .2s; }
+.ia-themed-spaces details[open] summary::before { scale: 1.15; background: radial-gradient(circle at 35% 32%, #8fb0ff 0 2px, var(--ia-blue) 6px); }
+.ia-themed-spaces summary:hover { color: var(--ia-blue); }
+.ia-themed-spaces details p { margin: 0; padding: 0 16px 14px 48px; color: var(--ia-text-muted); }
+
+/* hero: a royal blue stage in a rockwork arch, raked by three coloured spotlight beams from the rig */
+.ia-themed-spaces .ia-hero { --beam: conic-gradient(from 168deg at 72% -6%, transparent 0 6deg, rgb(247 217 23 / .42) 10deg 20deg, transparent 25deg) padding-box, conic-gradient(from 186deg at 92% -6%, transparent 0 5deg, rgb(229 37 33 / .5) 9deg 18deg, transparent 22deg) padding-box, conic-gradient(from 150deg at 56% -6%, transparent 0 6deg, rgb(27 163 74 / .42) 10deg 19deg, transparent 23deg) padding-box; padding: clamp(28px, 5vw, 54px); border: 18px solid transparent; border-radius: 44px; background: var(--beam), radial-gradient(40% 30% at 80% 100%, rgb(247 217 23 / .35), transparent 75%) padding-box, linear-gradient(170deg, #2458e6, #1437a6 60%, #0d2672) padding-box, var(--ia-rock-tint) border-box, var(--ia-rock) border-box; background-blend-mode: normal, normal, normal, normal, normal, multiply, normal; box-shadow: inset 0 0 0 3px #111, 0 0 0 3px #111, 0 24px 44px -14px rgb(0 0 0 / .7); }
+.ia-themed-spaces .ia-hero h1 { font-size: clamp(36px, 5.6vw, 62px); max-width: 17ch; text-wrap: balance; }
+.ia-themed-spaces .ia-hero p { max-width: 34ch; font-size: 18px; color: #fff; font-weight: 700; }
+.ia-themed-spaces .ia-hero button:not(.ia-primary) { background: var(--ia-yellow); }
+
+/* pricing: signboards; the popular plan is set in rockwork */
+.ia-themed-spaces .ia-pricing { gap: 28px; }
+.ia-themed-spaces .ia-pricing .ia-card:nth-child(2) { border: 10px solid transparent; border-radius: 26px; background: linear-gradient(#fff3c4, #fff3c4) padding-box, var(--ia-rock-tint) border-box, var(--ia-rock) border-box; background-blend-mode: normal, multiply, normal; box-shadow: inset 0 0 0 3px #111, 0 0 0 3px #111, 7px 7px 0 3px var(--ia-red); }
+.ia-themed-spaces .ia-price { font: 400 42px/1 var(--ia-font-display); color: var(--ia-red); -webkit-text-stroke: 1.5px #111; paint-order: stroke fill; text-shadow: 3px 3px 0 #111; }
+.ia-themed-spaces .ia-price small { font: 700 14px var(--ia-font-body); color: var(--ia-text-muted); -webkit-text-stroke: 0; text-shadow: none; margin-left: 4px; }
+.ia-themed-spaces .ia-pricing ul { padding-left: 20px; color: var(--ia-text-muted); }
+.ia-themed-spaces .ia-pricing li::marker { color: var(--ia-red); }
+
+@media (max-width: 480px) {
+  .ia-themed-spaces .ia-appbar { gap: 8px; padding: 0 8px 6px 12px; }
+  .ia-themed-spaces .ia-brand { font-size: 21px; gap: 8px; }
+  .ia-themed-spaces .ia-brand::before { width: 20px; height: 20px; }
+  .ia-themed-spaces .ia-window { border-width: 8px; }
+  .ia-themed-spaces .ia-window__body, .ia-themed-spaces .ia-card { padding-left: 16px; padding-right: 16px; }
+  .ia-themed-spaces [role=tab] { padding: 3px 13px 0; }
+  .ia-themed-spaces .ia-hero { border-width: 10px; }
+  .ia-themed-spaces .ia-hero h1 { font-size: 34px; }
+}

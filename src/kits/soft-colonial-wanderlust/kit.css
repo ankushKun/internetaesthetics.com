@@ -1,0 +1,193 @@
+/* Soft Colonial Wanderlust, kept to neutral travel ephemera: aged map paper with a blank graticule and fold creases,
+   postage stamp cards with perforated edges, a steamer ticket window with bitten corners and a tear line, manila
+   luggage tags, engraved double rules, sepia and slate ink, woodtype and a clerk's typewriter. No people, places,
+   flags or vessels are drawn; the journey lives in the paper goods. */
+.ia-soft-colonial-wanderlust {
+  --ia-bg: #dcc8a8;
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .13 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-bg-image: radial-gradient(130% 100% at 50% 35%, transparent 55%, rgb(110 75 40 / .28)), radial-gradient(5% 4% at 18% 22%, rgb(150 95 40 / .16), transparent), radial-gradient(4% 5% at 84% 64%, rgb(150 95 40 / .13), transparent), radial-gradient(3% 3% at 62% 12%, rgb(150 95 40 / .12), transparent), linear-gradient(90deg, transparent calc(50% - 2px), rgb(90 60 30 / .1) calc(50% - 2px) 50%, rgb(255 250 235 / .45) 50% calc(50% + 2px), transparent calc(50% + 2px)), linear-gradient(transparent 619px, rgb(90 60 30 / .09) 619px 621px, rgb(255 250 235 / .4) 621px 623px, transparent 623px), repeating-linear-gradient(0deg, rgb(139 107 74 / .17) 0 1px, transparent 1px 120px), repeating-linear-gradient(90deg, rgb(139 107 74 / .17) 0 1px, transparent 1px 120px), var(--ia-grain);
+  --ia-surface: #f7f0e3;
+  --ia-surface-2: #efe4cf;
+  --ia-text: #2b2620;
+  --ia-text-muted: #6b5843;
+  --ia-heading: #2f3d3f;
+  --ia-border: #c9b391;
+  --ia-brown: #8b6b4a;
+  --ia-slate: #3e4e50;
+  --ia-rust: #9a4036;
+  --ia-manila: #ead7a4;
+  --ia-accent: #9a4036;
+  --ia-accent-text: #f7f0e3;
+  --ia-focus: #3e4e50;
+  --ia-success: #3f5e48;
+  --ia-warning: #7a5410;
+  --ia-danger: #8f2f27;
+  --ia-radius: 2px;
+  --ia-shadow: none;
+  --ia-engrave: inset 0 0 0 1px var(--ia-brown), inset 0 0 0 4px var(--ia-surface), inset 0 0 0 5px var(--ia-brown);
+  --ia-double: linear-gradient(var(--ia-brown), var(--ia-brown)) 0 100% / 100% 2px no-repeat, linear-gradient(var(--ia-brown), var(--ia-brown)) 0 calc(100% - 5px) / 100% 1px no-repeat;
+  --ia-font-body: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --ia-font-display: "Holtwood One SC", "Rockwell Extra Bold", Georgia, serif;
+  --ia-font-mono: "Special Elite", "Courier New", ui-monospace, monospace;
+  color: var(--ia-text);
+  font: 400 16px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: wide woodtype for headings, a bookish serif to read, a clerk's typewriter for slips */
+.ia-soft-colonial-wanderlust :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-heading); letter-spacing: .01em; }
+.ia-soft-colonial-wanderlust h1 { font-size: 38px; line-height: 1.15; }
+.ia-soft-colonial-wanderlust h2 { font-size: 22px; line-height: 1.25; }
+.ia-soft-colonial-wanderlust h3 { font-size: 16px; line-height: 1.3; }
+.ia-soft-colonial-wanderlust a { color: #8a3429; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ia-soft-colonial-wanderlust a:hover { color: var(--ia-slate); text-decoration-style: double; }
+.ia-soft-colonial-wanderlust small { color: var(--ia-text-muted); font-size: 13.5px; }
+.ia-soft-colonial-wanderlust strong { font-weight: 600; }
+.ia-soft-colonial-wanderlust code { font: 13.5px var(--ia-font-mono); padding: 0 6px; background: var(--ia-manila); color: #3a2e1f; }
+.ia-soft-colonial-wanderlust kbd { font: 12.5px var(--ia-font-mono); padding: 0 6px; border: 1px solid var(--ia-brown); border-bottom-width: 2px; background: var(--ia-surface); color: var(--ia-text); }
+.ia-soft-colonial-wanderlust blockquote { margin: 0; padding: 12px 18px; background: var(--ia-surface-2); box-shadow: var(--ia-engrave); color: var(--ia-text); font: italic 400 19px/1.4 var(--ia-font-body); }
+.ia-soft-colonial-wanderlust hr { width: 100%; height: 7px; border: 0; border-block: 2px solid var(--ia-brown); border-bottom-width: 1px; background: none; }
+.ia-soft-colonial-wanderlust :focus-visible { outline: 2px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: printed ticket slips with an engraved inner rule; the main action is rust */
+.ia-soft-colonial-wanderlust button { height: 42px; padding: 0 20px; border: 1px solid var(--ia-brown); border-radius: var(--ia-radius); background: var(--ia-surface); color: var(--ia-text); font: 600 13px var(--ia-font-body); text-transform: uppercase; letter-spacing: .14em; cursor: pointer; box-shadow: inset 0 0 0 3px var(--ia-surface), inset 0 0 0 4px var(--ia-border), 0 2px 0 rgb(90 60 30 / .25); transition: background-color .15s, translate .1s, box-shadow .15s; }
+.ia-soft-colonial-wanderlust button:hover { background: var(--ia-manila); box-shadow: inset 0 0 0 3px var(--ia-manila), inset 0 0 0 4px var(--ia-brown), 0 2px 0 rgb(90 60 30 / .25); }
+.ia-soft-colonial-wanderlust button:active { translate: 0 1px; box-shadow: inset 0 0 0 3px var(--ia-manila), inset 0 0 0 4px var(--ia-brown); }
+.ia-soft-colonial-wanderlust button.ia-primary { border-color: #6f2b23; background: var(--ia-rust); color: var(--ia-accent-text); box-shadow: inset 0 0 0 3px var(--ia-rust), inset 0 0 0 4px rgb(247 240 227 / .55), 0 2px 0 rgb(90 40 20 / .3); }
+.ia-soft-colonial-wanderlust button.ia-primary:hover { background: #87362d; box-shadow: inset 0 0 0 3px #87362d, inset 0 0 0 4px rgb(247 240 227 / .75), 0 2px 0 rgb(90 40 20 / .3); }
+.ia-soft-colonial-wanderlust button:disabled { cursor: default; translate: none; border-color: #c9b391; background: #ece2cf; color: #85745f; box-shadow: none; }
+
+/* fields: cream forms with a sepia rule; focus inks the rule slate */
+.ia-soft-colonial-wanderlust label { font: 600 12px var(--ia-font-body); text-transform: uppercase; letter-spacing: .14em; color: var(--ia-text-muted); }
+.ia-soft-colonial-wanderlust label:has(> input[type=checkbox], > input[type=radio]) { font: 400 16px var(--ia-font-body); text-transform: none; letter-spacing: 0; color: var(--ia-text); }
+.ia-soft-colonial-wanderlust :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 12px; border: 1px solid var(--ia-brown); border-radius: var(--ia-radius); background-color: #fffaf0; color: var(--ia-text); font: 400 16px var(--ia-font-body); }
+.ia-soft-colonial-wanderlust :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #6b5136; }
+.ia-soft-colonial-wanderlust :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-slate); box-shadow: 0 0 0 1px var(--ia-slate), 0 3px 0 -1px var(--ia-manila); }
+.ia-soft-colonial-wanderlust ::placeholder { color: #8a7660; font-style: italic; }
+.ia-soft-colonial-wanderlust select:not([multiple]) { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%233e4e50'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 10px 7px; }
+.ia-soft-colonial-wanderlust input[type=search] { padding-left: 38px; background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%233e4e50' stroke-width='1.6'%3E%3Ccircle cx='6.5' cy='6.5' r='4.8'/%3E%3Cpath d='M10 10l3.6 3.6'/%3E%3C/svg%3E") no-repeat 13px center; }
+.ia-soft-colonial-wanderlust [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #f8e7df !important; }
+.ia-soft-colonial-wanderlust .ia-error { color: var(--ia-danger); font: 13.5px var(--ia-font-mono); }
+.ia-soft-colonial-wanderlust :is(input, select, textarea):disabled { border-color: #c9b391; background: #ece2cf; color: #85745f; }
+.ia-soft-colonial-wanderlust fieldset { padding: 12px 16px 14px; border: 0; background: rgb(234 215 164 / .28); box-shadow: var(--ia-engrave); }
+.ia-soft-colonial-wanderlust legend { padding: 0 8px; background: var(--ia-surface); color: var(--ia-slate); font: 600 12px var(--ia-font-body); text-transform: uppercase; letter-spacing: .16em; }
+
+/* checkbox and radio: inked squares and rings; checked fills slate, the chosen radio is a rust ring */
+.ia-soft-colonial-wanderlust :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--ia-brown); background: #fffaf0; cursor: pointer; display: grid; place-content: center; }
+.ia-soft-colonial-wanderlust input[type=checkbox] { border-radius: 1px; }
+.ia-soft-colonial-wanderlust input[type=radio] { border-radius: 50%; }
+.ia-soft-colonial-wanderlust :is(input[type=checkbox], input[type=radio]):hover { background: var(--ia-manila); }
+.ia-soft-colonial-wanderlust input[type=checkbox]:checked { border-color: var(--ia-slate); background: var(--ia-slate); }
+.ia-soft-colonial-wanderlust input[type=checkbox]:checked::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: 2px solid var(--ia-surface); border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-soft-colonial-wanderlust input[type=radio]:checked { border-color: var(--ia-rust); background: radial-gradient(circle, var(--ia-rust) 0 4px, #fffaf0 4.5px); }
+
+/* switch: a slim slot; on, it inks slate */
+.ia-soft-colonial-wanderlust input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; background: #e9dcc4; place-content: center start; padding: 0 3px; transition: background-color .2s; }
+.ia-soft-colonial-wanderlust input[type=checkbox][role=switch]::before { content: ""; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--ia-brown); border-radius: 50%; rotate: 0deg; background: #fffaf0; transition: translate .2s; }
+.ia-soft-colonial-wanderlust input[type=checkbox][role=switch]:checked { background: var(--ia-slate); }
+.ia-soft-colonial-wanderlust input[type=checkbox][role=switch]:checked::before { translate: 22px 0; border-color: var(--ia-surface); background: var(--ia-manila); }
+
+/* range: a dashed route line with a rust marker ring */
+.ia-soft-colonial-wanderlust input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-soft-colonial-wanderlust input[type=range]::-webkit-slider-runnable-track { height: 3px; background: repeating-linear-gradient(90deg, var(--ia-brown) 0 9px, transparent 9px 15px); }
+.ia-soft-colonial-wanderlust input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -9px; border: 2px solid var(--ia-rust); border-radius: 50%; background: radial-gradient(circle, var(--ia-rust) 0 3px, #fffaf0 3.5px); box-shadow: 0 0 0 3px rgb(247 240 227 / .8); }
+.ia-soft-colonial-wanderlust input[type=range]::-moz-range-track { height: 3px; background: repeating-linear-gradient(90deg, var(--ia-brown) 0 9px, transparent 9px 15px); }
+.ia-soft-colonial-wanderlust input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid var(--ia-rust); border-radius: 50%; background: #fffaf0; }
+
+/* progress: a ruled groove filled with engraved slate hatching */
+.ia-soft-colonial-wanderlust progress { appearance: none; height: 12px; border: 1px solid var(--ia-brown); border-radius: 0; background: #fffaf0; overflow: hidden; }
+.ia-soft-colonial-wanderlust progress::-webkit-progress-bar { background: #fffaf0; }
+.ia-soft-colonial-wanderlust progress::-webkit-progress-value { background: repeating-linear-gradient(-45deg, var(--ia-slate) 0 1.5px, #5d6f71 1.5px 3.5px); }
+.ia-soft-colonial-wanderlust progress::-moz-progress-bar { background: var(--ia-slate); }
+
+/* app bar: a timetable head on cream ticket stock, closed by a thick and thin rule */
+.ia-soft-colonial-wanderlust .ia-appbar { height: 66px; padding: 0 14px 4px 20px; border-radius: var(--ia-radius); background: var(--ia-double), var(--ia-grain), var(--ia-surface); box-shadow: inset 0 0 0 1px var(--ia-brown); }
+.ia-soft-colonial-wanderlust .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-rust); font: 400 20px var(--ia-font-display); text-decoration: none; }
+.ia-soft-colonial-wanderlust .ia-brand::before { content: ""; flex: none; box-sizing: border-box; width: 22px; height: 26px; padding: 3px; background: var(--ia-rust); box-shadow: inset 0 0 0 5px var(--ia-rust), inset 0 0 0 6px var(--ia-surface); --stamp: radial-gradient(circle 2px at 0 0, #0000 96%, #000) 0 0 / 5.5px 6.5px round border-box, linear-gradient(#000 0 0) content-box; -webkit-mask: var(--stamp); mask: var(--stamp); }
+.ia-soft-colonial-wanderlust .ia-brand:hover { color: var(--ia-slate); }
+.ia-soft-colonial-wanderlust .ia-appbar nav { margin-left: 18px; gap: 4px; }
+.ia-soft-colonial-wanderlust .ia-appbar nav a { padding: 6px 12px; color: var(--ia-text-muted); font: 600 12.5px var(--ia-font-body); text-transform: uppercase; letter-spacing: .14em; text-decoration: none; }
+.ia-soft-colonial-wanderlust .ia-appbar nav a:hover { color: var(--ia-text); background: rgb(234 215 164 / .55); }
+.ia-soft-colonial-wanderlust .ia-appbar nav a[aria-current] { color: var(--ia-rust); box-shadow: inset 0 -2px 0 var(--ia-rust), inset 0 -5px 0 var(--ia-surface), inset 0 -6px 0 var(--ia-rust); }
+
+/* window: a steamer ticket with bitten corners, a slate header and a perforated tear line above the stub */
+.ia-soft-colonial-wanderlust .ia-window { --bite: radial-gradient(circle 11px at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat, radial-gradient(circle 11px at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat, radial-gradient(circle 11px at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat; border-radius: 0; background: var(--ia-grain), var(--ia-surface); box-shadow: none; -webkit-mask: var(--bite); mask: var(--bite); }
+.ia-soft-colonial-wanderlust .ia-window__bar { min-height: 54px; padding: 8px 22px; background: linear-gradient(var(--ia-surface), var(--ia-surface)) 0 100% / 100% 3px no-repeat, linear-gradient(var(--ia-brown), var(--ia-brown)) 0 calc(100% - 3px) / 100% 1px no-repeat, var(--ia-slate); }
+.ia-soft-colonial-wanderlust .ia-window__title { font: 600 13px var(--ia-font-body); text-transform: uppercase; letter-spacing: .2em; color: var(--ia-surface); }
+.ia-soft-colonial-wanderlust .ia-window__controls { gap: 7px; }
+.ia-soft-colonial-wanderlust .ia-window__controls button { width: 14px; height: 14px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--ia-slate) 0 3px, var(--ia-manila) 3.5px 6px, #a8915f 6.5px); box-shadow: none; }
+.ia-soft-colonial-wanderlust .ia-window__controls button:hover { background: radial-gradient(circle, var(--ia-slate) 0 3px, #f7f0e3 3.5px 6px, #a8915f 6.5px); box-shadow: none; }
+.ia-soft-colonial-wanderlust .ia-window__body { padding: 20px 22px; }
+.ia-soft-colonial-wanderlust .ia-window__status { padding: 14px 22px 9px; background: radial-gradient(circle 2.5px, var(--ia-bg) 96%, transparent) 0 0 / 10px 6px repeat-x, rgb(234 215 164 / .45); color: var(--ia-text-muted); font: 13.5px var(--ia-font-mono); }
+
+/* card: a postage stamp with a perforated edge and an engraved double frame */
+.ia-soft-colonial-wanderlust .ia-card { --perf: radial-gradient(circle 5px at 0 0, #0000 96%, #000) 0 0 / 16px 16px round border-box, linear-gradient(#000 0 0) padding-box; padding: 24px; border: 10px solid transparent; border-radius: 0; background: var(--ia-grain) border-box, var(--ia-surface) border-box; box-shadow: var(--ia-engrave); -webkit-mask: var(--perf); mask: var(--perf); }
+
+/* tabs: index tabs; the chosen one is inked slate */
+.ia-soft-colonial-wanderlust [role=tablist] { gap: 4px; flex-wrap: wrap; padding-bottom: 0; box-shadow: inset 0 -1px 0 var(--ia-brown); }
+.ia-soft-colonial-wanderlust [role=tab] { height: 36px; padding: 0 16px; border-bottom: 0; border-radius: 3px 3px 0 0; background: var(--ia-surface-2); font-size: 12px; box-shadow: none; }
+.ia-soft-colonial-wanderlust [role=tab]:hover { box-shadow: none; }
+.ia-soft-colonial-wanderlust [role=tab][aria-selected=true] { border-color: var(--ia-slate); background: var(--ia-slate); color: var(--ia-surface); }
+
+/* table: a timetable with a thick and thin rule under tracked heads */
+.ia-soft-colonial-wanderlust table { font-size: 15.5px; }
+.ia-soft-colonial-wanderlust thead th { padding: 8px 12px 10px; background: var(--ia-double); color: var(--ia-slate); font: 600 12px var(--ia-font-body); text-transform: uppercase; letter-spacing: .14em; }
+.ia-soft-colonial-wanderlust td { padding: 9px 12px; border-bottom: 1px dotted var(--ia-brown); }
+.ia-soft-colonial-wanderlust tbody tr:hover td { background: rgb(234 215 164 / .5); }
+
+/* badges: manila luggage tags with a punched eyelet */
+.ia-soft-colonial-wanderlust .ia-badge { height: 24px; padding: 0 10px 0 20px; border-radius: 0; background: radial-gradient(circle 3px at 9px 50%, var(--ia-surface) 0 2.5px, var(--ia-brown) 3px 4px, transparent 4.5px), var(--ia-manila); color: #4a3a24; font: 12.5px var(--ia-font-mono); clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 calc(100% - 7px), 0 7px); }
+.ia-soft-colonial-wanderlust .ia-badge[data-tone=success] { background: radial-gradient(circle 3px at 9px 50%, var(--ia-surface) 0 2.5px, #3f5e48 3px 4px, transparent 4.5px), #d5dfcf; color: #2f4a37; }
+.ia-soft-colonial-wanderlust .ia-badge[data-tone=warning] { background: radial-gradient(circle 3px at 9px 50%, var(--ia-surface) 0 2.5px, var(--ia-brown) 3px 4px, transparent 4.5px), #e7c47c; color: #3f2f12; }
+.ia-soft-colonial-wanderlust .ia-badge[data-tone=danger] { background: radial-gradient(circle 3px at 9px 50%, var(--ia-surface) 0 2.5px, #f7f0e3 3px 4px, transparent 4.5px), var(--ia-rust); color: var(--ia-surface); }
+
+/* alert: a telegram slip, typed, led by a slate rule */
+.ia-soft-colonial-wanderlust .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #f1e6cd; color: var(--ia-text); font: 14px/1.5 var(--ia-font-mono); box-shadow: inset 4px 0 0 var(--ia-slate), inset 0 0 0 1px var(--ia-border); }
+.ia-soft-colonial-wanderlust .ia-alert[data-tone=danger] { background: #f6e2d9; color: #6e231c; box-shadow: inset 4px 0 0 var(--ia-rust), inset 0 0 0 1px #dfb3a6; }
+
+/* menu: a cream slip with an engraved frame */
+.ia-soft-colonial-wanderlust .ia-menu { padding: 8px; border-radius: 0; background: var(--ia-surface); box-shadow: var(--ia-engrave), 0 8px 18px -10px rgb(70 45 20 / .45); }
+.ia-soft-colonial-wanderlust .ia-menu [role=menuitem] { padding: 8px 12px; }
+.ia-soft-colonial-wanderlust .ia-menu [role=menuitem]:hover { background: var(--ia-manila); }
+.ia-soft-colonial-wanderlust .ia-menu [aria-disabled=true] { color: #85745f; }
+.ia-soft-colonial-wanderlust .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-soft-colonial-wanderlust .ia-menu [role=separator] { height: 4px; margin: 5px 6px; border-block: 1px solid var(--ia-brown); background: none; }
+
+/* tooltip: a slate slip, typed in cream */
+.ia-soft-colonial-wanderlust [role=tooltip] { padding: 5px 12px; border-radius: 0; background: var(--ia-slate); color: var(--ia-surface); font: 13px var(--ia-font-mono); }
+
+/* disclosure: ruled ledger rows; the marker is a small rust ring that fills when open */
+.ia-soft-colonial-wanderlust details { border-block: 1px solid var(--ia-brown); background: transparent; }
+.ia-soft-colonial-wanderlust details + details { margin-top: -1px; }
+.ia-soft-colonial-wanderlust summary { padding: 12px 4px; display: flex; align-items: center; gap: 12px; color: var(--ia-heading); font: 400 15px var(--ia-font-display); list-style: none; cursor: pointer; }
+.ia-soft-colonial-wanderlust summary::-webkit-details-marker { display: none; }
+.ia-soft-colonial-wanderlust summary::before { content: ""; flex: none; width: 14px; height: 14px; border: 2px solid var(--ia-rust); border-radius: 50%; transition: background-color .2s; }
+.ia-soft-colonial-wanderlust details[open] summary::before { background: radial-gradient(circle, var(--ia-rust) 0 3px, transparent 3.5px); }
+.ia-soft-colonial-wanderlust summary:hover { color: var(--ia-rust); }
+.ia-soft-colonial-wanderlust details p { margin: 0; padding: 0 4px 14px 30px; color: var(--ia-text-muted); }
+
+/* hero: a large ticket on cream stock with a dashed tear line and a faint postmark */
+.ia-soft-colonial-wanderlust .ia-hero { position: relative; padding: clamp(28px, 5vw, 54px); padding-right: clamp(28px, 24%, 240px); border-radius: 0; background: radial-gradient(circle 5px, var(--ia-bg) 96%, transparent) calc(100% - clamp(0px, 18%, 180px)) 0 / 10px 14px repeat-y, repeating-linear-gradient(0deg, rgb(139 107 74 / .12) 0 1px, transparent 1px 60px), repeating-linear-gradient(90deg, rgb(139 107 74 / .12) 0 1px, transparent 1px 60px), var(--ia-grain), var(--ia-surface); box-shadow: var(--ia-engrave), inset 0 0 0 10px var(--ia-surface), inset 0 0 0 11px var(--ia-border); overflow: hidden; }
+.ia-soft-colonial-wanderlust .ia-hero::after { content: ""; position: absolute; top: 22px; right: clamp(16px, 4%, 44px); width: 132px; height: 92px; rotate: -9deg; opacity: .55; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='92' fill='none' stroke='%233e4e50' stroke-width='2'%3E%3Ccircle cx='46' cy='46' r='40'/%3E%3Ccircle cx='46' cy='46' r='31'/%3E%3Cpath d='M40 33h12M34 46h24M40 59h12' stroke-width='3'/%3E%3Cpath d='M90 22c7-5 14 5 21 0s14-5 21 0M92 38c7-5 14 5 21 0s14-5 19 0M92 54c7-5 14 5 21 0s14-5 19 0M90 70c7-5 14 5 21 0s14-5 21 0'/%3E%3C/svg%3E") no-repeat; }
+.ia-soft-colonial-wanderlust .ia-hero h1 { font-size: clamp(30px, 4.6vw, 48px); max-width: 15ch; text-wrap: balance; }
+.ia-soft-colonial-wanderlust .ia-hero p { max-width: 36ch; font-size: 18.5px; color: var(--ia-text); }
+
+/* pricing: stamps; the popular plan is printed on manila with a rust frame */
+.ia-soft-colonial-wanderlust .ia-pricing { gap: 22px; }
+.ia-soft-colonial-wanderlust .ia-pricing .ia-card:nth-child(2) { background: var(--ia-grain) border-box, #f1e2b8 border-box; box-shadow: inset 0 0 0 1px var(--ia-rust), inset 0 0 0 4px #f1e2b8, inset 0 0 0 5px var(--ia-rust); }
+.ia-soft-colonial-wanderlust .ia-price { font: 400 34px/1 var(--ia-font-display); color: var(--ia-rust); }
+.ia-soft-colonial-wanderlust .ia-price small { font: 13px var(--ia-font-mono); color: var(--ia-text-muted); margin-left: 4px; }
+.ia-soft-colonial-wanderlust .ia-pricing ul { padding-left: 18px; color: var(--ia-text-muted); }
+.ia-soft-colonial-wanderlust .ia-pricing li::marker { content: "\2022  "; color: var(--ia-brown); }
+
+@media (max-width: 480px) {
+  .ia-soft-colonial-wanderlust .ia-appbar { gap: 8px; padding: 0 8px 4px 12px; }
+  .ia-soft-colonial-wanderlust .ia-brand { font-size: 16px; gap: 8px; }
+  .ia-soft-colonial-wanderlust .ia-brand::before { width: 18px; height: 22px; }
+  .ia-soft-colonial-wanderlust .ia-appbar nav a { padding: 6px 8px; letter-spacing: .08em; }
+  .ia-soft-colonial-wanderlust .ia-window__body, .ia-soft-colonial-wanderlust .ia-card { padding-left: 16px; padding-right: 16px; }
+  .ia-soft-colonial-wanderlust [role=tab] { padding: 0 11px; }
+  .ia-soft-colonial-wanderlust .ia-hero { padding-right: clamp(28px, 5vw, 54px); padding-top: 112px; background: repeating-linear-gradient(0deg, rgb(139 107 74 / .12) 0 1px, transparent 1px 60px), repeating-linear-gradient(90deg, rgb(139 107 74 / .12) 0 1px, transparent 1px 60px), var(--ia-grain), var(--ia-surface); }
+  .ia-soft-colonial-wanderlust .ia-hero::after { top: 16px; right: auto; left: 22px; width: 132px; }
+  .ia-soft-colonial-wanderlust .ia-hero h1 { font-size: 27px; }
+}
