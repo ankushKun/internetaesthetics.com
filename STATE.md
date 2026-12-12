@@ -247,3 +247,19 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: top-up: dorfic 3 (Q.U.B.E.). festival-marketplace and memphis-jr stay at 2: no further credited, dated, in-era work found (fork searched CARI examples, FIU, PGDA, IA, Macintosh Garden, Art of the Title). mergerefs has TOPUP=1 for adding to an entry (ranks must continue).
 - 2026-12-12 later: new-tab links moved from an astro:build:done hook to src/middleware.ts. The hook only ran on production builds, so the dev server (localhost:4321) served outside links without target and they replaced the tab. Middleware runs in dev and at build; checked by clicking reference links in a real browser on dev and live.
 - 2026-12-12 later: every page checked in a real browser after scripts run (scratchpad tools/alltabs.mjs): 365 pages, 1803 outside links on live, all target=_blank; same on dev. Merged batch c3 (pastel-southwestern 3, preschool-pop 5, renaissance-revival 5, ultramodern-revival 3, whimsicraft 5, zen-x 4): 665 references, every one of the 168 entries now has references. Committed everything and deployed.
+
+## Phase 13: references first, kits unpublished (started 2026-12-12)
+Founder: the kits look like slop. Hide them for now and make the site a reference and inspiration tool for agents designing their own sites, apps, graphics and media.
+
+Locked:
+- Kits unpublished, source kept: no /kits/ pages, stylesheets, previews or kits.json in the build; no kit in nav, footer, home, entry pages, entry JSON and Markdown, DESIGN.md, MCP (get_kit, kit:// resources, kit fields), llms.txt, agents page, skill, README. src/kits and the preview images stay in the repo outside public/ so they can come back.
+- Entry page order (planned): look (summary, origin, markers, motifs, light, not this), palette, type, websites in the look, other work, images, prompts, related, sources, for agents. A jump bar to these sections.
+- Research loop (founder chose both): top up the 56 looks with 2 or 3 design references to 4 or 5; 4 or 5 public domain or CC0 Commons images for the 130 looks with none. Same rules as before (primary sources, our own screenshot, credit and link; PD or CC0 read from Commons metadata).
+- Research runs in delegated agents working only in the scratchpad (briefs: scratchpad refbrief.md, pdbrief.md; batches: batches.txt). This session reviews every contact sheet and merges with scratchpad tools/mergerefs.mjs and tools/mergeimgs.mjs.
+
+Done when:
+- [ ] No kit anywhere in dist/ or MCP output; pnpm build, pnpm check and pnpm test pass.
+- [ ] Entry pages reorganised and checked at 1440 and 390.
+- [ ] Design reference top-ups merged (R1 to R8).
+- [ ] Public domain images merged (P1 to P10).
+- [ ] Deployed.
