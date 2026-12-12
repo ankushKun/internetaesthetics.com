@@ -419,3 +419,6 @@ Done when: the generated forms match submit.ts (test), the checklist round-trips
 
 ## Phase 30: star count in the menu bar (2026-12-12)
 - The GitHub link reads: GitHub mark, star, a divider, an outlined star and the count (src/lib/github.ts reads stargazers_count once per build, 5s timeout, no number if GitHub is unreachable; compact format 1, 1.2k, 12k). The star fills gold on hover; the phone menu says star on github · n; the label says the count to screen readers. deploy.yml passes the workflow token to the build so shared runners are not rate limited. The count updates on each deploy (every merge to main), not live. At 1 star today.
+
+## Phase 31: Discord community link (2026-12-12)
+- DISCORD in data.ts (https://discord.gg/EUjPc9M7Nq, blurple #5865f2, the Discord mark). Footer on every page: the mark in blurple and discord, first in the second row. About page: a community section above support with the same app-icon gel button as the support links, join the discord. Checker allows discord.gg.

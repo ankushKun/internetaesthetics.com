@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
-import { all, allRefs, SUPPORT, UPDATED_LABEL } from "../lib/data";
+import { all, allRefs, DISCORD, SUPPORT, UPDATED_LABEL } from "../lib/data";
 import { graph, page } from "../lib/seo";
 
 const title = "About Internet Aesthetics, and where its images come from";
@@ -29,6 +29,11 @@ const jsonld = graph(page("AboutPage", "/about/", title, description));
     <section class="blk">
       <h2>sources</h2>
       <p>written in our own words from each period's products, print and media, last reviewed {UPDATED_LABEL}</p>
+    </section>
+    <section class="blk" id="community">
+      <h2>community</h2>
+      <p>talk about styles and share what you find</p>
+      <div class="actions"><a class="gel sm sup" href={DISCORD.href}><span class="appicon" style={`background-color:${DISCORD.color};color:${DISCORD.ink}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d={DISCORD.icon} /></svg></span>join the discord</a></div>
     </section>
     <section class="blk" id="support">
       <h2>support</h2>

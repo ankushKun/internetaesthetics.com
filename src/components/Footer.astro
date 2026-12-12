@@ -1,3 +1,6 @@
+---
+import { DISCORD } from "../lib/data";
+---
 <footer class="ft">
   <div class="wrap">
     <div class="r">
@@ -12,7 +15,7 @@
       </nav>
     </div>
     <div class="r">
-      <span class="end"><a href="/submit/">submit</a><a href="/about/#support" data-support="about">support</a><a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a></span>
+      <span class="end"><a class="dc" href={DISCORD.href}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={DISCORD.icon} /></svg>discord</a><a href="/submit/">submit</a><a href="/about/#support" data-support="about">support</a><a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a></span>
     </div>
   </div>
 </footer>
