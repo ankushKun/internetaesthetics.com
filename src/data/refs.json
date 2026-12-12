@@ -1962,5 +1962,370 @@
   "aesthetics": [
    "pixelscape"
   ]
+ },
+ {
+  "id": "mandelbrot-spiral-acid-colour",
+  "file": "mandelbrot-spiral-acid-colour.jpg",
+  "title": "Mandelbrot set spiral in acid colour",
+  "by": "Aokoroko",
+  "year": "2026",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mandelbrot_Set_Image_03.png",
+  "aesthetics": [
+   "cyberdelia"
+  ]
+ },
+ {
+  "id": "nasa-ames-virtual-wind-tunnel",
+  "file": "nasa-ames-virtual-wind-tunnel.jpg",
+  "title": "NASA Ames virtual wind tunnel, VR viewer and wireframe grid",
+  "by": "NASA Ames Research Center",
+  "year": "1991",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ames-virtual-windtunnel-0001.jpg",
+  "aesthetics": [
+   "cyberdelia",
+   "corporate-cyberspace"
+  ]
+ },
+ {
+  "id": "fractal-eyes-red-and-cyan",
+  "file": "fractal-eyes-red-and-cyan.jpg",
+  "title": "Mirrored fractal with cyan eyes",
+  "by": "Soler97",
+  "year": "2008",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hidden_Mandarin_fractal_Sterling2_3365.jpg",
+  "aesthetics": [
+   "cyberdelia"
+  ]
+ },
+ {
+  "id": "mandelbrot-spiral-magenta",
+  "file": "mandelbrot-spiral-magenta.jpg",
+  "title": "Mandelbrot set in magenta, violet and lime",
+  "by": "Aokoroko",
+  "year": "2025",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mandelbrot_Set_Image_53.png",
+  "aesthetics": [
+   "cyberdelia"
+  ]
+ },
+ {
+  "id": "afghanite-under-ultraviolet",
+  "file": "afghanite-under-ultraviolet.jpg",
+  "title": "Afghanite crystal glowing under ultraviolet light",
+  "by": "Parent Gery",
+  "year": "2009",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Afghanite_from_Afghanistan_(ultraviolet_light).jpg",
+  "aesthetics": [
+   "cyberdelia"
+  ]
+ },
+ {
+  "id": "cray-2-supercomputer-blue-glow",
+  "file": "cray-2-supercomputer-blue-glow.jpg",
+  "title": "Cray-2 supercomputer and coolant towers, NASA Ames",
+  "by": "NASA, Wade Sisler",
+  "year": "1987",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Cray_2_Supercomputer_-_GPN-2000-001633.jpg",
+  "aesthetics": [
+   "corporate-cyberspace"
+  ]
+ },
+ {
+  "id": "pleiades-star-cluster",
+  "file": "pleiades-star-cluster.jpg",
+  "title": "Pleiades star cluster",
+  "by": "NASA, ESA, AURA/Caltech, Palomar Observatory",
+  "year": "2004",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg",
+  "aesthetics": [
+   "cybercore"
+  ]
+ },
+ {
+  "id": "blue-morpho-butterfly-specimen",
+  "file": "blue-morpho-butterfly-specimen.jpg",
+  "title": "Blue morpho butterfly in a display case",
+  "by": "Wilfredo Rodriguez",
+  "year": "2016",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Blue_Morpho_butterfly_in_a_display_case,_Museu_de_Zoologia_da_USP.jpg",
+  "aesthetics": [
+   "cybercore"
+  ]
+ },
+ {
+  "id": "binary-code-tunnel-blue",
+  "file": "binary-code-tunnel-blue.jpg",
+  "title": "Binary code tunnel in blue",
+  "by": "geralt",
+  "year": "2015",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Binary_blue.jpg",
+  "aesthetics": [
+   "corporate-cyberspace",
+   "cybercore"
+  ]
+ },
+ {
+  "id": "crt-monitor-magnetized-glow",
+  "file": "crt-monitor-magnetized-glow.jpg",
+  "title": "Magnetised CRT monitor with a blue-violet glow",
+  "by": "Incnis Mrsi",
+  "year": "2018",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:HP_Ultra_VGA_1280_text_mode_%E2%80%A2_1_magnetized.jpg",
+  "aesthetics": [
+   "cybercore"
+  ]
+ },
+ {
+  "id": "earth-city-lights-1994",
+  "file": "earth-city-lights-1994.jpg",
+  "title": "Earth's city lights from DMSP satellite data",
+  "by": "NASA GSFC and NOAA NGDC",
+  "year": "1994",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Earth%27s_City_Lights_by_DMSP,_1994-1995_(large).jpg",
+  "aesthetics": [
+   "corporate-cyberspace"
+  ]
+ },
+ {
+  "id": "ion-engine-blue-glow",
+  "file": "ion-engine-blue-glow.jpg",
+  "title": "Ion thruster glowing blue in a test chamber",
+  "by": "NASA/JPL-Caltech",
+  "year": "2011",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Engine_Burns_Blue.jpeg",
+  "aesthetics": [
+   "metalheart"
+  ]
+ },
+ {
+  "id": "robonaut-2-studio-portrait",
+  "file": "robonaut-2-studio-portrait.jpg",
+  "title": "Robonaut 2 humanoid robot",
+  "by": "NASA, Robert Markowitz",
+  "year": "2009",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Robonaut_2.jpg",
+  "aesthetics": [
+   "metalheart"
+  ]
+ },
+ {
+  "id": "jet-engine-fan-hologram",
+  "file": "jet-engine-fan-hologram.jpg",
+  "title": "Holographic image of a jet engine fan",
+  "by": "",
+  "year": "1980",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:F-100_FAN_HOLOGRAPHIC_-_NARA_-_17495866.jpg",
+  "aesthetics": [
+   "metalheart"
+  ]
+ },
+ {
+  "id": "ion-engine-test-firing-1999",
+  "file": "ion-engine-test-firing-1999.jpg",
+  "title": "Xenon ion engine test firing",
+  "by": "NASA/JPL",
+  "year": "1999",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ion_Engine_Test_Firing_-_GPN-2000-000482.jpg",
+  "aesthetics": [
+   "metalheart"
+  ]
+ },
+ {
+  "id": "bismuth-block-on-orange",
+  "file": "bismuth-block-on-orange.jpg",
+  "title": "Bismuth block on an orange ground",
+  "by": "Daderot",
+  "year": "2014",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bismuth_sample_-_Museum_of_Science_and_Industry_(Chicago)_-_DSC06337.JPG",
+  "aesthetics": [
+   "neo-y2k"
+  ]
+ },
+ {
+  "id": "game-boy-advance-translucent-pink",
+  "file": "game-boy-advance-translucent-pink.jpg",
+  "title": "Game Boy Advance, translucent pink",
+  "by": "Evan Amos",
+  "year": "2001",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Pink-FL.jpg",
+  "aesthetics": [
+   "bubblegum-bling"
+  ]
+ },
+ {
+  "id": "holographic-foil-pouch",
+  "file": "holographic-foil-pouch.jpg",
+  "title": "Holographic foil pouch",
+  "by": "",
+  "year": "2015",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Iridescence_foil.jpg",
+  "aesthetics": [
+   "bubblegum-bling",
+   "neo-y2k"
+  ]
+ },
+ {
+  "id": "bismuth-crystal-iridescent",
+  "file": "bismuth-crystal-iridescent.jpg",
+  "title": "Iridescent bismuth crystal",
+  "by": "Savannah River Site",
+  "year": "2019",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bismuth_Crystal_13x14_(48869886563).jpg",
+  "aesthetics": [
+   "neo-y2k",
+   "bubblegum-bling"
+  ]
+ },
+ {
+  "id": "rhinestone-strand-close-up",
+  "file": "rhinestone-strand-close-up.jpg",
+  "title": "Rhinestone choker, close up",
+  "by": "terri_bateman",
+  "year": "2017",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Day_86_rhinestones_(33712136835).jpg",
+  "aesthetics": [
+   "mcbling"
+  ]
+ },
+ {
+  "id": "pink-glitter-candle-with-disco-ball",
+  "file": "pink-glitter-candle-with-disco-ball.jpg",
+  "title": "Pink glitter candle with a disco ball lid",
+  "by": "Neoclassicism Enthusiast",
+  "year": "2024",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:McBling_Saturday_Night_candle_with_glitter_and_a_disco_ball,_very_Gen_Z,_unknown_designer,_produced_by_DW_Home,_circa_2024,_glass_and_wax,_sold_at_T%E2%80%A2J%E2%80%A2maxx_in_Miami,_US_(02).jpg",
+  "aesthetics": [
+   "mcbling",
+   "bubblegum-bling"
+  ]
+ },
+ {
+  "id": "motorola-razr-v3",
+  "file": "motorola-razr-v3.jpg",
+  "title": "Motorola Razr V3 flip phone",
+  "by": "Empoor",
+  "year": "2004",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Motorola_Razr_V3.jpg",
+  "aesthetics": [
+   "mcbling"
+  ]
+ },
+ {
+  "id": "atom-tm-ascii",
+  "file": "atom-tm-ascii.jpg",
+  "title": "ASCII self-portrait, green on black",
+  "by": "Uwe Schmidt",
+  "year": "2001",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Atom_TM_ASCII.jpg",
+  "aesthetics": [
+   "ascii-art"
+  ]
+ },
+ {
+  "id": "typewritten-portrait-1919",
+  "file": "typewritten-portrait-1919.jpg",
+  "title": "Typewritten portrait, Photoplay 1919",
+  "by": "Kenneth Taylor",
+  "year": "1919",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Typewritten_portrait_of_Charlie_Chaplin.jpg",
+  "aesthetics": [
+   "ascii-art"
+  ]
+ },
+ {
+  "id": "talker-ascii-banner-green-on-black",
+  "file": "talker-ascii-banner-green-on-black.jpg",
+  "title": "Talker login banner in ASCII",
+  "by": "The talker coders",
+  "year": "1990s",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Selva_Virtual.jpg",
+  "aesthetics": [
+   "ascii-art"
+  ]
+ },
+ {
+  "id": "dec-vt100-terminal",
+  "file": "dec-vt100-terminal.jpg",
+  "title": "DEC VT100 terminal",
+  "by": "Wolfgang Stief",
+  "year": "1978",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:DEC_VT100_(15272092560).jpg",
+  "aesthetics": [
+   "ascii-art"
+  ]
+ },
+ {
+  "id": "ascii-mandelbrot",
+  "file": "ascii-mandelbrot.jpg",
+  "title": "Mandelbrot set drawn in asterisks",
+  "by": "Elphaba",
+  "year": "2007",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mandel.png",
+  "aesthetics": [
+   "ascii-art"
+  ]
+ },
+ {
+  "id": "ipod-shuffle-colours-on-display",
+  "file": "ipod-shuffle-colours-on-display.jpg",
+  "title": "iPod shuffle colours on an Apple Store display",
+  "by": "Evan Amos",
+  "year": "2012",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Apple-iPod-Shuffle-Display.jpg",
+  "aesthetics": [
+   "four-colors"
+  ]
+ },
+ {
+  "id": "ipod-nano-blue-and-shuffle-on-white",
+  "file": "ipod-nano-blue-and-shuffle-on-white.jpg",
+  "title": "Blue iPod nano beside an iPod and shuffle on white",
+  "by": "",
+  "year": "2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:IPod_5G,_nano_2G,_shuffle_2G.jpg",
+  "aesthetics": [
+   "four-colors"
+  ]
+ },
+ {
+  "id": "packard-bell-pc-and-crt-desk",
+  "file": "packard-bell-pc-and-crt-desk.jpg",
+  "title": "Mid-1990s Packard Bell PC with CRT monitor and floppies",
+  "by": "Spacekid",
+  "year": "1990s",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_packard_bell_pc.jpg",
+  "aesthetics": [
+   "old-web"
+  ]
  }
 ]
