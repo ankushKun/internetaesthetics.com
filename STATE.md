@@ -1,11 +1,11 @@
 # internetaesthetics.com build
 
-## Where things stand (2026-12-12, for the founder)
-- UI kits: all 168 looks have a v2 kit (one shared specimen, 21 parts: app bar, hero, window, card, pricing, features, testimonial, sign-in, type, buttons, fields, choices, alerts, badges, progress, menu, tooltip, accordion, breadcrumbs, pagination, dialog). Each has a desktop preview and a 390 px phone capture. All 168 kit pages and entry pages fit at 390 and 320.
-- References: 665 credited design references; every one of the 168 looks has some. festival-marketplace and memphis-jr have 2 each (nothing further credited and in-era found).
-- Agents: MCP get_kit takes mobile:true and lists every part; /api/v1/kits.json lists all kits with tokens and pictures; SKILL.md has a common-mistakes section and says every look has a kit.
-- Site: every outside link opens in a new tab (build step; check fails otherwise). 47 tests pass.
-- Split with the reference agent: it owns its 17 looks and the old-web, clean-girl, normcore and soft-grunge top-ups; it hands batches over, and this session reviews, merges (scratchpad tools/mergerefs.mjs) and deploys.
+## Where things stand (2026-12-12 evening, for the founder)
+- Purpose: a references and inspiration tool for agents designing their own sites, apps, graphics and media. UI kits are unpublished (source kept; see phase 13).
+- Entry pages: the look, websites in the look, design references, images, palette, type, prompts, for agents, related, sources, with a jump bar. Markdown twin in the same order.
+- Design references: 770 credited references with our screenshots; 167 of 168 looks have 4 or 5 (festival-marketplace has 2, nothing more online).
+- Images: 497 public domain or CC0 Commons images; 159 of 168 looks have some (was 38). None fit on Commons for frutiger-metro, vectorheart, webcore, corporate-memphis, pastel-goth, yami-kawaii, memphis-milano, superflat-pop, pacific-punk-wave.
+- Checks: pnpm build, pnpm check, 44 tests pass. Not deployed: deploy only when the founder asks.
 
 ## Goal
 A static Astro site that implements the approved prototype (early-2000s desktop, modelled on heyclicky.com) as the real site, tuned for search engines, answer engines and agents, and fast on a phone.
@@ -261,7 +261,7 @@ Done when:
 - [x] No kit anywhere in dist/ or MCP output; pnpm build, pnpm check and pnpm test pass (44 tests). Commit 02c1e11 is the unpublish; to bring kits back, revert its kit parts and move src/kits/_previews to public/kits and src/kits/_fonts to public/fonts/kits.
 - [x] Entry pages reorganised (final order: the look, websites in the look, design references, images, palette, type, prompts, for agents, related, sources; jump bar) and checked at 1440 and 390. Markdown twin in the same order with screenshot links; DESIGN.md lists websites first. Home has a websites-in-the-look band where kits were.
 - [x] Design reference top-ups merged (R1 to R8): 665 to 770 references; 167 of 168 looks have 4 or 5 (100 at 5, 67 at 4). festival-marketplace stays at 2 after two full searches (leads are offline print annuals and the Rouse papers).
-- [ ] Public domain images merged (P1 to P10).
+- [x] Public domain images merged (P1 to P10): 53 to 497 images, 38 to 159 looks with images. 9 looks have none and 58 have 1 to 3 (Commons has no more PD or CC0 that fits; mostly CC BY-SA, in-copyright design, or people as the subject). Looks that already had images before this phase were not topped up.
 - [ ] Deployed (only when the founder asks; CLAUDE.md spend rule).
 - 2026-12-12: merged P3 (51 images, 14 looks; corporate-memphis none on Commons; flat home icon dropped as generic). 104 images across 52 entries.
 - 2026-12-12: merged P2 (58 images, 14 looks; pixelscape only 1). 162 images across 66 entries.
@@ -280,3 +280,5 @@ Done when:
 - 2026-12-12: merged P7 (44 new plus 9 shared; live-laugh-love cover set to the hand-painted sign; curly-girly 1). 380 images across 128 entries.
 - 2026-12-12: merged P8 (58 new plus 3 shared; festival-marketplace 5 Highsmith market photos; jumbled-font 3; racist tobacco labels and a Native caricature sign rejected by the agent). 438 images across 142 entries.
 - 2026-12-12: merged P9 (29 new plus 2 shared; memphis-milano and superflat-pop none, all in copyright or CC BY; contempo-eclectic and corporate-hippie 2). 467 images across 150 entries.
+- 2026-12-12: merged P10 (30 new plus 5 shared; Camelot still dropped, people as subject). All image batches done: 497 images across 159 entries.
+- 2026-12-12: MCP brief search counts plurals (library finds libraries); covers on 121 more looks had pushed old-money above dark-academia for 'candlelit library'. Named-by 'Pending Research' placeholder hidden (16 entries). Site descriptions mention websites and work in each look.
