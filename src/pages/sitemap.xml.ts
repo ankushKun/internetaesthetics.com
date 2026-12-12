@@ -1,24 +1,14 @@
 import type { APIRoute } from "astro";
-import { SITE, UPDATED, all, allFamilies, allPairs, pairId, refsOf } from "../lib/data";
+import { SITE, UPDATED, all, refsOf } from "../lib/data";
+import { pagePaths } from "../lib/pages";
 import { refImage } from "../lib/entry";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 export const GET: APIRoute = async () => {
-  const pages: { path: string; images?: string[] }[] = [
-    { path: "/" },
-    { path: "/aesthetics/" },
-    { path: "/aesthetics/timeline/" },
-    ...(await Promise.all(all.map(async (a) => ({ path: `/aesthetics/${a.id}/`, images: await Promise.all(refsOf(a).map(async (r) => (await refImage(r)).src)) })))),
-    ...allFamilies.map((f) => ({ path: `/aesthetics/${f.id}/` })),
-    { path: "/compare/" },
-    ...allPairs.map((p) => ({ path: `/compare/${pairId(p)}/` })),
-    { path: "/identify/" },
-    { path: "/agents/" },
-    { path: "/mcp/" },
-    { path: "/submit/" },
-    { path: "/about/" },
-  ];
+  // a style page lists its reference images too
+  const images = new Map(await Promise.all(all.map(async (a) => [`/aesthetics/${a.id}/`, await Promise.all(refsOf(a).map(async (r) => (await refImage(r)).src))] as const)));
+  const pages = pagePaths().map((path) => ({ path, images: images.get(path) }));
   const urls = pages
     .map((p) => `<url><loc>${SITE}${p.path}</loc><lastmod>${UPDATED}</lastmod>${(p.images ?? []).map((i) => `<image:image><image:loc>${esc(SITE + i)}</image:loc></image:image>`).join("")}</url>`)
     .join("\n");

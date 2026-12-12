@@ -4,6 +4,7 @@ import MenuBar from "../components/MenuBar.astro";
 import Footer from "../components/Footer.astro";
 import { NAME, UPDATED, allFamilies, familyById, fontOf, inFamily, type Aesthetic } from "../lib/data";
 import { abs, fit } from "../lib/seo";
+import { twinOf } from "../lib/pages";
 import { POSTHOG_HOST, POSTHOG_KEY, POSTHOG_UI, SITE_HOST, pageType } from "../lib/analytics";
 import { BUILD } from "../lib/build";
 
@@ -68,7 +69,7 @@ const ph = {
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
-    {md && <link rel="alternate" type="text/markdown" href={md} title="Markdown version" />}
+    {!noindex && <link rel="alternate" type="text/markdown" href={md ?? twinOf(path)} title="Markdown version" />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta property="og:type" content={hero ? "article" : "website"} />
     <meta property="og:site_name" content={NAME} />

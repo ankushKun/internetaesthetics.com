@@ -9,7 +9,7 @@ const files: Record<string, [string, string]> = {
   "/aesthetics/vaporwave.md": ["# Vaporwave", "text/markdown"],
   "/aesthetics/dark-and-gothic/": ["<h1>dark and gothic</h1>", "text/html"],
   "/": ["<h1>internet aesthetics</h1>", "text/html"],
-  "/llms.txt": ["# Internet Aesthetics", "text/plain; charset=utf-8"],
+  "/index.md": ["# Internet Aesthetics", "text/markdown"],
 };
 const ASSETS = {
   fetch: async (r: Request | URL | string) => {
@@ -19,7 +19,10 @@ const ASSETS = {
     return new Response("not found", { status: 404, headers: { "content-type": "text/html" } });
   },
 };
-const get = (path: string, accept = "text/html") => worker.fetch(new Request(`https://internetaesthetics.com${path}`, { headers: { accept } }), { ASSETS } as never, { waitUntil() {} });
+// Workers AI's converter, standing in: a page with no written twin comes back as its HTML in a Markdown fence
+const AI = { toMarkdown: async (files: { blob: Blob }[]) => [{ data: `converted: ${await files[0].blob.text()}` }] };
+const get = (path: string, accept = "text/html", ua = "Mozilla/5.0") =>
+  worker.fetch(new Request(`https://internetaesthetics.com${path}`, { headers: { accept, "user-agent": ua } }), { ASSETS, AI } as never, { waitUntil() {} });
 
 test("a page asked for without its trailing slash redirects there permanently", async () => {
   const res = await get("/aesthetics/vaporwave");
@@ -34,13 +37,45 @@ test("an agent that prefers Markdown gets a style page's Markdown twin", async (
   assert.match(res.headers.get("vary") ?? "", /accept/i);
 });
 
-test("an agent that prefers Markdown gets llms.txt for the home page", async () => {
+test("the home page's twin is /index.md, by URL or by asking for Markdown", async () => {
   assert.equal(await (await get("/", "text/markdown")).text(), "# Internet Aesthetics");
+  assert.equal(await (await get("/index.md", "*/*")).text(), "# Internet Aesthetics");
 });
 
-test("browsers still get HTML, and a page without a twin is unchanged", async () => {
-  assert.equal(await (await get("/aesthetics/vaporwave/", "text/html,application/xhtml+xml,*/*;q=0.8")).text(), "<h1>vaporwave</h1>");
-  assert.equal(await (await get("/aesthetics/dark-and-gothic/", "text/markdown")).text(), "<h1>dark and gothic</h1>");
+test("a page with no written twin is converted, at its .md URL and by negotiation", async () => {
+  assert.equal(await (await get("/aesthetics/dark-and-gothic.md", "*/*")).text(), "converted: <h1>dark and gothic</h1>");
+  assert.equal(await (await get("/aesthetics/dark-and-gothic/", "text/markdown")).text(), "converted: <h1>dark and gothic</h1>");
+});
+
+test("every Markdown answer carries the AEO headers", async () => {
+  for (const res of [await get("/aesthetics/vaporwave.md", "*/*"), await get("/aesthetics/dark-and-gothic.md", "*/*")]) {
+    assert.equal(res.headers.get("content-type"), "text/markdown; charset=utf-8");
+    assert.ok(Number(res.headers.get("x-markdown-tokens")) >= 1);
+    assert.match(res.headers.get("x-robots-tag") ?? "", /noindex/);
+    assert.match(res.headers.get("vary") ?? "", /accept/i);
+    assert.equal(res.headers.get("x-aeo-version"), "1.0");
+    assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+  }
+});
+
+test("browsers get HTML that points at its twin", async () => {
+  const res = await get("/aesthetics/dark-and-gothic/", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
+  assert.equal(await res.text(), "<h1>dark and gothic</h1>");
+  assert.equal(res.headers.get("link"), '</aesthetics/dark-and-gothic.md>; rel="alternate"; type="text/markdown"');
+  assert.match(res.headers.get("vary") ?? "", /accept/i);
+});
+
+test("a known AI agent gets Markdown by default, but HTML when it names it", async () => {
+  const gpt = "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/gptbot)";
+  assert.equal(await (await get("/aesthetics/vaporwave/", "*/*", gpt)).text(), "# Vaporwave");
+  assert.equal(await (await get("/aesthetics/vaporwave/", "text/html", gpt)).text(), "<h1>vaporwave</h1>");
+  assert.equal(await (await get("/aesthetics/vaporwave/", "*/*", "Mozilla/5.0 (compatible; Googlebot/2.1)")).text(), "<h1>vaporwave</h1>");
+});
+
+test("an Accept header that takes neither HTML nor Markdown gets 406", async () => {
+  const res = await get("/aesthetics/vaporwave/", "image/png");
+  assert.equal(res.status, 406);
+  assert.match(res.headers.get("vary") ?? "", /accept/i);
 });
 
 test("a Markdown twin names its HTML page as canonical", async () => {

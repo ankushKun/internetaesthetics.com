@@ -35,7 +35,9 @@ const exists = async (p) => stat(p).then(() => true, () => false);
 const resolves = async (path) => {
   const clean = decodeURI(path.split(/[?#]/)[0]);
   if (clean.endsWith("/")) return exists(join(root, clean, "index.html"));
-  return exists(join(root, clean));
+  if (await exists(join(root, clean))) return true;
+  // a page's Markdown twin with no written .md is made by the Worker (worker/aeo.ts) from the page itself
+  return clean.endsWith(".md") && exists(join(root, clean.replace(/\.md$/, ""), "index.html"));
 };
 
 const files = (await walk(root)).filter((f) => !f.includes("/_astro/"));

@@ -25,6 +25,7 @@ ${fams}
 - [References as JSON](${SITE}/api/v1/references.json): every visual reference (design work and images) with screenshot and thumbnail URLs
 - [Pairs as JSON](${SITE}/api/v1/pairs.json): pairs of aesthetics people confuse, with notes on telling them apart
 - [Everything in one file](${SITE}/llms-full.txt): every entry as Markdown
+- [Every page as Markdown](${SITE}/sitemap.md): each page with its Markdown twin; any page also answers in Markdown at its own URL with Accept: text/markdown
 
 ## Optional
 

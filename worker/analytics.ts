@@ -39,6 +39,7 @@ export const kindOf = (path: string, contentType: string | null): Kind => {
   if (path === "/search.json") return "search_index";
   if (path === "/sitemap.xml") return "sitemap";
   if (path === "/robots.txt") return "robots";
+  if ((contentType ?? "").includes("text/markdown")) return "markdown"; // a page answered in Markdown to an agent
   return (contentType ?? "").includes("text/html") ? "page" : "asset";
 };
 
