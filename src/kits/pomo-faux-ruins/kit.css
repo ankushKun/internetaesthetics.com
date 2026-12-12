@@ -1,0 +1,218 @@
+/* Pomo faux ruins, the late 1970s to late 1980s architecture of staged decay (SITE's crumbling BEST showrooms,
+   fake classical ruins in shops and restaurants), as a working interface: a dark stage lit by theatrical spotlights,
+   grey plaster slabs with hairline cracks, corners where the plaster has fallen away to show the brick behind,
+   chipped stone edges, and weathered Roman capitals over a readable text serif. The decay is a finish, never an
+   object: no broken columns, statues or rubble drawn. */
+.ia-pomo-faux-ruins {
+  --ia-bg: #2f2c29;
+  --ia-bg-image: radial-gradient(42% 55% at 22% -6%, rgb(255 244 222 / .26), transparent 72%), radial-gradient(38% 50% at 80% -4%, rgb(255 244 222 / .18), transparent 72%), radial-gradient(120% 80% at 50% 110%, rgb(0 0 0 / .45), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .28 0 0 0 0 .24 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-surface: #e2dccf;
+  --ia-surface-2: #d3ccbc;
+  --ia-text: #2b2824;
+  --ia-text-muted: #5a5249;
+  --ia-border: #9a8f7f;
+  --ia-accent: #4a4440;
+  --ia-accent-text: #fbf7ee;
+  --ia-focus: #a85a1c;
+  --ia-success: #4f6a43;
+  --ia-warning: #b5a68c;
+  --ia-danger: #8e3a26;
+  --ia-radius: 1px;
+  /* a spotlight from above: each slab throws a soft shadow down onto the stage */
+  --ia-shadow: 0 26px 40px -18px rgb(0 0 0 / .7), 0 2px 0 rgb(0 0 0 / .3);
+  --ia-font-body: "Spectral", "Iowan Old Style", Georgia, serif;
+  --ia-font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --ia-font-label: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-ink: #2b2824;
+  --ia-umber: #8c7b6b;
+  --ia-sand: #b5a68c;
+  --ia-stone: #d8d2c4;
+  --ia-char: #4a4440;
+  --ia-brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='.12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='24' fill='%23a89a82'/%3E%3Crect x='1' y='1' width='22' height='10' fill='%238f6c57'/%3E%3Crect x='25' y='1' width='22' height='10' fill='%237f5f4c'/%3E%3Crect x='-11' y='13' width='22' height='10' fill='%23957460'/%3E%3Crect x='13' y='13' width='22' height='10' fill='%23866552'/%3E%3Crect x='37' y='13' width='22' height='10' fill='%237a5a49'/%3E%3Crect width='48' height='24' fill='url(%23s)'/%3E%3C/svg%3E");
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .28 0 0 0 0 .24 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-stain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='420'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .27 1.1 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='600' height='420' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-cracks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170' viewBox='0 0 260 170' fill='none' stroke='%236e6458' stroke-linecap='round'%3E%3Cpath d='M258 82 L236 90 L229 104 L208 109 L199 127 L176 133 L168 151 L150 158' stroke-width='1.1' stroke-opacity='.65'/%3E%3Cpath d='M208 109 L194 104 L183 111' stroke-width='.8' stroke-opacity='.5'/%3E%3Cpath d='M176 133 L172 146' stroke-width='.7' stroke-opacity='.45'/%3E%3Cpath d='M110 2 L104 14 L92 18 L88 31 L74 37' stroke-width='.9' stroke-opacity='.5'/%3E%3C/svg%3E");
+  --ia-peel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='84' viewBox='0 0 150 84'%3E%3Cdefs%3E%3Cpattern id='b' width='48' height='24' patternUnits='userSpaceOnUse'%3E%3Crect width='48' height='24' fill='%23a89a82'/%3E%3Crect x='1' y='1' width='22' height='10' fill='%238f6c57'/%3E%3Crect x='25' y='1' width='22' height='10' fill='%237f5f4c'/%3E%3Crect x='-11' y='13' width='22' height='10' fill='%23957460'/%3E%3Crect x='13' y='13' width='22' height='10' fill='%23866552'/%3E%3Crect x='37' y='13' width='22' height='10' fill='%237a5a49'/%3E%3C/pattern%3E%3ClinearGradient id='d' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23000' stop-opacity='.35'/%3E%3Cstop offset='.5' stop-color='%23000' stop-opacity='.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M150 0 L58 0 L62 9 L48 14 L55 26 L40 33 L47 47 L66 52 L74 66 L98 63 L108 78 L131 72 L150 84 Z' fill='url(%23b)'/%3E%3Cpath d='M150 0 L58 0 L62 9 L48 14 L55 26 L40 33 L47 47 L66 52 L74 66 L98 63 L108 78 L131 72 L150 84 Z' fill='url(%23d)'/%3E%3Cpath d='M150 0 L58 0 L62 9 L48 14 L55 26 L40 33 L47 47 L66 52 L74 66 L98 63 L108 78 L131 72 L150 84 Z' fill='none' stroke='%23f7f3ea' stroke-width='2.2' stroke-linejoin='bevel' transform='translate(-1.5 1.5)'/%3E%3Cpath d='M150 0 L58 0 L62 9 L48 14 L55 26 L40 33 L47 47 L66 52 L74 66 L98 63 L108 78 L131 72 L150 84 Z' fill='none' stroke='%235d544b' stroke-width='1' stroke-linejoin='bevel'/%3E%3C/svg%3E");
+  /* a chipped block: two corners knocked off */
+  --ia-chip: polygon(0 0, calc(100% - 7px) 0, 100% 6px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+  /* a lump of rubble */
+  --ia-rubble: polygon(18% 4%, 62% 0, 92% 22%, 100% 64%, 76% 96%, 30% 100%, 4% 74%, 0 30%);
+  color: var(--ia-text);
+  font: 400 15.5px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: weathered Roman capitals for titles, a sturdy text serif for reading, plain grotesque capitals for labels */
+.ia-pomo-faux-ruins :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 600; color: var(--ia-ink); }
+.ia-pomo-faux-ruins :is(h1, h2) { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 0 0 -3.35'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 0 0 -3.35'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px; }
+.ia-pomo-faux-ruins h1 { font-size: 38px; line-height: 1.08; letter-spacing: .02em; }
+.ia-pomo-faux-ruins h2 { font-size: 25px; line-height: 1.15; letter-spacing: .04em; }
+.ia-pomo-faux-ruins h3 { font-size: 17px; letter-spacing: .06em; }
+.ia-pomo-faux-ruins a { color: #6a3a1c; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ia-pomo-faux-ruins a:hover { color: var(--ia-ink); text-decoration-thickness: 2px; }
+.ia-pomo-faux-ruins small { color: var(--ia-text-muted); font-size: 13.5px; }
+.ia-pomo-faux-ruins code { font: 13px var(--ia-font-mono); padding: 1px 6px; border: 1px solid #b3a896; border-radius: 1px; background: var(--ia-surface-2); white-space: nowrap; }
+.ia-pomo-faux-ruins kbd { font: 600 11.5px var(--ia-font-label); padding: 0 6px; border: 1px solid #8a7f70; border-bottom-width: 2px; border-radius: 1px; background: #ece7dc; }
+.ia-pomo-faux-ruins blockquote { margin: 0; padding: 6px 0 6px 18px; border-left: 3px solid var(--ia-umber); font: 400 italic 19px/1.45 var(--ia-font-body); color: #3e3832; }
+.ia-pomo-faux-ruins hr { border: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--ia-umber) 0 38%, transparent 38% 41%, var(--ia-umber) 41% 70%, transparent 70% 72%, var(--ia-umber) 72%); }
+.ia-pomo-faux-ruins :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: dressed stone blocks with knocked corners; the main action is a charcoal slab */
+.ia-pomo-faux-ruins button { height: 40px; padding: 0 18px; border: 1px solid #8a7f70; border-radius: 1px; clip-path: var(--ia-chip); cursor: pointer; color: var(--ia-ink); background: var(--ia-grain), linear-gradient(180deg, #ece7dc, #d6cfc0); box-shadow: inset 0 -3px 0 rgb(90 80 68 / .25), inset 0 1px 0 rgb(255 255 255 / .7); font: 600 12px/1 var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; transition: background-color .15s, translate .12s, filter .15s; }
+.ia-pomo-faux-ruins button:hover { filter: brightness(1.05); background: var(--ia-grain), linear-gradient(180deg, #f6f2ea, #dfd8ca); }
+.ia-pomo-faux-ruins button:active { translate: 0 1px; box-shadow: inset 0 2px 3px rgb(60 52 44 / .3); }
+.ia-pomo-faux-ruins button.ia-primary { color: var(--ia-accent-text); border-color: #23201d; background: var(--ia-grain), linear-gradient(180deg, #57504a, #4a4440 50%, #3b3632); box-shadow: inset 0 -3px 0 rgb(0 0 0 / .3), inset 0 1px 0 rgb(255 255 255 / .14); }
+.ia-pomo-faux-ruins button.ia-primary:hover { background: var(--ia-grain), linear-gradient(180deg, #635b54, #554e48 50%, #45403b); }
+.ia-pomo-faux-ruins button:disabled { cursor: default; translate: none; filter: none; color: #857c70; border-color: #b9b0a1; background: #d6d0c4; box-shadow: none; }
+
+/* fields: smooth patched plaster */
+.ia-pomo-faux-ruins label { font: 600 11px/1.4 var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; color: #3e3832; }
+.ia-pomo-faux-ruins label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15.5px/1.4 var(--ia-font-body); letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+.ia-pomo-faux-ruins :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1px solid #8a7f70; border-radius: 1px; background-color: #f2eee5; color: var(--ia-text); font: 400 15.5px var(--ia-font-body); letter-spacing: 0; text-transform: none; box-shadow: inset 0 2px 3px rgb(60 52 44 / .14); transition: border-color .15s, box-shadow .15s; }
+.ia-pomo-faux-ruins :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-ink); }
+.ia-pomo-faux-ruins :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-ink); box-shadow: inset 0 2px 3px rgb(60 52 44 / .14), 0 0 0 3px rgb(168 90 28 / .35); }
+.ia-pomo-faux-ruins ::placeholder { color: #857c70; }
+.ia-pomo-faux-ruins select { appearance: none; padding-right: 36px; background: #f2eee5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%232b2824'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.ia-pomo-faux-ruins input[type=search] { padding-left: 34px; background: #f2eee5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%232b2824' stroke-width='1.4'%3E%3Ccircle cx='6' cy='6' r='4.8'/%3E%3Cpath d='M9.6 9.6 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-pomo-faux-ruins [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #f6e6df !important; }
+.ia-pomo-faux-ruins .ia-error { color: var(--ia-danger); font-size: 13.5px; font-style: italic; }
+.ia-pomo-faux-ruins :is(input, select, textarea):disabled { color: #857c70; border-color: #b9b0a1; background-color: #d9d3c7; box-shadow: none; }
+.ia-pomo-faux-ruins fieldset { padding: 10px 16px 16px; border: 1px solid #a69b8a; border-radius: 1px; background: var(--ia-stain), var(--ia-grain), #d8d1c2; box-shadow: inset 0 2px 4px rgb(60 52 44 / .16); }
+.ia-pomo-faux-ruins legend { padding: 0 8px; font: 600 11px var(--ia-font-label); letter-spacing: .16em; text-transform: uppercase; color: #3e3832; }
+
+/* choices: stone boxes; checked fills charcoal; the switch knob is a lump of rubble */
+.ia-pomo-faux-ruins :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid #5a5249; background: #f2eee5; cursor: pointer; display: grid; place-content: center; transition: background-color .15s, box-shadow .15s; }
+.ia-pomo-faux-ruins input[type=checkbox] { border-radius: 1px; }
+.ia-pomo-faux-ruins input[type=radio] { border-radius: 50%; }
+.ia-pomo-faux-ruins :is(input[type=checkbox], input[type=radio]):hover { box-shadow: 0 0 0 3px rgb(140 123 107 / .3); }
+.ia-pomo-faux-ruins input[type=checkbox]:checked { background: var(--ia-char); border-color: #23201d; }
+.ia-pomo-faux-ruins input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2px solid #fbf7ee; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-pomo-faux-ruins input[type=radio]:checked { border-color: #23201d; }
+.ia-pomo-faux-ruins input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; clip-path: var(--ia-rubble); background: var(--ia-char); }
+.ia-pomo-faux-ruins input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 1px; place-content: center start; padding: 0 2px; background: #cfc8b9; box-shadow: inset 0 2px 3px rgb(60 52 44 / .25); }
+.ia-pomo-faux-ruins input[type=checkbox][role=switch]::before { content: ""; width: 19px; height: 18px; margin: 0; border: 0; rotate: 0deg; clip-path: var(--ia-rubble); background: var(--ia-grain), linear-gradient(160deg, #f4f0e7, #b9b0a1); transition: translate .2s, rotate .2s; }
+.ia-pomo-faux-ruins input[type=checkbox][role=switch]:checked { background: var(--ia-brick); border-color: #4a4038; }
+.ia-pomo-faux-ruins input[type=checkbox][role=switch]:checked::before { translate: 21px 0; rotate: 40deg; }
+
+/* range: a crack along the stone, a chipped block riding it */
+.ia-pomo-faux-ruins input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-pomo-faux-ruins input[type=range]::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, #4a4440, #8c7b6b); box-shadow: inset 0 1px 1px rgb(0 0 0 / .4), 0 1px 0 rgb(255 255 255 / .5); }
+.ia-pomo-faux-ruins input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 22px; margin-top: -9px; clip-path: var(--ia-chip); background: var(--ia-grain), linear-gradient(180deg, #f4f0e7, #c9c1b2); border: 1px solid #5a5249; cursor: pointer; }
+.ia-pomo-faux-ruins input[type=range]::-moz-range-track { height: 4px; background: linear-gradient(90deg, #4a4440, #8c7b6b); }
+.ia-pomo-faux-ruins input[type=range]::-moz-range-thumb { width: 18px; height: 22px; border: 1px solid #5a5249; border-radius: 0; background: linear-gradient(180deg, #f4f0e7, #c9c1b2); }
+
+/* progress: plaster stripped back to the brick as it fills */
+.ia-pomo-faux-ruins progress { appearance: none; height: 12px; border: 1px solid #6e6458; border-radius: 1px; background: #cfc8b9; overflow: hidden; }
+.ia-pomo-faux-ruins progress::-webkit-progress-bar { background: #cfc8b9; box-shadow: inset 0 2px 2px rgb(60 52 44 / .2); }
+.ia-pomo-faux-ruins progress::-webkit-progress-value { background: var(--ia-brick) 0 -6px / 24px 12px; box-shadow: inset -2px 0 0 #f4f0e7; }
+.ia-pomo-faux-ruins progress::-moz-progress-bar { background: var(--ia-brick) 0 -6px / 24px 12px; }
+
+/* app bar: a cracked plaster lintel, its ends knocked off */
+.ia-pomo-faux-ruins .ia-appbar { height: 60px; padding: 0 12px 0 18px; border: 1px solid #8a7f70; border-radius: 1px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 10px, 100% 100%, 9px 100%, 0 calc(100% - 12px)); background: var(--ia-cracks) right -40px top -70px / 260px 170px no-repeat, var(--ia-stain), var(--ia-grain), linear-gradient(180deg, #e8e3d8, #d6cfc0); box-shadow: inset 0 -3px 0 rgb(90 80 68 / .22); }
+.ia-pomo-faux-ruins .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-ink); font: 600 21px/1 var(--ia-font-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.ia-pomo-faux-ruins .ia-brand::before { content: ""; width: 22px; height: 18px; background: var(--ia-brick) 0 0 / 24px 12px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M0 20V4h5v-4h6v3h4v4h3v5h3v4h3v4z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M0 20V4h5v-4h6v3h4v4h3v5h3v4h3v4z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.ia-pomo-faux-ruins .ia-brand:hover { color: #6a3a1c; }
+.ia-pomo-faux-ruins .ia-appbar nav { margin-left: 18px; }
+.ia-pomo-faux-ruins .ia-appbar nav a { padding: 6px 12px; color: #3e3832; font: 600 12px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.ia-pomo-faux-ruins .ia-appbar nav a:hover { color: var(--ia-ink); box-shadow: inset 0 -1px 0 var(--ia-umber); }
+.ia-pomo-faux-ruins .ia-appbar nav a[aria-current] { color: var(--ia-ink); box-shadow: inset 0 -3px 0 var(--ia-char); }
+
+/* window: a plaster slab under a charcoal lintel with a broken lower edge, cracks running down from the break;
+   the controls are lumps of rubble */
+.ia-pomo-faux-ruins .ia-window { border: 1px solid #8a7f70; border-radius: 1px; background: var(--ia-cracks) right -2px top 44px / 240px 157px no-repeat, var(--ia-stain), var(--ia-grain), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-pomo-faux-ruins .ia-window__bar { position: relative; z-index: 1; min-height: 50px; padding: 0 16px 0 20px; border-bottom: 1px solid #23201d; background: var(--ia-grain), linear-gradient(180deg, #57504a, #4a4440 60%, #3e3934); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), 93% 100%, 81% calc(100% - 3px), 64% 100%, 0 100%); }
+.ia-pomo-faux-ruins .ia-window__title { font: 600 16px var(--ia-font-display); letter-spacing: .08em; color: #f1ece2; }
+.ia-pomo-faux-ruins .ia-window__controls { gap: 6px; }
+.ia-pomo-faux-ruins .ia-window__controls button { width: 14px; height: 13px; padding: 0; border: 0; clip-path: var(--ia-rubble); background: linear-gradient(160deg, #d8d2c4, #9a8f7f); box-shadow: none; }
+.ia-pomo-faux-ruins .ia-window__controls button:hover { translate: none; background: linear-gradient(160deg, #f4f0e7, #b5a68c); }
+.ia-pomo-faux-ruins .ia-window__body { padding: 20px 22px 24px; }
+.ia-pomo-faux-ruins .ia-window__status { padding: 9px 20px; border-top: 1px solid #a69b8a; background: var(--ia-grain), var(--ia-surface-2); color: var(--ia-text-muted); font: 600 11px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; }
+
+/* card: a plaster slab, its corner fallen away to the brick, cracks running out from the break */
+.ia-pomo-faux-ruins .ia-card { padding: 22px 24px 24px; border: 1px solid #8a7f70; border-radius: 1px; background: var(--ia-peel) right top / 112px 63px no-repeat, var(--ia-cracks) right -2px top -10px / 210px 137px no-repeat, var(--ia-stain), var(--ia-grain), var(--ia-surface); box-shadow: var(--ia-shadow); }
+
+/* tabs: stone blocks with knocked corners; the chosen one stands in the spotlight */
+.ia-pomo-faux-ruins [role=tablist] { gap: 4px; border-bottom: 2px solid var(--ia-char); }
+.ia-pomo-faux-ruins [role=tab] { height: 36px; padding: 0 16px; clip-path: polygon(0 4px, 5px 0, 100% 0, 100% 100%, 0 100%); background: var(--ia-grain), #cfc8b9; box-shadow: none; color: #3e3832; font-size: 11.5px; }
+.ia-pomo-faux-ruins [role=tab]:hover { background: var(--ia-grain), #ddd6c8; }
+.ia-pomo-faux-ruins [role=tab]:active { translate: none; }
+.ia-pomo-faux-ruins [role=tab][aria-selected=true] { color: var(--ia-accent-text); background: var(--ia-grain), linear-gradient(180deg, #57504a, #4a4440); }
+
+/* table: a charcoal head, rows ruled like courses of stone */
+.ia-pomo-faux-ruins table { font-size: 15px; }
+.ia-pomo-faux-ruins th { padding: 9px 12px; background: var(--ia-char); font: 600 11px var(--ia-font-label); letter-spacing: .14em; text-transform: uppercase; color: #f1ece2; }
+.ia-pomo-faux-ruins td { padding: 9px 12px; border-bottom: 1px solid #b9b0a1; }
+.ia-pomo-faux-ruins tbody tr:hover td { background: rgb(255 250 240 / .5); }
+
+/* badges: chipped stone tags */
+.ia-pomo-faux-ruins .ia-badge { height: 22px; padding: 0 9px; border: 1px solid #6e6458; border-radius: 1px; clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%); background: #ece7dc; color: #3e3832; font: 700 10px var(--ia-font-label); letter-spacing: .12em; text-transform: uppercase; }
+.ia-pomo-faux-ruins .ia-badge[data-tone=success] { border-color: var(--ia-success); background: #dfe3d3; color: #3b5232; }
+.ia-pomo-faux-ruins .ia-badge[data-tone=warning] { border-color: #7a6a52; background: var(--ia-sand); color: #2b2824; }
+.ia-pomo-faux-ruins .ia-badge[data-tone=danger] { border-color: var(--ia-danger); background: #efd9d0; color: #7a2f1e; }
+
+/* alerts: plaster slips, a strip of brick showing at the edge */
+.ia-pomo-faux-ruins .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 24px; border: 1px solid #8a7f70; border-radius: 1px; background: var(--ia-brick) left / 8px 12px repeat-y, var(--ia-grain), #ece7dc; }
+.ia-pomo-faux-ruins .ia-alert::before { content: ""; flex: none; width: 12px; height: 12px; clip-path: var(--ia-rubble); background: var(--ia-char); }
+.ia-pomo-faux-ruins .ia-alert[data-tone=danger] { background: var(--ia-brick) left / 8px 12px repeat-y, var(--ia-grain), #f2e2db; color: #6e2a1c; }
+.ia-pomo-faux-ruins .ia-alert[data-tone=danger]::before { background: var(--ia-danger); }
+
+/* menu */
+.ia-pomo-faux-ruins .ia-menu { padding: 6px; border: 1px solid #8a7f70; border-radius: 1px; background: var(--ia-stain), var(--ia-grain), var(--ia-surface); box-shadow: var(--ia-shadow); font-size: 15px; }
+.ia-pomo-faux-ruins .ia-menu [role=menuitem] { padding: 7px 12px; }
+.ia-pomo-faux-ruins .ia-menu [role=menuitem]:hover { background: var(--ia-char); color: var(--ia-accent-text); }
+.ia-pomo-faux-ruins .ia-menu [role=menuitem]:hover kbd { color: var(--ia-accent-text); }
+.ia-pomo-faux-ruins .ia-menu [aria-disabled=true] { color: #857c70; }
+.ia-pomo-faux-ruins .ia-menu [aria-disabled=true]:hover { background: none; color: #857c70; }
+.ia-pomo-faux-ruins .ia-menu [role=separator] { height: 2px; margin: 5px 8px; background: linear-gradient(90deg, var(--ia-umber) 0 46%, transparent 46% 50%, var(--ia-umber) 50%); }
+.ia-pomo-faux-ruins .ia-menu kbd { border: 0; background: none; color: var(--ia-text-muted); }
+
+/* tooltip */
+.ia-pomo-faux-ruins [role=tooltip] { padding: 5px 10px; border-radius: 1px; background: var(--ia-char); color: #f1ece2; font: 400 13.5px var(--ia-font-body); box-shadow: 0 10px 18px -8px rgb(0 0 0 / .6); }
+
+/* disclosure: a chipped block that turns */
+.ia-pomo-faux-ruins details { border-bottom: 1px solid #a69b8a; }
+.ia-pomo-faux-ruins details:first-of-type { border-top: 1px solid #a69b8a; }
+.ia-pomo-faux-ruins summary { padding: 12px 2px; list-style: none; display: flex; align-items: center; gap: 12px; font: 600 16px var(--ia-font-display); letter-spacing: .04em; }
+.ia-pomo-faux-ruins summary::-webkit-details-marker { display: none; }
+.ia-pomo-faux-ruins summary::before { content: ""; flex: none; width: 0; height: 0; border: 5px solid transparent; border-left: 7px solid var(--ia-umber); translate: 3px 0; transition: rotate .15s; }
+.ia-pomo-faux-ruins details[open] summary::before { rotate: 90deg; }
+.ia-pomo-faux-ruins summary:hover { color: #6a3a1c; }
+.ia-pomo-faux-ruins details p { margin: 0; padding: 0 2px 14px 26px; color: var(--ia-text-muted); }
+
+/* hero: a plaster facade under one spotlight; its right side has broken away to the brick and the top edge
+   crumbles down in steps, like a showroom built to look half fallen */
+.ia-pomo-faux-ruins .ia-hero { --step: 1; padding: 64px 48px 64px; border-radius: 0; clip-path: polygon(0 0, 61% 0, 61% 6px, 66% 6px, 66% 18px, 70% 18px, 70% 10px, 75% 10px, 75% 30px, 81% 30px, 81% 42px, 86% 42px, 86% 62px, 92% 62px, 92% 74px, 100% 74px, 100% 100%, 0 100%); background:
+  radial-gradient(48% 70% at 28% -12%, rgb(255 246 226 / .5), transparent 70%),
+  radial-gradient(130% 110% at 30% 40%, transparent 55%, rgb(20 18 16 / .45)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none' fill='none' stroke='%236e6458' stroke-linecap='round'%3E%3Cpath d='M606 150 L560 166 L548 190 L512 198 L500 226 L470 232' stroke-width='1.1' stroke-opacity='.55' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M548 190 L530 182' stroke-width='.8' stroke-opacity='.45' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M650 300 L610 318 L600 344 L566 352' stroke-width='1' stroke-opacity='.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+  var(--ia-stain),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H600 L612 40 L596 70 L622 104 L606 150 L640 176 L628 222 L664 250 L650 300 L690 330 L684 372 L720 400 H0 Z' fill='%23ddd6c8'/%3E%3Cpath d='M600 0 L612 40 L596 70 L622 104 L606 150 L640 176 L628 222 L664 250 L650 300 L690 330 L684 372 L720 400' fill='none' stroke='%23f7f3ea' stroke-width='3' vector-effect='non-scaling-stroke' stroke-linejoin='bevel'/%3E%3Cpath d='M604 0 L616 40 L600 70 L626 104 L610 150 L644 176 L632 222 L668 250 L654 300 L694 330 L688 372 L724 400' fill='none' stroke='%234a4038' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linejoin='bevel'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+  var(--ia-brick) 0 0 / 48px 24px,
+  #6e5e50; }
+.ia-pomo-faux-ruins .ia-hero h1 { max-width: 14ch; text-wrap: balance; color: #26231f; font-size: clamp(34px, 5.2vw, 56px); line-height: 1.06; }
+.ia-pomo-faux-ruins .ia-hero p { max-width: 32ch; color: #3a342e; font-size: 18px; }
+.ia-pomo-faux-ruins .ia-hero .ia-actions { gap: 12px; margin-top: 4px; }
+
+/* pricing: plaster slabs; the featured plan is stripped back to the brick along its top */
+.ia-pomo-faux-ruins .ia-pricing .ia-card { background: var(--ia-cracks) right -2px top -40px / 260px 170px no-repeat, var(--ia-stain), var(--ia-grain), var(--ia-surface); }
+.ia-pomo-faux-ruins .ia-pricing .ia-card:nth-child(2) { padding-top: 34px; background: var(--ia-brick) 0 0 / 48px 24px repeat-x, var(--ia-cracks) right -2px top -40px / 260px 170px no-repeat, var(--ia-stain), var(--ia-grain), #ebe6dc; background-size: 36px 18px, 260px 170px, auto, auto, auto; border-color: #4a4440; }
+.ia-pomo-faux-ruins .ia-price { font: 600 44px/1 var(--ia-font-display); color: var(--ia-ink); }
+.ia-pomo-faux-ruins .ia-price small { font: 400 14px var(--ia-font-body); }
+.ia-pomo-faux-ruins .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-pomo-faux-ruins .ia-pricing li { position: relative; padding-left: 22px; }
+.ia-pomo-faux-ruins .ia-pricing li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 8px; clip-path: var(--ia-rubble); background: var(--ia-umber); }
+
+@media (max-width: 480px) {
+  .ia-pomo-faux-ruins h2 { font-size: 22px; }
+  .ia-pomo-faux-ruins .ia-appbar { gap: 10px; padding-left: 14px; }
+  .ia-pomo-faux-ruins .ia-brand { font-size: 18px; letter-spacing: .06em; }
+  .ia-pomo-faux-ruins .ia-appbar button { padding-inline: 12px; }
+  .ia-pomo-faux-ruins .ia-window__body { padding: 16px 16px 20px; }
+  .ia-pomo-faux-ruins :not(.ia-pricing) > .ia-card { background-size: 92px 52px, 180px 118px, auto, auto, auto; }
+  .ia-pomo-faux-ruins .ia-card { padding: 18px; }
+  .ia-pomo-faux-ruins [role=tab] { padding: 0 11px; font-size: 10.5px; letter-spacing: .08em; }
+  .ia-pomo-faux-ruins .ia-hero { padding: 72px 20px 48px; clip-path: polygon(0 0, 58% 0, 58% 8px, 66% 8px, 66% 20px, 74% 20px, 74% 14px, 82% 14px, 82% 34px, 91% 34px, 91% 48px, 100% 48px, 100% 100%, 0 100%); background-size: auto, auto, 100% 100%, auto, 150% 100%, 48px 24px, auto; }
+  .ia-pomo-faux-ruins .ia-hero h1 { font-size: 32px; }
+  .ia-pomo-faux-ruins .ia-hero p { font-size: 16.5px; }
+}

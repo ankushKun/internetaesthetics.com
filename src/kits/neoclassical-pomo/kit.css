@@ -1,0 +1,217 @@
+/* Neoclassical pomo, the late 1970s to early 1990s postmodern classicism of Graves and Johnson, as a working
+   interface: a bright pastel atrium. Peach stucco walls, cream stucco panels crowned with seafoam and gold cornices,
+   faux Carrara marble as a finish, gold as trim. Classical form lives in the geometry of the controls: pediment tabs,
+   keystones, dentils, a pediment-topped hero. Roman capitals for titles, an Optima-style humanist for reading.
+   No columns, busts, urns or buildings drawn: the stucco, the marble, the gold and the symmetry. */
+.ia-neoclassical-pomo {
+  --ia-bg: #ecc3ae;
+  --ia-bg-image: radial-gradient(90% 60% at 50% -8%, rgb(255 250 240 / .75), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .28 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ia-surface: #f8f3ea;
+  --ia-surface-2: #f0e7d8;
+  --ia-text: #2b3236;
+  --ia-text-muted: #5c6266;
+  --ia-border: #c9bba5;
+  --ia-accent: #2e6a70;
+  --ia-accent-text: #fbf6ec;
+  --ia-focus: #b0503a;
+  --ia-success: #3f7356;
+  --ia-warning: #d4af37;
+  --ia-danger: #a8402e;
+  --ia-radius: 2px;
+  --ia-shadow: 0 16px 28px -18px rgb(120 70 50 / .45), 0 2px 0 rgb(160 110 80 / .14);
+  --ia-font-body: "Belleza", "Optima", "Candara", "Segoe UI", sans-serif;
+  --ia-font-display: "Marcellus", "Trajan Pro", "Optima", Georgia, serif;
+  --ia-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ia-slate: #2b3236;
+  --ia-seafoam: #9cc5c9;
+  --ia-teal: #2e6a70;
+  --ia-salmon: #e8b4a0;
+  --ia-gold: #d4af37;
+  --ia-foil: linear-gradient(180deg, #f1dc86, #d4af37 48%, #b18a26);
+  /* the cornice that crowns every panel: seafoam band, cream gap, gold line */
+  --ia-cornice: linear-gradient(180deg, #8dbcc0 0 5px, transparent 5px 8px, #d4af37 8px 9px, transparent 9px) top / 100% 9px no-repeat;
+  /* faux Carrara: white stone with soft grey veins */
+  --ia-marble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='.005 .018' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .46 0 0 0 0 .48 0 0 0 0 .52 -4.6 0 0 0 .62'/%3E%3C/filter%3E%3Crect width='420' height='220' filter='url(%23m)'/%3E%3C/svg%3E"), linear-gradient(170deg, #fdfcf9, #f1eee8);
+  /* a keystone: a wedge wider at the top */
+  --ia-keystone: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+  --ia-wedge: linear-gradient(90deg, #b18a26, #e7c95a 30%, #f1dc86 50%, #d4af37 70%, #9a7a20);
+  color: var(--ia-text);
+  font: 400 15.5px/1.6 var(--ia-font-body);
+  background: var(--ia-bg-image), var(--ia-bg);
+}
+
+/* type: Roman inscription capitals for titles, a humanist sans for reading */
+.ia-neoclassical-pomo :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-slate); }
+.ia-neoclassical-pomo h1 { font-size: 40px; line-height: 1.08; letter-spacing: .01em; }
+.ia-neoclassical-pomo h2 { font-size: 26px; line-height: 1.15; letter-spacing: .015em; }
+.ia-neoclassical-pomo h3 { font-size: 18px; letter-spacing: .05em; text-transform: uppercase; }
+.ia-neoclassical-pomo a { color: var(--ia-teal); text-decoration: underline; text-decoration-color: var(--ia-gold); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.ia-neoclassical-pomo a:hover { color: #1d4d52; text-decoration-color: currentColor; }
+.ia-neoclassical-pomo strong { font-weight: 400; color: var(--ia-slate); text-shadow: .35px 0 0 currentColor; }
+.ia-neoclassical-pomo small { color: var(--ia-text-muted); font-size: 13.5px; }
+.ia-neoclassical-pomo code { font: 13px var(--ia-font-mono); padding: 1px 6px; border: 1px solid #ddd0bb; border-radius: 2px; background: var(--ia-surface-2); white-space: nowrap; }
+.ia-neoclassical-pomo kbd { font: 12px var(--ia-font-mono); padding: 0 6px; border: 1px solid #b9ab94; border-bottom-width: 2px; border-radius: 2px; background: #fffdf8; }
+.ia-neoclassical-pomo blockquote { margin: 0; padding: 6px 0 6px 20px; border-left: 3px double var(--ia-gold); font: 400 19px/1.45 var(--ia-font-display); color: #3d4548; }
+.ia-neoclassical-pomo hr { border: 0; height: 5px; width: 100%; background: linear-gradient(180deg, var(--ia-gold) 0 1px, transparent 1px 4px, var(--ia-gold) 4px 5px); }
+.ia-neoclassical-pomo :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 2px; }
+
+/* buttons: cream stucco blocks with a gold hairline; the main action is deep teal carrying a small gold keystone */
+.ia-neoclassical-pomo button { position: relative; height: 40px; padding: 0 20px; border: 1px solid #a99a82; border-radius: 2px; cursor: pointer; color: var(--ia-slate); background: linear-gradient(180deg, #fffdf8, #f1e8da); box-shadow: inset 0 0 0 2px #fffdf8, inset 0 0 0 3px rgb(212 175 55 / .55), 0 2px 0 rgb(160 110 80 / .18); font: 400 13px/1 var(--ia-font-display); letter-spacing: .14em; text-transform: uppercase; transition: background-color .18s, box-shadow .18s, translate .12s; }
+.ia-neoclassical-pomo button:hover { background: linear-gradient(180deg, #fff6ef, #f6dccf); }
+.ia-neoclassical-pomo button:active { translate: 0 1px; box-shadow: inset 0 0 0 2px #fffdf8, inset 0 0 0 3px rgb(212 175 55 / .55); }
+.ia-neoclassical-pomo button.ia-primary { color: var(--ia-accent-text); border-color: #1d4d52; background: linear-gradient(180deg, #357a80, #2e6a70 55%, #275d62); box-shadow: inset 0 0 0 2px #2e6a70, inset 0 0 0 3px rgb(231 201 90 / .8), 0 2px 0 rgb(30 60 64 / .3); }
+.ia-neoclassical-pomo button.ia-primary::before { content: ""; position: absolute; left: 50%; top: -1px; width: 14px; height: 8px; translate: -50% 0; clip-path: var(--ia-keystone); background: var(--ia-wedge); }
+.ia-neoclassical-pomo button.ia-primary:hover { background: linear-gradient(180deg, #3d8990, #33767c 55%, #2b676c); }
+.ia-neoclassical-pomo button:disabled { cursor: default; translate: none; color: #8f8a82; border-color: #d3c8b6; background: #eee7db; box-shadow: none; }
+.ia-neoclassical-pomo button:disabled::before { display: none; }
+
+/* fields: smooth cream plaster with a fine slate edge; focus brings a seafoam glow */
+.ia-neoclassical-pomo label { font: 400 12px/1.4 var(--ia-font-display); letter-spacing: .14em; text-transform: uppercase; color: #3d4548; }
+.ia-neoclassical-pomo label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15.5px/1.4 var(--ia-font-body); letter-spacing: 0; text-transform: none; color: var(--ia-text); }
+.ia-neoclassical-pomo :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 40px; padding: 7px 12px; border: 1px solid #a99a82; border-radius: 2px; background-color: #fffdf8; color: var(--ia-text); font: 400 15.5px var(--ia-font-body); letter-spacing: 0; text-transform: none; box-shadow: inset 0 1px 2px rgb(120 70 50 / .1); transition: border-color .15s, box-shadow .15s; }
+.ia-neoclassical-pomo :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-slate); }
+.ia-neoclassical-pomo :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-teal); box-shadow: 0 0 0 3px rgb(156 197 201 / .7); }
+.ia-neoclassical-pomo ::placeholder { color: #8a8780; }
+.ia-neoclassical-pomo select { appearance: none; padding-right: 38px; background: #fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L9 8H3z' fill='%232e6a70'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.ia-neoclassical-pomo input[type=search] { padding-left: 34px; background: #fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%232b3236' stroke-width='1.4'%3E%3Ccircle cx='6' cy='6' r='4.8'/%3E%3Cpath d='M9.6 9.6 13 13'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-neoclassical-pomo [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #fcefea !important; }
+.ia-neoclassical-pomo .ia-error { color: var(--ia-danger); font-size: 13.5px; }
+.ia-neoclassical-pomo :is(input, select, textarea):disabled { color: #8f8a82; border-color: #d3c8b6; background-color: #eee7db; box-shadow: none; }
+.ia-neoclassical-pomo fieldset { padding: 12px 16px 16px; border: 1px solid #b9ab94; border-radius: 2px; background: var(--ia-marble); box-shadow: inset 0 0 0 3px rgb(255 255 255 / .6); }
+.ia-neoclassical-pomo legend { padding: 2px 12px; border: 1px solid var(--ia-gold); background: var(--ia-surface); font: 400 12px var(--ia-font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--ia-slate); }
+
+/* choices: teal boxes; a chosen radio is a gold oculus; the switch knob is a gold patera */
+.ia-neoclassical-pomo :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 18px; height: 18px; border: 1.5px solid #6d7275; background: #fffdf8; cursor: pointer; display: grid; place-content: center; transition: background-color .15s, box-shadow .15s, border-color .15s; }
+.ia-neoclassical-pomo input[type=checkbox] { border-radius: 2px; }
+.ia-neoclassical-pomo input[type=radio] { border-radius: 50%; }
+.ia-neoclassical-pomo :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-teal); box-shadow: 0 0 0 3px rgb(156 197 201 / .55); }
+.ia-neoclassical-pomo input[type=checkbox]:checked { background: var(--ia-teal); border-color: #1d4d52; }
+.ia-neoclassical-pomo input[type=checkbox]:checked::before { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2px solid #fbf6ec; border-top: 0; border-right: 0; rotate: -45deg; }
+.ia-neoclassical-pomo input[type=radio]:checked { border-color: #9a7a20; }
+.ia-neoclassical-pomo input[type=radio]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, #2e6a70 0 2px, transparent 2.5px), var(--ia-foil); }
+.ia-neoclassical-pomo input[type=checkbox][role=switch] { width: 46px; height: 24px; border-radius: 12px; border-color: #a99a82; place-content: center start; padding: 0 2px; background: #efe5d6; box-shadow: inset 0 1px 3px rgb(120 70 50 / .18); }
+.ia-neoclassical-pomo input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border: 0; border-radius: 50%; rotate: 0deg; background: radial-gradient(circle, transparent 0 3px, rgb(140 105 25 / .55) 3.5px 4.5px, transparent 5px), var(--ia-foil); box-shadow: 0 1px 2px rgb(90 60 20 / .4); transition: translate .2s; }
+.ia-neoclassical-pomo input[type=checkbox][role=switch]:checked { background: var(--ia-teal); border-color: #1d4d52; }
+.ia-neoclassical-pomo input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a gold string course with a keystone resting on it */
+.ia-neoclassical-pomo input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-neoclassical-pomo input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 1px; background: linear-gradient(90deg, var(--ia-teal), #8dbcc0); box-shadow: 0 0 0 1px rgb(43 50 54 / .25); }
+.ia-neoclassical-pomo input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 22px; margin-top: -9px; clip-path: var(--ia-keystone); background: var(--ia-wedge); cursor: pointer; }
+.ia-neoclassical-pomo input[type=range]::-moz-range-track { height: 4px; background: linear-gradient(90deg, var(--ia-teal), #8dbcc0); }
+.ia-neoclassical-pomo input[type=range]::-moz-range-thumb { width: 18px; height: 22px; border: 0; border-radius: 0; clip-path: var(--ia-keystone); background: var(--ia-wedge); }
+
+/* progress: a cream channel filling with teal under a gold hairline */
+.ia-neoclassical-pomo progress { appearance: none; height: 12px; border: 1px solid #a99a82; border-radius: 2px; background: #efe5d6; overflow: hidden; }
+.ia-neoclassical-pomo progress::-webkit-progress-bar { background: #efe5d6; box-shadow: inset 0 1px 2px rgb(120 70 50 / .15); }
+.ia-neoclassical-pomo progress::-webkit-progress-value { background: linear-gradient(180deg, #e7c95a 0 1px, #3d8990 1px, #2e6a70 70%, #275d62); }
+.ia-neoclassical-pomo progress::-moz-progress-bar { background: linear-gradient(180deg, #e7c95a 0 1px, #3d8990 1px, #2e6a70 70%, #275d62); }
+
+/* app bar: a polished Carrara band with gold edges */
+.ia-neoclassical-pomo .ia-appbar { height: 62px; padding: 0 12px 0 20px; border: 1px solid #b9ab94; border-radius: 2px; background: var(--ia-marble); box-shadow: inset 0 -3px 0 #fdfcf9, inset 0 -4px 0 var(--ia-gold), var(--ia-shadow); }
+.ia-neoclassical-pomo .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-slate); font: 400 22px/1 var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.ia-neoclassical-pomo .ia-brand::before { content: ""; width: 26px; height: 20px; background: var(--ia-foil); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M12 0 24 7v1.6H0V7Z M12 2.6 4.4 7h15.2Z'/%3E%3Crect y='10.4' width='24' height='2.6'/%3E%3Crect x='2' y='14.6' width='20' height='3.4'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M12 0 24 7v1.6H0V7Z M12 2.6 4.4 7h15.2Z'/%3E%3Crect y='10.4' width='24' height='2.6'/%3E%3Crect x='2' y='14.6' width='20' height='3.4'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.ia-neoclassical-pomo .ia-brand:hover { color: var(--ia-teal); }
+.ia-neoclassical-pomo .ia-appbar nav { margin-left: 18px; }
+.ia-neoclassical-pomo .ia-appbar nav a { padding: 6px 12px; color: #3d4548; font: 400 13px var(--ia-font-display); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.ia-neoclassical-pomo .ia-appbar nav a:hover { color: var(--ia-teal); box-shadow: inset 0 -1px 0 var(--ia-gold); }
+.ia-neoclassical-pomo .ia-appbar nav a[aria-current] { color: var(--ia-slate); background: rgb(232 180 160 / .45); box-shadow: inset 0 -2px 0 var(--ia-gold); }
+
+/* window: cream stucco under a seafoam entablature that ends in a row of dentils */
+.ia-neoclassical-pomo .ia-window { border: 1px solid #b9ab94; border-radius: 2px; background: var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-neoclassical-pomo .ia-window__bar { min-height: 52px; padding: 0 16px 10px 20px; border-bottom: 1px solid var(--ia-gold); background: repeating-linear-gradient(90deg, #f8f3ea 0 9px, transparent 9px 16px) left bottom / 100% 6px no-repeat, linear-gradient(180deg, #a6ccd0, #9cc5c9 70%, #8dbcc0); }
+.ia-neoclassical-pomo .ia-window__title { font: 400 14px var(--ia-font-display); letter-spacing: .16em; text-transform: uppercase; color: #1f2d31; }
+.ia-neoclassical-pomo .ia-window__controls { gap: 6px; }
+.ia-neoclassical-pomo .ia-window__controls button { width: 14px; height: 14px; padding: 0; border: 1.5px solid #b18a26; border-radius: 50%; background: radial-gradient(circle, #d4af37 0 2px, #f8f3ea 2.5px); box-shadow: 0 1px 0 rgb(43 50 54 / .2); }
+.ia-neoclassical-pomo .ia-window__controls button:hover { translate: none; background: var(--ia-foil); }
+.ia-neoclassical-pomo .ia-window__controls button::before { display: none; }
+.ia-neoclassical-pomo .ia-window__body { padding: 20px 22px 24px; }
+.ia-neoclassical-pomo .ia-window__status { padding: 9px 20px; border-top: 1px solid #ddd0bb; background: var(--ia-surface-2); color: var(--ia-text-muted); font: 400 12px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; }
+
+/* card: cream stucco crowned with the cornice */
+.ia-neoclassical-pomo .ia-card { padding: 26px 24px 24px; border: 1px solid #c9bba5; border-radius: 2px; background: var(--ia-cornice), var(--ia-surface); box-shadow: var(--ia-shadow); }
+
+/* tabs: each tab has a low pediment on top; the chosen one is salmon stucco */
+.ia-neoclassical-pomo [role=tablist] { gap: 6px; border-bottom: 1px solid var(--ia-gold); }
+.ia-neoclassical-pomo [role=tab] { height: 40px; margin-bottom: -1px; padding: 8px 18px 0; border: 0; border-radius: 0; clip-path: polygon(0 9px, 50% 0, 100% 9px, 100% 100%, 0 100%); background: #ece3d4; box-shadow: none; font-size: 12px; }
+.ia-neoclassical-pomo [role=tab]:hover { background: #f3ddd2; }
+.ia-neoclassical-pomo [role=tab]:active { translate: none; box-shadow: none; }
+.ia-neoclassical-pomo [role=tab][aria-selected=true] { background: var(--ia-salmon); color: #2b2420; }
+
+/* table: a seafoam frieze for the head, gold hairlines */
+.ia-neoclassical-pomo table { font-size: 15px; }
+.ia-neoclassical-pomo th { padding: 10px 12px; border-bottom: 1px solid var(--ia-gold); background: #cfe3e5; font: 400 11.5px var(--ia-font-display); letter-spacing: .14em; text-transform: uppercase; color: #1f2d31; }
+.ia-neoclassical-pomo td { padding: 9px 12px; border-bottom: 1px solid #e3d8c6; }
+.ia-neoclassical-pomo tbody tr:hover td { background: #fbeee7; }
+
+/* badges: small plaques with a gold edge */
+.ia-neoclassical-pomo .ia-badge { height: 22px; padding: 0 9px; border: 1px solid #b9a26a; border-radius: 1px; background: #e4eff0; color: #1f4c51; font: 400 10.5px var(--ia-font-display); letter-spacing: .12em; text-transform: uppercase; }
+.ia-neoclassical-pomo .ia-badge[data-tone=success] { background: #e1ece4; color: #2f5a42; }
+.ia-neoclassical-pomo .ia-badge[data-tone=warning] { border-color: #9a7a20; background: var(--ia-foil); color: #2b2420; }
+.ia-neoclassical-pomo .ia-badge[data-tone=danger] { border-color: var(--ia-danger); background: #f7e2dc; color: #8c3322; }
+
+/* alerts: stucco slips led by a keystone */
+.ia-neoclassical-pomo .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #b9ab94; border-top: 3px solid var(--ia-seafoam); border-radius: 2px; background: #fffdf8; }
+.ia-neoclassical-pomo .ia-alert::before { content: ""; flex: none; width: 13px; height: 14px; clip-path: var(--ia-keystone); background: var(--ia-teal); }
+.ia-neoclassical-pomo .ia-alert[data-tone=danger] { border-top-color: var(--ia-danger); background: #fcefea; color: #7a2c1e; }
+.ia-neoclassical-pomo .ia-alert[data-tone=danger]::before { background: var(--ia-danger); }
+
+/* menu */
+.ia-neoclassical-pomo .ia-menu { padding: 10px 6px 6px; border: 1px solid #b9ab94; border-radius: 2px; background: var(--ia-cornice), var(--ia-surface); box-shadow: 0 18px 30px -14px rgb(120 70 50 / .45); font-size: 15px; }
+.ia-neoclassical-pomo .ia-menu [role=menuitem] { padding: 7px 12px; }
+.ia-neoclassical-pomo .ia-menu [role=menuitem]:hover { background: var(--ia-salmon); color: #2b2420; }
+.ia-neoclassical-pomo .ia-menu [aria-disabled=true] { color: #8f8a82; }
+.ia-neoclassical-pomo .ia-menu [aria-disabled=true]:hover { background: none; color: #8f8a82; }
+.ia-neoclassical-pomo .ia-menu [role=separator] { height: 5px; margin: 5px 8px; background: linear-gradient(180deg, var(--ia-gold) 0 1px, transparent 1px 4px, var(--ia-gold) 4px 5px); }
+.ia-neoclassical-pomo .ia-menu kbd { border: 0; background: none; color: var(--ia-text-muted); }
+
+/* tooltip */
+.ia-neoclassical-pomo [role=tooltip] { padding: 5px 11px; border: 1px solid var(--ia-gold); border-radius: 1px; background: var(--ia-slate); color: #fbf6ec; font: 400 13.5px var(--ia-font-body); box-shadow: 0 8px 16px -8px rgb(43 50 54 / .5); }
+
+/* disclosure: a small keystone that turns */
+.ia-neoclassical-pomo details { border-bottom: 1px solid #ddd0bb; }
+.ia-neoclassical-pomo details:first-of-type { border-top: 1px solid #ddd0bb; }
+.ia-neoclassical-pomo summary { padding: 12px 2px; list-style: none; display: flex; align-items: center; gap: 12px; font: 400 17px var(--ia-font-display); letter-spacing: .02em; }
+.ia-neoclassical-pomo summary::-webkit-details-marker { display: none; }
+.ia-neoclassical-pomo summary::before { content: ""; flex: none; width: 11px; height: 10px; clip-path: var(--ia-keystone); background: var(--ia-gold); rotate: -90deg; transition: rotate .15s; }
+.ia-neoclassical-pomo details[open] summary::before { rotate: 0deg; }
+.ia-neoclassical-pomo summary:hover { color: var(--ia-teal); }
+.ia-neoclassical-pomo details p { margin: 0; padding: 0 2px 14px 25px; color: var(--ia-text-muted); }
+
+/* hero: a seafoam stucco facade with a low pediment cut into its top, a gold keystone at the apex and a
+   rusticated cream base; symmetrical, words centred */
+.ia-neoclassical-pomo .ia-hero { --ped: 52px; --base: 52px; position: relative; justify-items: center; text-align: center; padding: calc(var(--ped) + 40px) 48px calc(var(--base) + 34px); border-radius: 0; clip-path: polygon(0 var(--ped), 50% 0, 100% var(--ped), 100% 100%, 0 100%); background:
+  repeating-linear-gradient(180deg, #f8f3ea 0 15px, #d9ccb6 15px 17px) left bottom / 100% var(--base) no-repeat,
+  linear-gradient(180deg, #86b4b9, #7eaeb3) top / 100% var(--ped) no-repeat,
+  linear-gradient(180deg, transparent 0 var(--ped), #d4af37 var(--ped) calc(var(--ped) + 1px), transparent 0 calc(100% - var(--base) - 2px), #d4af37 0 calc(100% - var(--base)), transparent 0),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .35 0 0 0 0 .37 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(70% 60% at 50% 20%, #c4dfe1, transparent 75%),
+  #9cc5c9; }
+.ia-neoclassical-pomo .ia-hero::before { content: ""; position: absolute; left: 50%; top: 14px; width: 30px; height: 34px; translate: -50% 0; clip-path: var(--ia-keystone); background: var(--ia-wedge); }
+.ia-neoclassical-pomo .ia-hero h1 { max-width: 16ch; text-wrap: balance; color: #1f2d31; font-size: clamp(36px, 5.6vw, 60px); line-height: 1.06; }
+.ia-neoclassical-pomo .ia-hero p { max-width: 38ch; color: #24383c; font-size: 18px; }
+.ia-neoclassical-pomo .ia-hero .ia-actions { justify-content: center; gap: 14px; margin-bottom: 18px; }
+.ia-neoclassical-pomo .ia-hero button:not(.ia-primary) { border-color: #6f8f92; }
+
+/* pricing: stucco plans; the featured one is faced in marble */
+.ia-neoclassical-pomo .ia-pricing .ia-card:nth-child(2) { border-color: #b9a26a; background: var(--ia-cornice), var(--ia-marble); box-shadow: inset 0 0 0 1px rgb(212 175 55 / .6), var(--ia-shadow); }
+.ia-neoclassical-pomo .ia-price { font: 400 46px/1 var(--ia-font-display); color: var(--ia-slate); }
+.ia-neoclassical-pomo .ia-price small { font: 400 14px var(--ia-font-body); }
+.ia-neoclassical-pomo .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-neoclassical-pomo .ia-pricing li { position: relative; padding-left: 22px; }
+.ia-neoclassical-pomo .ia-pricing li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; background: var(--ia-gold); box-shadow: inset 0 -2px 0 #b18a26; }
+
+@media (max-width: 480px) {
+  .ia-neoclassical-pomo h2 { font-size: 23px; }
+  .ia-neoclassical-pomo .ia-appbar { gap: 10px; padding-left: 14px; }
+  .ia-neoclassical-pomo .ia-brand { font-size: 19px; letter-spacing: .08em; }
+  .ia-neoclassical-pomo .ia-appbar button { padding-inline: 12px; }
+  .ia-neoclassical-pomo .ia-window__body { padding: 16px 16px 20px; }
+  .ia-neoclassical-pomo .ia-card { padding: 22px 18px 18px; }
+  .ia-neoclassical-pomo [role=tablist] { gap: 4px; }
+  .ia-neoclassical-pomo [role=tab] { padding: 8px 11px 0; font-size: 11px; letter-spacing: .08em; }
+  .ia-neoclassical-pomo .ia-hero { --ped: 30px; --base: 36px; padding-inline: 20px; }
+  .ia-neoclassical-pomo .ia-hero::before { top: 8px; width: 22px; height: 24px; }
+  .ia-neoclassical-pomo .ia-hero h1 { font-size: 33px; }
+  .ia-neoclassical-pomo .ia-hero p { font-size: 16.5px; }
+}

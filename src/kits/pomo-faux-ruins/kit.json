@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Cinzel", "weights": "400;600" },
+    { "family": "Spectral", "weights": "400;600" },
+    { "family": "Archivo", "weights": "600;700" }
+  ],
+  "notes": [
+    "Light it like a stage set of staged decay: the page is a dark charcoal stage (#2f2c29) with two warm spotlight pools falling from above and a fine grain. Panels sit in the light and throw soft shadows down onto the stage. Never neon, pristine surfaces or flat vector graphics.",
+    "Panels are grey plaster slabs (#e2dccf) with damp stains, a fine grain and hairline cracks. The signature move is an exposed layer: in one corner the plaster has fallen away to show umber brick in sand mortar behind it, with a lit broken lip along the edge and cracks running out from the break.",
+    "Edges are chipped, never rounded: buttons, badges, tabs and the app bar have one or two corners knocked off (clip-path), and the window lintel has a broken lower edge. Radio dots, the switch knob, window controls and bullets are irregular lumps of rubble. Draw no broken columns, statues or rubble piles as pictures.",
+    "Colour stays in the entry's stone range: plaster #e2dccf and #d8d2c4, sand #b5a68c, umber #8c7b6b, charcoal #4a4440. The main action, the chosen tab, the window lintel and the table head are charcoal with warm white text (about 9:1). Brick shows only where plaster is missing: the corner breaks, the filled part of progress, the on switch and the featured plan's top course.",
+    "Type is weathered: Cinzel 600 (the Trajan stand-in) for headings, with h1 and h2 eroded by a fine noise mask so the carved letters look pitted. Spectral at 15.5px is the reading text. Archivo 600 capitals tracked .12 to .16em are the plain modern signage for labels, buttons, tabs and table heads.",
+    "Focus is a 3px rust ring (#a85a1c). Links are a deep rust (#6a3a1c) with an underline; disabled controls go flat and pale with no chips of shadow.",
+    "The hero is its own surface: a plaster facade under one spotlight. Its right side has broken away to the brick and its top edge crumbles down in brick-sized steps, like SITE's showroom facades. Keep the words on the plaster to the left."
+  ]
+}
