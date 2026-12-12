@@ -230,3 +230,4 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: references 9b: gen-x-home 3, genericana 3; 552 across 138 entries.
 - 2026-12-12 later: references 9c: festival-marketplace 2, gay-nineties-revival 5; 559 across 140 entries. Mine left: graffiti-pop, groovival, indiecraft, industrial-americana, industrial-gothic, jumbled-font, memphis-jr, mid-century-medieval, millennium-disco, mission-school, neoclassical-pomo.
 - 2026-12-12 later: references 10a: graffiti-pop 4, groovival 4; 567 across 142 entries.
+- 2026-12-12 later: references 10b: industrial-gothic 5, jumbled-font 3; 575 across 144 entries.
