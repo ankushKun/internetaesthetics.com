@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    { "family": "Henny Penny", "weights": "400" },
+    { "family": "Delius", "weights": "400" },
+    { "family": "Delius Unicase", "weights": "700" },
+    { "family": "Courier Prime", "weights": "400" }
+  ],
+  "notes": [
+    "Set the page on a sponge-painted teal wall (#2a9d8f mottled with darker #1f7a6f and lighter blooms), the 90s faux finish, in warm craft-fair daylight. No chrome, no plastic, no neon, no corporate sans.",
+    "Make every panel cream-painted wood (#fdf3dc with a faint grain showing through) cut by hand: corners are never equal (14px 7px 12px 9px / 9px 13px 7px 14px). Each panel sits in a 9px hand-painted frame, and the pattern changes from panel to panel: teal and yellow harlequin checks on the window, yellow dots on purple, teal dots on orange, red and yellow checks on the popular plan.",
+    "Lay colour on flat with a brush, full strength: red #c1272d (#b02a30 with cream text, about 6:1), orange #f4a261, yellow #f1c40f, teal #2a9d8f (#1f7a6f with cream text) and purple #8e44ad (#7a3594 with cream text). Ink is warm brown #3a1f12, muted #6b4a3a. A faint brush texture runs through every painted fill.",
+    "Controls are painted wooden pieces: buttons are blocks with a darker cut edge below that lift on hover and push in on press (yellow for ordinary actions, red for the main one), radios are red beads with a yellow dot, knobs are painted beads, the range is a spindle painted in five colour bands, progress is teal paint with a row of yellow dots.",
+    "Use painted dots, checks and bands as the trim: a row of yellow dots along the red app bar, dotted painted lines between table rows, a five-band rule. One small painted spiral is the brand mark, the alert mark and the list bullet.",
+    "The hero is a yellow-painted board with a collage of torn patterned scraps (checks, dots) pasted at one side, slightly rotated, never covering the words.",
+    "Type is Henny Penny for headings, the brand and prices (the whimsical hand-lettered display of the era, standing in for Lithos and Papyrus), Delius 15.5px for reading, and Delius Unicase 700 for labels, buttons, tabs, table heads and badges.",
+    "No fish, moons, painted chairs or wire figures drawn: the folk art lives in the paint, the patterns and the cut wood."
+  ]
+}

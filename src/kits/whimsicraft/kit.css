@@ -1,0 +1,230 @@
+/* Whimsicraft, the folksy art-fair design of the mid 80s to mid 90s, as a working product: a sponge-painted teal
+   wall, cream-painted wood cut out by hand, every frame hand-painted with dots, checks or stripes, saturated warm
+   colour (red, orange, yellow, teal, purple) laid on flat with a brush, wooden knobs and beads, a collage of patterned
+   scraps, and whimsical hand-lettered type. No fish, moons, chairs or wire figures: the folk art is the paint. */
+.ia-whimsicraft {
+  --ia-bg: #2a9d8f;
+  --ia-surface: #fdf3dc;
+  --ia-surface-2: #f6e6c2;
+  --ia-text: #3a1f12;
+  --ia-text-muted: #6b4a3a;
+  --ia-border: #6b4a3a;
+  --ia-accent: #b02a30;
+  --ia-accent-text: #fff8e6;
+  --ia-focus: #8e44ad;
+  --ia-success: #1f7a6f;
+  --ia-warning: #f1c40f;
+  --ia-danger: #b02a30;
+  --ia-radius: 10px;
+  --ia-shadow: 0 5px 0 rgb(58 31 18 / .3), 0 16px 22px -12px rgb(10 40 36 / .55);
+  --ia-font-body: "Delius", "Comic Sans MS", system-ui, sans-serif;
+  --ia-font-display: "Henny Penny", "Papyrus", fantasy;
+  --ia-font-label: "Delius Unicase", "Delius", "Comic Sans MS", sans-serif;
+  --ia-font-mono: "Courier Prime", "Courier New", monospace;
+  --ia-red: #c1272d;
+  --ia-red-deep: #b02a30;
+  --ia-orange: #f4a261;
+  --ia-yellow: #f1c40f;
+  --ia-teal: #2a9d8f;
+  --ia-teal-deep: #1f7a6f;
+  --ia-purple: #8e44ad;
+  --ia-purple-deep: #7a3594;
+  --ia-ink: #3a1f12;
+  --ia-cream: #fdf3dc;
+  /* hand-cut wood never has four equal corners */
+  --ia-cut: 14px 7px 12px 9px / 9px 13px 7px 14px;
+  --ia-cut-sm: 9px 5px 8px 6px / 6px 8px 5px 9px;
+  /* hand-painted patterns: dots, harlequin checks, painted stripes */
+  --ia-dots-yellow: radial-gradient(circle, var(--ia-yellow) 0 2.6px, transparent 3.2px) 0 0 / 12px 12px;
+  --ia-dots-teal: radial-gradient(circle, var(--ia-teal-deep) 0 2.6px, transparent 3.2px) 0 0 / 12px 12px;
+  --ia-dots-red: radial-gradient(circle, var(--ia-red) 0 2.6px, transparent 3.2px) 0 0 / 12px 12px;
+  --ia-checks: conic-gradient(var(--ia-yellow) 25%, var(--ia-teal-deep) 0 50%, var(--ia-yellow) 0 75%, var(--ia-teal-deep) 0) 0 0 / 14px 14px;
+  --ia-bands: linear-gradient(90deg, var(--ia-red) 0 20%, var(--ia-orange) 0 40%, var(--ia-yellow) 0 60%, var(--ia-teal) 0 80%, var(--ia-purple) 0);
+  --ia-brush: repeating-linear-gradient(176deg, rgb(255 255 255 / .07) 0 2px, transparent 2px 5px, rgb(0 0 0 / .05) 5px 6px, transparent 6px 9px);
+  --ia-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  color: var(--ia-text);
+  font: 400 15.5px/1.55 var(--ia-font-body);
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(255 236 190 / .18), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.028' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .4 0 0 0 0 .36 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .8 0 0 0 0 .72 0 0 0 1.3 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    var(--ia-bg);
+}
+
+/* type: whimsical hand lettering for headings, a friendly hand for reading, unicase capitals for labels */
+.ia-whimsicraft :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-purple-deep); letter-spacing: .01em; }
+.ia-whimsicraft h1 { font-size: 40px; line-height: 1.1; }
+.ia-whimsicraft h2 { font-size: 26px; line-height: 1.15; }
+.ia-whimsicraft h3 { font-size: 20px; line-height: 1.2; color: var(--ia-ink); }
+.ia-whimsicraft a { color: var(--ia-red-deep); text-decoration: underline; text-decoration-color: var(--ia-yellow); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.ia-whimsicraft a:hover { color: var(--ia-purple-deep); text-decoration-color: var(--ia-orange); }
+.ia-whimsicraft small { color: var(--ia-text-muted); font-size: 13.5px; }
+.ia-whimsicraft strong { font-weight: 400; color: var(--ia-red-deep); }
+.ia-whimsicraft code { font: 14px var(--ia-font-mono); padding: 1px 6px; border-radius: var(--ia-cut-sm); background: rgb(241 196 15 / .35); white-space: nowrap; }
+.ia-whimsicraft kbd { font: 700 12px var(--ia-font-label); padding: 1px 7px; border-radius: var(--ia-cut-sm); color: var(--ia-cream); background: var(--ia-purple); box-shadow: 0 2px 0 #5a2470; }
+.ia-whimsicraft blockquote { margin: 0; padding: 12px 18px; border-radius: var(--ia-cut); background: var(--ia-dots-yellow), var(--ia-surface-2); background-size: 12px 12px, auto; background-position: -6px 0, 0 0; background-repeat: repeat-y, repeat; padding-left: 26px; color: var(--ia-purple-deep); font: 400 21px/1.3 var(--ia-font-display); }
+.ia-whimsicraft hr { border: 0; height: 8px; width: 100%; border-radius: 4px; background: var(--ia-bands); }
+.ia-whimsicraft :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: painted wooden blocks with a darker cut edge; hover lifts the block, press pushes it in */
+.ia-whimsicraft button { height: 42px; padding: 0 18px; border: 0; border-radius: var(--ia-cut-sm); cursor: pointer; color: var(--ia-ink); background: var(--ia-brush), var(--ia-yellow); box-shadow: 0 4px 0 #a88407, 0 8px 10px -6px rgb(10 40 36 / .45); font: 700 14px/1 var(--ia-font-label); transition: translate .12s, box-shadow .12s, background-color .12s; }
+.ia-whimsicraft button:hover { translate: 0 -2px; box-shadow: 0 6px 0 #a88407, 0 12px 14px -6px rgb(10 40 36 / .45); background: var(--ia-brush), #f6d55c; }
+.ia-whimsicraft button:active { translate: 0 3px; box-shadow: 0 1px 0 #a88407, 0 2px 3px rgb(10 40 36 / .3); }
+.ia-whimsicraft button.ia-primary { color: var(--ia-cream); background: var(--ia-brush), var(--ia-red-deep); box-shadow: 0 4px 0 #6e1418, 0 8px 10px -6px rgb(10 40 36 / .45); }
+.ia-whimsicraft button.ia-primary:hover { background: var(--ia-brush), var(--ia-red); box-shadow: 0 6px 0 #6e1418, 0 12px 14px -6px rgb(10 40 36 / .45); }
+.ia-whimsicraft button.ia-primary:active { box-shadow: 0 1px 0 #6e1418, 0 2px 3px rgb(10 40 36 / .3); }
+.ia-whimsicraft button:disabled { cursor: default; translate: none; color: #7a5c48; background: var(--ia-grain), #eadbbd; box-shadow: inset 0 0 0 2px #c9b08a; }
+
+/* fields: cream-painted wells with a brown painted edge */
+.ia-whimsicraft label { font: 700 13px/1.3 var(--ia-font-label); color: var(--ia-ink); }
+.ia-whimsicraft label:has(> input[type=checkbox], > input[type=radio]) { font: 400 15.5px/1.3 var(--ia-font-body); }
+.ia-whimsicraft :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 12px; border: 2px solid var(--ia-text-muted); border-radius: var(--ia-cut-sm); background-color: #fffaee; color: var(--ia-text); font: 400 15.5px var(--ia-font-body); transition: border-color .15s, box-shadow .15s; }
+.ia-whimsicraft :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: var(--ia-purple); }
+.ia-whimsicraft :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-purple); box-shadow: 0 0 0 3px rgb(142 68 173 / .3); }
+.ia-whimsicraft ::placeholder { color: #87695a; }
+.ia-whimsicraft select { appearance: none; padding-right: 42px; background: #fffaee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='10' fill='%232a9d8f'/%3E%3Cpath d='M6.5 9l4.5 5 4.5-5' fill='none' stroke='%23fff8e6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center; }
+.ia-whimsicraft input[type=search] { padding-left: 36px; background: #fffaee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%233a1f12' stroke-width='2.2'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Cpath d='M10 10l4.5 4.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-whimsicraft [aria-invalid=true] { border-color: var(--ia-red-deep) !important; background-color: #fde8e2 !important; }
+.ia-whimsicraft .ia-error { color: var(--ia-red-deep); font: 700 13px var(--ia-font-label); }
+.ia-whimsicraft :is(input, select, textarea):disabled { color: #7a5c48; background: #efe2c6; border-style: dashed; border-color: #b59a78; }
+.ia-whimsicraft fieldset { padding: 10px 16px 14px; border: 2px dashed rgb(142 68 173 / .55); border-radius: var(--ia-cut); }
+.ia-whimsicraft legend { padding: 2px 10px; border-radius: var(--ia-cut-sm); color: var(--ia-cream); background: var(--ia-brush), var(--ia-teal-deep); font: 700 12.5px var(--ia-font-label); }
+
+/* checkbox: a painted tile ticked with a brush; radio: a wooden bead painted red with a yellow dot */
+.ia-whimsicraft :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: 2px solid var(--ia-text-muted); background: #fffaee; cursor: pointer; display: grid; place-content: center; transition: background-color .12s, border-color .12s; }
+.ia-whimsicraft input[type=checkbox] { border-radius: var(--ia-cut-sm); }
+.ia-whimsicraft input[type=radio] { border-radius: 50%; }
+.ia-whimsicraft :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-purple); background-color: #f7ecd4; }
+.ia-whimsicraft input[type=checkbox]:checked { border-color: var(--ia-teal-deep); background: var(--ia-brush), var(--ia-teal-deep); }
+.ia-whimsicraft input[type=checkbox]:checked::before { content: ""; width: 14px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cpath d='M1.8 6.4l3.6 3.8L12.4 1.8' fill='none' stroke='%23fff8e6' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; }
+.ia-whimsicraft input[type=radio]:checked { border-color: #6e1418; background: radial-gradient(circle, var(--ia-yellow) 0 3.5px, transparent 4px), radial-gradient(circle at 35% 30%, #e0524f, var(--ia-red-deep) 70%); }
+
+/* switch: a painted groove; on, it is teal with yellow dots; the knob is a painted wooden bead */
+.ia-whimsicraft input[type=checkbox][role=switch] { width: 50px; height: 28px; border: 2px solid var(--ia-text-muted); border-radius: 14px; background: #efe2c6; place-content: center start; padding: 0 3px; transition: background-color .2s; }
+.ia-whimsicraft input[type=checkbox][role=switch]::before { content: ""; width: 18px; height: 18px; margin: 0; border-radius: 50%; background: radial-gradient(circle, var(--ia-purple) 0 3px, transparent 3.5px), radial-gradient(circle at 35% 30%, #f8c08f, var(--ia-orange) 60%, #d27d3c); box-shadow: 0 2px 0 rgb(58 31 18 / .35); transition: translate .2s; }
+.ia-whimsicraft input[type=checkbox][role=switch]:checked { border-color: #145c54; background: radial-gradient(circle, rgb(241 196 15 / .9) 0 2px, transparent 2.6px) 0 0 / 8px 8px, var(--ia-teal-deep); }
+.ia-whimsicraft input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a spindle painted in bands, and a purple wooden knob */
+.ia-whimsicraft input[type=range] { appearance: none; height: 28px; background: transparent; }
+.ia-whimsicraft input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--ia-bands); box-shadow: 0 2px 0 rgb(58 31 18 / .25); }
+.ia-whimsicraft input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle, var(--ia-yellow) 0 4px, transparent 4.5px), radial-gradient(circle at 35% 30%, #b06ccd, var(--ia-purple-deep) 70%); box-shadow: 0 3px 0 #4f1f63, 0 5px 6px rgb(10 40 36 / .35); cursor: pointer; }
+.ia-whimsicraft input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: var(--ia-bands); }
+.ia-whimsicraft input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--ia-yellow) 0 4px, transparent 4.5px), radial-gradient(circle at 35% 30%, #b06ccd, var(--ia-purple-deep) 70%); }
+
+/* progress: a groove filled with teal paint and a row of yellow dots */
+.ia-whimsicraft progress { appearance: none; height: 16px; border: 2px solid var(--ia-text-muted); border-radius: 8px; background: #efe2c6; overflow: hidden; }
+.ia-whimsicraft progress::-webkit-progress-bar { background: #efe2c6; }
+.ia-whimsicraft progress::-webkit-progress-value { background: radial-gradient(circle, var(--ia-yellow) 0 2.5px, transparent 3px) 0 50% / 12px 12px repeat-x, var(--ia-teal-deep); }
+.ia-whimsicraft progress::-moz-progress-bar { background: radial-gradient(circle, var(--ia-yellow) 0 2.5px, transparent 3px) 0 50% / 12px 12px repeat-x, var(--ia-teal-deep); }
+
+/* app bar: a red-painted board edged with a row of yellow dots */
+.ia-whimsicraft .ia-appbar { height: 66px; padding: 0 12px 6px 18px; border-radius: var(--ia-cut); color: var(--ia-cream); background: radial-gradient(circle, var(--ia-yellow) 0 3px, transparent 3.6px) 6px 100% / 14px 12px repeat-x, var(--ia-brush), var(--ia-red); box-shadow: var(--ia-shadow); }
+.ia-whimsicraft .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-cream); font: 400 30px/1 var(--ia-font-display); text-decoration: none; }
+.ia-whimsicraft .ia-brand::before { content: ""; width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 13.5c0-1.4 1.8-1.6 2.3-.3.7 1.8-1.4 3.6-3.4 3.1-2.7-.6-3.3-4-1.4-6 2.4-2.5 6.6-1.6 7.8 1.6 1.5 3.9-1.6 7.9-5.6 7.8C7.9 19.6 5 15.6 6 11.5 7.3 6.4 13 4.2 17.6 6.4c4.6 2.2 6.1 8 3.6 12.3' fill='none' stroke='%23f1c40f' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center; }
+.ia-whimsicraft .ia-brand:hover { color: var(--ia-cream); text-decoration: none; }
+.ia-whimsicraft .ia-appbar nav { margin-left: 10px; gap: 4px; }
+.ia-whimsicraft .ia-appbar nav a { padding: 7px 12px; border-radius: var(--ia-cut-sm); color: var(--ia-cream); font: 700 13.5px var(--ia-font-label); text-decoration: none; }
+.ia-whimsicraft .ia-appbar nav a:hover { background: rgb(255 248 230 / .16); }
+.ia-whimsicraft .ia-appbar nav a[aria-current] { color: var(--ia-ink); background: var(--ia-brush), var(--ia-yellow); rotate: -2deg; box-shadow: 0 3px 0 #a88407; }
+.ia-whimsicraft .ia-appbar input[type=search] { border-color: #6e1418; }
+.ia-whimsicraft .ia-appbar button.ia-primary { color: var(--ia-cream); background: var(--ia-brush), var(--ia-purple-deep); box-shadow: 0 4px 0 #4f1f63, 0 8px 10px -6px rgb(10 40 36 / .45); }
+.ia-whimsicraft .ia-appbar button.ia-primary:hover { background: var(--ia-brush), var(--ia-purple); box-shadow: 0 6px 0 #4f1f63, 0 12px 14px -6px rgb(10 40 36 / .45); }
+
+/* frames: every panel is cream-painted wood inside a hand-painted border; the pattern changes panel to panel */
+.ia-whimsicraft :is(.ia-window, .ia-card, .ia-hero) { position: relative; border: 9px solid transparent; border-radius: var(--ia-cut); box-shadow: var(--ia-shadow); }
+.ia-whimsicraft .ia-window { background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-checks) border-box; background-size: auto, 14px 14px; }
+.ia-whimsicraft .ia-window__bar { min-height: 50px; padding: 0 14px 0 18px; color: var(--ia-cream); background: var(--ia-brush), var(--ia-purple-deep); }
+.ia-whimsicraft .ia-window__title { font: 400 21px/1 var(--ia-font-display); color: var(--ia-cream); }
+.ia-whimsicraft .ia-window__controls { gap: 8px; }
+.ia-whimsicraft .ia-window__controls button { width: 18px; height: 18px; padding: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe27a, var(--ia-yellow) 70%); box-shadow: 0 2px 0 rgb(30 10 40 / .5); }
+.ia-whimsicraft .ia-window__controls button:nth-child(2) { background: radial-gradient(circle at 35% 30%, #fbc79a, var(--ia-orange) 70%); }
+.ia-whimsicraft .ia-window__controls button:last-child { background: radial-gradient(circle at 35% 30%, #ef6a62, var(--ia-red) 70%); }
+.ia-whimsicraft .ia-window__controls button:hover { translate: 0 -1px; box-shadow: 0 3px 0 rgb(30 10 40 / .5); }
+.ia-whimsicraft .ia-window__body { padding: 20px; background: var(--ia-grain); }
+.ia-whimsicraft .ia-window__status { padding: 9px 20px; color: var(--ia-text-muted); background: var(--ia-surface-2); font: 700 12.5px var(--ia-font-label); }
+
+.ia-whimsicraft .ia-card { padding: 20px; background: var(--ia-grain) padding-box, linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, var(--ia-dots-yellow) border-box, var(--ia-purple) border-box; background-size: 320px 120px, auto, 12px 12px, auto; background-position: 0 0, 0 0, 1.5px 1.5px, 0 0; }
+.ia-whimsicraft .ia-stack > .ia-card:nth-child(2) { background-image: var(--ia-grain), linear-gradient(var(--ia-surface), var(--ia-surface)), radial-gradient(circle, var(--ia-teal-deep) 0 2.6px, transparent 3.2px); background-color: var(--ia-orange); background-clip: padding-box, padding-box, border-box; background-origin: padding-box, padding-box, border-box; }
+
+/* tabs: painted wooden tags; the open one is painted purple */
+.ia-whimsicraft [role=tablist] { gap: 8px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 0; background: radial-gradient(circle, rgb(142 68 173 / .55) 0 2px, transparent 2.6px) 0 100% / 10px 6px repeat-x; }
+.ia-whimsicraft [role=tab] { height: 38px; padding: 0 16px; border-radius: var(--ia-cut-sm); color: var(--ia-ink); background: var(--ia-brush), #f6e6c2; box-shadow: 0 3px 0 #c9b08a; font: 700 13px var(--ia-font-label); }
+.ia-whimsicraft [role=tab]:hover { background: var(--ia-brush), #fbe9b2; translate: 0 -1px; box-shadow: 0 4px 0 #c9b08a; }
+.ia-whimsicraft [role=tab]:active { translate: 0 2px; box-shadow: 0 1px 0 #c9b08a; }
+.ia-whimsicraft [role=tab][aria-selected=true] { color: var(--ia-cream); background: var(--ia-brush), var(--ia-purple-deep); box-shadow: 0 3px 0 #4f1f63; }
+
+/* table: a purple-painted head over a row of yellow dots, dotted painted lines between rows */
+.ia-whimsicraft table { font-size: 15px; }
+.ia-whimsicraft th { padding: 10px; color: var(--ia-cream); font: 700 12.5px var(--ia-font-label); background: var(--ia-brush), var(--ia-purple-deep); }
+.ia-whimsicraft th:first-child { border-radius: 8px 0 0 8px; }
+.ia-whimsicraft th:last-child { border-radius: 0 8px 8px 0; }
+.ia-whimsicraft td { padding: 10px; background: radial-gradient(circle, rgb(42 157 143 / .55) 0 1.4px, transparent 1.9px) 0 100% / 8px 4px repeat-x; }
+.ia-whimsicraft tbody tr:hover td { background-color: rgb(241 196 15 / .2); }
+
+/* badges: little painted wooden tiles, set a touch crooked */
+.ia-whimsicraft .ia-badge { height: 24px; padding: 0 10px; border-radius: var(--ia-cut-sm); color: var(--ia-ink); background: var(--ia-brush), var(--ia-orange); font: 700 11.5px var(--ia-font-label); box-shadow: 0 2px 0 rgb(58 31 18 / .3); rotate: -2deg; }
+.ia-whimsicraft .ia-badge[data-tone=success] { color: var(--ia-cream); background: var(--ia-brush), var(--ia-teal-deep); rotate: 1.5deg; }
+.ia-whimsicraft .ia-badge[data-tone=warning] { background: var(--ia-brush), var(--ia-yellow); rotate: -1deg; }
+.ia-whimsicraft .ia-badge[data-tone=danger] { color: var(--ia-cream); background: var(--ia-brush), var(--ia-red-deep); rotate: 2deg; }
+
+/* alerts: cream slips with a painted spiral */
+.ia-whimsicraft .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--ia-cut); background: var(--ia-surface); box-shadow: inset 6px 0 0 var(--ia-teal), var(--ia-shadow); }
+.ia-whimsicraft .ia-alert::before { content: ""; flex: none; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 10.5c0-1.2 1.6-1.4 2-.3.6 1.5-1.2 3-2.9 2.6-2.3-.5-2.8-3.4-1.2-5.1 2-2.1 5.6-1.4 6.6 1.4 1.3 3.3-1.4 6.7-4.8 6.6-4-.1-6.3-3.7-5.4-7.2' fill='none' stroke='%231f7a6f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center; }
+.ia-whimsicraft .ia-alert[data-tone=danger] { color: #7a1a1e; background: #fde8e2; box-shadow: inset 6px 0 0 var(--ia-red), var(--ia-shadow); }
+.ia-whimsicraft .ia-alert[data-tone=danger]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 10.5c0-1.2 1.6-1.4 2-.3.6 1.5-1.2 3-2.9 2.6-2.3-.5-2.8-3.4-1.2-5.1 2-2.1 5.6-1.4 6.6 1.4 1.3 3.3-1.4 6.7-4.8 6.6-4-.1-6.3-3.7-5.4-7.2' fill='none' stroke='%23b02a30' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* menu: a cream board in a thin dotted frame */
+.ia-whimsicraft .ia-menu { padding: 6px; border: 6px solid transparent; border-radius: var(--ia-cut); background: linear-gradient(var(--ia-surface), var(--ia-surface)) padding-box, radial-gradient(circle, var(--ia-yellow) 0 1.8px, transparent 2.3px) 0 0 / 8px 8px border-box, var(--ia-teal-deep) border-box; box-shadow: var(--ia-shadow); font-size: 15.5px; }
+.ia-whimsicraft .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: var(--ia-cut-sm); }
+.ia-whimsicraft .ia-menu [role=menuitem]:hover { background: rgb(241 196 15 / .38); }
+.ia-whimsicraft .ia-menu [aria-disabled=true] { color: #87695a; }
+.ia-whimsicraft .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-whimsicraft .ia-menu [role=separator] { height: 6px; margin: 5px 8px; border-radius: 3px; background: var(--ia-bands); }
+
+/* tooltip: a little purple-painted sign */
+.ia-whimsicraft [role=tooltip] { padding: 5px 12px; border-radius: var(--ia-cut-sm); color: var(--ia-cream); background: var(--ia-brush), var(--ia-purple-deep); font: 700 12px var(--ia-font-label); box-shadow: 0 3px 0 #4f1f63; }
+
+/* disclosure */
+.ia-whimsicraft details { border: 2px solid rgb(107 74 58 / .45); border-radius: var(--ia-cut); background: var(--ia-surface); }
+.ia-whimsicraft details + details { margin-top: 10px; }
+.ia-whimsicraft summary { padding: 10px 16px; list-style: none; display: flex; align-items: center; gap: 12px; color: var(--ia-purple-deep); font: 400 19px var(--ia-font-display); cursor: pointer; }
+.ia-whimsicraft summary::-webkit-details-marker { display: none; }
+.ia-whimsicraft summary::before { content: ""; flex: none; width: 0; height: 0; border: 7px solid transparent; border-left: 10px solid var(--ia-red); translate: 3px 0; transition: rotate .15s; }
+.ia-whimsicraft details[open] summary::before { rotate: 90deg; }
+.ia-whimsicraft summary:hover { background: rgb(241 196 15 / .22); }
+.ia-whimsicraft details p { margin: 0; padding: 0 18px 14px 46px; color: var(--ia-text-muted); }
+
+/* hero: a yellow-painted board in a red dotted frame, with a collage of patterned scraps pasted on one side */
+.ia-whimsicraft .ia-hero { overflow: hidden; padding: 48px 44px 52px; background: linear-gradient(var(--ia-yellow), var(--ia-yellow)) padding-box, var(--ia-dots-teal) border-box, var(--ia-red) border-box; background-size: auto, 12px 12px, auto; background-position: 0 0, 1.5px 1.5px, 0 0; }
+.ia-whimsicraft .ia-hero::before,
+.ia-whimsicraft .ia-hero::after { content: ""; position: absolute; pointer-events: none; box-shadow: 2px 4px 6px rgb(58 31 18 / .3); }
+.ia-whimsicraft .ia-hero::before { right: 6%; top: 14%; width: 22%; aspect-ratio: 1; background: var(--ia-checks); background-color: var(--ia-teal-deep); rotate: 9deg; clip-path: polygon(0 2%, 30% 0, 62% 3%, 100% 0, 98% 40%, 100% 72%, 97% 100%, 60% 97%, 22% 100%, 0 96%, 3% 60%); }
+.ia-whimsicraft .ia-hero::after { right: 16%; top: 42%; width: 20%; aspect-ratio: 1.3; background: radial-gradient(circle, var(--ia-yellow) 0 3px, transparent 3.6px) 0 0 / 14px 14px, var(--ia-purple); rotate: -7deg; clip-path: polygon(2% 0, 40% 3%, 100% 0, 97% 50%, 100% 100%, 50% 96%, 0 100%, 3% 45%); }
+.ia-whimsicraft .ia-hero > * { position: relative; z-index: 1; }
+.ia-whimsicraft .ia-hero h1 { max-width: 13ch; color: var(--ia-purple-deep); font-size: clamp(38px, 5.6vw, 58px); line-height: 1.05; text-wrap: balance; }
+.ia-whimsicraft .ia-hero p { max-width: 34ch; color: var(--ia-ink); font-size: 18.5px; }
+.ia-whimsicraft .ia-hero .ia-actions { gap: 16px; margin-top: 6px; }
+.ia-whimsicraft .ia-hero button:not(.ia-primary) { background: var(--ia-brush), var(--ia-cream); box-shadow: 0 4px 0 #c79a0a, 0 8px 10px -6px rgb(10 40 36 / .45); }
+
+/* pricing: painted boards; the popular plan gets the harlequin frame */
+.ia-whimsicraft .ia-pricing .ia-card:nth-child(2) { background-image: var(--ia-grain), linear-gradient(#fff6d6, #fff6d6), conic-gradient(var(--ia-yellow) 25%, var(--ia-red) 0 50%, var(--ia-yellow) 0 75%, var(--ia-red) 0); background-size: 320px 120px, auto, 14px 14px; background-color: var(--ia-red); background-clip: padding-box, padding-box, border-box; background-origin: padding-box, padding-box, border-box; }
+.ia-whimsicraft .ia-price { color: var(--ia-red-deep); font: 400 44px/1 var(--ia-font-display); }
+.ia-whimsicraft .ia-price small { font: 400 15px var(--ia-font-body); }
+.ia-whimsicraft .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-whimsicraft .ia-pricing li { position: relative; padding-left: 26px; }
+.ia-whimsicraft .ia-pricing li::before { content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 10.5c0-1.2 1.6-1.4 2-.3.6 1.5-1.2 3-2.9 2.6-2.3-.5-2.8-3.4-1.2-5.1 2-2.1 5.6-1.4 6.6 1.4 1.3 3.3-1.4 6.7-4.8 6.6-4-.1-6.3-3.7-5.4-7.2' fill='none' stroke='%238e44ad' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+
+@media (max-width: 480px) {
+  .ia-whimsicraft h1 { font-size: 32px; }
+  .ia-whimsicraft .ia-appbar { gap: 10px; padding-left: 12px; }
+  .ia-whimsicraft .ia-brand { font-size: 25px; }
+  .ia-whimsicraft .ia-appbar button { padding-inline: 12px; }
+  .ia-whimsicraft .ia-window__body { padding: 18px 14px; }
+  .ia-whimsicraft .ia-card { padding: 16px; }
+  .ia-whimsicraft .ia-hero { padding: 34px 20px 150px; }
+  .ia-whimsicraft .ia-hero::before { right: 10%; top: auto; bottom: 18px; width: 92px; }
+  .ia-whimsicraft .ia-hero::after { right: 34%; top: auto; bottom: 30px; width: 84px; }
+  .ia-whimsicraft .ia-hero h1 { font-size: 34px; }
+  .ia-whimsicraft .ia-hero p { font-size: 17px; }
+}

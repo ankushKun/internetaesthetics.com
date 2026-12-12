@@ -1,0 +1,16 @@
+{
+  "fonts": [
+    { "family": "Covered By Your Grace", "weights": "400" },
+    { "family": "Crimson Pro", "weights": "400;700" },
+    { "family": "Cutive Mono", "weights": "400" }
+  ],
+  "notes": [
+    "Set the page on a brown felt board (#5c3d2e with a fine fuzz and a soft mottle) under one warm practical lamp: an amber pool of light from the top left and a dark vignette at the edges, like a stop-motion tabletop. No gloss, no neon, no corporate polish.",
+    "Build everything from cut paper with real depth: panels are cream paper #f2e5c9 with a fibre grain, laid over a second sheet of coloured paper (mustard #d9a441, rust #b85c38 or sage) that peeks out a few pixels, slightly askew. Shadows are soft lamp shadows that fall down and away, never glows.",
+    "Use felt for strips and fills (the mustard window band, table heads, badges, the switch track), corrugated cardboard (#c9a26e with fine vertical ribs) for the app bar, twisted yarn for anything that runs or fills (the range track, progress, rules, the menu separator), sewing buttons and wooden beads for knobs, radios and markers.",
+    "Keep the palette warm and muted: mustard #d9a441, rust #b85c38 (#9a4527 when it carries cream text, about 5.6:1), moss #6b8e5a (#4f6b40 for text and focus), cream #f2e5c9 and felt brown #5c3d2e; ink is #3e2a1e, muted #6a5040.",
+    "Buttons are cut paper on a coloured backing: cream on moss for ordinary actions, rust with cream text on mustard for the main action. Hover lifts the paper off the table, press lays it flat on its backing.",
+    "Type is Covered By Your Grace (a marker hand) for headings, prices and the brand, Crimson Pro 16.5px for reading, and Cutive Mono, a typewriter, in bold for labels, buttons, nav, tabs and table heads.",
+    "No puppets, paper houses, woodland animals or yarn balls drawn as objects: the craft lives in the paper, felt, yarn, cardboard and buttons that the controls are made of."
+  ]
+}

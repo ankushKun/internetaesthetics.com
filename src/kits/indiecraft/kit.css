@@ -1,0 +1,222 @@
+/* Indiecraft, the craft-table side of the late 2000s indie years, as a working product: a stop-motion tabletop under
+   a warm practical lamp, a brown felt board, cream paper cut by hand and layered over coloured sheets so every panel
+   has real depth, mustard felt strips, corrugated cardboard, yarn for anything that fills or runs, sewing buttons and
+   wooden beads for knobs, a typewriter for labels and a marker hand for headings. No puppets, houses or animals. */
+.ia-indiecraft {
+  --ia-bg: #5c3d2e;
+  --ia-surface: #f2e5c9;
+  --ia-surface-2: #eadbb9;
+  --ia-text: #3e2a1e;
+  --ia-text-muted: #6a5040;
+  --ia-border: #c9b089;
+  --ia-accent: #9a4527;
+  --ia-accent-text: #f7eedb;
+  --ia-focus: #4f6b40;
+  --ia-success: #4f6b40;
+  --ia-warning: #d9a441;
+  --ia-danger: #9a3a22;
+  --ia-radius: 4px;
+  --ia-shadow: 0 16px 22px -12px rgb(28 14 6 / .6), 0 2px 3px rgb(28 14 6 / .3);
+  --ia-font-body: "Crimson Pro", Georgia, serif;
+  --ia-font-display: "Covered By Your Grace", "Marker Felt", "Comic Sans MS", cursive;
+  --ia-font-mono: "Cutive Mono", "Courier New", monospace;
+  --ia-ink: #3e2a1e;
+  --ia-mustard: #d9a441;
+  --ia-rust: #b85c38;
+  --ia-rust-deep: #9a4527;
+  --ia-moss: #6b8e5a;
+  --ia-moss-deep: #4f6b40;
+  --ia-cream: #f2e5c9;
+  --ia-paper: #f7eedb;
+  /* paper fibre, felt fuzz and twisted yarn: the three materials everything is made of */
+  --ia-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --ia-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --ia-yarn: repeating-linear-gradient(-62deg, rgb(255 255 255 / .2) 0 2px, transparent 2px 5px, rgb(40 20 8 / .18) 5px 6px, transparent 6px 8px);
+  --ia-lamp: radial-gradient(70% 60% at 18% 0%, rgb(255 196 120 / .34), transparent 70%);
+  color: var(--ia-text);
+  font: 400 16.5px/1.5 var(--ia-font-body);
+  background:
+    var(--ia-lamp),
+    radial-gradient(140% 110% at 30% 20%, transparent 50%, rgb(24 12 6 / .55)),
+    var(--ia-felt),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .07 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    var(--ia-bg);
+}
+
+/* type: a marker hand for headings, a warm book serif for reading, a typewriter for labels */
+.ia-indiecraft :is(h1, h2, h3) { font-family: var(--ia-font-display); font-weight: 400; color: var(--ia-ink); letter-spacing: .01em; }
+.ia-indiecraft h1 { font-size: 44px; line-height: 1.05; }
+.ia-indiecraft h2 { font-size: 30px; line-height: 1.1; }
+.ia-indiecraft h3 { font-size: 23px; line-height: 1.15; }
+.ia-indiecraft a { color: var(--ia-rust-deep); text-decoration: underline; text-decoration-color: rgb(184 92 56 / .5); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ia-indiecraft a:hover { color: var(--ia-ink); text-decoration-color: var(--ia-mustard); }
+.ia-indiecraft small { color: var(--ia-text-muted); font-size: 14.5px; }
+.ia-indiecraft strong { font-weight: 700; }
+.ia-indiecraft code { font: 14px var(--ia-font-mono); padding: 1px 6px; background: rgb(217 164 65 / .28); white-space: nowrap; }
+.ia-indiecraft kbd { font: 13px var(--ia-font-mono); padding: 1px 7px; border-radius: 3px; background: var(--ia-paper); box-shadow: 0 0 0 1px #c9b089, 0 2px 0 #b99c71; }
+.ia-indiecraft blockquote { margin: 0; padding: 10px 16px; background: var(--ia-fibre), #ecdcb8; border-left: 6px solid var(--ia-moss); color: #4b3526; font: 400 26px/1.15 var(--ia-font-display); rotate: -.6deg; box-shadow: 0 6px 10px -6px rgb(28 14 6 / .45); }
+.ia-indiecraft hr { border: 0; height: 6px; width: 100%; border-radius: 3px; background: var(--ia-yarn), var(--ia-moss); }
+.ia-indiecraft :focus-visible { outline: 3px solid var(--ia-focus); outline-offset: 3px; }
+
+/* buttons: cut paper on a coloured backing sheet; hover lifts it off the table, press lays it flat; the main action is rust paper */
+.ia-indiecraft button { height: 42px; padding: 0 18px; border: 0; border-radius: 3px 5px 2px 4px; cursor: pointer; color: var(--ia-ink); background: var(--ia-fibre), var(--ia-paper); box-shadow: 3px 3px 0 var(--ia-moss), 0 8px 10px -6px rgb(28 14 6 / .5); font: 400 14.5px/1 var(--ia-font-mono); letter-spacing: .03em; transition: translate .12s, box-shadow .12s, background-color .12s; }
+.ia-indiecraft button:hover { translate: -1px -2px; box-shadow: 4px 5px 0 var(--ia-moss), 0 12px 14px -6px rgb(28 14 6 / .5); }
+.ia-indiecraft button:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--ia-moss), 0 2px 3px rgb(28 14 6 / .35); }
+.ia-indiecraft button.ia-primary { color: var(--ia-paper); background: var(--ia-fibre), var(--ia-rust-deep); box-shadow: 3px 3px 0 var(--ia-mustard), 0 8px 10px -6px rgb(28 14 6 / .5); }
+.ia-indiecraft button.ia-primary:hover { background: var(--ia-fibre), #a74d2c; box-shadow: 4px 5px 0 var(--ia-mustard), 0 12px 14px -6px rgb(28 14 6 / .5); }
+.ia-indiecraft button.ia-primary:active { box-shadow: 1px 1px 0 var(--ia-mustard), 0 2px 3px rgb(28 14 6 / .35); }
+.ia-indiecraft button:disabled { cursor: default; translate: none; color: #75604d; background: #e4d6b8; box-shadow: inset 0 0 0 1.5px #c9b089; }
+
+/* fields: cream paper wells pressed into the sheet */
+.ia-indiecraft label { font: 400 15px/1.3 var(--ia-font-mono); color: var(--ia-ink); }
+.ia-indiecraft label:has(> input[type=checkbox], > input[type=radio]) { font: 400 16.5px/1.3 var(--ia-font-body); letter-spacing: 0; }
+.ia-indiecraft :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { min-height: 42px; padding: 8px 12px; border: 1.5px solid #c2a67c; border-radius: 3px; background-color: #fbf5e8; color: var(--ia-text); font: 400 16.5px var(--ia-font-body); box-shadow: inset 0 2px 3px rgb(92 61 46 / .16); transition: border-color .15s, box-shadow .15s; }
+.ia-indiecraft :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):hover { border-color: #a6875c; }
+.ia-indiecraft :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { outline: none; border-color: var(--ia-moss-deep); box-shadow: inset 0 2px 3px rgb(92 61 46 / .16), 0 0 0 3px rgb(107 142 90 / .35); }
+.ia-indiecraft ::placeholder { color: #85705b; }
+.ia-indiecraft select { appearance: none; padding-right: 40px; background: #fbf5e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1.5 1.5l5.5 6 5.5-6' fill='none' stroke='%233e2a1e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.ia-indiecraft input[type=search] { padding-left: 36px; background: #fbf5e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%233e2a1e' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Cpath d='M10 10l4.5 4.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 12px center; }
+.ia-indiecraft [aria-invalid=true] { border-color: var(--ia-danger) !important; background-color: #f8e6dc !important; }
+.ia-indiecraft .ia-error { color: var(--ia-danger); font: 400 20px/1.1 var(--ia-font-display); }
+.ia-indiecraft :is(input, select, textarea):disabled { color: #75604d; background: #e8dcc1; border-style: dashed; box-shadow: none; }
+.ia-indiecraft fieldset { padding: 10px 16px 14px; border: 0; border-radius: 4px; background: var(--ia-fibre), #ead9b4; box-shadow: inset 0 1px 3px rgb(92 61 46 / .25); }
+.ia-indiecraft legend { float: left; width: 100%; margin-bottom: 6px; padding: 0; color: var(--ia-moss-deep); font: 400 24px/1.2 var(--ia-font-display); }
+.ia-indiecraft legend + * { clear: both; }
+
+/* checkbox: a paper square ticked in rust yarn; radio: a cloth hole filled with a sewing button */
+.ia-indiecraft :is(input[type=checkbox], input[type=radio]) { appearance: none; margin: 0; flex: none; width: 22px; height: 22px; border: 1.5px solid #a6875c; background: #fbf5e8; box-shadow: inset 0 2px 2px rgb(92 61 46 / .18); cursor: pointer; display: grid; place-content: center; transition: background-color .12s, border-color .12s; }
+.ia-indiecraft input[type=checkbox] { border-radius: 3px; }
+.ia-indiecraft input[type=radio] { border-radius: 50%; }
+.ia-indiecraft :is(input[type=checkbox], input[type=radio]):hover { border-color: var(--ia-moss-deep); background-color: #f4ead3; }
+.ia-indiecraft input[type=checkbox]:checked::before { content: ""; width: 20px; height: 18px; margin: -4px -4px 0 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='18'%3E%3Cpath d='M3 9.5l4.5 5L17.5 3' fill='none' stroke='%239a4527' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 9.5l4.5 5L17.5 3' fill='none' stroke='%23f2b48f' stroke-width='1' stroke-dasharray='1.5 2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+.ia-indiecraft input[type=radio]:checked::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 38% 40%, #5c3d2e 0 1.3px, transparent 1.6px), radial-gradient(circle at 62% 40%, #5c3d2e 0 1.3px, transparent 1.6px), radial-gradient(circle at 38% 62%, #5c3d2e 0 1.3px, transparent 1.6px), radial-gradient(circle at 62% 62%, #5c3d2e 0 1.3px, transparent 1.6px), radial-gradient(circle, transparent 0 5px, rgb(0 0 0 / .18) 5.5px 6px, transparent 6.5px), radial-gradient(circle at 40% 35%, #d77a52, var(--ia-rust-deep)); box-shadow: 0 1px 2px rgb(28 14 6 / .5); }
+
+/* switch: a felt strip with a wooden bead that slides along it */
+.ia-indiecraft input[type=checkbox][role=switch] { width: 48px; height: 26px; border: 0; border-radius: 13px; background: var(--ia-felt), #b9a07a; box-shadow: inset 0 2px 3px rgb(28 14 6 / .35); place-content: center start; padding: 0 3px; transition: background-color .2s; }
+.ia-indiecraft input[type=checkbox][role=switch]::before { content: ""; width: 20px; height: 20px; margin: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d7a6, #c89a5e 55%, #8f6536); box-shadow: 0 2px 3px rgb(28 14 6 / .5); transition: translate .2s; }
+.ia-indiecraft input[type=checkbox][role=switch]:checked { background: var(--ia-felt), var(--ia-moss-deep); }
+.ia-indiecraft input[type=checkbox][role=switch]:checked::before { translate: 22px 0; }
+
+/* range: a strand of mustard yarn and a wooden bead */
+.ia-indiecraft input[type=range] { appearance: none; height: 26px; background: transparent; }
+.ia-indiecraft input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ia-yarn), var(--ia-mustard); box-shadow: 0 2px 2px rgb(28 14 6 / .25); }
+.ia-indiecraft input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle, #5c3d2e 0 2.5px, transparent 3px), radial-gradient(circle at 35% 30%, #f3d7a6, #c89a5e 55%, #8f6536); box-shadow: 0 3px 4px rgb(28 14 6 / .45); cursor: pointer; }
+.ia-indiecraft input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--ia-yarn), var(--ia-mustard); }
+.ia-indiecraft input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d7a6, #c89a5e 55%, #8f6536); }
+
+/* progress: rust yarn wound along a pressed paper slot */
+.ia-indiecraft progress { appearance: none; height: 14px; border: 0; border-radius: 7px; background: #e3d2ad; box-shadow: inset 0 2px 3px rgb(92 61 46 / .3); overflow: hidden; }
+.ia-indiecraft progress::-webkit-progress-bar { background: #e3d2ad; box-shadow: inset 0 2px 3px rgb(92 61 46 / .3); }
+.ia-indiecraft progress::-webkit-progress-value { border-radius: 7px; background: var(--ia-yarn), var(--ia-rust); }
+.ia-indiecraft progress::-moz-progress-bar { border-radius: 7px; background: var(--ia-yarn), var(--ia-rust); }
+
+/* app bar: a strip of corrugated cardboard */
+.ia-indiecraft .ia-appbar { height: 64px; padding: 0 12px 0 18px; border-radius: 3px; color: var(--ia-ink); background: linear-gradient(180deg, rgb(255 236 200 / .22), transparent 40%, rgb(60 34 14 / .14)), repeating-linear-gradient(90deg, rgb(80 50 22 / .09) 0 2px, transparent 2px 7px), var(--ia-fibre), #c9a26e; box-shadow: var(--ia-shadow); }
+.ia-indiecraft .ia-brand { display: flex; align-items: center; gap: 10px; color: var(--ia-ink); font: 400 32px/1 var(--ia-font-display); text-decoration: none; }
+.ia-indiecraft .ia-brand::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 38% 40%, #3e2a1e 0 1.6px, transparent 2px), radial-gradient(circle at 62% 40%, #3e2a1e 0 1.6px, transparent 2px), radial-gradient(circle at 38% 62%, #3e2a1e 0 1.6px, transparent 2px), radial-gradient(circle at 62% 62%, #3e2a1e 0 1.6px, transparent 2px), radial-gradient(circle, transparent 0 8px, rgb(0 0 0 / .2) 8.5px 9.5px, transparent 10px), radial-gradient(circle at 40% 35%, #8fb07d, var(--ia-moss-deep)); box-shadow: 0 2px 3px rgb(28 14 6 / .45); }
+.ia-indiecraft .ia-brand:hover { color: var(--ia-ink); text-decoration: none; }
+.ia-indiecraft .ia-appbar nav { margin-left: 10px; gap: 4px; }
+.ia-indiecraft .ia-appbar nav a { padding: 7px 12px; border-radius: 3px; color: var(--ia-ink); font: 400 14.5px var(--ia-font-mono); text-decoration: none; }
+.ia-indiecraft .ia-appbar nav a:hover { background: rgb(247 238 219 / .45); }
+.ia-indiecraft .ia-appbar nav a[aria-current] { background: var(--ia-fibre), var(--ia-paper); box-shadow: 2px 2px 0 var(--ia-rust), 0 4px 6px -3px rgb(28 14 6 / .45); rotate: -1.5deg; }
+.ia-indiecraft .ia-appbar input[type=search] { border-color: #a6875c; }
+
+/* window: cream paper on a moss sheet, under a mustard felt strip */
+.ia-indiecraft :is(.ia-window, .ia-card, .ia-hero) { position: relative; isolation: isolate; }
+.ia-indiecraft .ia-window { border-radius: 3px 5px 3px 4px; background: var(--ia-fibre), var(--ia-surface); box-shadow: 6px 6px 0 var(--ia-moss), var(--ia-shadow); }
+.ia-indiecraft .ia-window__bar { min-height: 50px; padding: 0 14px 0 18px; border-radius: 3px 5px 0 0; background: var(--ia-felt), var(--ia-mustard); box-shadow: inset 0 -2px 0 rgb(92 61 46 / .2); }
+.ia-indiecraft .ia-window__title { font: 400 24px/1 var(--ia-font-display); color: var(--ia-ink); }
+.ia-indiecraft .ia-window__controls { gap: 8px; }
+.ia-indiecraft .ia-window__controls button { width: 18px; height: 18px; padding: 0; border-radius: 50%; box-shadow: 0 2px 2px rgb(28 14 6 / .4); background: radial-gradient(circle at 40% 42%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 60% 58%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 40% 35%, #8fb07d, var(--ia-moss-deep)); }
+.ia-indiecraft .ia-window__controls button:nth-child(2) { background: radial-gradient(circle at 40% 42%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 60% 58%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 40% 35%, #f7eedb, #d8c49e); }
+.ia-indiecraft .ia-window__controls button:last-child { background: radial-gradient(circle at 40% 42%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 60% 58%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 40% 35%, #d77a52, var(--ia-rust-deep)); }
+.ia-indiecraft .ia-window__controls button:hover { translate: 0 -1px; box-shadow: 0 3px 3px rgb(28 14 6 / .4); }
+.ia-indiecraft .ia-window__body { padding: 20px; }
+.ia-indiecraft .ia-window__status { padding: 9px 20px; border-top: 1.5px dashed #c2a67c; color: var(--ia-text-muted); font: 400 13.5px var(--ia-font-mono); }
+
+/* card: cream paper layered over a sheet of coloured paper, a little askew */
+.ia-indiecraft .ia-card { padding: 22px; border-radius: 4px 3px 5px 3px; background: none; }
+.ia-indiecraft .ia-card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 4px 3px 5px 3px; background: var(--ia-fibre), var(--ia-surface); box-shadow: var(--ia-shadow); }
+.ia-indiecraft .ia-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 4px; background: var(--ia-fibre), var(--ia-mustard); rotate: 1.4deg; translate: 5px 6px; box-shadow: 0 10px 16px -10px rgb(28 14 6 / .6); }
+.ia-indiecraft .ia-stack > .ia-card:nth-child(2)::before { background: var(--ia-fibre), var(--ia-rust); rotate: -1.2deg; }
+.ia-indiecraft .ia-card > h2 { margin-top: -4px; }
+
+/* tabs: file tabs cut from different coloured paper; the open one is cream and joins the sheet */
+.ia-indiecraft [role=tablist] { gap: 6px; flex-wrap: wrap; border-bottom: 2px solid #c2a67c; }
+.ia-indiecraft [role=tab] { height: 38px; margin-bottom: -2px; padding: 0 16px; border-radius: 6px 8px 0 0; color: var(--ia-ink); background: var(--ia-fibre), #e0c98f; box-shadow: none; font: 400 14px var(--ia-font-mono); }
+.ia-indiecraft [role=tab]:nth-child(3) { background: var(--ia-fibre), #c8d3ad; }
+.ia-indiecraft [role=tab]:hover { translate: 0 -2px; box-shadow: none; }
+.ia-indiecraft [role=tab]:active { translate: 0; box-shadow: none; }
+.ia-indiecraft [role=tab][aria-selected=true] { background: var(--ia-fibre), var(--ia-paper); box-shadow: inset 0 3px 0 var(--ia-rust), 0 -3px 5px -3px rgb(28 14 6 / .3); translate: 0; }
+
+/* table: typed heads on a mustard strip, faint ruled rows, a felt highlight on hover */
+.ia-indiecraft table { font-size: 16px; }
+.ia-indiecraft th { padding: 9px 10px; color: var(--ia-ink); font: 400 13.5px var(--ia-font-mono); letter-spacing: .04em; background: var(--ia-felt), rgb(217 164 65 / .55); }
+.ia-indiecraft td { padding: 9px 10px; border-bottom: 1px solid #d9c49c; }
+.ia-indiecraft tbody tr:hover td { background: rgb(107 142 90 / .16); }
+
+/* badges: little felt shapes */
+.ia-indiecraft .ia-badge { height: 24px; padding: 0 10px; border-radius: 12px 10px 12px 9px; color: var(--ia-ink); background: var(--ia-felt), #e3cf9c; font: 400 13px var(--ia-font-mono); box-shadow: 0 2px 2px rgb(28 14 6 / .25); }
+.ia-indiecraft .ia-badge[data-tone=success] { color: var(--ia-paper); background: var(--ia-felt), var(--ia-moss-deep); }
+.ia-indiecraft .ia-badge[data-tone=warning] { background: var(--ia-felt), var(--ia-mustard); }
+.ia-indiecraft .ia-badge[data-tone=danger] { color: var(--ia-paper); background: var(--ia-felt), var(--ia-danger); }
+
+/* alerts: paper notes held by a sewing button */
+.ia-indiecraft .ia-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 3px; background: var(--ia-fibre), var(--ia-paper); box-shadow: 4px 4px 0 var(--ia-moss), 0 8px 10px -6px rgb(28 14 6 / .45); }
+.ia-indiecraft .ia-alert::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 40% 42%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 60% 58%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 40% 35%, #8fb07d, var(--ia-moss-deep)); box-shadow: 0 1px 2px rgb(28 14 6 / .5); }
+.ia-indiecraft .ia-alert[data-tone=danger] { color: #7a2c18; background: var(--ia-fibre), #f6e2d6; box-shadow: 4px 4px 0 var(--ia-rust), 0 8px 10px -6px rgb(28 14 6 / .45); }
+.ia-indiecraft .ia-alert[data-tone=danger]::before { background: radial-gradient(circle at 40% 42%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 60% 58%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 40% 35%, #d77a52, var(--ia-rust-deep)); }
+
+/* menu: an index card on a felt backing */
+.ia-indiecraft .ia-menu { padding: 6px; border-radius: 3px; background: var(--ia-fibre), var(--ia-paper); box-shadow: 4px 4px 0 var(--ia-mustard), var(--ia-shadow); font-size: 16.5px; }
+.ia-indiecraft .ia-menu [role=menuitem] { padding: 7px 12px; border-radius: 3px; }
+.ia-indiecraft .ia-menu [role=menuitem]:hover { background: var(--ia-felt), rgb(217 164 65 / .45); }
+.ia-indiecraft .ia-menu [aria-disabled=true] { color: #85705b; }
+.ia-indiecraft .ia-menu [aria-disabled=true]:hover { background: none; }
+.ia-indiecraft .ia-menu [role=separator] { height: 4px; margin: 5px 8px; border-radius: 2px; background: var(--ia-yarn), var(--ia-moss); }
+.ia-indiecraft .ia-menu kbd { box-shadow: none; background: none; }
+
+/* tooltip: a paper flag with a notched tail */
+.ia-indiecraft [role=tooltip] { padding: 5px 22px 5px 12px; color: var(--ia-paper); background: var(--ia-fibre), var(--ia-moss-deep); font: 400 13.5px var(--ia-font-mono); clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); filter: drop-shadow(0 3px 3px rgb(28 14 6 / .4)); }
+
+/* disclosure */
+.ia-indiecraft details { border-radius: 3px; background: var(--ia-fibre), var(--ia-paper); box-shadow: 0 0 0 1.5px #d2bb92; }
+.ia-indiecraft details + details { margin-top: 10px; }
+.ia-indiecraft summary { padding: 10px 16px; list-style: none; display: flex; align-items: center; gap: 12px; font: 400 22px var(--ia-font-display); cursor: pointer; }
+.ia-indiecraft summary::-webkit-details-marker { display: none; }
+.ia-indiecraft summary::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 40% 42%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 60% 58%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 40% 35%, #f0c46e, #b8832a); box-shadow: 0 1px 2px rgb(28 14 6 / .5); transition: rotate .2s; }
+.ia-indiecraft details[open] summary::before { rotate: 90deg; background: radial-gradient(circle at 40% 42%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 60% 58%, rgb(40 20 8 / .6) 0 1.2px, transparent 1.5px), radial-gradient(circle at 40% 35%, #d77a52, var(--ia-rust-deep)); }
+.ia-indiecraft summary:hover { background: rgb(217 164 65 / .2); }
+.ia-indiecraft details p { margin: 0; padding: 0 18px 14px 46px; color: var(--ia-text-muted); }
+
+/* hero: a lit paper stage; torn sheets of moss, mustard and rust are layered along its foot */
+.ia-indiecraft .ia-hero { padding: 48px 44px 92px; border-radius: 4px; background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60' preserveAspectRatio='none'%3E%3Cpath d='M0 14.0 L0 13.4 L12 13.6 L21 12.5 L30 13.5 L39 15.5 L51 12.3 L69 13.7 L81 12.5 L99 12.4 L108 15.6 L117 14.3 L135 12.4 L147 12.4 L159 13.2 L171 14.1 L186 14.2 L198 12.6 L210 13.5 L219 14.2 L231 14.0 L249 15.0 L267 14.3 L285 13.5 L297 15.1 L309 12.5 L324 14.1 L339 14.8 L354 14.4 L363 12.6 L381 12.8 L396 12.7 L414 13.7 L423 15.0 L438 13.4 L453 14.3 L471 12.4 L480 15.6 L498 14.7 L507 12.4 L522 14.5 L540 13.2 L558 15.4 L573 12.3 L591 13.5 L600 14.0 L600 14.0 V60 H0Z' fill='%23d9a441'/%3E%3Cpath d='M0 28.0 L0 29.0 L12 28.9 L30 27.6 L48 26.5 L66 27.6 L81 29.4 L99 29.3 L114 28.7 L129 28.7 L147 29.6 L159 26.5 L171 27.0 L183 26.2 L195 27.1 L204 26.7 L219 28.4 L234 29.6 L243 27.8 L261 27.6 L279 26.6 L297 26.4 L306 29.7 L324 26.8 L339 28.4 L348 26.2 L360 28.1 L375 28.4 L384 29.3 L402 26.7 L417 29.6 L432 27.9 L441 29.3 L459 27.9 L474 26.5 L483 28.9 L498 27.9 L510 28.1 L522 29.6 L537 26.7 L546 28.9 L561 29.7 L570 28.7 L585 28.1 L597 27.5 L600 28.0 V60 H0Z' fill='%23b85c38'/%3E%3Cpath d='M0 41.0 L0 41.1 L15 41.5 L27 42.1 L45 41.9 L57 39.9 L75 40.5 L84 42.8 L99 40.9 L111 41.7 L126 40.8 L141 42.6 L156 39.5 L165 40.0 L177 40.4 L195 41.4 L204 40.9 L219 42.1 L228 42.2 L237 42.5 L249 40.9 L261 40.8 L276 39.5 L294 40.9 L303 41.8 L315 42.8 L324 39.7 L342 42.1 L354 41.4 L372 41.6 L387 39.8 L399 39.3 L408 41.1 L420 40.8 L432 42.2 L444 39.3 L456 40.3 L468 41.9 L483 40.1 L501 42.2 L510 42.5 L525 42.4 L543 42.2 L555 41.1 L564 42.3 L576 41.4 L588 39.8 L600 41.0 V60 H0Z' fill='%236b8e5a'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 60px,
+    radial-gradient(60% 80% at 15% 0%, rgb(255 214 150 / .45), transparent 70%),
+    var(--ia-fibre), var(--ia-surface);
+  box-shadow: 7px 7px 0 var(--ia-rust), var(--ia-shadow); }
+.ia-indiecraft .ia-hero h1 { max-width: 660px; font-size: clamp(40px, 6vw, 62px); line-height: 1; text-wrap: balance; }
+.ia-indiecraft .ia-hero p { max-width: 36ch; font-size: 20px; }
+.ia-indiecraft .ia-hero .ia-actions { gap: 16px; margin-top: 4px; }
+
+/* pricing: paper on coloured sheets; the popular plan sits on a mustard sheet with a rust felt band */
+.ia-indiecraft .ia-pricing { gap: 26px; }
+.ia-indiecraft .ia-pricing .ia-card::before { background: var(--ia-fibre), #c8d3ad; rotate: -1deg; }
+.ia-indiecraft .ia-pricing .ia-card:nth-child(2)::after { box-shadow: inset 0 6px 0 var(--ia-rust), var(--ia-shadow); }
+.ia-indiecraft .ia-pricing .ia-card:nth-child(2)::before { background: var(--ia-fibre), var(--ia-mustard); rotate: 1.8deg; }
+.ia-indiecraft .ia-price { font: 400 46px/1 var(--ia-font-display); }
+.ia-indiecraft .ia-price small { font: 400 16px var(--ia-font-body); }
+.ia-indiecraft .ia-pricing ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+.ia-indiecraft .ia-pricing li { position: relative; padding-left: 24px; }
+.ia-indiecraft .ia-pricing li::before { content: ""; position: absolute; left: 0; top: .42em; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 40% 42%, rgb(40 20 8 / .6) 0 1px, transparent 1.3px), radial-gradient(circle at 60% 58%, rgb(40 20 8 / .6) 0 1px, transparent 1.3px), radial-gradient(circle at 40% 35%, #8fb07d, var(--ia-moss-deep)); }
+
+@media (max-width: 480px) {
+  .ia-indiecraft h1 { font-size: 36px; }
+  .ia-indiecraft .ia-appbar { gap: 10px; padding-left: 12px; }
+  .ia-indiecraft .ia-brand { font-size: 27px; }
+  .ia-indiecraft .ia-appbar button { padding-inline: 12px; }
+  .ia-indiecraft .ia-window__body { padding: 18px 16px; }
+  .ia-indiecraft .ia-hero { padding: 34px 22px 80px; }
+  .ia-indiecraft .ia-hero h1 { font-size: 40px; }
+  .ia-indiecraft .ia-hero p { font-size: 18px; }
+}
