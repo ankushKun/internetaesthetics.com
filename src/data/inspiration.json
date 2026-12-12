@@ -2715,6 +2715,21 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "dorfic",
+  "rank": 4,
+  "title": "Honda ASIMO global site",
+  "kind": "website",
+  "maker": "Honda Motor Co., Ltd.",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20080105020900/http://world.honda.com:80/ASIMO/",
+  "year": "2008",
+  "url": "https://web.archive.org/web/20080105020900/http://world.honda.com:80/ASIMO/",
+  "archived": true,
+  "look_for": "White humanoid robot in a sterile grey glass office beside a woman in a pale suit, a red page surround and grey tab headers: clean corporate future",
+  "shot": "dorfic-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "dreamcore",
   "rank": 1,
   "title": "Are you sure you remember the way out? (vaje on Neocities)",
@@ -3240,6 +3255,36 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "frasurbane",
+  "rank": 4,
+  "title": "Peet's Coffee & Tea homepage",
+  "kind": "website",
+  "maker": "Peet's Coffee & Tea",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/19980218230154/http://www.peets.com:80/",
+  "year": "1998",
+  "url": "https://web.archive.org/web/19980218230154/http://www.peets.com:80/",
+  "archived": true,
+  "look_for": "Parchment texture, leather bound journals and a wooden guest log, hand script nav on a coffee brown strip and plain Times body copy",
+  "shot": "frasurbane-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "frasurbane",
+  "rank": 5,
+  "title": "Orvis Online homepage",
+  "kind": "website",
+  "maker": "The Orvis Company",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/19970524131402/http://www.orvis.com:80/",
+  "year": "1997",
+  "url": "https://web.archive.org/web/19970524131402/http://www.orvis.com:80/",
+  "archived": true,
+  "look_for": "Forest green sidebar of leather duffel, antique globe and catalogue icons, a burgundy serif wordmark, a drop cap and a fly fisher photo",
+  "shot": "frasurbane-5.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "frutiger-aero",
   "rank": 1,
   "title": "Windows Vista product page",
@@ -3357,6 +3402,36 @@
   "archived": true,
   "look_for": "Solar panels over green vineyard hills in soft haze, frosted white panels, lime green headlines and a glossy green search button",
   "shot": "frutiger-eco-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "frutiger-eco",
+  "rank": 4,
+  "title": "EXPO 2005 Aichi official site",
+  "kind": "website",
+  "maker": "Japan Association for the 2005 World Exposition",
+  "maker_verified": true,
+  "credit_source": "http://www.expo2005.or.jp/en/contacts/association.html",
+  "year": "2004",
+  "url": "https://web.archive.org/web/20040215080925/http://www.expo2005.or.jp:80/en/index.html",
+  "archived": true,
+  "look_for": "Green-tinted globe banner fading to lime, a sky blue gradient countdown tile and stacked green nav bars on white, for a Nature's Wisdom expo",
+  "shot": "frutiger-eco-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "frutiger-eco",
+  "rank": 5,
+  "title": "Yahoo! Green homepage",
+  "kind": "website",
+  "maker": "Yahoo! Inc.",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20080104060910/http://green.yahoo.com/",
+  "year": "2008",
+  "url": "https://web.archive.org/web/20080104060910/http://green.yahoo.com/",
+  "archived": true,
+  "look_for": "Lime to forest green gradient tabs on a pale sky band, a glossy CFL bulb badge, green headlines and eco car shots on white cards",
+  "shot": "frutiger-eco-5.jpg",
   "captured": "2026-12-12"
  },
  {
@@ -6375,6 +6450,36 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "neo-vectorheart",
+  "rank": 4,
+  "title": "The Archives 2K13 to 2K18",
+  "kind": "brand",
+  "maker": "Fredric Harbin (SERXPHIS)",
+  "maker_verified": true,
+  "credit_source": "https://www.behance.net/gallery/97121097/The-Archives-2K13-to-2K18",
+  "year": "2010s",
+  "url": "https://www.behance.net/gallery/97121097/The-Archives-2K13-to-2K18",
+  "archived": false,
+  "look_for": "Acid yellow mono caps on black, blocky extruded techno wordmarks, corner bracket frames, a crosshair and dotted rules like a HUD readout",
+  "shot": "neo-vectorheart-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "neo-vectorheart",
+  "rank": 5,
+  "title": "ANTIREAL deskmat collection",
+  "kind": "product",
+  "maker": "ANTIREAL",
+  "maker_verified": true,
+  "credit_source": "https://epicdesk.shop/collections/antireal",
+  "year": "2018",
+  "url": "https://epicdesk.shop/collections/antireal",
+  "archived": false,
+  "look_for": "Red and white HUD vectors on black: angled panels, date-coded serial numbers, barcode stripes and corner brackets under a heavy condensed wordmark",
+  "shot": "neo-vectorheart-5.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "neo-y2k",
   "rank": 1,
   "title": "aespa official site",
@@ -7512,6 +7617,36 @@
   "archived": true,
   "look_for": "A dense isometric Pixorama city poster: packed bright buildings, vehicles and robots on a 2:1 grid, under a chunky pixel italic logo nav",
   "shot": "pixelscape-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "pixelscape",
+  "rank": 4,
+  "title": "Stackopolis game site",
+  "kind": "website",
+  "maker": "Bloc Games",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20050206191519/http://www.blocgames.com:80/stackopolis/",
+  "year": "2005",
+  "url": "https://web.archive.org/web/20051207044521/http://www.stackopolis.com/stacktower/",
+  "archived": true,
+  "look_for": "Isometric pixel city blocks and a pixel skyline billboard inside chunky olive pixel panels, bitmap caps, King Kong and a blimp on a sky backdrop",
+  "shot": "pixelscape-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "pixelscape",
+  "rank": 5,
+  "title": "Mr. Wong, The Pixel Grower",
+  "kind": "website",
+  "maker": "Mr. Wong",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20020224234133/http://www.mrwong.de:80/index1.htm",
+  "year": "2002",
+  "url": "https://web.archive.org/web/20020224234133/http://www.mrwong.de:80/index1.htm",
+  "archived": true,
+  "look_for": "Bevelled pixel UI chrome on a hot orange to red gradient: bitmap caps, isometric pixel room thumbnails, tiny pixel gadgets and pink link bars",
+  "shot": "pixelscape-5.jpg",
   "captured": "2026-12-12"
  },
  {
@@ -9480,6 +9615,36 @@
   "captured": "2026-12-12"
  },
  {
+  "aesthetic": "urban-grunge",
+  "rank": 4,
+  "title": "Grand Theft Auto: San Andreas website",
+  "kind": "website",
+  "maker": "Rockstar Games",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20050602000625/http://www.rockstargames.com:80/sanandreas/",
+  "year": "2005",
+  "url": "https://web.archive.org/web/20050602000625/http://www.rockstargames.com:80/sanandreas/",
+  "archived": true,
+  "look_for": "Hand-tagged marker nav on a torn white strip, sepia and burnt orange character art, struck-through scrawls and tape labels on black",
+  "shot": "urban-grunge-4.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "urban-grunge",
+  "rank": 5,
+  "title": "Marc Ecko's Getting Up: Contents Under Pressure store page",
+  "kind": "game",
+  "maker": "The Collective",
+  "maker_verified": true,
+  "credit_source": "https://store.steampowered.com/app/260190/",
+  "year": "2006",
+  "url": "https://store.steampowered.com/app/260190/",
+  "archived": false,
+  "look_for": "Orange and red graffiti burner sprayed on a rooftop wall over a night skyline, plus a drippy spray paint wordmark: tagging as the hero",
+  "shot": "urban-grunge-5.jpg",
+  "captured": "2026-12-12"
+ },
+ {
   "aesthetic": "utopian-scholastic",
   "rank": 1,
   "title": "Eyewitness Encyclopedia of Science CD-ROM",
@@ -9717,6 +9882,21 @@
   "archived": false,
   "look_for": "Curling vector swirls and teardrops framing a zodiac face, navy and teal with lime dots, beside an engraved Zune",
   "shot": "vectorbloom-3.jpg",
+  "captured": "2026-12-12"
+ },
+ {
+  "aesthetic": "vectorbloom",
+  "rank": 4,
+  "title": "Evgeny Kiselev portfolio, ProFun cover page",
+  "kind": "website",
+  "maker": "Evgeny Kiselev",
+  "maker_verified": true,
+  "credit_source": "https://web.archive.org/web/20090706064831/http://www.ekiselev.com:80/1/",
+  "year": "2009",
+  "url": "https://web.archive.org/web/20090706064831/http://www.ekiselev.com:80/1/",
+  "archived": true,
+  "look_for": "Dense vector coral and bubble forms in cyan, yellow, orange and pink with gradient shading, sunburst rays and coiled chains on black",
+  "shot": "vectorbloom-4.jpg",
   "captured": "2026-12-12"
  },
  {
