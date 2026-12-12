@@ -10,6 +10,7 @@ const fence = (lang: string, body: string) => `\`\`\`${lang}\n${body}\n\`\`\``;
 
 const client = (c: Client) => {
   const parts: string[] = [];
+  if (c.site) parts.push(`[${new URL(c.site).host}](${c.site})`);
   if (c.steps) parts.push(c.steps);
   const sh = [c.cmd, c.skill].filter(Boolean).join("\n");
   if (sh) parts.push(fence("sh", sh));

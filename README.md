@@ -59,11 +59,29 @@ Or install the server in one click:
 <p>
   <a href="https://cursor.com/install-mcp?name=internet-aesthetics&config=eyJ1cmwiOiJodHRwczovL2ludGVybmV0YWVzdGhldGljcy5jb20vbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add to cursor" height="32"></a>
   <a href="https://vscode.dev/redirect/mcp/install?name=internet-aesthetics&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Finternetaesthetics.com%2Fmcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Add to vs code" height="32"></a>
-  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=internet-aesthetics&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Finternetaesthetics.com%2Fmcp%22%7D&quality=insiders"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Add to vs code insiders" height="32"></a>
-  <a href="https://kiro.dev/launch/mcp/add?name=internet-aesthetics&config=%7B%22url%22%3A%22https%3A%2F%2Finternetaesthetics.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D"><img src="https://kiro.dev/images/add-to-kiro.svg" alt="Add to kiro" height="32"></a>
-  <a href="https://lmstudio.ai/install-mcp?name=internet-aesthetics&config=eyJ1cmwiOiJodHRwczovL2ludGVybmV0YWVzdGhldGljcy5jb20vbWNwIn0%3D"><img src="https://files.lmstudio.ai/deeplink/mcp-install-light.svg" alt="Add to lm studio" height="32"></a>
-  <a href="https://block.github.io/goose/extension?url=https%3A%2F%2Finternetaesthetics.com%2Fmcp&type=streamable_http&id=internet-aesthetics&name=Internet%20Aesthetics&description=Field%20guide%20to%20168%20internet%20aesthetics"><img src="https://block.github.io/goose/img/extension-install-dark.svg" alt="Add to goose" height="32"></a>
 </p>
+
+#### apps
+
+<details><summary><b>Construct Computer</b></summary>
+
+[construct.computer](https://construct.computer)
+
+Open Apps, paste https://internetaesthetics.com/mcp and choose Add. For the skill, add it from the GitHub folder https://github.com/ankushKun/internetaesthetics.com/tree/main/skills/internet-aesthetics.
+
+</details>
+
+<details><summary><b>Claude (claude.ai and Claude Desktop)</b></summary>
+
+Customize, Connectors, Add, Add custom connector. Paste https://internetaesthetics.com/mcp and choose no sign-in.
+
+</details>
+
+<details><summary><b>ChatGPT</b></summary>
+
+Plugins, +, Add custom MCP server. Paste https://internetaesthetics.com/mcp, choose no authentication, then create and install it. Business, Enterprise and Edu plans.
+
+</details>
 
 #### terminal agents
 
@@ -94,15 +112,6 @@ npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a o
 
 </details>
 
-<details><summary><b>Gemini CLI</b></summary>
-
-```sh
-gemini mcp add --transport http -s user internet-aesthetics https://internetaesthetics.com/mcp
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a gemini-cli -g -y
-```
-
-</details>
-
 <details><summary><b>Antigravity CLI</b></summary>
 
 ```sh
@@ -110,131 +119,6 @@ agy mcp add internet-aesthetics https://internetaesthetics.com/mcp
 ```
 
 Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.agents/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Grok Build</b></summary>
-
-```sh
-grok mcp add --transport http internet-aesthetics https://internetaesthetics.com/mcp
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a grok -g -y
-```
-
-</details>
-
-<details><summary><b>GitHub Copilot CLI</b></summary>
-
-```sh
-copilot mcp add --transport http internet-aesthetics https://internetaesthetics.com/mcp
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a github-copilot -g -y
-```
-
-</details>
-
-<details><summary><b>Hermes Agent</b></summary>
-
-```sh
-hermes mcp add internet-aesthetics --url https://internetaesthetics.com/mcp
-hermes skills install ankushKun/internetaesthetics.com/skills/internet-aesthetics
-```
-
-</details>
-
-<details><summary><b>Amp</b></summary>
-
-```sh
-amp mcp add internet-aesthetics https://internetaesthetics.com/mcp
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a amp -g -y
-```
-
-</details>
-
-<details><summary><b>Factory Droid</b></summary>
-
-```sh
-droid mcp add internet-aesthetics https://internetaesthetics.com/mcp --type http
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a droid -g -y
-```
-
-</details>
-
-<details><summary><b>Devin CLI</b></summary>
-
-```sh
-devin mcp add -s user internet-aesthetics https://internetaesthetics.com/mcp
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.agents/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Qwen Code</b></summary>
-
-```sh
-qwen mcp add --transport http --scope user internet-aesthetics https://internetaesthetics.com/mcp
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.qwen/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Kiro CLI</b></summary>
-
-```sh
-kiro-cli mcp add --name internet-aesthetics --url https://internetaesthetics.com/mcp --scope global
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.kiro/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Augment (Auggie)</b></summary>
-
-```sh
-auggie mcp add internet-aesthetics --transport http --url https://internetaesthetics.com/mcp
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.augment/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Cline CLI</b></summary>
-
-```sh
-cline mcp add internet-aesthetics https://internetaesthetics.com/mcp --transport http --yes
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.cline/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Goose</b></summary>
-
-To keep it, run goose configure, then Add Extension, Remote Extension (Streamable HTTP).
-
-```sh
-goose session --with-streamable-http-extension "https://internetaesthetics.com/mcp"
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a goose -g -y
-```
-
-</details>
-
-<details><summary><b>Crush</b></summary>
-
-`crush.json`
-
-```json
-{
-  "mcp": {
-    "internet-aesthetics": {
-      "type": "http",
-      "url": "https://internetaesthetics.com/mcp"
-    }
-  }
-}
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.config/crush/skills/internet-aesthetics/SKILL.md`.
 
 </details>
 
@@ -303,174 +187,6 @@ npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a z
       "url": "https://internetaesthetics.com/mcp"
     }
   }
-}
-```
-
-</details>
-
-<details><summary><b>Cline</b></summary>
-
-`cline_mcp_settings.json (MCP Servers, Configure)`
-
-```json
-{
-  "mcpServers": {
-    "internet-aesthetics": {
-      "type": "streamableHttp",
-      "url": "https://internetaesthetics.com/mcp"
-    }
-  }
-}
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.cline/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Roo Code</b></summary>
-
-```sh
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a roo -g -y
-```
-
-`.roo/mcp.json`
-
-```json
-{
-  "mcpServers": {
-    "internet-aesthetics": {
-      "type": "streamable-http",
-      "url": "https://internetaesthetics.com/mcp"
-    }
-  }
-}
-```
-
-</details>
-
-<details><summary><b>Kilo Code</b></summary>
-
-`~/.config/kilo/kilo.json`
-
-```json
-{
-  "mcp": {
-    "internet-aesthetics": {
-      "type": "remote",
-      "url": "https://internetaesthetics.com/mcp",
-      "enabled": true
-    }
-  }
-}
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.kilo/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Kiro</b></summary>
-
-`~/.kiro/settings/mcp.json`
-
-```json
-{
-  "mcpServers": {
-    "internet-aesthetics": {
-      "url": "https://internetaesthetics.com/mcp"
-    }
-  }
-}
-```
-
-Skill: save [SKILL.md](https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md) as `~/.kiro/skills/internet-aesthetics/SKILL.md`.
-
-</details>
-
-<details><summary><b>Trae</b></summary>
-
-```sh
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a trae -g -y
-```
-
-`.trae/mcp.json (turn on Enable Project MCP)`
-
-```json
-{
-  "mcpServers": {
-    "internet-aesthetics": {
-      "url": "https://internetaesthetics.com/mcp"
-    }
-  }
-}
-```
-
-</details>
-
-<details><summary><b>Warp</b></summary>
-
-Settings, MCP Servers, + Add, then paste:
-
-```sh
-npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -a warp -g -y
-```
-
-```json
-{
-  "mcpServers": {
-    "internet-aesthetics": {
-      "url": "https://internetaesthetics.com/mcp"
-    }
-  }
-}
-```
-
-</details>
-
-<details><summary><b>LM Studio</b></summary>
-
-`mcp.json (Program, Install, Edit mcp.json)`
-
-```json
-{
-  "mcpServers": {
-    "internet-aesthetics": {
-      "url": "https://internetaesthetics.com/mcp"
-    }
-  }
-}
-```
-
-</details>
-
-#### chat apps and apis
-
-<details><summary><b>Construct</b></summary>
-
-Apps, then paste https://internetaesthetics.com/mcp and Add. For the skill, add it from the GitHub folder https://github.com/ankushKun/internetaesthetics.com/tree/main/skills/internet-aesthetics.
-
-</details>
-
-<details><summary><b>Claude (claude.ai and Claude Desktop)</b></summary>
-
-Customize, Connectors, Add, Add custom connector. Paste https://internetaesthetics.com/mcp and choose no sign-in.
-
-</details>
-
-<details><summary><b>ChatGPT</b></summary>
-
-Plugins, +, Add custom MCP server. Paste https://internetaesthetics.com/mcp, choose no authentication, then create and install it. Business, Enterprise and Edu plans.
-
-</details>
-
-<details><summary><b>Grok API (xAI)</b></summary>
-
-Pass the server as a tool to the Responses API:
-
-```json
-{
-  "type": "mcp",
-  "server_url": "https://internetaesthetics.com/mcp",
-  "server_label": "internet-aesthetics"
 }
 ```
 

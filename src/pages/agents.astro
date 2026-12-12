@@ -5,19 +5,31 @@ import { all, allFamilies, compactJson, get } from "../lib/data";
 import { entry } from "../lib/entry";
 import { graph, page } from "../lib/seo";
 import Snip from "../components/Snip.astro";
+import { getImage } from "astro:assets";
 import { TOOLS } from "../../worker/mcp.ts";
 import { CLIENTS, GROUPS, MCP_CMD, MCP_URL, ONE_CLICK, PROMPT, SKILL_CMD, SKILL_GITHUB, SKILL_URL } from "../lib/agents";
 const FILES = [
-  ["/llms.txt", "the collection as an index for language models, one line per entry"],
-  ["/llms-full.txt", "every entry in one markdown file"],
-  ["/aesthetics/{id}.md", "one entry as markdown: look, palette, type, references, prompts"],
-  ["/api/v1/aesthetics.json", `all ${all.length} entries, short form`],
-  ["/api/v1/aesthetics/{id}.json", "one entry in full, with references and prompt templates"],
-  ["/api/v1/families.json", `the ${allFamilies.length} families and the entries in each`],
-  ["/api/v1/pairs.json", "pairs people confuse, with notes on telling them apart"],
-  ["/api/v1/references.json", "every visual reference, with screenshot and thumbnail urls"],
-  ["/aesthetics/{id}/DESIGN.md", "one entry as a DESIGN.md: tokens in yaml plus do's and don'ts"],
+  ["/llms.txt", "index of every look"],
+  ["/llms-full.txt", "every look in one file"],
+  ["/aesthetics/{id}.md", "one look as markdown"],
+  ["/api/v1/aesthetics.json", `all ${all.length} looks, short`],
+  ["/api/v1/aesthetics/{id}.json", "one look in full"],
+  ["/api/v1/families.json", `the ${allFamilies.length} families`],
+  ["/api/v1/pairs.json", "looks people mix up"],
+  ["/api/v1/references.json", "every reference, with screenshots"],
+  ["/aesthetics/{id}/DESIGN.md", "one look as design tokens and rules"],
 ];
+// each client's mark: the vendor's own logo (Lobe Icons, Simple Icons or the vendor's site icon), named by client id.
+// Colour marks show as they are; one-colour marks (fill="currentColor") are drawn in the text colour, so they read in dark mode.
+const marks = import.meta.glob<{ default: ImageMetadata }>("../assets/agents/*.{svg,png}", { eager: true });
+const raw = import.meta.glob<string>("../assets/agents/*.svg", { query: "?raw", import: "default", eager: true });
+const logo = async (id: string) => {
+  const svg = marks[`../assets/agents/${id}.svg`]?.default;
+  if (svg) return { src: svg.src, mono: /fill="currentColor"/.test(raw[`../assets/agents/${id}.svg`] ?? "") };
+  const png = marks[`../assets/agents/${id}.png`]?.default;
+  return png ? { src: (await getImage({ src: png, width: 40, format: "webp" })).src, mono: false } : undefined;
+};
+const logos = Object.fromEntries(await Promise.all(CLIENTS.map(async (c) => [c.id, await logo(c.id)])));
 const demo = get("gen-x-soft-club");
 const e = await entry(demo);
 const sample = compactJson({ ...e, prompts: { image: e.prompts.image, "...": "midjourney, design, css" } });
@@ -27,31 +39,30 @@ https://internetaesthetics.com/aesthetics/{id}.md
 Use its palette and type, include its markers and motifs,
 and stay away from everything under "Not this".`;
 const title = "Internet Aesthetics for agents: skill, MCP server and API";
-const description = `Set up Claude Code, Codex, Cursor, OpenCode, Hermes, Grok, Construct and ${CLIENTS.length - 7} more with one prompt: an Agent Skill and a remote MCP server for ${all.length} internet aesthetics, plus JSON and Markdown. Free, no key.`;
+const description = `Connect Claude Code, Codex, Cursor and ${CLIENTS.length - 3} more agents to ${all.length} internet aesthetics with one prompt: an Agent Skill, an MCP server and a JSON API. Free, no key.`;
 const jsonld = graph(page("TechArticle", "/agents/", title, description, { headline: title }));
 ---
 <Base title={title} description={description} path="/agents/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>for agents</h1><p class="lede">a skill, an mcp server with design references and pictures, and plain json and markdown. free, no key. <a href="/about/#support" data-support="about">support it</a> to keep it that way.</p></div>
+    <div class="head"><h1>for agents</h1><p class="lede">let your agent design in any of the {all.length} looks, free and with no key</p></div>
     <div class="col">
       <section class="ds" id="setup">
         <h2>set up any agent</h2>
-        <p class="lede">paste this into claude code, codex, opencode, cursor, hermes, grok, construct or any other agent. it installs the skill and connects the mcp server for itself.</p>
+        <p class="lede">paste this into your agent</p>
         <Win term title="prompt">
           <button slot="tools" class="copy" type="button" data-copy-from="agent-prompt">copy</button>
           <pre id="agent-prompt" class="wrapped">{PROMPT}</pre>
         </Win>
-        <p class="also">or run the two commands yourself</p>
+        <p class="also">or run two commands</p>
         <Win term title="terminal">
           <button slot="tools" class="copy" type="button" data-copy-from="two-cmds">copy</button>
           <pre id="two-cmds">{`${SKILL_CMD}\n${MCP_CMD}`}</pre>
         </Win>
-        <p class="also">or install the server in one click</p>
+        <p class="also">or install in one click</p>
         <div class="oneclick">{ONE_CLICK.map((o) => <a class="chip" href={o.href} data-install={o.id}>{o.name}</a>)}</div>
       </section>
       <section class="ds" id="clients">
-        <h2>by agent</h2>
-        <p class="lede">the exact command or config for each client, and where its skills go.</p>
+        <h2>setup by agent</h2>
         <Win title="agents">
           <div class="clients">
             {GROUPS.map(([g, label]) => (
@@ -59,8 +70,9 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
                 <p class="gh">{label}</p>
                 {CLIENTS.filter((c) => c.group === g).map((c) => (
                   <details class="client" name="client" id={`c-${c.id}`}>
-                    <summary><span>{c.name}</span>{c.was && <em>{c.was}</em>}<i aria-hidden="true"></i></summary>
+                    <summary>{logos[c.id] && (logos[c.id].mono ? <span class="mark mono" style={`--m:url(${logos[c.id].src})`} aria-hidden="true"></span> : <img class="mark" src={logos[c.id].src} alt="" width="20" height="20" loading="lazy" decoding="async" />)}<span>{c.name}</span>{c.was && <em>{c.was}</em>}<i aria-hidden="true"></i></summary>
                     <div class="cbody">
+                      {c.site && <p class="site"><a href={c.site}>{new URL(c.site).host}</a></p>}
                       {c.steps && <p>{c.steps}</p>}
                       {c.cmd && <Snip id={`${c.id}-mcp`} label="connect the server" text={c.cmd} />}
                       {c.config && <Snip id={`${c.id}-config`} label={c.file ?? "config"} text={c.config} />}
@@ -76,59 +88,100 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
       </section>
       <section class="ds" id="skill">
         <h2>the skill</h2>
-        <p class="lede">one SKILL.md that tells an agent when to reach for the guide and how to use an entry: the palette as given, the type, the markers, motifs and light, and nothing it lists to avoid. <a href={SKILL_URL}>read it</a> or <a href={SKILL_GITHUB}>see it on github</a>.</p>
+        <p class="lede">teaches your agent when and how to use a look. <a href={SKILL_URL}>read it</a> or <a href={SKILL_GITHUB}>view on github</a></p>
       </section>
       <section class="ds" id="mcp">
         <h2>the mcp server</h2>
-        <p class="lede"><code>{MCP_URL}</code>. streamable http, read only, no key. resources <code>aesthetic://{"{id}"}/DESIGN.md</code> and <code>aesthetic://{"{id}"}/entry.md</code> attach a look to a chat, and hosts that read skills over mcp get the skill from the server itself.</p>
+        <p class="lede"><code>{MCP_URL}</code>, read only, no key. <a href="/mcp/">tools and details</a></p>
         <Win title="tools"><div class="scroll"><table><tbody>{TOOLS.map((t) => <tr><td><code>{t.name}</code></td><td class="sub lc">{t.description}</td></tr>)}</tbody></table></div></Win>
       </section>
       <section class="ds" id="files">
         <h2>files</h2>
-        <p class="lede">plain https, cached at the edge. replace <code>{"{id}"}</code> with an entry's id, like <code>frutiger-aero</code>.</p>
+        <p class="lede"><code>{"{id}"}</code> is a look's id, like <code>frutiger-aero</code></p>
         <Win title="endpoints"><div class="scroll"><table><tbody>{FILES.map(([p, d]) => <tr><td><code>{p.includes("{id}") ? p : <a href={p}>{p}</a>}</code></td><td class="sub">{d}</td></tr>)}</tbody></table></div></Win>
       </section>
       <section class="ds" id="prompt">
         <h2>no install</h2>
-        <p class="lede">paste this into your agent's instructions instead, and it will read entries over plain https before it designs.</p>
+        <p class="lede">or add this to your agent's instructions</p>
         <Win term title="instructions">
           <button slot="tools" class="copy" type="button" data-copy-from="instr">copy</button>
           <pre id="instr">{instruction}</pre>
         </Win>
       </section>
       <section class="ds" id="example">
-        <h2>one entry</h2>
-        <p class="lede">what <a href={`/api/v1/aesthetics/${demo.id}.json`}>/api/v1/aesthetics/{demo.id}.json</a> returns. prompt templates keep <code>{"{subject}"}</code> for you to fill.</p>
+        <h2>example reply</h2>
+        <p class="lede">from <a href={`/api/v1/aesthetics/${demo.id}.json`}>/api/v1/aesthetics/{demo.id}.json</a></p>
         <Win term title="response">
           <button slot="tools" class="copy" type="button" data-copy={`curl https://internetaesthetics.com/api/v1/aesthetics/${demo.id}.json`}>copy curl</button>
           <pre class="resp">{sample}</pre>
         </Win>
       </section>
-      <p class="center sub foot">images in the api are public domain or cc0, each with its maker and source page. <a href="/about/#rights">how images are chosen</a></p>
     </div>
   </div>
 </Base>
 
+<script>
+  // The client rows open and close with a short height animation, one row open at a time. The script keeps the rows
+  // exclusive itself (the native name group would snap the other row shut), and a click mid-animation reverses it.
+  const list = document.querySelector<HTMLElement>(".clients")!;
+  const rows = [...list.querySelectorAll<HTMLDetailsElement>("details.client")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+  const running = new Map<HTMLDetailsElement, Animation[]>();
+  list.classList.add("js");
+  for (const d of rows) {
+    d.removeAttribute("name");
+    d.classList.toggle("on", d.open);
+  }
+  const set = (d: HTMLDetailsElement, open: boolean) => {
+    const body = d.querySelector<HTMLElement>(".cbody")!;
+    const from = d.offsetHeight;
+    running.get(d)?.forEach((a) => a.cancel());
+    d.classList.toggle("on", open);
+    if (still.matches) return void (d.open = open);
+    d.open = true;
+    const to = open ? d.offsetHeight : d.querySelector("summary")!.offsetHeight + d.offsetHeight - d.clientHeight;
+    d.style.overflow = "hidden";
+    const time = open ? 260 : 200;
+    const size = d.animate({ height: [`${from}px`, `${to}px`] }, { duration: time, easing: EASE });
+    const fade = body.animate(open ? { opacity: [0, 1], translate: ["0 -4px", "0 0"] } : { opacity: [1, 0] }, { duration: open ? time : 120, easing: EASE, fill: "both" });
+    running.set(d, [size, fade]);
+    size.onfinish = () => {
+      if (!open) d.open = false;
+      d.style.overflow = "";
+      fade.cancel();
+      running.delete(d);
+    };
+  };
+  for (const d of rows)
+    d.querySelector("summary")!.addEventListener("click", (e) => {
+      e.preventDefault();
+      const open = !d.classList.contains("on");
+      if (open) for (const o of rows) if (o !== d && o.classList.contains("on")) set(o, false);
+      set(d, open);
+    });
+</script>
+
 <style is:global>
-.col{max-width:860px;margin:0 auto}
-.ds{margin-bottom:clamp(48px,6vw,84px)}
-.ds>h2{font-size:clamp(26px,3vw,36px);text-align:center}
-.ds>.lede{text-align:center;margin:12px auto 26px;font-size:17px}
-td code{white-space:nowrap}
 .resp{max-height:420px;overflow:auto}
 .ds .mt{margin-top:14px}
 .ds .wrapped{white-space:pre-wrap}
-.ds .also{text-align:center;margin:22px 0 10px;font-size:14px;color:var(--faint)}
-.oneclick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 /* the client list: a finder list view, one row open at a time */
 .clients{padding:6px 18px 14px}
 .cgroup .gh{margin:16px 0 4px;font-size:11.5px;font-weight:500;color:var(--faint)}
 .client{border-top:1px solid var(--line)}
-.client summary{list-style:none;display:flex;align-items:baseline;gap:10px;padding:11px 2px;cursor:pointer;font-size:16px}
+.client summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 2px;cursor:pointer;font-size:16px}
+/* the client's own mark, no tile; one-colour marks take the text colour */
+.client .mark{flex:none;width:20px;height:20px;object-fit:contain}
+.client .mark.mono{background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.cbody .site{margin-bottom:6px}
 .client summary::-webkit-details-marker{display:none}
 .client summary em{font-style:normal;font-size:13px;color:var(--faint)}
 .client summary i{align-self:center;margin-left:auto;border-left:6px solid var(--faint);border-block:4.5px solid transparent;transition:rotate .15s var(--ease)}
 .client[open] summary i{rotate:90deg}
+/* with the script, .on marks the open state, so the arrow turns as soon as a row starts to close */
+.clients.js .client[open] summary i{rotate:0deg}
+.clients.js .client.on summary i{rotate:90deg}
 @media(hover:hover) and (pointer:fine){.client summary:hover span{color:var(--blue)}}
 .cbody{padding:0 2px 16px}
 .cbody>p{font-size:14.5px;color:var(--sub)}
@@ -136,5 +189,4 @@ td code{white-space:nowrap}
 .snip{margin-top:12px;border-radius:8px;overflow:hidden;background:#141414;color:#e9e9e6;box-shadow:0 0 0 1px light-dark(rgb(0 0 0 / .24),rgb(0 0 0 / .7))}
 .snip .sh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 6px 14px;border-bottom:1px solid rgb(255 255 255 / .08);font-size:12px;color:#a8a8a5}
 .snip pre{padding:12px 14px;font:12.5px/1.65 var(--mono);overflow-x:auto;white-space:pre}
-.foot{max-width:52ch;margin:0 auto 40px}
 </style>

@@ -17,10 +17,12 @@ ALLOWED.add("www.w3.org"); // xmlns in inline SVG, not a link
 ALLOWED.add("github.com"); // the site's own repository and its sponsors page
 for (const h of ["ko-fi.com", "buymeacoffee.com"]) ALLOWED.add(h); // support links on the about page
 // one-click mcp installs on the agents page, and the skills schema named in the discovery index
-for (const h of ["cursor.com", "vscode.dev", "insiders.vscode.dev", "kiro.dev", "lmstudio.ai", "block.github.io", "schemas.agentskills.io"]) ALLOWED.add(h);
+for (const h of ["cursor.com", "vscode.dev", "schemas.agentskills.io"]) ALLOWED.add(h);
 // the analytics proxy and dashboard named in the PostHog loader: endpoints, not links to anyone's content
 const { POSTHOG_HOST, POSTHOG_UI } = await import("../src/lib/analytics.ts");
 for (const u of [POSTHOG_HOST, POSTHOG_UI]) ALLOWED.add(new URL(u).hostname);
+const { CLIENTS } = await import("../src/lib/agents.ts");
+for (const c of CLIENTS) if (c.site) ALLOWED.add(new URL(c.site).hostname); // an app's own site, linked from its setup row
 const errors = [];
 const fail = (file, msg) => errors.push(`${file}: ${msg}`);
 
