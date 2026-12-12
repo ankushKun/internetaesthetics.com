@@ -409,3 +409,6 @@ Done when: the generated forms match submit.ts (test), the checklist round-trips
 
 ## Phase 27: search and identify show each style's picture (2026-12-12)
 - The palette gradient squares are gone from the search dialog and the identify results; both now show the style's own picture (pictureOf in data.ts: tile, else cover reference), a 96x72 WebP of about 2 KB made by getImage in search.json.ts and listed there as m. All 168 styles have one; they load only when a row shows. Palette strips on compare and the timeline bars stay, since they show palettes as data. The Poster fallback stays for a future style that arrives with no picture.
+
+## Phase 28: links never split across lines (2026-12-12)
+- Scanned 15 pages at 360, 390, 600, 768, 1024 and 1440 for inline links and labels broken across lines. Real cases: image credits (wikimedia commons) and the agents page lede links. Fix: links in .cap, .credit and .lede are nowrap, so a link that will not fit moves to the next line whole. The API path link on /agents/ is class path and still breaks at its slashes (nowrap pushed it 32px past the edge at 320). Overflow rescan at 320, 360 and 390 is clean. Two-word style names under narrow tiles and prompt prose still wrap normally, on purpose.

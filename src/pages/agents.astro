@@ -110,7 +110,7 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
       </section>
       <section class="ds" id="example">
         <h2>example reply</h2>
-        <p class="lede">from <a href={`/api/v1/aesthetics/${demo.id}.json`}>/api/v1/aesthetics/{demo.id}.json</a></p>
+        <p class="lede">from <a class="path" href={`/api/v1/aesthetics/${demo.id}.json`}>/api/v1/aesthetics/{demo.id}.json</a></p>
         <Win term title="response">
           <button slot="tools" class="copy" type="button" data-copy={`curl https://internetaesthetics.com/api/v1/aesthetics/${demo.id}.json`}>copy curl</button>
           <pre class="resp">{sample}</pre>

@@ -104,6 +104,8 @@ img{max-width:100%;height:auto;display:block}
 .win.sm>.tb{height:24px}
 .win.sm>.tb>i{width:9px;height:9px}
 .cap{display:block;text-align:center;font-size:13px;color:var(--faint);margin-top:10px}
+/* a link in a caption, credit or lede never splits; if it will not fit it moves to the next line whole (a long path still breaks at its slashes) */
+:is(.cap,.credit,.lede) a:not(.path){white-space:nowrap}
 a.winlink{display:block;text-decoration:none;color:inherit;transition:transform .25s var(--ease)}
 a.winlink .cap{transition:color .15s ease}
 .term>.ct{background:#141414;color:#e9e9e6}
