@@ -2715,7 +2715,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Panton_Chair_by_Verner_Panton.JPG",
   "aesthetics": [
-   "shibuya-kei"
+   "shibuya-kei",
+   "supergraphic-ultramodern"
   ]
  },
  {
@@ -2740,7 +2741,8 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Globe_by_Eero_Aarnio.JPG",
   "aesthetics": [
-   "shibuya-kei"
+   "shibuya-kei",
+   "supergraphic-ultramodern"
   ]
  },
  {
@@ -5313,6 +5315,355 @@
   "source": "https://commons.wikimedia.org/wiki/File:Top_view_of_a_compass_on_a_map_(Unsplash).jpg",
   "aesthetics": [
    "soft-colonial-wanderlust"
+  ]
+ },
+ {
+  "id": "theme-building-lax",
+  "file": "theme-building-lax.jpg",
+  "title": "Theme Building, Los Angeles airport",
+  "by": "Benoit Prieur",
+  "year": "2023",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Theme_Building_(Los_Angeles_International_Airport)_in_July_2023_(2).jpg",
+  "aesthetics": [
+   "googie-kitsch"
+  ]
+ },
+ {
+  "id": "welcome-to-las-vegas-sign",
+  "file": "welcome-to-las-vegas-sign.jpg",
+  "title": "Welcome to Fabulous Las Vegas sign",
+  "by": "Carol M. Highsmith",
+  "year": "2007",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Sign_in_daytime,_Las_Vegas,_Nevada_LCCN2010630140.tif",
+  "aesthetics": [
+   "googie-kitsch"
+  ]
+ },
+ {
+  "id": "wildwood-doo-wop-motel",
+  "file": "wildwood-doo-wop-motel.jpg",
+  "title": "Doo wop motel with candy-coloured doors, Wildwood",
+  "by": "Carol M. Highsmith",
+  "year": "2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Colorful_Historic_Motel,_Wildwood,_New_Jersey_LCCN2010630067.tif",
+  "aesthetics": [
+   "googie-kitsch"
+  ]
+ },
+ {
+  "id": "lollipop-motel-sign-wildwood",
+  "file": "lollipop-motel-sign-wildwood.jpg",
+  "title": "Lollipop Motel sign, Wildwood",
+  "by": "Carol M. Highsmith",
+  "year": "2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lollipop_Motel_sign,_Wildwood,_New_Jersey_LCCN2010630143.tif",
+  "aesthetics": [
+   "googie-kitsch"
+  ]
+ },
+ {
+  "id": "mels-drive-in-neon-sign",
+  "file": "mels-drive-in-neon-sign.jpg",
+  "title": "Mel's Drive-In neon sign, Hollywood",
+  "by": "Carol M. Highsmith",
+  "year": "2013",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Neon_sign_for_Mel%27s_Drive-In_and_%22celebrity_bar%22_in_the_Hollywood_section_of_Los_Angeles,_California_LCCN2013631472.tif",
+  "aesthetics": [
+   "googie-kitsch"
+  ]
+ },
+ {
+  "id": "tanguy-fraude-au-jardin",
+  "file": "tanguy-fraude-au-jardin.jpg",
+  "title": "Fraude au jardin",
+  "by": "Yves Tanguy",
+  "year": "1930",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Yves_Tanguy_-_Fraude_au_jardin_(1930)_-_The_Observer.jpg",
+  "aesthetics": [
+   "surrealism"
+  ]
+ },
+ {
+  "id": "tanguy-mama-papa-is-wounded",
+  "file": "tanguy-mama-papa-is-wounded.jpg",
+  "title": "Mama, Papa is Wounded!",
+  "by": "Yves Tanguy",
+  "year": "1927",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mama,_Papa_is_Wounded!.jpg",
+  "aesthetics": [
+   "surrealism"
+  ]
+ },
+ {
+  "id": "redon-eye-like-a-strange-balloon",
+  "file": "redon-eye-like-a-strange-balloon.jpg",
+  "title": "The Eye, Like a Strange Balloon, Mounts toward Infinity",
+  "by": "Odilon Redon, LACMA",
+  "year": "1882",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:To_Edgar_Poe_(The_Eye,_Like_a_Strange_Balloon,_Mounts_toward_Infinity)_(A_Edgar_Poe_(L%27oeil,_comme_un_ballon_bizarre_se_dirige_vers_l%27infini))_LACMA_AC1997.14.1.1.jpg",
+  "aesthetics": [
+   "surrealism"
+  ]
+ },
+ {
+  "id": "redon-deformed-polyp-cyclops",
+  "file": "redon-deformed-polyp-cyclops.jpg",
+  "title": "The deformed polyp floated on the shores, a sort of smiling Cyclops",
+  "by": "Odilon Redon, National Gallery of Art",
+  "year": "1883",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Odilon_Redon,_Le_Polype_difforme_flottait_sur_les_rivages,_sorte_de_cyclope_souriant_et_hideux_(Thedeformed_polyp_floated_on_the_shores,_a_sort_of_smiling_and_hideous_Cyclops,_1883,_NGA_40258.jpg",
+  "aesthetics": [
+   "surrealism"
+  ]
+ },
+ {
+  "id": "bauhausbucher-7-title-spread",
+  "file": "bauhausbucher-7-title-spread.jpg",
+  "title": "Bauhausbucher 7 title spread",
+  "by": "Laszlo Moholy-Nagy",
+  "year": "1925",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bauhausb%C3%BCcher_7_Neue_Arbeiten_der_Bauhauswerkst%C3%A4tten_1925_Titel2.jpg",
+  "aesthetics": [
+   "international-typographic-style"
+  ]
+ },
+ {
+  "id": "bauhausbucher-advertisement-1925",
+  "file": "bauhausbucher-advertisement-1925.jpg",
+  "title": "Bauhausbucher series advertisement",
+  "by": "",
+  "year": "1925",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bauhausb%C3%BCcher_Anzeige_1925.jpg",
+  "aesthetics": [
+   "international-typographic-style"
+  ]
+ },
+ {
+  "id": "bauhausbucher-5-mondrian-cover",
+  "file": "bauhausbucher-5-mondrian-cover.jpg",
+  "title": "Bauhausbucher 5 cover, Piet Mondrian: Neue Gestaltung",
+  "by": "Laszlo Moholy-Nagy, MoMA",
+  "year": "1924",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bauhausb%C3%BCcher_5_Piet_Mondrian.jpg",
+  "aesthetics": [
+   "international-typographic-style"
+  ]
+ },
+ {
+  "id": "bauhausbucher-8-moholy-nagy-cover",
+  "file": "bauhausbucher-8-moholy-nagy-cover.jpg",
+  "title": "Malerei, Fotografie, Film cover",
+  "by": "Laszlo Moholy-Nagy",
+  "year": "1927",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bauhausb%C3%BCcher_8,_Malerei,_Fotografie,_Film.jpg",
+  "aesthetics": [
+   "international-typographic-style"
+  ]
+ },
+ {
+  "id": "nps-unigrid-brochures",
+  "file": "nps-unigrid-brochures.jpg",
+  "title": "National Park Service Unigrid brochures",
+  "by": "National Park Service",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:National_park_service_brochures.JPG",
+  "aesthetics": [
+   "international-typographic-style"
+  ]
+ },
+ {
+  "id": "futuro-house-interior",
+  "file": "futuro-house-interior.jpg",
+  "title": "Futuro house interior, fibreglass pod",
+  "by": "Vikebe",
+  "year": "2026",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Futuro_House_no._001,_bedchairs,_dooropening,_door,_shelves,_fireplace.jpg",
+  "aesthetics": [
+   "supergraphic-ultramodern"
+  ]
+ },
+ {
+  "id": "panton-cone-chair-red",
+  "file": "panton-cone-chair-red.jpg",
+  "title": "Cone chair in red wool",
+  "by": "Thad Zajdowicz",
+  "year": "2018",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Verner_Panton_-_Cone_Chair.jpg",
+  "aesthetics": [
+   "supergraphic-ultramodern"
+  ]
+ },
+ {
+  "id": "red-neon-ring-sculpture",
+  "file": "red-neon-ring-sculpture.jpg",
+  "title": "Red neon ring sculpture against black glass, Madison",
+  "by": "Carol M. Highsmith",
+  "year": "2007",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Untitled_neon_sculpture_with_stainless_steel_ceiling,_located_at_exterior_of_U.S._Courthouse,_Madison,_Wisconsin_LCCN2010719986.tif",
+  "aesthetics": [
+   "contempo-eclectic"
+  ]
+ },
+ {
+  "id": "coloured-glass-block-wall",
+  "file": "coloured-glass-block-wall.jpg",
+  "title": "Coloured glass block wall, El Paso",
+  "by": "Carol M. Highsmith",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Glass_block_wall_on_the_campus_of_the_University_of_Texas-El_Paso_LCCN2014631180.tif",
+  "aesthetics": [
+   "contempo-eclectic"
+  ]
+ },
+ {
+  "id": "expo-74-stamp-peter-max",
+  "file": "expo-74-stamp-peter-max.jpg",
+  "title": "Expo '74 stamp, Preserve the Environment",
+  "by": "Peter Max, USPS",
+  "year": "1974",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Expo74_Stamp.jpg",
+  "aesthetics": [
+   "corporate-hippie"
+  ]
+ },
+ {
+  "id": "do-it-again-trade-ad-1968",
+  "file": "do-it-again-trade-ad-1968.jpg",
+  "title": "Do It Again record trade ad",
+  "by": "Capitol Records",
+  "year": "1968",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Do_It_Again_-_Wake_the_World_-_ad_1968.jpg",
+  "aesthetics": [
+   "corporate-hippie"
+  ]
+ },
+ {
+  "id": "cavalier-hotel-miami-beach",
+  "file": "cavalier-hotel-miami-beach.jpg",
+  "title": "Cavalier Hotel, Miami Beach",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Art_Deco_Cavalier_Hotel._Miami_Beach,_Florida_LCCN2011630185.tif",
+  "aesthetics": [
+   "deco-luxe"
+  ]
+ },
+ {
+  "id": "majestic-hotel-miami-beach",
+  "file": "majestic-hotel-miami-beach.jpg",
+  "title": "Majestic Hotel in pastel, Miami Beach",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Art_Deco,_Miami_Beach,_Florida_LCCN2011630398.tif",
+  "aesthetics": [
+   "deco-luxe"
+  ]
+ },
+ {
+  "id": "ruhlmann-etat-cabinet",
+  "file": "ruhlmann-etat-cabinet.jpg",
+  "title": "Etat cabinet, macassar ebony and ivory",
+  "by": "Jacques-Emile Ruhlmann, The Met",
+  "year": "1922",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:%22%C3%89tat%22_Cabinet_MET_DP105220.jpg",
+  "aesthetics": [
+   "deco-luxe"
+  ]
+ },
+ {
+  "id": "delano-and-national-towers",
+  "file": "delano-and-national-towers.jpg",
+  "title": "Delano and National towers, Miami Beach",
+  "by": "Carol M. Highsmith",
+  "year": "1980-2006",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Art_Deco_detail_in_Miami_Beach,_Florida_LCCN2011633166.tif",
+  "aesthetics": [
+   "deco-luxe"
+  ]
+ },
+ {
+  "id": "hollywood-neon-marquee",
+  "file": "hollywood-neon-marquee.jpg",
+  "title": "Hollywood neon tower and marquee, Hollywood Boulevard",
+  "by": "Carol M. Highsmith",
+  "year": "2013",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_theater-like_%22Hollywood%22_sign_and_marquee_surmount_the_Guinness_World_Records_museum_on_Hollywood_Boulevard_in_the_Los_Angeles_neighborhood_of_the_same_name_LCCN2013631463.tif",
+  "aesthetics": [
+   "decoplex"
+  ]
+ },
+ {
+  "id": "wpa-new-york-municipal-airports-poster",
+  "file": "wpa-new-york-municipal-airports-poster.jpg",
+  "title": "City of New York municipal airports, WPA poster",
+  "by": "Harry Herzog, WPA",
+  "year": "1936",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:New_York_City_municipal_airports,_WPA_poster,_ca._1937.jpg",
+  "aesthetics": [
+   "decoplex"
+  ]
+ },
+ {
+  "id": "lakewood-theatre-neon-tower",
+  "file": "lakewood-theatre-neon-tower.jpg",
+  "title": "Lakewood Theatre neon tower, Dallas",
+  "by": "Carol M. Highsmith",
+  "year": "2014",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_marquee_neon_tower_of_the_Lakewood_Theatre,_which_has_served_as_a_symbolic_focal_point_of_East_Dallas,_Texas,_since_its_construction_in_1938_LCCN2014632158.tif",
+  "aesthetics": [
+   "decoplex"
+  ]
+ },
+ {
+  "id": "wpa-flight-poster",
+  "file": "wpa-flight-poster.jpg",
+  "title": "Flight, Federal Theatre poster",
+  "by": "WPA Federal Art Project",
+  "year": "1936-1941",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Seattle_Children%27s_Theatre_(presents)_%22Flight%22_a_living_newspaper_play_LCCN98518444.jpg",
+  "aesthetics": [
+   "decoplex"
+  ]
+ },
+ {
+  "id": "pantages-theatre-gilded-relief",
+  "file": "pantages-theatre-gilded-relief.jpg",
+  "title": "Gilded relief in the Pantages Theatre lobby",
+  "by": "Carol M. Highsmith",
+  "year": "2012",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Pantages_Theatre_located_at_Hollywood_and_Vine,_Hollywood,_California_LCCN2013632769.tif",
+  "aesthetics": [
+   "decoplex",
+   "deco-luxe"
   ]
  }
 ]
