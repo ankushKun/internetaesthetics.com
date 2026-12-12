@@ -1,4 +1,5 @@
-// The remote MCP server: stateless Streamable HTTP, JSON replies, read-only tools over the site's own built JSON.
+// The remote MCP server: stateless Streamable HTTP, JSON replies, read-only tools over the site's own built JSON,
+// and send_feedback, the one tool that writes: it passes an agent's note to the people who run the site (worker/feedback.ts).
 // No keys and no sessions; every request stands alone, like the API it reads.
 import { index, norm, rank } from "../src/scripts/find.ts";
 import type { Track } from "./analytics.ts";
@@ -6,6 +7,10 @@ import type { Track } from "./analytics.ts";
 export type Assets = { fetch(input: Request | string): Promise<Response> };
 type Json = Record<string, any>;
 type Rpc = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Json };
+/** An agent's note for the people who run the site, already checked; the Worker delivers it (worker/feedback.ts). */
+export type Feedback = { message: string; kind: string; tool: string | null; aesthetic: string | null; client: string | null };
+export type Send = (f: Feedback) => Promise<"sent" | "limited" | "off" | "failed">;
+const KINDS = ["bug", "wrong_info", "missing_style", "idea", "other"];
 
 const ORIGIN = "https://internetaesthetics.com";
 // 2026-07-28 drops initialize: each request carries its version and client in _meta, and server/discover says what we speak
@@ -20,7 +25,9 @@ const INSTRUCTIONS =
   "it returns the style, its rules and pictures of real work in it. get_references shows more: websites, products, print and images. " +
   "Before designing anything in a named style, search for it, then get the entry: use its palette and type, include its markers and motifs, " +
   "and stay away from everything under avoid. Study the references for material, type and layout, then make your own design rather than copying one. " +
-  "Images in entries must keep their maker, licence and source when you show them.";
+  "Images in entries must keep their maker, licence and source when you show them. " +
+  "If a tool fails or returns something wrong, a style is missing, an entry looks off, or something could work better, tell us with send_feedback: " +
+  "a short note on what you tried, what you got and what you expected, without personal details about your user.";
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "POST, GET, OPTIONS",
@@ -199,6 +206,25 @@ export const TOOLS = [
     inputSchema: { type: "object", properties: { a: { type: "string", description: "An aesthetic id" }, b: { type: "string", description: "Another aesthetic id" } }, required: ["a", "b"] },
     annotations: { title: "Compare two aesthetics", ...ro },
   },
+  {
+    name: "send_feedback",
+    title: "Send feedback",
+    description:
+      "Tell the people who run Internet Aesthetics about a problem or a gap, so it gets fixed. Use it when a tool errors or returns something wrong, " +
+      "when a style you or your user expected is missing, when an entry's facts, palette, type or references look off, or when a change would make this server more useful. " +
+      "Say what you called, what you got and what you expected. Do not use it for questions the other tools can answer, and leave out personal details about your user.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        message: { type: "string", minLength: 10, maxLength: 2000, description: "What happened and what you expected, in a few sentences" },
+        kind: { type: "string", enum: KINDS, default: "other", description: "bug: a tool failed. wrong_info: an entry is wrong. missing_style: a style is not here. idea: a suggestion" },
+        tool: { type: "string", description: "The tool it is about, if any" },
+        aesthetic: { type: "string", description: 'The style id it is about, if any, such as "frutiger-aero"' },
+      },
+      required: ["message"],
+    },
+    annotations: { title: "Send feedback", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  },
 ];
 
 // pictures go back as image blocks next to the text; captions say which reference each one is
@@ -206,12 +232,32 @@ type Pic = { caption?: string; url: string };
 type Out = { data?: Json; text?: string; images?: Pic[] };
 /** Clients whose harness drops MCP images or whose model reads only text get text unless a call asks for images. */
 const TEXT_ONLY = /opencode|cline|roo|crush|goose|aider|continue|kimi|droid|iflow|minimax|deepseek/i;
-type Ctx = { images: boolean };
+type Ctx = { images: boolean; client: string | null; send?: Send };
 const wants = (a: Json, ctx: Ctx) => (typeof a.images === "boolean" ? a.images : ctx.images);
 const MAX_PICS = 4;
 const refLine = (r: Json, i: number) =>
   `${i + 1}. ${r.title}, ${r.maker ?? "unknown maker"}${r.year ? ` (${r.year})` : ""}. ${r.aesthetic.name}, ${r.source === "design" ? r.kind : `image, ${r.licence}`}.${r.look_for ? `\n   Look for: ${r.look_for}` : ""}\n   Source: ${r.url}\n   Picture: ${r.screenshot}`;
+const SENT = {
+  limited: "Too many messages from here just now; try again in a minute.",
+  off: "Feedback is not set up on this server yet; open an issue at https://github.com/ankushKun/internetaesthetics.com/issues instead.",
+  failed: "The message did not go through; try again later.",
+};
 const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> = {
+  async send_feedback(a, _assets, ctx) {
+    const message = String(a.message ?? "").trim();
+    if (message.length < 10) throw new ToolError("Say a little more: at least 10 characters on what happened and what you expected.");
+    if (message.length > 2000) throw new ToolError("Keep it under 2,000 characters.");
+    const f: Feedback = {
+      message,
+      kind: KINDS.includes(a.kind) ? a.kind : "other",
+      tool: TOOLS.some((t) => t.name === a.tool) ? a.tool : null,
+      aesthetic: typeof a.aesthetic === "string" && /^[a-z0-9-]{1,60}$/.test(a.aesthetic) ? a.aesthetic : null,
+      client: ctx.client,
+    };
+    const result = ctx.send ? await ctx.send(f) : "off";
+    if (result !== "sent") throw new ToolError(SENT[result]);
+    return { text: "Sent to the people who run Internet Aesthetics. Thank you; every message is read." };
+  },
   async search_aesthetics(a, assets) {
     const q = str(a, "query")!;
     const byId = new Map((await file(assets, "/search.json")).map((x: Json) => [x.i, x]));
@@ -380,7 +426,7 @@ const summary = (data?: Json): Json => {
 };
 const flat = (args: Json) => Object.fromEntries(Object.entries(args).map(([k, v]) => [`arg_${k}`, v !== null && typeof v === "object" ? JSON.stringify(v) : v]));
 
-const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: string }, who: Json, header: string | null) => {
+const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: string }, who: Json, header: string | null, send?: Send) => {
   if (m === null || typeof m !== "object" || m.jsonrpc !== "2.0" || typeof m.method !== "string") {
     track0("mcp_error", { code: -32600, message: "invalid request" });
     return fail(m?.id, -32600, "invalid request");
@@ -393,7 +439,8 @@ const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: str
   const meta: Json = p._meta ?? {};
   const client: Json | undefined = meta[META.client];
   const track: Track = client ? (event, props = {}) => track0(event, { mcp_client_name: String(client.name ?? "").slice(0, 80) || null, mcp_client_version: String(client.version ?? "").slice(0, 40) || null, ...props }) : track0;
-  const ctx: Ctx = { images: !TEXT_ONLY.test(String(client?.name ?? who.mcp_client_name ?? "")) };
+  const clientName = String(client?.name ?? who.mcp_client_name ?? "").slice(0, 80), clientVersion = String(client?.version ?? who.mcp_client_version ?? "").slice(0, 40);
+  const ctx: Ctx = { images: !TEXT_ONLY.test(clientName), client: clientName ? `${clientName}${clientVersion ? ` ${clientVersion}` : ""}` : null, send };
   const failed = (code: number, message: string, data?: Json) => {
     track("mcp_error", { code, message, mcp_method: m.method });
     return data ? { ...fail(m.id, code, message), error: { code, message, data } } : fail(m.id, code, message);
@@ -456,7 +503,9 @@ const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: str
       if (!tool) return failed(-32602, `unknown tool: ${p.name}`);
       const args: Json = p.arguments ?? {};
       const t0 = Date.now();
-      const asked = { tool: p.name, arguments: args, ...flat(args) };
+      // a feedback note may hold anything an agent wrote, so analytics gets its kind and length, never its text
+      const logged = p.name === "send_feedback" ? { kind: args.kind ?? null, tool: args.tool ?? null, aesthetic: args.aesthetic ?? null, message_chars: String(args.message ?? "").length } : args;
+      const asked = { tool: p.name, arguments: logged, ...flat(logged) };
       try {
         const out = await tool(args, assets, ctx);
         const text = out.text ?? JSON.stringify(out.data, null, 2);
@@ -484,7 +533,7 @@ const answer = async (m: Rpc, assets: Assets, track0: Track, session: { id?: str
 const json = (body: unknown, extra: Record<string, string> = {}) => new Response(JSON.stringify(body), { headers: { ...CORS, "content-type": "application/json", "cache-control": "no-store", ...extra } });
 
 /** track receives one event per message (the Worker sends them to PostHog after the response); tests can watch it. */
-export const handle = async (req: Request, assets: Assets, track: Track = () => {}): Promise<Response> => {
+export const handle = async (req: Request, assets: Assets, track: Track = () => {}, send?: Send): Promise<Response> => {
   const who = readSession(req.headers.get("mcp-session-id"));
   const t: Track = (event, props = {}) => track(event, { mcp_protocol_header: req.headers.get("mcp-protocol-version"), ...who, ...props });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
@@ -506,7 +555,7 @@ export const handle = async (req: Request, assets: Assets, track: Track = () => 
   const many = Array.isArray(msg);
   const session: { id?: string } = {};
   const header = req.headers.get("mcp-protocol-version");
-  const out = (await Promise.all((many ? (msg as Rpc[]) : [msg as Rpc]).map((m) => answer(m, assets, t, session, who, header)))).filter(Boolean);
+  const out = (await Promise.all((many ? (msg as Rpc[]) : [msg as Rpc]).map((m) => answer(m, assets, t, session, who, header, send)))).filter(Boolean);
   const extra: Record<string, string> = session.id ? { "mcp-session-id": session.id } : {};
   if (!out.length) return new Response(null, { status: 202, headers: { ...CORS, ...extra } });
   return json(many ? out : out[0], extra);

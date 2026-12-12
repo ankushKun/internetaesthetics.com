@@ -18,7 +18,7 @@ ${fams}
 
 - [Set up an agent](${SITE}/agents/#setup): one prompt that installs the skill and connects the MCP server, with the command for each client
 - [Agent Skill](${SITE}/skills/internet-aesthetics/SKILL.md): when to use the guide and how to apply an entry. Install with \`npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics\`
-- [MCP server](${SITE}/mcp/): remote MCP at ${SITE}/mcp (Streamable HTTP, no key, read only). Tools: get_moodboard, get_references, search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_prompt, match_palette, compare_aesthetics
+- [MCP server](${SITE}/mcp/): remote MCP at ${SITE}/mcp (Streamable HTTP, no key; every tool only reads, except send_feedback). Tools: get_moodboard, get_references, search_aesthetics, get_aesthetic, list_aesthetics, list_families, get_prompt, match_palette, compare_aesthetics, send_feedback (tell the people who run the site about a failed tool, a missing style or a wrong entry)
 - [Search](${SITE}/.well-known/search?q=glossy%20chrome): natural-language or keyword search over every page, answered in Markdown with sources. GET ${SITE}/.well-known/search?q={query}
 - [All entries as JSON](${SITE}/api/v1/aesthetics.json): short form of every entry
 - [Families as JSON](${SITE}/api/v1/families.json): the families and the entries in each

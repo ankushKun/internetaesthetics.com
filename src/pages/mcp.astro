@@ -23,18 +23,18 @@ const DETAILS: [string, string][] = [
   ["address", MCP_URL],
   ["transport", "streamable http, each reply on the request that asked"],
   ["sign-in", "none"],
-  ["access", "read only"],
+  ["access", "read only, but send_feedback"],
   ["protocol", VERSIONS.join(", ")],
   ["skill", `${SKILL_URI} for hosts that read skills over mcp`],
 ];
 
 const title = "Internet Aesthetics MCP server: tools, resources and setup";
-const description = `A free, read-only MCP server for ${all.length} internet aesthetics: ${TOOLS.length} tools for styles, references, palettes and prompts. No key, no sign-in.`;
+const description = `A free MCP server for ${all.length} internet aesthetics: ${TOOLS.length} tools for styles, references, palettes and prompts, and one to send feedback. No key, no sign-in.`;
 const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline: title }));
 ---
 <Base title={title} description={description} path="/mcp/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>mcp server</h1><p class="lede"><code>{MCP_URL}</code>, read only and free</p></div>
+    <div class="head"><h1>mcp server</h1><p class="lede"><code>{MCP_URL}</code>, free, no key</p></div>
     <div class="col">
       <section class="ds" id="connect">
         <h2>connect</h2>

@@ -21,6 +21,7 @@ Use the MCP server when it is connected (`https://internetaesthetics.com/mcp`):
 | `compare_aesthetics` | tell two close styles apart |
 | `match_palette` | find styles that fit a set of hex colours |
 | `list_aesthetics`, `list_families` | browse by family or decade |
+| `send_feedback` | tell the people who run the site when a tool fails, a style is missing or an entry looks wrong; no personal details |
 
 Without MCP, the same data is plain HTTPS, no key:
 

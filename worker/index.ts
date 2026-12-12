@@ -6,10 +6,11 @@ import { handle } from "./mcp.ts";
 import { submit, type SubmitEnv } from "./submit.ts";
 import { stars } from "./stars.ts";
 import { site, type AeoEnv } from "./aeo.ts";
+import { sender as feedback, type FeedbackEnv } from "./feedback.ts";
 import { context, kindOf, reported, sender } from "./analytics.ts";
 import { SITE_HOST } from "../src/lib/analytics.ts";
 
-type Env = SubmitEnv & AeoEnv;
+type Env = SubmitEnv & AeoEnv & FeedbackEnv;
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 
 export default {
@@ -21,7 +22,7 @@ export default {
     // family pages moved from /families/{id}/ to /aesthetics/{id}/ on 2026-12-12
     if (url.pathname.startsWith("/families/")) return Response.redirect(new URL(url.pathname.replace(/^\/families\//, "/aesthetics/") + url.search, url), 301);
     const mcp = url.pathname === "/mcp" || url.pathname === "/mcp/";
-    const res = mcp ? await handle(req, env.ASSETS, out.track) : url.pathname.replace(/\/$/, "") === "/api/submit" ? await submit(req, env) : url.pathname === "/api/stars" ? await stars(env, (p) => ctx.waitUntil(p)) : await site(req, url, env, (p) => ctx.waitUntil(p));
+    const res = mcp ? await handle(req, env.ASSETS, out.track, feedback(env, req.headers.get("cf-connecting-ip") ?? "unknown")) : url.pathname.replace(/\/$/, "") === "/api/submit" ? await submit(req, env) : url.pathname === "/api/stars" ? await stars(env, (p) => ctx.waitUntil(p)) : await site(req, url, env, (p) => ctx.waitUntil(p));
     const type = res.headers.get("content-type");
     const kind = kindOf(url.pathname, type);
     if (reported(kind, agent.kind))

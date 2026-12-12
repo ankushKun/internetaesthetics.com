@@ -43,7 +43,7 @@ Set up Internet Aesthetics (https://internetaesthetics.com) for the agent you ar
 1. Install its skill: npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -g -y
    No Node? Save https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md as internet-aesthetics/SKILL.md in your skills folder.
 2. Connect its MCP server: npx add-mcp https://internetaesthetics.com/mcp -n internet-aesthetics -g -y
-   It is read only and needs no key or sign-in. If add-mcp stops or does not know your client, add a remote HTTP MCP server named internet-aesthetics with the URL https://internetaesthetics.com/mcp the way your client normally does (https://internetaesthetics.com/agents/#clients lists each one).
+   It needs no key or sign-in, and every tool only reads except send_feedback. If add-mcp stops or does not know your client, add a remote HTTP MCP server named internet-aesthetics with the URL https://internetaesthetics.com/mcp the way your client normally does (https://internetaesthetics.com/agents/#clients lists each one).
 
 Done when search_aesthetics with "frutiger aero" returns results. Tell me what you changed and whether I need to restart.
 ```

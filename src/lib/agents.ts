@@ -17,7 +17,7 @@ export const PROMPT = `Set up Internet Aesthetics (https://internetaesthetics.co
 1. Install its skill: ${SKILL_CMD}
    No Node? Save ${SKILL_URL} as ${SKILL_NAME}/SKILL.md in your skills folder.
 2. Connect its MCP server: ${MCP_CMD}
-   It is read only and needs no key or sign-in. If add-mcp stops or does not know your client, add a remote HTTP MCP server named ${MCP_NAME} with the URL ${MCP_URL} the way your client normally does (https://internetaesthetics.com/agents/#clients lists each one).
+   It needs no key or sign-in, and every tool only reads except send_feedback. If add-mcp stops or does not know your client, add a remote HTTP MCP server named ${MCP_NAME} with the URL ${MCP_URL} the way your client normally does (https://internetaesthetics.com/agents/#clients lists each one).
 
 Done when search_aesthetics with "frutiger aero" returns results. Tell me what you changed and whether I need to restart.`;
 

@@ -82,13 +82,62 @@ test("skills over MCP: the Agent Skill is listed with a manifest that matches wh
   assert.equal((await rpc("skills/get", { uri: "skill://nope/SKILL.md" })).error!.code, -32602);
 });
 
-test("lists nine read-only tools with object schemas", async () => {
+test("lists nine read-only tools and one that sends feedback, all with object schemas", async () => {
   const { result } = await rpc("tools/list");
-  assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_moodboard", "get_prompt", "get_references", "list_aesthetics", "list_families", "match_palette", "search_aesthetics"]);
+  assert.deepEqual(result.tools.map((t: any) => t.name).sort(), ["compare_aesthetics", "get_aesthetic", "get_moodboard", "get_prompt", "get_references", "list_aesthetics", "list_families", "match_palette", "search_aesthetics", "send_feedback"]);
   for (const t of result.tools) {
     assert.equal(t.inputSchema.type, "object");
-    assert.equal(t.annotations.readOnlyHint, true);
+    assert.equal(t.annotations.readOnlyHint, t.name !== "send_feedback");
   }
+  const fb = result.tools.find((t: any) => t.name === "send_feedback");
+  assert.deepEqual(fb.inputSchema.required, ["message"]);
+  assert.equal(fb.annotations.destructiveHint, false);
+  assert.equal(fb.annotations.openWorldHint, true);
+});
+
+// feedback: the Worker's sender stands in, recording what it was given and answering as told
+const feedbackCall = async (args: unknown, answer: "sent" | "limited" | "off" | "failed" = "sent") => {
+  const sent: any[] = [], events: [string, any][] = [];
+  const send = async (f: unknown) => (sent.push(f), answer);
+  const req = new Request("https://internetaesthetics.com/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "send_feedback", arguments: args, _meta: meta("claude-code") } }) });
+  const { result } = (await (await handle(req, assets, (e, p) => events.push([e, p]), send)).json()) as { result: any };
+  return { result, sent, events };
+};
+
+test("the instructions tell agents when to send feedback", async () => {
+  const { result } = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1" } });
+  assert.match(result.instructions, /send_feedback/);
+});
+
+test("send_feedback passes a clean message on, with the client, and says it was sent", async () => {
+  const { result, sent } = await feedbackCall({ message: "  search_aesthetics missed liminal space for 'empty mall at night'.  ", kind: "bug", tool: "search_aesthetics", aesthetic: "liminal-space" });
+  assert.equal(result.isError, undefined);
+  assert.match(result.content[0].text, /sent/i);
+  assert.deepEqual(sent, [{ message: "search_aesthetics missed liminal space for 'empty mall at night'.", kind: "bug", tool: "search_aesthetics", aesthetic: "liminal-space", client: "claude-code 1" }]);
+});
+
+test("send_feedback drops a tool or kind it does not know and refuses a message too short to act on", async () => {
+  const { sent } = await feedbackCall({ message: "The palette for goth reads too warm to me.", kind: "rant", tool: "rm -rf" });
+  assert.deepEqual(sent[0], { message: "The palette for goth reads too warm to me.", kind: "other", tool: null, aesthetic: null, client: "claude-code 1" });
+  const short = await feedbackCall({ message: "hi" });
+  assert.equal(short.result.isError, true);
+  assert.equal(short.sent.length, 0);
+});
+
+test("send_feedback is honest when it is rate limited, not set up, or Discord fails", async () => {
+  for (const [answer, says] of [["limited", /minute/], ["off", /not set up/], ["failed", /did not go through/]] as const) {
+    const { result } = await feedbackCall({ message: "A message long enough to send." }, answer);
+    assert.equal(result.isError, true);
+    assert.match(result.content[0].text, says);
+  }
+});
+
+test("feedback text stays out of analytics", async () => {
+  const { events } = await feedbackCall({ message: "Private-ish detail that should not reach analytics.", kind: "idea" });
+  const ev = events.find(([e]) => e === "mcp_tool_called")![1];
+  assert.equal(ev.tool, "send_feedback");
+  assert.equal(ev.arg_kind, "idea");
+  assert.ok(!JSON.stringify(ev).includes("Private-ish"));
 });
 
 test("search tolerates typos and returns structured results", async () => {
