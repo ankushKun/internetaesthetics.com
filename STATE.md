@@ -232,3 +232,4 @@ Your session was not running when I last checked, so this is the note instead of
 - 2026-12-12 later: references 10a: graffiti-pop 4, groovival 4; 567 across 142 entries.
 - 2026-12-12 later: references 10b: industrial-gothic 5, jumbled-font 3; 575 across 144 entries.
 - 2026-12-12 later: references 10c: indiecraft 4, industrial-americana 3; 582 across 146 entries.
+- 2026-12-12 later: references 10d: memphis-jr 2 (Fresh Prince dropped: same page already under jumbled-font; Saved by the Bell kept, shared with jumbled-font, as CARI's defining Memphis Jr example), mid-century-medieval 4; 588 across 148 entries.
