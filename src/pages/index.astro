@@ -5,113 +5,121 @@ import Pic from "../components/Pic.astro";
 import Thumb from "../components/Thumb.astro";
 import FileTile from "../components/FileTile.astro";
 import Sky from "../components/Sky.astro";
-import { all, allFamilies, byId, compactJson, get, ranked, refByFile, trendingList, familyUrl, url, coverOf, hostOf, inspirationOf, shotImage } from "../lib/data";
+import { all, allFamilies, compactJson, get, image, ranked, refByFile, familyUrl, url, coverOf, tileOf, hostOf, inspirationOf, shotImage } from "../lib/data";
 import { graph, websiteNodes, page, itemList } from "../lib/seo";
 
-// the desktop: five windows of public domain images, two family folders, two colour stickers, two emoticons
-const DESK = [
-  ["vaporwave", "marble-bust-of-herodotos", "3/4", "left:2.6%;top:calc(4.6*var(--u));width:calc(13.2*var(--u))"],
-  ["retrofuturism", "building-a-space-colony-concept-art", "4/3", "left:34%;top:calc(1.8*var(--u));width:calc(14.9*var(--u))"],
-  ["miami-vice", "the-carlyle-miami-beach", "4/3", "right:4%;top:calc(3.6*var(--u));width:calc(18.4*var(--u))"],
-  ["dark-academia", "the-bookworm", "3/4", "right:2.6%;top:calc(27.6*var(--u));width:calc(11.7*var(--u))"],
-  ["cyberpunk", "shinjuku-neon-signs", "4/3", "left:3%;top:calc(30.6*var(--u));width:calc(17.4*var(--u))"],
-].filter(([id]) => byId.has(id));
-// entrance order: the biggest windows settle first, gaps shrink so the group reads as one wave
-const ENTER: Record<string, number> = { "miami-vice": 0.12, cyberpunk: 0.17, retrofuturism: 0.21, vaporwave: 0.24, "dark-academia": 0.26 };
-const wall = ranked.slice(0, 18);
-const idRef = refByFile("great-hall-shepard-hall");
-const idAnswer = get(idRef.aesthetics[0]);
-const demo = get("gen-x-soft-club");
-const demoJson = compactJson({ name: demo.name, era: demo.era, palette: demo.palette.slice(0, 4), motifs: demo.motifs.slice(0, 2) });
-// one real website per look, from the most looked-up looks
-const sites = ranked.flatMap((a) => inspirationOf(a).filter((r) => r.kind === "website").slice(0, 1).map((r) => ({ a, r }))).slice(0, 6);
-const fonts = [...wall, ...trendingList.map((t) => t.a)].filter((a) => !coverOf(a));
+// Every section shows a random handful of the most popular looks. The page carries a pool for each, most popular
+// first; an inline script right after each pool keeps a random few before first paint and drops the rest. Pool images
+// are lazy, so dropped ones never load. Without JavaScript the first few stay.
+const popular = ranked.filter((a) => a.popularity >= 4 && (tileOf(a) || coverOf(a))).sort((x, y) => y.popularity - x.popularity);
+// the desktop: five windows on fixed spots, two tall and three wide, filled from looks whose picture has that shape
+const tall = (a: (typeof popular)[number]) => {
+  const c = !tileOf(a) && coverOf(a);
+  return !!c && image(c.file).height > image(c.file).width;
+};
+const SLOTS: ["p" | "l", string, number][] = [
+  ["p", "left:2.6%;top:calc(4.6*var(--u));width:calc(13.2*var(--u))", 0.24],
+  ["l", "left:34%;top:calc(1.8*var(--u));width:calc(14.9*var(--u))", 0.21],
+  ["l", "right:4%;top:calc(3.6*var(--u));width:calc(18.4*var(--u))", 0.12],
+  ["p", "right:2.6%;top:calc(27.6*var(--u));width:calc(11.7*var(--u))", 0.26],
+  ["l", "left:3%;top:calc(30.6*var(--u));width:calc(17.4*var(--u))", 0.17],
+];
+const slotStyle = ([shape, pos, d]: (typeof SLOTS)[number]) => `${pos};--ar:${shape === "p" ? "3/4" : "4/3"};--d:${d}s`;
+const tallPool = popular.filter(tall);
+const widePool = popular.filter((a) => !tall(a));
+const desk = SLOTS.map((s, i) => ({ a: (s[0] === "p" ? tallPool : widePool)[SLOTS.slice(0, i).filter((x) => x[0] === s[0]).length], style: slotStyle(s), shape: s[0] }));
+const deskRest = [...tallPool.map((a) => ({ a, shape: "p" })), ...widePool.map((a) => ({ a, shape: "l" }))].filter(({ a }) => !desk.some((d) => d.a === a));
+const WALL = 18;
+const wall = popular.slice(0, WALL);
+// one real website per look
+const sites = popular.flatMap((a) => inspirationOf(a).filter((r) => r.kind === "website").slice(0, 1).map((r) => ({ a, r }))).slice(0, 18);
+// the identify example: an image from the identify page and the look it belongs to
+const ID_SAMPLES = ["great-hall-shepard-hall", "the-carlyle-miami-beach", "the-bookworm", "composition-8", "aurora-australis-from-orbit", "hw-dreamcast-vmu-blue"].map(refByFile);
+const demos = popular.slice(0, 16).map((a) => ({ id: a.id, json: compactJson({ name: a.name, era: a.era, palette: a.palette.slice(0, 4), motifs: a.motifs.slice(0, 2) }) }));
+const fonts: typeof popular = [];
 
 const title = "Internet Aesthetics: every look the internet has a name for";
-const description = `A field guide to ${all.length} internet aesthetics, from Frutiger Aero and Y2K to liminal spaces: what each one is, its palette and type, real sites and work in the look, images and prompts.`;
+const description = `${all.length} internet aesthetics, from Frutiger Aero to Bauhaus, with real references, palettes and type for you and your AI agent.`;
 const jsonld = graph(...websiteNodes(), page("WebPage", "/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/#list" } }), { ...itemList("/", wall), "@id": "https://internetaesthetics.com/#list" });
 ---
 <Base title={title} description={description} path="/" jsonld={jsonld} fonts={fonts}>
-  <script is:inline>addEventListener("pagereveal",(e)=>{if(e.viewTransition)document.documentElement.classList.add("vt")})</script>
+  <script is:inline>addEventListener("pagereveal",(e)=>{if(e.viewTransition)document.documentElement.classList.add("vt")});
+  // keep n random children of a pool in a random order and drop the rest; looks already on screen (iaSeen) are skipped
+  window.iaSeen=new Set();
+  window.iaShuffle=(a)=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  window.iaPick=(el,n)=>iaShuffle([...el.children]).filter((c)=>iaSeen.has(c.getAttribute("href"))?c.remove():1).forEach((c,i)=>i<n?(c.hidden=false,el.append(c)):c.remove());</script>
   <section class="desk">
     <div class="hello">
       <h1>internet <br class="brk" />aesthetics</h1>
-      <p>every look the internet has a name for</p>
-      <div class="actions"><a class="gel blue" href="/aesthetics/">browse all {all.length} looks</a><a class="gel" href="/identify/">identify an image</a></div>
+      <p>every look the internet has a name for, and how to build it</p>
+      <div class="actions"><a class="gel blue" href="/aesthetics/">browse all {all.length} looks</a><a class="gel" href="/agents/">set up your agent</a></div>
     </div>
-    <div class="objs">
-      {DESK.map(([id, ref, ar, pos], i) => {
-        const a = get(id);
-        const r = refByFile(ref);
-        return (
-          <div class="obj" style={`${pos};--ar:${ar};--d:${ENTER[id] ?? 0.24}s`}>
-            <a class="winlink" href={url(a)}>
-              <Win as="span" sm><span class="th"><Pic file={r.file} alt={r.title} widths={[280, 560]} sizes="(max-width: 1020px) 270px, 265px" priority={i === 0} eager={i < 3} /></span></Win>
-              <span class="cap lc">{a.name}</span>
-            </a>
-          </div>
-        );
-      })}
+    <div class="objs" data-slots={JSON.stringify(SLOTS.map(slotStyle).map((style, i) => [SLOTS[i][0], style]))}>
+      {[...desk, ...deskRest].map(({ a, shape, style }) => (
+        <div class="obj" data-p={shape} style={style} hidden={!style}>
+          <a class="winlink" href={url(a)}>
+            <Win as="span" sm><Thumb a={a} widths={[280, 560]} sizes="(max-width: 1020px) 270px, 265px" /></Win>
+            <span class="cap lc">{a.name}</span>
+          </a>
+        </div>
+      ))}
       <a class="obj deco icon" style="left:20.5%;top:calc(34.4*var(--u))" href={familyUrl("early-internet-and-y2k")}><i class="folder"></i><span>early internet</span></a>
       <a class="obj deco icon" style="right:19%;top:calc(38.6*var(--u))" href={familyUrl("nostalgia-and-dream")}><i class="folder"></i><span>nostalgia</span></a>
       <span class="obj deco sticker" style="left:24%;top:calc(5.4*var(--u));transform:rotate(-7deg)" aria-hidden="true"><i style="background:#85ced1"></i>#85ced1</span>
       <span class="obj deco sticker" style="right:25.5%;top:calc(9.6*var(--u));transform:rotate(6deg)" aria-hidden="true"><i style="background:#ff6fb5"></i>#ff6fb5</span>
     </div>
+    <script is:inline>(()=>{const o=document.currentScript.previousElementSibling,w=[...o.querySelectorAll("[data-p]")],by={p:iaShuffle(w.filter((e)=>e.dataset.p=="p")),l:iaShuffle(w.filter((e)=>e.dataset.p=="l"))},keep=JSON.parse(o.dataset.slots).map(([k,s])=>{const e=by[k].shift();e.style.cssText=s;e.hidden=false;return e});w.forEach((e)=>keep.includes(e)||e.remove());o.prepend(...keep);keep.forEach((e)=>iaSeen.add(e.querySelector("a").getAttribute("href")))})()</script>
   </section>
 
   <div class="wrap">
     <Win as="section" title="aesthetics" class="big" label="The collection">
       <div class="toolbar"><nav class="scroll-x" aria-label="Families"><a class="chip" href="/aesthetics/" aria-current="page">all</a>{allFamilies.map((f) => <a class="chip" href={familyUrl(f)}>{f.name}</a>)}</nav></div>
-      <div class="pane"><div class="files">{wall.map((a) => <FileTile a={a} />)}</div></div>
+      <div class="pane"><div class="files">{popular.map((a, i) => <FileTile a={a} attrs={i < WALL ? {} : { hidden: "" }} />)}</div><script is:inline>iaPick(document.currentScript.previousElementSibling,18)</script></div>
       <div class="status"><span>{all.length} aesthetics</span><a href="/aesthetics/">open all</a></div>
     </Win>
   </div>
 
-  <section class="band"><div class="wrap row2">
+  <section class="band"><div class="wrap">
+    <h2 class="center">websites in the look</h2>
+    <div class="sites">
+      {sites.map(({ a, r }, i) => (
+        <a class="winlink" href={`/aesthetics/${a.id}/#websites`} hidden={i >= 6}><Win sm title={hostOf(r.url)}><span class="th shot"><Pic src={shotImage(r.shot)} alt={`Screenshot of ${r.title}`} widths={[400, 800]} sizes="(max-width: 520px) 92vw, (max-width: 1020px) 45vw, 340px" /></span></Win><span class="cap lc">{a.name}</span></a>
+      ))}
+    </div>
+    <script is:inline>iaPick(document.currentScript.previousElementSibling,6)</script>
+  </div></section>
+
+  <section class="band" style="padding-top:0" id="idband"><div class="wrap row2">
     <div>
-      <div class="bubs"><span class="bub">what aesthetic is this?</span><span class="bub orange">{idAnswer.name.toLowerCase()}.</span></div>
+      <div class="bubs"><span class="bub">what aesthetic is this?</span>{ID_SAMPLES.map((r, i) => <span class="bub orange" data-k={i} hidden={i > 0}>{get(r.aesthetics[0]).name.toLowerCase()}.</span>)}</div>
       <h2 class="h3">there's a name for that</h2>
-      <p>drop in a screenshot, a poster or a photo and get the looks it belongs to.</p>
+      <p>drop in any image to see which looks it matches</p>
       <div class="actions"><a class="gel sm" href="/identify/">identify an image</a></div>
     </div>
-    <figure>
-      <Win title="identify"><Pic file={idRef.file} alt="A long, empty hall with a polished floor and hanging lamps" widths={[640, 1100]} sizes="(max-width: 760px) 92vw, 640px" class="wide" /></Win>
-      <figcaption class="cap">{idRef.title.toLowerCase()}. photo by {idRef.by.toLowerCase()}, {idRef.licence === "CC0" ? "cc0" : "public domain"}</figcaption>
-    </figure>
+    <div>{ID_SAMPLES.map((r, i) => (
+      <figure data-k={i} hidden={i > 0}>
+        <Win title="identify"><Pic file={r.file} alt={r.title} widths={[640, 1100]} sizes="(max-width: 760px) 92vw, 640px" class="wide" /></Win>
+        <figcaption class="cap">{r.title.toLowerCase()}, by {r.by.toLowerCase()}, {r.licence === "CC0" ? "cc0" : "public domain"}</figcaption>
+      </figure>
+    ))}</div>
   </div></section>
-
-  <section class="band" style="padding-top:0"><div class="wrap">
-    <div class="center"><h2>rising now</h2><p class="lede">frutiger aero hit its highest search interest ever in november 2026.</p></div>
-    <div class="rise">
-      {trendingList.map(({ a, why }) => (
-        <a href={url(a)}><Win tint={a.palette[2] ?? a.palette[0]}><Thumb a={a} ratio="16/10" sizes="(max-width: 520px) 92vw, (max-width: 1020px) 45vw, 270px" widths={[300, 600]} /><span class="tx"><b>{a.name}</b>{why}</span></Win></a>
-      ))}
-    </div>
-  </div></section>
-
-  <section class="band" style="padding-top:0"><div class="wrap">
-    <div class="center"><h2>websites in the look</h2><p class="lede">every look comes with real sites and work in it, credited and linked.</p></div>
-    <div class="sites">
-      {sites.map(({ a, r }) => (
-        <a class="winlink" href={`/aesthetics/${a.id}/#websites`}><Win sm title={hostOf(r.url)}><span class="th shot"><Pic src={shotImage(r.shot)} alt={`Screenshot of ${r.title}`} widths={[400, 800]} sizes="(max-width: 520px) 92vw, (max-width: 1020px) 45vw, 340px" /></span></Win><span class="cap lc">{a.name}</span></a>
-      ))}
-    </div>
-  </div></section>
+  <script is:inline>(()=>{const b=document.getElementById("idband"),k=String(Math.random()*b.querySelectorAll("figure").length|0);b.querySelectorAll("[data-k]").forEach((e)=>e.dataset.k==k?(e.hidden=false):e.remove())})()</script>
 
   <div class="wrap">
     <Sky>
       <div>
-        <h2>give your agent the vocabulary</h2>
-        <p class="lede">every look as markdown, json and DESIGN.md, with its references and pictures, over https or mcp. free, no key.</p>
-        <div class="actions"><a class="gel blue" href="/agents/">read the api</a><a class="gel" href="/llms.txt">llms.txt</a></div>
+        <h2>your agent can build in every look</h2>
+        <p class="lede">one prompt sets up claude code, cursor or any other agent, free and with no key</p>
+        <div class="actions"><a class="gel blue" href="/agents/">set up your agent</a><a class="gel" href="/llms.txt">llms.txt</a></div>
       </div>
       <Win term title="terminal">
-        <button slot="tools" class="copy" type="button" data-copy={`curl https://internetaesthetics.com/api/v1/aesthetics/${demo.id}.json`}>copy</button>
-        <pre>$ ia=https://internetaesthetics.com/api/v1
-$ curl $ia/aesthetics/{demo.id}.json
+        <button slot="tools" class="copy" type="button" data-copy={`curl https://internetaesthetics.com/api/v1/aesthetics/${demos[0].id}.json`}>copy</button>
+        <pre data-demos={JSON.stringify(demos)}>$ ia=https://internetaesthetics.com/api/v1
+$ curl $ia/aesthetics/{demos[0].id}.json
 
-{demoJson}</pre>
+{demos[0].json}</pre>
       </Win>
+      <script is:inline>(()=>{const w=document.currentScript.previousElementSibling,p=w.querySelector("pre"),d=JSON.parse(p.dataset.demos),x=d[Math.random()*d.length|0];p.textContent="$ ia=https://internetaesthetics.com/api/v1\n$ curl $ia/aesthetics/"+x.id+".json\n\n"+x.json;w.querySelector(".copy").dataset.copy="curl https://internetaesthetics.com/api/v1/aesthetics/"+x.id+".json"})()</script>
     </Sky>
   </div>
 </Base>
@@ -121,7 +129,7 @@ $ curl $ia/aesthetics/{demo.id}.json
 .hello{position:relative;z-index:2;text-align:center;padding:calc(18.8*var(--u)) 20px 0;pointer-events:none}
 .hello>*{pointer-events:auto}
 .hello h1{font-size:max(44px,calc(6.5*var(--u)));letter-spacing:-.055em;line-height:.95}
-.hello p{font-size:clamp(18px,1.6vw,21px);margin-top:16px;letter-spacing:-.01em;color:var(--sub)}
+.hello p{font-size:clamp(18px,1.6vw,21px);margin:16px auto 0;max-width:30em;text-wrap:balance;letter-spacing:-.01em;color:var(--sub)}
 .hello .actions{margin-top:30px;justify-content:center}
 .brk{display:none}
 .obj{position:absolute;z-index:1}
@@ -153,20 +161,17 @@ $ curl $ia/aesthetics/{demo.id}.json
 .row2 p{color:var(--sub);margin-top:8px;max-width:36ch;font-size:17px}
 .row2 figure{margin:0}
 .row2 .wide{width:100%;aspect-ratio:16/10;object-fit:cover}
-.rise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
 .sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;margin-top:40px}
 .sites .th.shot{aspect-ratio:16/10}
 .sites .th.shot img{object-position:top}
-.rise>a{text-decoration:none;color:inherit;display:block;transition:transform .25s var(--ease)}
-.rise .tx{display:block;padding:14px 16px 16px;font-size:14.5px;color:var(--sub);line-height:1.45;text-transform:lowercase}
-.rise .tx b{display:block;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.02em;margin-bottom:3px}
 .center-row{justify-content:center;margin-top:34px}
 .sky .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,6vw,88px) clamp(20px,5vw,72px) clamp(44px,6vw,88px)}
 .sky pre{max-height:300px}
+.sky h2{text-wrap:balance}
 @media(max-width:1140px){.obj.deco{display:none}}
-@media(max-width:1020px){.desk{min-height:0}.hello{padding-top:56px}.hello h1{font-size:clamp(44px,11vw,80px)}.objs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:36px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px;--y:10px;animation:rise .6s var(--ease) .22s backwards}.objs::-webkit-scrollbar{display:none}.obj{position:static!important;flex:none;width:auto!important;scroll-snap-align:start;transform:none!important}.obj:not(.deco){animation:none}.obj .th{height:clamp(150px,44vw,200px);width:auto}.rise,.sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){.desk{min-height:0}.hello{padding-top:56px}.hello h1{font-size:clamp(44px,11vw,80px)}.objs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:36px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px;--y:10px;animation:rise .6s var(--ease) .22s backwards}.objs::-webkit-scrollbar{display:none}.obj{position:static!important;flex:none;width:auto!important;scroll-snap-align:start;transform:none!important}.obj:not(.deco){animation:none}.obj .th{height:clamp(150px,44vw,200px);width:auto}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.brk{display:inline}}
 @media(max-width:760px){.row2,.sky .in{grid-template-columns:minmax(0,1fr)}.pane{padding:16px 12px}.toolbar{padding:8px}}
 @media(max-width:640px){.big .files .file:nth-child(n+9){display:none}}
-@media(max-width:520px){.rise,.sites{grid-template-columns:minmax(0,1fr)}.sites>a:nth-child(n+4){display:none}.hello .gel{width:100%;max-width:320px}}
+@media(max-width:520px){.sites{grid-template-columns:minmax(0,1fr)}.sites>a:nth-child(n+4){display:none}.hello .gel{width:100%;max-width:320px}}
 </style>
