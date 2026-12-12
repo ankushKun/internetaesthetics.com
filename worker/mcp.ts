@@ -179,7 +179,7 @@ export const TOOLS = [
   {
     name: "get_kit",
     title: "Get a UI kit",
-    description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for the app bar, hero, window, card, pricing, buttons, fields, choices, alerts, badges, progress, menu, tooltip and accordion, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered.",
+    description: "A ready-made UI kit for one aesthetic, built to copy: the stylesheet (tokens, fonts and every component), HTML for the app bar, hero, window, card, pricing, buttons, fields, choices, alerts, badges, progress, menu, tooltip, accordion, breadcrumbs and pagination, the tokens as a Tailwind v4 @theme, rules for applying the look, and a picture of the kit rendered.",
     inputSchema: { type: "object", properties: { id: { type: "string", description: 'An id such as "frutiger-aero"' }, part: { type: "string", enum: ["all", "css", "components", "tokens"], default: "all", description: "all: rules, stylesheet and component HTML; tokens: the tokens and a Tailwind v4 @theme" }, image: { type: "boolean", default: true, description: "Include the preview picture (about 400 tokens)" }, mobile: { type: "boolean", default: false, description: "Also include the kit at phone width, 390 px (about 500 tokens)" } }, required: ["id"] },
     annotations: { title: "Get a UI kit", ...ro },
   },

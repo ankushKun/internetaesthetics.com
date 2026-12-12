@@ -24,6 +24,11 @@
 :where(.ia-ROOT) :where(.ia-appbar) { min-width: 0; }
 :where(.ia-ROOT) :where([role=tablist]) { display: flex; }
 :where(.ia-ROOT) :where(.ia-badge) { display: inline-flex; align-items: center; white-space: nowrap; }
+:where(.ia-ROOT) :where(.ia-crumbs ol) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+:where(.ia-ROOT) :where(.ia-crumbs li) { display: block; }
+:where(.ia-ROOT) :where(.ia-crumbs li + li)::before { content: "/"; margin-right: 6px; color: var(--ia-text-muted); }
+:where(.ia-ROOT) :where(.ia-crumbs [aria-current]) { color: var(--ia-text-muted); }
+:where(.ia-ROOT) :where(.ia-pages) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 :where(.ia-ROOT) :where(.ia-menu) { list-style: none; margin: 0; padding: 0; min-width: 220px; width: max-content; }
 :where(.ia-ROOT) :where(.ia-menu [role=menuitem]) { display: flex; justify-content: space-between; align-items: center; gap: 24px; cursor: default; }
 :where(.ia-ROOT) :where(.ia-tip) { position: relative; display: inline-block; width: fit-content; }
