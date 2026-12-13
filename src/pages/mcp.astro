@@ -68,7 +68,10 @@ const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline
 
       <section class="ds" id="details">
         <h2>details</h2>
-        <Win title="server"><div class="scroll"><table><tbody>{DETAILS.map(([k, v]) => <tr><td class="sub">{k}</td><td>{v}</td></tr>)}</tbody></table></div></Win>
+        <Win title="server"><div class="scroll"><table><tbody>
+          {DETAILS.map(([k, v]) => <tr><td class="sub">{k}</td><td>{v}</td></tr>)}
+          <tr><td class="sub">listed on</td><td><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=com.internetaesthetics">the official mcp registry</a> as com.internetaesthetics/internet-aesthetics, and <a href="https://glama.ai/mcp/connectors/com.internetaesthetics/internet-aesthetics">glama</a></td></tr>
+        </tbody></table></div></Win>
       </section>
 
       <section class="ds" id="try">

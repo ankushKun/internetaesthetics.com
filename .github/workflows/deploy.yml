@@ -34,5 +34,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx -y wrangler@4.165.0 deploy
+      # tell the engines that take IndexNow which pages changed
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: node scripts/indexnow.mjs
       - if: env.CLOUDFLARE_API_TOKEN == ''
         run: echo "No CLOUDFLARE_API_TOKEN secret; skipped the deploy."

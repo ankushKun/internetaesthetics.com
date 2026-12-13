@@ -22,6 +22,7 @@ ALLOWED.add("discord.gg"); // the community server, in the footer and on the abo
 // one-click mcp installs on the agents page, and the skills schema named in the discovery index
 for (const h of ["cursor.com", "vscode.dev", "schemas.agentskills.io"]) ALLOWED.add(h);
 ALLOWED.add("challenges.cloudflare.com"); // the Turnstile script on /submit/
+for (const h of ["registry.modelcontextprotocol.io", "glama.ai"]) ALLOWED.add(h); // where the MCP server is listed, on /mcp/
 // the analytics proxy and dashboard named in the PostHog loader: endpoints, not links to anyone's content
 const { POSTHOG_HOST, POSTHOG_UI } = await import("../src/lib/analytics.ts");
 for (const u of [POSTHOG_HOST, POSTHOG_UI]) ALLOWED.add(new URL(u).hostname);
