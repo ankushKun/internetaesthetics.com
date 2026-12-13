@@ -19,7 +19,7 @@ const LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 export const VERSIONS = [STATELESS, ...LEGACY];
 const META = { version: "io.modelcontextprotocol/protocolVersion", client: "io.modelcontextprotocol/clientInfo", server: "io.modelcontextprotocol/serverInfo" };
 const CAPS = { tools: { listChanged: false }, resources: {}, extensions: { "io.modelcontextprotocol/skills": {} } };
-const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/` };
+const INFO = { name: "internet-aesthetics", title: "Internet Aesthetics", version: "1.0.0", websiteUrl: `${ORIGIN}/`, icons: [{ src: `${ORIGIN}/icon-512.png`, mimeType: "image/png", sizes: ["512x512"] }] };
 const INSTRUCTIONS =
   "Visual styles from the web and print that the internet has names for (Frutiger Aero, vaporwave, liminal space and over 160 more), with the rules and real references to build in them. To design in a style, start with get_moodboard and a plain brief: " +
   "it returns the style, its rules and pictures of real work in it. get_references shows more: websites, products, print and images. " +
@@ -141,7 +141,7 @@ const hex = (v: unknown) => {
   throw new ToolError(`colors must be hex values like "#ff71ce"; got ${JSON.stringify(v)}`);
 };
 
-const ro = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
+const ro = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 export const TOOLS = [
   {
     name: "search_aesthetics",

@@ -15,6 +15,10 @@
 /identify/weights-*
   Cache-Control: public, max-age=31536000, immutable
 
+# the MCP Registry's proof of domain (src/pages/.well-known/mcp-registry-auth.ts); a file without an extension
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8
+
 /api/*
   Access-Control-Allow-Origin: *
 
