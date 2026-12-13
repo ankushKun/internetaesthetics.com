@@ -6,8 +6,8 @@ Credit it as "Internet Aesthetics (internetaesthetics.com)", with a link to the 
 
 Not covered, and not ours to license:
 
-- Screenshots of websites and design work (`src/assets/media/shots/`): the work shown belongs to its makers, who are credited.
-- Images (`src/assets/media/refs/`): each keeps the licence named in its credit.
+- Screenshots of websites and design work (the `references/` folders in `src/assets/media`): the work shown belongs to its makers, who are credited.
+- Images (the `images/` folders in `src/assets/media`): each keeps the licence named in its credit.
 - Typefaces in `public/fonts/`, the identify model's weights (Apple's licence, shipped with them), and other people's logos and marks.
 
 The code in this repository is under the MIT licence in [LICENSE](../../LICENSE).

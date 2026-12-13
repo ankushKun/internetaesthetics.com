@@ -30,9 +30,9 @@ New styles and corrections need research, so an editor adds those by hand.
 
 ## Pull requests by hand
 
-Images and screenshots live in the [assets repo](https://github.com/ankushKun/internetaesthetics-assets), a submodule at `src/assets/media`; send the picture there and the entry here.
+Images and screenshots live in the [assets repo](https://github.com/ankushKun/internetaesthetics-assets), a submodule at `src/assets/media`, filed by family and style. Put a new picture anywhere in it, add the entry here, then run `pnpm media`: it moves the picture to its folder and rewrites the credit READMEs. Then commit the picture in the assets repo and the entry here.
 
-- References: add an entry to `src/data/inspiration.json` next to the style's others, with a 1280 by 800 JPEG screenshot in `src/assets/media/shots/<style>-<n>.jpg`.
-- Images: add an entry to `src/data/refs.json` and the file to `src/assets/media/refs/`.
+- References: add an entry to `src/data/inspiration.json` next to the style's others, with a 1280 by 800 JPEG screenshot named `<style>-<n>.jpg`.
+- Images: add an entry to `src/data/refs.json`, with the file named as its `file` field.
 - Forms: edit `src/lib/submit.ts`, then run `pnpm forms` to rewrite `.github/ISSUE_TEMPLATE`.
 - Before you open it: `pnpm build && pnpm check && pnpm test`. The pull request template has the checklist.

@@ -19,7 +19,8 @@
     "readme": "node scripts/readme.ts",
     "fonts": "node scripts/fonts.mjs",
     "tiles": "node scripts/tiles.mjs",
-    "forms": "node scripts/forms.ts"
+    "forms": "node scripts/forms.ts",
+    "media": "node scripts/media.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

@@ -8,14 +8,15 @@ import { AutoProcessor, AutoTokenizer, CLIPTextModelWithProjection, CLIPVisionMo
 import { createHash } from "node:crypto";
 import { readdir, readFile, rm, writeFile, mkdir } from "node:fs/promises";
 import { MODEL, SAMPLES, SCALE, bandOf, rank, toHalf, unit } from "../src/lib/identify.ts";
+import { MEDIA, imagePath, referencePath } from "../src/lib/media.ts";
 
 const root = new URL("../", import.meta.url);
 const J = async (f) => JSON.parse(await readFile(new URL(`src/data/${f}`, root), "utf8"));
 const [styles, refs, insp] = await Promise.all([J("aesthetics.json"), J("refs.json"), J("inspiration.json")]);
 const S = styles.map((a) => a.id), idx = new Map(S.map((s, i) => [s, i])), family = new Map(styles.map((a) => [a.id, a.family]));
 const items = [
-  ...refs.map((r) => ({ id: r.id, file: new URL(`src/assets/media/refs/${r.file}`, root), labels: r.aesthetics })),
-  ...insp.map((s) => ({ id: s.shot, file: new URL(`src/assets/media/shots/${s.shot}`, root), labels: [s.aesthetic] })),
+  ...refs.map((r) => ({ id: r.id, file: new URL(`${MEDIA}/${imagePath(r)}`, root), labels: r.aesthetics })),
+  ...insp.map((s) => ({ id: s.shot, file: new URL(`${MEDIA}/${referencePath(s)}`, root), labels: [s.aesthetic] })),
 ];
 
 const opts = { revision: MODEL.revision, dtype: MODEL.dtype };

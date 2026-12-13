@@ -42,6 +42,8 @@ jobs:
           key: astro-${{ hashFiles('src/assets/**') }}
           restore-keys: astro-
       - run: node scripts/submissions.ts accept "$N"
+      # file the new picture and rewrite the credit READMEs in the assets repo
+      - run: node scripts/media.ts
       - run: pnpm build && pnpm check && pnpm test
       # the picture goes straight to the assets repo (its deploy key is the ASSETS_DEPLOY_KEY secret); the pull request
       # here carries only the data, so two open submissions never conflict on the submodule pointer

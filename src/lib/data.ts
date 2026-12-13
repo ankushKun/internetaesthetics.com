@@ -71,18 +71,33 @@ export const SUPPORT = [
 export const UPDATED = "2026-12-11";
 export const UPDATED_LABEL = "11 december 2026";
 
-// refs and shots live in the ankushKun/internetaesthetics-assets submodule at src/assets/media; tiles are made here from shots
-const images = import.meta.glob<{ default: ImageMetadata }>("../assets/{media/refs,media/shots,tiles}/*.{jpg,png,webp}", { eager: true });
-const find = (dir: string, file: string) => {
-  const m = images[`../assets/${dir}/${file}`];
-  if (!m) throw new Error(`missing image ${dir}/${file}`);
-  return m.default;
+// pictures from the assets submodule at src/assets/media (src/lib/media.ts has its layout), found by file name;
+// tiles are made here from references
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  ["../assets/media/styles/*/*/{references,images}/*.{jpg,png,webp}", "../assets/media/site/*.{jpg,png,webp}", "../assets/tiles/*.{jpg,png,webp}"],
+  { eager: true },
+);
+const namedIn = (folder: RegExp) => {
+  const out = new Map<string, ImageMetadata>();
+  for (const [k, m] of Object.entries(images)) {
+    if (!folder.test(k)) continue;
+    const file = k.slice(k.lastIndexOf("/") + 1);
+    if (out.has(file)) throw new Error(`two pictures named ${file}; run pnpm media`);
+    out.set(file, m.default);
+  }
+  return out;
+};
+const named = { images: namedIn(/\/(images|site)\//), references: namedIn(/\/references\//), tiles: namedIn(/\/tiles\//) };
+const find = (kind: keyof typeof named, file: string) => {
+  const m = named[kind].get(file);
+  if (!m) throw new Error(`missing picture ${kind}/${file}`);
+  return m;
 };
 /** Where an image sits in the repo, for build-time work on its pixels. */
 const paths = new Map(Object.entries(images).map(([k, m]) => [m.default, `src/${k.slice(3)}`]));
 export const pathOf = (src: ImageMetadata) => paths.get(src);
-export const image = (file: string) => find("media/refs", file);
-export const shotImage = (file: string) => find("media/shots", file);
+export const image = (file: string) => find("images", file);
+export const shotImage = (file: string) => find("references", file);
 /** An image's licence as a short label, and where it is held; images can carry any licence, always credited. */
 export const isFree = (r: Pick<Ref, "licence">) => r.licence === "CC0" || r.licence === "Public domain";
 export const licenceLabel = (r: Pick<Ref, "licence">) => (r.licence === "CC0" ? "cc0" : r.licence.toLowerCase());
