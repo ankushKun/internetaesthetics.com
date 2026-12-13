@@ -2,7 +2,8 @@
 // (scripts/readme.ts writes the README's client section from it). Checked against each client's own docs, December 2026.
 export const MCP_URL = "https://internetaesthetics.com/mcp";
 export const MCP_NAME = "internet-aesthetics";
-export const SKILL_REPO = "ankushKun/internetaesthetics.com";
+// a small repo of its own: the skills CLI clones a whole repo, and this one is mostly screenshots
+export const SKILL_REPO = "ankushKun/internet-aesthetics";
 export const SKILL_NAME = "internet-aesthetics";
 export const SKILL_URL = "https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md";
 export const SKILL_GITHUB = `https://github.com/${SKILL_REPO}/tree/main/skills/${SKILL_NAME}`;
