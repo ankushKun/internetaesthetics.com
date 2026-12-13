@@ -91,6 +91,10 @@ The site, API and MCP server are free, with no key and no ads. Sponsorship pays 
 
 [GitHub Sponsors](https://github.com/sponsors/ankushKun) &middot; [Ko-fi](https://ko-fi.com/ankushKun) &middot; [Buy Me a Coffee](https://buymeacoffee.com/ankushKun)
 
+## Licence
+
+The code is [MIT](LICENSE). The written entries are [CC BY 4.0](src/data/LICENSE.md): reuse them with credit to internetaesthetics.com. Screenshots, images, fonts and logos keep their makers' rights and licences.
+
 ## Credits
 
 Screenshots of sites and design work are ours, credited and linked to their makers. Images are credited with their licence and source. To change a credit or take something down, email aesthetics@ankush.one.

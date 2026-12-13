@@ -30,6 +30,7 @@ ${fams}
 ## Optional
 
 - [About and image rights](${SITE}/about/): how entries are written and where images come from
+- [Licence](${SITE}/about/#licence): the writing is CC BY 4.0 (credit internetaesthetics.com), the code MIT; screenshots and images keep their makers' rights and licences
 - [Submit](${SITE}/submit/): send a website, image, new style or correction; anything public with a link and a credit
 - [Support](${SITE}/about/#support): GitHub Sponsors, Ko-fi or Buy Me a Coffee keep the site, API and MCP server free
 - [Compare](${SITE}/compare/): pairs of aesthetics that get confused, and how to tell them apart
