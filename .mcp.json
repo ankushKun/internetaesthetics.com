@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "internet-aesthetics": { "type": "http", "url": "https://internetaesthetics.com/mcp" }
+  }
+}

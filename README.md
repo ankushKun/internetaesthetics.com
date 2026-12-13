@@ -40,7 +40,7 @@ Paste this into Claude Code, Codex, Cursor or any other agent. It installs the s
 ```text
 Set up Internet Aesthetics (https://internetaesthetics.com) for the agent you are. It gives you the palette, type, rules and real references for 168 visual styles, so you can build in them.
 
-1. Install its skill: npx skills add ankushKun/internet-aesthetics --skill internet-aesthetics -g -y
+1. Install its skill: npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -g -y
    No Node? Save https://internetaesthetics.com/skills/internet-aesthetics/SKILL.md as internet-aesthetics/SKILL.md in your skills folder.
 2. Connect its MCP server: npx add-mcp https://internetaesthetics.com/mcp -n internet-aesthetics -g -y
    It needs no key or sign-in, and every tool only reads except send_feedback. If add-mcp stops or does not know your client, add a remote HTTP MCP server named internet-aesthetics with the URL https://internetaesthetics.com/mcp the way your client normally does (https://internetaesthetics.com/agents/#clients lists each one).
@@ -51,13 +51,15 @@ Done when search_aesthetics with "frutiger aero" returns results. Tell me what y
 Or run the two commands yourself:
 
 ```sh
-npx skills add ankushKun/internet-aesthetics --skill internet-aesthetics -g -y
+npx skills add ankushKun/internetaesthetics.com --skill internet-aesthetics -g -y
 npx add-mcp https://internetaesthetics.com/mcp -n internet-aesthetics -g -y
 ```
 
 Steps for each agent are at [internetaesthetics.com/agents](https://internetaesthetics.com/agents/).
 
 <!-- agents:end -->
+
+Or install both at once as a plugin. In Claude Code: `/plugin install internet-aesthetics --marketplace ankushKun/internetaesthetics.com`. In Gemini CLI: `gemini extensions install https://github.com/ankushKun/internetaesthetics.com`. Codex, Cursor and Kiro read `plugin.json` and `mcp.json` (Agent Plugins).
 
 ## API
 
@@ -78,10 +80,10 @@ Anyone can send a website, image, new style or correction with a link and a cred
 ## Develop
 
 ```sh
-pnpm install
-pnpm dev                                # http://localhost:4321
 git clone --recurse-submodules https://github.com/ankushKun/internetaesthetics.com
 git submodule update --init --remote    # images and screenshots, from ankushKun/internetaesthetics-assets
+pnpm install
+pnpm dev                                # http://localhost:4321
 pnpm build && pnpm check && pnpm test
 ```
 

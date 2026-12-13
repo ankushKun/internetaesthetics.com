@@ -1,0 +1,15 @@
+{
+  "name": "internet-aesthetics",
+  "displayName": "Internet Aesthetics",
+  "version": "1.0.0",
+  "description": "Look up 168 named visual styles (Frutiger Aero, vaporwave, Y2K and more) with palettes, type, rules and real references before you design in one.",
+  "author": { "name": "Ankush Singh", "url": "https://github.com/ankushKun" },
+  "homepage": "https://internetaesthetics.com/agents/",
+  "repository": "https://github.com/ankushKun/internetaesthetics.com",
+  "license": "MIT",
+  "keywords": ["design", "aesthetics", "styles", "frutiger-aero", "y2k", "vaporwave", "design-references", "mcp"],
+  "icon": "./public/icon-512.png",
+  "documentationUrl": "https://internetaesthetics.com/mcp",
+  "supportUrl": "https://github.com/ankushKun/internetaesthetics.com/issues",
+  "privacyPolicyUrl": "https://internetaesthetics.com/privacy/"
+}

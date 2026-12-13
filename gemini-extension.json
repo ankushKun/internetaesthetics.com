@@ -1,0 +1,8 @@
+{
+  "name": "internet-aesthetics",
+  "version": "1.0.0",
+  "description": "Look up 168 named visual styles (Frutiger Aero, vaporwave, Y2K and more) with palettes, type, rules and real references before you design in one.",
+  "mcpServers": {
+    "internet-aesthetics": { "httpUrl": "https://internetaesthetics.com/mcp" }
+  }
+}

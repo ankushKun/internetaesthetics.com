@@ -1,0 +1,12 @@
+{
+  "name": "internet-aesthetics",
+  "description": "Internet Aesthetics: named visual styles with palettes, type, rules and real references for your agent",
+  "owner": { "name": "Ankush Singh", "url": "https://github.com/ankushKun" },
+  "plugins": [
+    {
+      "name": "internet-aesthetics",
+      "source": "./",
+      "description": "The Internet Aesthetics skill and its remote MCP server, no key or sign-in"
+    }
+  ]
+}
