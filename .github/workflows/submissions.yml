@@ -31,6 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: git submodule update --init --remote --depth 1
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -42,12 +43,29 @@ jobs:
           restore-keys: astro-
       - run: node scripts/submissions.ts accept "$N"
       - run: pnpm build && pnpm check && pnpm test
+      # the picture goes straight to the assets repo (its deploy key is the ASSETS_DEPLOY_KEY secret); the pull request
+      # here carries only the data, so two open submissions never conflict on the submodule pointer
+      - name: Push the picture to the assets repo
+        env:
+          ASSETS_DEPLOY_KEY: ${{ secrets.ASSETS_DEPLOY_KEY }}
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/assets_key"
+          printf '%s\n' "$ASSETS_DEPLOY_KEY" > "$RUNNER_TEMP/assets_key"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/assets_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          cd src/assets/media
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url --push origin git@github.com:ankushKun/internetaesthetics-assets.git
+          git add -A
+          git commit -m "$(cat "$RUNNER_TEMP/pr-title.txt") (ankushKun/internetaesthetics.com#$N)"
+          for _ in 1 2 3; do git push origin HEAD:main && exit 0; git fetch --depth=50 origin main && git rebase FETCH_HEAD; done
+          exit 1
       - name: Open the pull request
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "submission/$N"
-          git add src/data src/assets
+          git add src/data
           git commit -m "$(cat "$RUNNER_TEMP/pr-title.txt")"
           git push -u origin "submission/$N"
           url=$(gh pr create --title "$(cat "$RUNNER_TEMP/pr-title.txt")" --body-file "$RUNNER_TEMP/pr-body.md")

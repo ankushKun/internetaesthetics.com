@@ -24,13 +24,15 @@ Problems and ideas have their own forms: [site problem](https://github.com/ankus
 
 1. A bot checks the issue (link, style, duplicates) and comments. Fix anything it lists by editing the issue.
 2. A maintainer adds `accepted`, or a `decline: ...` label with the reason; a declined issue closes with that reason.
-3. On `accepted`, the bot takes our own screenshot (or saves the image), adds the entry and opens a pull request. Merging it deploys the site.
+3. On `accepted`, the bot takes our own screenshot (or saves the image) and adds it to the [assets repo](https://github.com/ankushKun/internetaesthetics-assets), then opens a pull request here with the entry. Merging it deploys the site.
 
 New styles and corrections need research, so an editor adds those by hand.
 
 ## Pull requests by hand
 
-- References: add an entry to `src/data/inspiration.json` next to the style's others, with a 1280 by 800 JPEG screenshot in `src/assets/shots/<style>-<n>.jpg`.
-- Images: add an entry to `src/data/refs.json` and the file to `src/assets/refs/`.
+Images and screenshots live in the [assets repo](https://github.com/ankushKun/internetaesthetics-assets), a submodule at `src/assets/media`; send the picture there and the entry here.
+
+- References: add an entry to `src/data/inspiration.json` next to the style's others, with a 1280 by 800 JPEG screenshot in `src/assets/media/shots/<style>-<n>.jpg`.
+- Images: add an entry to `src/data/refs.json` and the file to `src/assets/media/refs/`.
 - Forms: edit `src/lib/submit.ts`, then run `pnpm forms` to rewrite `.github/ISSUE_TEMPLATE`.
 - Before you open it: `pnpm build && pnpm check && pnpm test`. The pull request template has the checklist.

@@ -1,4 +1,4 @@
-"""One-off import from the research folder into src/data and src/assets/refs.
+"""One-off import from the research folder into src/data and src/assets/media/refs.
 
 Run: python3 -I scripts/import_research.py <research-dir> [<originals-dir>]
   research-dir   the internetaesthetics research folder (has prototype/data.js, research/catalog/aesthetics.json)
@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = sys.argv[1]
 ORIG = sys.argv[2] if len(sys.argv) > 2 else None
 DATA = os.path.join(ROOT, 'src/data')
-REFS = os.path.join(ROOT, 'src/assets/refs')
+REFS = os.path.join(ROOT, 'src/assets/media/refs')
 os.makedirs(DATA, exist_ok=True)
 os.makedirs(REFS, exist_ok=True)
 

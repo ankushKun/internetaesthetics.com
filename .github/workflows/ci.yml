@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # images and screenshots: the assets submodule at its latest commit, so the bot's new pictures are there
+      - run: git submodule update --init --remote --depth 1
       - uses: actions/setup-node@v4
         with:
           node-version: 24

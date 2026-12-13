@@ -71,7 +71,8 @@ export const SUPPORT = [
 export const UPDATED = "2026-12-11";
 export const UPDATED_LABEL = "11 december 2026";
 
-const images = import.meta.glob<{ default: ImageMetadata }>("../assets/{refs,shots,tiles}/*.{jpg,png,webp}", { eager: true });
+// refs and shots live in the ankushKun/internetaesthetics-assets submodule at src/assets/media; tiles are made here from shots
+const images = import.meta.glob<{ default: ImageMetadata }>("../assets/{media/refs,media/shots,tiles}/*.{jpg,png,webp}", { eager: true });
 const find = (dir: string, file: string) => {
   const m = images[`../assets/${dir}/${file}`];
   if (!m) throw new Error(`missing image ${dir}/${file}`);
@@ -80,8 +81,8 @@ const find = (dir: string, file: string) => {
 /** Where an image sits in the repo, for build-time work on its pixels. */
 const paths = new Map(Object.entries(images).map(([k, m]) => [m.default, `src/${k.slice(3)}`]));
 export const pathOf = (src: ImageMetadata) => paths.get(src);
-export const image = (file: string) => find("refs", file);
-export const shotImage = (file: string) => find("shots", file);
+export const image = (file: string) => find("media/refs", file);
+export const shotImage = (file: string) => find("media/shots", file);
 /** An image's licence as a short label, and where it is held; images can carry any licence, always credited. */
 export const isFree = (r: Pick<Ref, "licence">) => r.licence === "CC0" || r.licence === "Public domain";
 export const licenceLabel = (r: Pick<Ref, "licence">) => (r.licence === "CC0" ? "cc0" : r.licence.toLowerCase());

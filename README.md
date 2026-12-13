@@ -80,6 +80,8 @@ Anyone can send a website, image, new style or correction with a link and a cred
 ```sh
 pnpm install
 pnpm dev                                # http://localhost:4321
+git clone --recurse-submodules https://github.com/ankushKun/internetaesthetics.com
+git submodule update --init --remote    # images and screenshots, from ankushKun/internetaesthetics-assets
 pnpm build && pnpm check && pnpm test
 ```
 

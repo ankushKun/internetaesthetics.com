@@ -110,16 +110,16 @@ const accept = async () => {
   if (f.type === "reference") {
     const refs: Record<string, unknown>[] = read("inspiration.json");
     const own = refs.filter((r) => r.aesthetic === v.look);
-    const taken = new Set(readdirSync(new URL("../src/assets/shots/", import.meta.url)));
+    const taken = new Set(readdirSync(new URL("../src/assets/media/shots/", import.meta.url)));
     let n = own.length + 1;
     while (taken.has(`${v.look}-${n}.jpg`)) n++;
     const shot = `${v.look}-${n}.jpg`;
-    await screenshot(v.url, new URL(`../src/assets/shots/${shot}`, import.meta.url).pathname);
+    await screenshot(v.url, new URL(`../src/assets/media/shots/${shot}`, import.meta.url).pathname);
     const entry = { aesthetic: v.look, rank: Math.max(0, ...own.map((r) => Number(r.rank))) + 1, title: v.title, kind: v.kind, maker: v.maker, maker_verified: false, credit_source: v.url, year: v.year, url: v.url, archived: /web\.archive\.org/i.test(v.url), look_for: v.look_for, shot, captured: today(), ...credit };
     const last = refs.findLastIndex((r) => r.aesthetic === v.look);
     refs.splice(last < 0 ? refs.length : last + 1, 0, entry);
     write("inspiration.json", refs);
-    summary = `Adds **${v.title}** by ${v.maker} to \`${v.look}\` as a ${v.kind}, with our screenshot \`src/assets/shots/${shot}\`.${own.length >= 5 ? `\n\n${v.look} now has ${own.length + 1} references; remove the weakest before merging if this one replaces it.` : ""}`;
+    summary = `Adds **${v.title}** by ${v.maker} to \`${v.look}\` as a ${v.kind}, with our screenshot [\`shots/${shot}\`](https://github.com/ankushKun/internetaesthetics-assets/blob/main/shots/${shot}) in the assets repo.${own.length >= 5 ? `\n\n${v.look} now has ${own.length + 1} references; remove the weakest before merging if this one replaces it.` : ""}`;
   } else {
     const refs: Record<string, unknown>[] = read("refs.json");
     let id = slug(v.title);
@@ -127,10 +127,10 @@ const accept = async () => {
     const res = await fetch(v.image, { redirect: "follow", signal: AbortSignal.timeout(30000), headers: { "user-agent": "Mozilla/5.0 (internetaesthetics.com submissions)" } });
     if (!res.ok) throw new Error(`the image answered ${res.status}`);
     const sharp = (await import("sharp")).default;
-    await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 85, mozjpeg: true }).toFile(new URL(`../src/assets/refs/${id}.jpg`, import.meta.url).pathname);
+    await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 85, mozjpeg: true }).toFile(new URL(`../src/assets/media/refs/${id}.jpg`, import.meta.url).pathname);
     refs.push({ id, file: `${id}.jpg`, title: v.title, by: v.maker, year: v.year, licence: v.licence, source: v.source, aesthetics: [v.look], ...credit });
     write("refs.json", refs);
-    summary = `Adds the image **${v.title}** by ${v.maker} (${v.licence}) to \`${v.look}\` as \`src/assets/refs/${id}.jpg\`, linked to its source page.`;
+    summary = `Adds the image **${v.title}** by ${v.maker} (${v.licence}) to \`${v.look}\` as [\`refs/${id}.jpg\`](https://github.com/ankushKun/internetaesthetics-assets/blob/main/refs/${id}.jpg) in the assets repo, linked to its source page.`;
   }
   const out = process.env.RUNNER_TEMP ?? tmpdir();
   writeFileSync(join(out, "pr-title.txt"), `Add ${f.title(v)}`);

@@ -1,0 +1,4 @@
+[submodule "src/assets/media"]
+	path = src/assets/media
+	url = https://github.com/ankushKun/internetaesthetics-assets.git
+	branch = main

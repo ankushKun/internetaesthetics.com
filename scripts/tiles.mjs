@@ -9,6 +9,6 @@ mkdirSync(out, { recursive: true });
 for (const f of readdirSync(out)) if (!tiles[f.replace(/\.jpg$/, "")]) rmSync(`${out}/${f}`);
 for (const [id, { shot, crop }] of Object.entries(tiles)) {
   const [left, top, width, height] = crop;
-  await sharp(`src/assets/shots/${shot}`).extract({ left, top, width, height }).resize({ width: Math.min(width, 800) }).jpeg({ quality: 88, mozjpeg: true }).toFile(`${out}/${id}.jpg`);
+  await sharp(`src/assets/media/shots/${shot}`).extract({ left, top, width, height }).resize({ width: Math.min(width, 800) }).jpeg({ quality: 88, mozjpeg: true }).toFile(`${out}/${id}.jpg`);
 }
 console.log(`${Object.keys(tiles).length} tiles in ${out}`);
