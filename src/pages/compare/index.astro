@@ -27,7 +27,7 @@ const jsonld = graph(
 ---
 <Base title={title} description={description} path="/compare/" nav="/compare/" jsonld={jsonld} fonts={pairs.flatMap(({ A, B }) => [A, B])}>
   <div class="wrap">
-    <div class="head"><h1>compare</h1><p class="lede">pairs people mix up, and how to tell them apart.</p></div>
+    <div class="head"><h1>compare</h1><p class="lede">{pairs.length} pairs people call by the wrong name, and the fast way to tell them apart.</p></div>
     <div class="pgrid">
       {pairs.map(({ p, A, B }) => (
         <a class="winlink" href={`/compare/${pairId(p)}/`}>

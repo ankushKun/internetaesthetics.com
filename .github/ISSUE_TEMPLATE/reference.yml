@@ -62,7 +62,7 @@ body:
     id: look_for
     attributes:
       label: "What to look for"
-      description: "one line on what makes it this style"
+      description: "one concrete line: the palette, type or layout detail that makes it this style"
     validations:
       required: true
   - type: input
@@ -81,5 +81,5 @@ body:
           required: true
         - label: "The link is the maker's own page or the original publication, not a repost"
           required: true
-        - label: "It was made by people, not generated"
+        - label: "A human made this, not an image generator"
           required: true

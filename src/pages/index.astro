@@ -5,7 +5,8 @@ import Pic from "../components/Pic.astro";
 import Thumb from "../components/Thumb.astro";
 import FileTile from "../components/FileTile.astro";
 import Sky from "../components/Sky.astro";
-import { all, allFamilies, compactJson, get, image, licenceLabel, lum, ranked, rgb, refByFile, familyUrl, url, coverOf, tileOf, hostOf, inspirationOf, shotImage } from "../lib/data";
+import { all, allFamilies, allInspiration, allRefs, compactJson, get, image, licenceLabel, lum, ranked, rgb, refByFile, familyUrl, url, coverOf, tileOf, hostOf, inspirationOf, shotImage } from "../lib/data";
+import { CLIENTS } from "../lib/agents";
 import { graph, websiteNodes, page, itemList, softwareNode } from "../lib/seo";
 
 // Every section shows a random handful of the most popular looks. The page carries a pool for each, most popular
@@ -52,8 +53,9 @@ const ID_SAMPLES = ["great-hall-shepard-hall", "the-carlyle-miami-beach", "the-b
 const demos = popular.slice(0, 16).map((a) => ({ id: a.id, json: compactJson({ name: a.name, era: a.era, palette: a.palette.slice(0, 4), motifs: a.motifs.slice(0, 2) }) }));
 const fonts: typeof popular = [];
 
+const siteCount = allInspiration.filter((r) => r.kind === "website" || r.kind === "app").length;
 const title = "Internet Aesthetics: every style the internet has a name for";
-const description = `${all.length} internet aesthetics, from Frutiger Aero to Bauhaus, with real references, palettes and type. Free, with an MCP server and API for your AI agent.`;
+const description = `${all.length} internet aesthetics, from Bauhaus to Frutiger Aero; ${allInspiration.length} real sites and design references, ${allRefs.length} credited images, palettes, type and a free MCP server.`;
 const jsonld = graph(...websiteNodes(), softwareNode(), page("WebPage", "/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/#list" } }), { ...itemList("/", wall), "@id": "https://internetaesthetics.com/#list" });
 ---
 <Base title={title} description={description} path="/" jsonld={jsonld} fonts={fonts}>
@@ -65,7 +67,7 @@ const jsonld = graph(...websiteNodes(), softwareNode(), page("WebPage", "/", tit
   <section class="desk">
     <div class="hello">
       <h1><span>internet</span> <br class="brk" /><span>aesthetics</span></h1>
-      <p>every style the internet has a name for, and how to build it</p>
+      <p>every style the internet has a name for, backed by {allInspiration.length} real references and zero ai images</p>
       <div class="actions"><a class="gel blue" href="/aesthetics/">browse all {all.length} styles</a><a class="gel" href="/agents/">set up your agent</a></div>
     </div>
     <div class="objs" data-slots={JSON.stringify(SLOTS.map(slotStyle).map((style, i) => [SLOTS[i][0], style]))} data-fams={JSON.stringify(FOLDER)}>
@@ -96,6 +98,7 @@ const jsonld = graph(...websiteNodes(), softwareNode(), page("WebPage", "/", tit
 
   <section class="band"><div class="wrap">
     <h2 class="center">websites in the style</h2>
+    <p class="center sub sites-sub">{siteCount} real sites and apps, screenshotted by hand and linked to whoever built them</p>
     <div class="sites">
       {sites.map(({ a, r }, i) => (
         <a class="winlink" href={`/aesthetics/${a.id}/#websites`} hidden={i >= 6}><Win sm title={hostOf(r.url)}><span class="th shot"><Pic src={shotImage(r.shot)} alt={`Screenshot of ${r.title}`} widths={[400, 800]} sizes="(max-width: 520px) 92vw, (max-width: 1020px) 45vw, 340px" /></span></Win><span class="cap lc">{a.name}</span></a>
@@ -108,7 +111,7 @@ const jsonld = graph(...websiteNodes(), softwareNode(), page("WebPage", "/", tit
     <div>
       <div class="bubs"><span class="bub">what aesthetic is this?</span>{ID_SAMPLES.map((r, i) => <span class="bub orange" data-k={i} hidden={i > 0}>{get(r.aesthetics[0]).name.toLowerCase()}.</span>)}</div>
       <h2 class="h3">there's a name for that</h2>
-      <p>drop in any image to see which styles it matches</p>
+      <p>drop in any image and a 22 mb model in your browser guesses the style. nothing gets uploaded.</p>
       <div class="actions"><a class="gel sm" href="/identify/">identify an image</a></div>
     </div>
     <div>{ID_SAMPLES.map((r, i) => (
@@ -123,8 +126,8 @@ const jsonld = graph(...websiteNodes(), softwareNode(), page("WebPage", "/", tit
   <div class="wrap">
     <Sky>
       <div>
-        <h2>your agent can build in every style</h2>
-        <p class="lede">one prompt sets up claude code, cursor or any other agent, free and with no key</p>
+        <h2>stop your agent making the same site twice</h2>
+        <p class="lede">one prompt connects claude code, cursor, codex and {CLIENTS.length - 3} more agents to the mcp server. free, no api key, no sign-in.</p>
         <div class="actions"><a class="gel blue" href="/agents/">set up your agent</a><a class="gel" href="/llms.txt">llms.txt</a></div>
       </div>
       <Win term title="terminal">
@@ -183,7 +186,8 @@ $ curl $ia/aesthetics/{demos[0].id}.json
 .row2 p{color:var(--sub);margin-top:8px;max-width:36ch;font-size:17px}
 .row2 figure{margin:0}
 .row2 .wide{width:100%;aspect-ratio:16/10;object-fit:cover}
-.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;margin-top:40px}
+.sites-sub{margin:12px auto 0;max-width:48ch;font-size:16px}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;margin-top:34px}
 .sites .th.shot{aspect-ratio:16/10}
 .sites .th.shot img{object-position:top}
 .center-row{justify-content:center;margin-top:34px}

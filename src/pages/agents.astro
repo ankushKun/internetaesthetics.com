@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
-import { all, allFamilies, compactJson, get } from "../lib/data";
+import { all, allFamilies, allInspiration, compactJson, get } from "../lib/data";
 import { entry } from "../lib/entry";
 import { graph, page, softwareNode } from "../lib/seo";
 import Snip from "../components/Snip.astro";
@@ -39,16 +39,16 @@ https://internetaesthetics.com/aesthetics/{id}.md
 Use its palette and type, include its markers and motifs,
 and stay away from everything under "Not this".`;
 const title = "Internet Aesthetics for agents: skill, MCP server and API";
-const description = `Connect Claude Code, Codex, Cursor and ${CLIENTS.length - 3} more agents to ${all.length} internet aesthetics with one prompt: an Agent Skill, an MCP server and a JSON API. Free, no key.`;
+const description = `Give Claude Code, Codex, Cursor and ${CLIENTS.length - 3} more agents ${all.length} internet aesthetics, ${allInspiration.length} real references, palettes and type with one prompt. Free MCP server, no key.`;
 const jsonld = graph(page("TechArticle", "/agents/", title, description, { headline: title, about: { "@id": "https://internetaesthetics.com/#mcp" } }), softwareNode());
 ---
 <Base title={title} description={description} path="/agents/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>for agents</h1><p class="lede">let your agent design in any of the {all.length} styles, free and with no key</p></div>
+    <div class="head"><h1>for agents</h1><p class="lede">left alone, coding agents build the same generic site every time. give yours {all.length} real styles and {allInspiration.length} references to look at first, free and with no key.</p></div>
     <div class="col">
       <section class="ds" id="setup">
         <h2>set up any agent</h2>
-        <p class="lede">paste this into your agent</p>
+        <p class="lede">paste this into your agent and let it wire itself up</p>
         <Win term title="prompt">
           <button slot="tools" class="copy" type="button" data-copy-from="agent-prompt">copy</button>
           <pre id="agent-prompt" class="wrapped">{PROMPT}</pre>
@@ -88,11 +88,11 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
       </section>
       <section class="ds" id="skill">
         <h2>the skill</h2>
-        <p class="lede">teaches your agent when and how to use a style. <a href={SKILL_URL}>read it</a> or <a href={SKILL_GITHUB}>view on github</a></p>
+        <p class="lede">stops your agent from slapping a palm tree on a generic template and calling it vaporwave. <a href={SKILL_URL}>read it</a> or <a href={SKILL_GITHUB}>view on github</a>.</p>
       </section>
       <section class="ds" id="mcp">
         <h2>the mcp server</h2>
-        <p class="lede"><code>{MCP_URL}</code>, free, no key. <a href="/mcp/">tools and details</a></p>
+        <p class="lede"><code>{MCP_URL}</code>, {TOOLS.length} tools, free, no api key, no login. <a href="/mcp/">tools and details</a>.</p>
         <Win title="tools"><div class="scroll"><table><tbody>{TOOLS.map((t) => <tr><td><code>{t.name}</code></td><td class="sub lc">{t.description}</td></tr>)}</tbody></table></div></Win>
       </section>
       <section class="ds" id="files">
@@ -102,7 +102,7 @@ const jsonld = graph(page("TechArticle", "/agents/", title, description, { headl
       </section>
       <section class="ds" id="prompt">
         <h2>no install</h2>
-        <p class="lede">or add this to your agent's instructions</p>
+        <p class="lede">don't want to install anything? drop these four lines into your system instructions.</p>
         <Win term title="instructions">
           <button slot="tools" class="copy" type="button" data-copy-from="instr">copy</button>
           <pre id="instr">{instruction}</pre>

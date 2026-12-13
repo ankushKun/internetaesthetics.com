@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
-import { all, allRefs, DISCORD, SUPPORT, UPDATED_LABEL } from "../lib/data";
+import { all, allInspiration, allRefs, DISCORD, SUPPORT, UPDATED_LABEL } from "../lib/data";
 import { graph, page } from "../lib/seo";
 
 const title = "About Internet Aesthetics, and where its images come from";
-const description = `Where the ${all.length} styles, references and images on Internet Aesthetics come from, and how to suggest a style or ask for a takedown.`;
+const description = `Why Internet Aesthetics exists, where its ${all.length} styles, ${allInspiration.length} design references and ${allRefs.length} images come from, and how to suggest a style or ask for a takedown.`;
 const jsonld = graph(page("AboutPage", "/about/", title, description));
 ---
 <Base title={title} description={description} path="/about/" nav="/about/" jsonld={jsonld}>
@@ -13,40 +13,41 @@ const jsonld = graph(page("AboutPage", "/about/", title, description));
     <div class="head"><h1>about</h1></div>
     <section class="blk">
       <h2>what this is</h2>
-      <p>{all.length} visual styles from the web and print, each with what it is, where it came from, its palette, type and real work in the style.</p>
-      <p>agents get all of it through an mcp server, a skill or plain json. when we know who named a style, we say so.</p>
+      <p>i built this because left alone, every coding agent makes the same website, and looking up an actual visual style on the web is a pain in the ass. you either land on a wiki buried in pop-up ads or a pinterest board full of uncredited reposts.</p>
+      <p>so this is the reference i wanted; {all.length} visual styles from the web and print, {allInspiration.length} real websites, apps, posters and products screenshotted by hand, {allRefs.length} public domain and cc0 images, exact hex palettes and the fonts that actually ran in the era. if you are a person, browse it. if you use claude code, cursor or whatever agent you like, plug in the mcp server, the skill or plain json. when i know who coined a style name, their name is on the page.</p>
+      <p>made by <a href="https://ankush.one">ankush</a> in december 2026. 167 of them carry four or five hand-checked references (festival marketplace only has two because there is barely anything left of it online).</p>
     </section>
     <section class="blk" id="rights">
       <Win notes title="image rights">
-        <p>nothing here is ai generated. <mark>screenshots</mark> of sites and design work are ours, credited to the makers and linked. the {allRefs.length} <mark>images</mark> are credited with their licence and link to their source.</p>
-        <p>made something we show? email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a> to change the credit or take it down. we act within two working days.</p>
+        <p>nothing on this site is ai generated, not one picture. every <mark>screenshot</mark> of a site or product was taken by hand, credited to whoever made it and linked back to their own page. every <mark>image</mark> carries its maker, its licence and a link to its source.</p>
+        <p>if i got a credit wrong or you made something here and want it gone, email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a>. i will fix it or pull it down within two working days, no argument.</p>
       </Win>
     </section>
     <section class="blk" id="contact">
       <h2>suggest a style</h2>
-      <p>missing a style, or know a better example? <a href="/submit/">submit it</a></p>
+      <p>there is no chance i got all of them, and you definitely know better examples than some of mine. <a href="/submit/">submit a link or a fix</a></p>
     </section>
     <section class="blk">
       <h2>sources</h2>
-      <p>written in our own words from each period's products, print and media, last reviewed {UPDATED_LABEL}</p>
+      <p>written in my own words and checked against cari, archives and the actual software, print and sites of each period. last reviewed {UPDATED_LABEL}.</p>
     </section>
     <section class="blk" id="licence">
       <h2>licence</h2>
-      <p>reuse the writing under <a href="https://creativecommons.org/licenses/by/4.0/">cc by 4.0</a> with credit to internetaesthetics.com. the <a href="https://github.com/ankushKun/internetaesthetics.com">code</a> is mit. screenshots, images and fonts keep their makers' rights and licences.</p>
+      <p>take the writing and use it under <a href="https://creativecommons.org/licenses/by/4.0/">cc by 4.0</a>, just credit internetaesthetics.com. the <a href="https://github.com/ankushKun/internetaesthetics.com">code</a> is mit. screenshots, images and fonts still belong to the people who made them.</p>
     </section>
     <section class="blk" id="community">
       <h2>community</h2>
-      <p>talk about styles and share what you find</p>
+      <p>argue about whether something is y2k or frutiger aero and drop links to weird old websites.</p>
       <div class="actions"><a class="gel sm sup" href={DISCORD.href}><span class="appicon" style={`background-color:${DISCORD.color};color:${DISCORD.ink}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d={DISCORD.icon} /></svg></span>join the discord</a></div>
     </section>
     <section class="blk" id="support">
       <h2>support</h2>
-      <p>everything here is free, with no key and no ads, and support pays for hosting and research</p>
+      <p>no ads, no paywall, no api key, no sponsor. everything here is free, if you want to help cover hosting and the time it takes to keep it current, those links are below.</p>
       <div class="actions">{SUPPORT.map((s) => <a class="gel sm sup" href={s.href} data-support={s.id}><span class="appicon" style={`background-color:${s.color};color:${s.ink}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d={s.icon} /></svg></span>{s.name}</a>)}</div>
     </section>
     <section class="blk" id="analytics">
       <h2>analytics</h2>
-      <p>we use posthog to see how the site and its tools are used, including session recordings. what we collect and how to have it deleted is on the <a href="/privacy/">privacy</a> page.</p>
+      <p>i run posthog on this site, including session recordings, to see what people actually search for and where they get stuck. everything logged and how to have me wipe it is on the <a href="/privacy/">privacy</a> page.</p>
     </section>
   </div>
 </Base>

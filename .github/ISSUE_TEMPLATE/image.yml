@@ -72,5 +72,5 @@ body:
           required: true
         - label: "The source page names the maker and the licence"
           required: true
-        - label: "It was made by people, not generated"
+        - label: "A human made this, not an image generator"
           required: true

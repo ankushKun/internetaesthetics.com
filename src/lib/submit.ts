@@ -29,7 +29,7 @@ const look: Field = { id: "look", label: "Style", type: "text", required: true, 
 const credit: Field = { id: "credit", label: "Credit me as", type: "text", hint: "a name or @handle, shown as suggested by", max: 60 };
 const before = (...options: string[]): Field => ({ id: "checks", label: "Before you send", type: "checks", required: true, options });
 const NEW = "It isn't already on the style's page";
-const PEOPLE = "It was made by people, not generated";
+const PEOPLE = "A human made this, not an image generator";
 
 export const FORMS: Form[] = [
   {
@@ -45,7 +45,7 @@ export const FORMS: Form[] = [
       { id: "maker", label: "Made by", type: "text", required: true, hint: "studio, company or person", max: 120 },
       { id: "year", label: "Year", type: "text", max: 20 },
       { id: "kind", label: "Kind", type: "select", required: true, options: KINDS },
-      { id: "look_for", label: "What to look for", type: "textarea", required: true, hint: "one line on what makes it this style", max: 400 },
+      { id: "look_for", label: "What to look for", type: "textarea", required: true, hint: "one concrete line: the palette, type or layout detail that makes it this style", max: 400 },
       credit,
       before(NEW, "The link is the maker's own page or the original publication, not a repost", PEOPLE),
     ],
@@ -79,7 +79,7 @@ export const FORMS: Form[] = [
       { id: "aliases", label: "Other names", type: "text", max: 200 },
       { id: "era", label: "Era", type: "text", required: true, hint: "when it started and when it peaked", max: 80 },
       { id: "examples", label: "Examples", type: "textarea", required: true, hint: "three links to real work in the style, one per line", max: 1000 },
-      { id: "difference", label: "How it differs", type: "textarea", required: true, hint: "from the closest style already in the collection", max: 600 },
+      { id: "difference", label: "How it differs", type: "textarea", required: true, hint: "what separates it from the closest style already here (if it is just another name for one, use correction instead)", max: 600 },
       credit,
       before("I searched the collection and it isn't there under another name"),
     ],

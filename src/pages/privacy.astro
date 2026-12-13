@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { DISCORD } from "../lib/data";
 import { graph, page } from "../lib/seo";
 
-const title = "Privacy at Internet Aesthetics: what we collect and why";
+const title = "Privacy at Internet Aesthetics: what is collected and why";
 const description = "What Internet Aesthetics collects when you use the site, the API or the MCP server, where it goes, and how to have it deleted.";
 const jsonld = graph(page("WebPage", "/privacy/", title, description));
 ---
@@ -12,7 +12,7 @@ const jsonld = graph(page("WebPage", "/privacy/", title, description));
     <div class="head"><h1>privacy</h1></div>
     <section class="blk">
       <h2>on the site</h2>
-      <p>we use posthog, through our own proxy to its eu cloud, to see how the site is used: pages viewed, clicks, searches, text you copy, speed, errors and console messages, and session recordings. recordings include what you type into the site's fields.</p>
+      <p>i run posthog through my own proxy to its eu cloud so i can see how the site gets used: pages viewed, clicks, searches, copied text, load times, console errors and session recordings. recordings capture what you type into the site's fields.</p>
       <p>posthog sets a cookie with a random id so visits link up. it also gets your ip address, which gives a rough location, and your browser's language, screen and connection.</p>
     </section>
     <section class="blk">
@@ -31,7 +31,7 @@ const jsonld = graph(page("WebPage", "/privacy/", title, description));
     </section>
     <section class="blk" id="contact">
       <h2>questions and deletion</h2>
-      <p>email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a> to ask what we hold about you or to have it deleted. for help with the site or the mcp server, use the same address, <a href={DISCORD.href}>discord</a> or <a href="https://github.com/ankushKun/internetaesthetics.com/issues">github issues</a>.</p>
+      <p>email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a> to ask what i hold about you or to have it deleted. for help with the site or the mcp server, use the same address, <a href={DISCORD.href}>discord</a> or <a href="https://github.com/ankushKun/internetaesthetics.com/issues">github issues</a>.</p>
     </section>
   </div>
 </Base>

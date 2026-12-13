@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
 import Pic from "../components/Pic.astro";
 import { getImage } from "astro:assets";
-import { get, image, pictureOf, refByFile } from "../lib/data";
+import { all, get, image, pictureOf, refByFile } from "../lib/data";
 import { graph, page } from "../lib/seo";
 import { MODEL_ROOT, SAMPLES, verdict } from "../lib/identify";
 import ident from "../data/identify.json";
@@ -26,7 +26,7 @@ const firstHits = await Promise.all(
 const m = ident.metrics;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const title = "What aesthetic is this? Identify an image's aesthetic";
-const description = "Drop in any image to see which internet aesthetics it matches, from Frutiger Aero to vaporwave. It runs in your browser, so nothing is uploaded.";
+const description = `Drop in any image and a 22 MB model running in your browser guesses which of ${all.length} internet aesthetics it matches. Nothing gets uploaded.`;
 const jsonld = graph(
   page("WebPage", "/identify/", title, description, { mainEntity: { "@id": "https://internetaesthetics.com/identify/#app" } }),
   {
@@ -61,7 +61,7 @@ const jsonld = graph(
             </button>
           ))}
         </div>
-        <p class="cap">your image never leaves your browser</p>
+        <p class="cap">runs locally in your browser. your image never touches a server.</p>
       </div>
       <div>
         <div class="bubs" aria-live="polite"><span class="bub">what aesthetic is this?</span><span class="bub orange" id="answer">{verdict(firstHits[0].name, firstHits[0].p)}</span></div>
@@ -76,7 +76,7 @@ const jsonld = graph(
             </a>
           ))}
         </div>
-        <p class="faint small fine">tested on {m.images.toLocaleString("en")} tagged images it never saw: right first {Math.round(m.first)}% of the time, {Math.round(m.bands.likely.first)}% when it says likely. <a href={`${MODEL_ROOT}${ident.model.id}/LICENSE.txt`}>model: mobileclip-s0 by apple</a></p>
+        <p class="faint small fine">honest numbers: tested on {m.images.toLocaleString("en")} tagged images it never saw, it gets the exact style first {Math.round(m.first)}% of the time, top three {Math.round(m.top3)}% of the time, and {Math.round(m.bands.likely.first)}% when it says likely. not magic, just useful. <a href={`${MODEL_ROOT}${ident.model.id}/LICENSE.txt`}>model: mobileclip-s0 by apple</a>.</p>
       </div>
     </div>
   </div>
@@ -158,17 +158,17 @@ const jsonld = graph(
   const identify = async (t: number) => {
     const t0 = performance.now();
     const m = await import("../scripts/identify-model.ts");
-    say("getting the model");
+    say("downloading model (22 mb)");
     loadBar.hidden = false;
     try {
       await m.load((share) => {
-        if (t === turn) say(share < 1 ? `getting the model, ${Math.round(share * 100)}%` : "starting the model");
+        if (t === turn) say(share < 1 ? `downloading model, ${Math.round(share * 100)}%` : "starting the model");
         bar.style.width = `${Math.round(share * 100)}%`;
       });
     } catch (e) {
       loadBar.hidden = true;
       hint.textContent = HINT;
-      if (t === turn) answer.textContent = "the model would not load in this browser";
+      if (t === turn) answer.textContent = "that model won't run in this browser";
       track("identify_model_failed", { error: String(e).slice(0, 200) });
       return;
     }

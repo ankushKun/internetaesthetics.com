@@ -102,7 +102,7 @@ export const files = (): Record<string, string> => {
     `    about: ${q("The same forms on the site")}`,
     `  - name: ${q("Change a credit or take something down")}`,
     `    url: ${q("https://internetaesthetics.com/about/#rights")}`,
-    `    about: ${q("Email us; we act within two working days")}`,
+    `    about: ${q("Email me; I act within two working days")}`,
     `  - name: ${q("Report a security problem")}`,
     `    url: ${q("https://github.com/ankushKun/internetaesthetics.com/security/policy")}`,
     `    about: ${q("Privately, by email, not in a public issue")}`,

@@ -34,7 +34,7 @@ const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline
 ---
 <Base title={title} description={description} path="/mcp/" nav="/agents/" jsonld={jsonld}>
   <div class="wrap">
-    <div class="head"><h1>mcp server</h1><p class="lede"><code>{MCP_URL}</code>, free, no key</p></div>
+    <div class="head"><h1>mcp server</h1><p class="lede"><code>{MCP_URL}</code>, {TOOLS.length} tools, free, no key, no sign-in</p></div>
     <div class="col">
       <section class="ds" id="connect">
         <h2>connect</h2>
@@ -54,7 +54,7 @@ const jsonld = graph(page("TechArticle", "/mcp/", title, description, { headline
 
       <section class="ds" id="tools">
         <h2>tools</h2>
-        <p class="lede">start with <code>get_moodboard</code></p>
+        <p class="lede">if you only wire up one tool, start with <code>get_moodboard</code></p>
         <Win title="tools"><div class="scroll"><table><tbody>{TOOLS.map((t) => (
           <tr id={t.name}><td><code>{t.name}</code></td><td><p class="lc">{t.description}</p><p class="args">{params(t.inputSchema).map((a) => <span><code>{a.name}</code> {a.hint}</span>)}</p></td></tr>
         ))}</tbody></table></div></Win>

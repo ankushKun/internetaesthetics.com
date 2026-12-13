@@ -37,7 +37,7 @@ body:
     id: difference
     attributes:
       label: "How it differs"
-      description: "from the closest style already in the collection"
+      description: "what separates it from the closest style already here (if it is just another name for one, use correction instead)"
     validations:
       required: true
   - type: input

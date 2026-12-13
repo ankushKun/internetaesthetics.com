@@ -7,10 +7,10 @@ const picks = ranked.slice(0, 4);
 ---
 <Base title="Not found | Internet Aesthetics" description="That page isn't here. Browse all internet aesthetics, or press Command K to search by name, colour or era." path="/404/" noindex>
   <div class="wrap nf">
-    <Win title="file not found" class="nfw">
+    <Win title="404" class="nfw">
       <div class="nfin">
-        <h1>that page isn't here</h1>
-        <p class="sub">it may have moved. press ⌘K to search</p>
+        <h1>nothing at this address</h1>
+        <p class="sub">either the link broke or i moved the page. hit ⌘K to search, or pick one of these.</p>
         <div class="actions"><a class="gel blue sm" href="/aesthetics/">browse all styles</a><a class="gel sm" href="/">home</a></div>
         <div class="files four">{picks.map((a) => <FileTile a={a} />)}</div>
       </div>

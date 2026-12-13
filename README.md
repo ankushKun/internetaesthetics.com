@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  168 visual styles from the web and print, with real references, palettes and type for you and your AI agent.
+  168 visual styles, 770 real websites and design references, 497 credited images, exact hex palettes and a free MCP server for your AI agent.
 </p>
 
 <p align="center">
@@ -27,9 +27,9 @@
 
 ## About
 
-Internet Aesthetics collects the visual styles the internet has named, from Frutiger Aero and vaporwave to Bauhaus and Memphis. Each style has its own page: what it is and where it came from, its palette and typefaces, what to include and what to avoid, and real websites and work in the style, credited to their makers.
+Left alone, AI coding agents make the same website every time. Ask for Frutiger Aero or vaporwave and they slap a gradient or a palm tree on a generic template, because most style references on the web are either buried on ad-heavy wikis or uncredited Pinterest reposts.
 
-AI agents get the same entries through an MCP server, an Agent Skill and a plain JSON and Markdown API, so they can design a site or app in a named style from real references.
+Internet Aesthetics is the reference I wanted; 168 visual styles from Bauhaus to Frutiger Aero, 770 real websites, apps, posters and products screenshotted by hand, 497 public domain and CC0 images, exact hex palettes, era typefaces and plain rules on what to avoid. Browse it yourself, or hand the whole collection to Claude Code, Cursor, Codex or any other agent through the free MCP server, Agent Skill or plain JSON and Markdown endpoints.
 
 ## Use it with your agent
 

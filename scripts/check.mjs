@@ -17,6 +17,7 @@ ALLOWED.add("web.archive.org");
 ALLOWED.add("www.w3.org"); // xmlns in inline SVG, not a link
 ALLOWED.add("a9.com"); // the OpenSearch xmlns in opensearch.xml, not a link
 ALLOWED.add("github.com"); // the site's own repository and its sponsors page
+ALLOWED.add("ankush.one"); // the maker's site, linked from /about/ and Organization founder
 for (const h of ["ko-fi.com", "buymeacoffee.com"]) ALLOWED.add(h); // support links on the about page
 ALLOWED.add("discord.gg"); // the community server, in the footer and on the about page
 // one-click mcp installs on the agents page, and the skills schema named in the discovery index

@@ -49,6 +49,7 @@ export const websiteNodes = () => [
     description: "Internet Aesthetics is a free reference of every named visual style from the internet and print, with palettes, type, real references and an MCP server, API and skill so AI agents can design in them.",
     email: "aesthetics@ankush.one",
     contactPoint: { "@type": "ContactPoint", email: "aesthetics@ankush.one", contactType: "editorial and takedown requests" },
+    founder: { "@type": "Person", "@id": "https://ankush.one/#person", name: "Ankush", url: "https://ankush.one/" },
     sameAs: [REPO, DISCORD.href],
   },
 ];
