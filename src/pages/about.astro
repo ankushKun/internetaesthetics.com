@@ -46,17 +46,12 @@ const jsonld = graph(page("AboutPage", "/about/", title, description));
     </section>
     <section class="blk" id="analytics">
       <h2>analytics</h2>
-      <p>we use posthog to see how the site and its tools are used: pages viewed, clicks, searches, copies, identify results, speed, errors and session recordings. requests to the api, the agent files and the mcp server are counted too, with the client that made them. posthog sets a cookie, and your ip address gives a rough location. images you drop into identify stay in your browser.</p>
+      <p>we use posthog to see how the site and its tools are used, including session recordings. what we collect and how to have it deleted is on the <a href="/privacy/">privacy</a> page.</p>
     </section>
   </div>
 </Base>
 
 <style is:global>
-.narrow{max-width:720px}
-.blk{margin-bottom:clamp(40px,5vw,64px)}
-.blk h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
-.blk p{color:var(--sub);font-size:17px}
-.blk p+p{margin-top:14px}
 .blk .notes p{color:var(--ink)}
 /* each platform's mark as a small glossy app icon on its own brand colour */
 .sup{gap:9px;padding-left:8px}

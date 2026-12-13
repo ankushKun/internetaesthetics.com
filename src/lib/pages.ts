@@ -14,6 +14,7 @@ export const pagePaths = () => [
   "/mcp/",
   "/submit/",
   "/about/",
+  "/privacy/",
 ];
 
 /** A page's Markdown twin (AEO Spec v1.0): /x/ is /x.md, / is /index.md. */

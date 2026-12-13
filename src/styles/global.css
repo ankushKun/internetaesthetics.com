@@ -286,3 +286,9 @@ a.winlink:hover .cap{color:var(--blue)}
 
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 p code,li code{overflow-wrap:anywhere}
+/* plain text pages: about, privacy */
+.narrow{max-width:720px}
+.blk{margin-bottom:clamp(40px,5vw,64px)}
+.blk h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+.blk p{color:var(--sub);font-size:17px}
+.blk p+p{margin-top:14px}

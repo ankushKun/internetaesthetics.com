@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { DISCORD } from "../lib/data";
+import { graph, page } from "../lib/seo";
+
+const title = "Privacy at Internet Aesthetics: what we collect and why";
+const description = "What Internet Aesthetics collects when you use the site, the API or the MCP server, where it goes, and how to have it deleted.";
+const jsonld = graph(page("WebPage", "/privacy/", title, description));
+---
+<Base title={title} description={description} path="/privacy/" jsonld={jsonld}>
+  <div class="wrap narrow">
+    <div class="head"><h1>privacy</h1></div>
+    <section class="blk">
+      <h2>on the site</h2>
+      <p>we use posthog, through our own proxy to its eu cloud, to see how the site is used: pages viewed, clicks, searches, text you copy, speed, errors and console messages, and session recordings. recordings include what you type into the site's fields.</p>
+      <p>posthog sets a cookie with a random id so visits link up. it also gets your ip address, which gives a rough location, and your browser's language, screen and connection.</p>
+    </section>
+    <section class="blk">
+      <h2>for agents</h2>
+      <p>requests to the api, the agent files and the mcp server are counted with the ip address, user agent and, for mcp, the client's name and version.</p>
+      <p>a note sent with send_feedback goes to a private discord channel with its kind and the client's name. analytics records its length, never its text. your ip address is used to limit how many notes can be sent.</p>
+    </section>
+    <section class="blk">
+      <h2>identify and submit</h2>
+      <p>images you drop into identify stay in your browser. the model runs there, loaded from this site.</p>
+      <p>the submit form files a public github issue with what you enter, including the name you give to be credited. cloudflare turnstile checks that you are not a bot.</p>
+    </section>
+    <section class="blk">
+      <h2>who else sees it</h2>
+      <p>cloudflare runs the site and keeps request logs. posthog, discord and github hold what is described above. there are no ads, no sign in, and nothing is sold.</p>
+    </section>
+    <section class="blk" id="contact">
+      <h2>questions and deletion</h2>
+      <p>email <a href="mailto:aesthetics@ankush.one">aesthetics@ankush.one</a> to ask what we hold about you or to have it deleted. for help with the site or the mcp server, use the same address, <a href={DISCORD.href}>discord</a> or <a href="https://github.com/ankushKun/internetaesthetics.com/issues">github issues</a>.</p>
+    </section>
+  </div>
+</Base>
