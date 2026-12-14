@@ -97,6 +97,8 @@ const ph = {
       // pictures wait over their preview and fade in once loaded (or failed); without this script they show as usual
       document.documentElement.classList.add("js");
       for (const t of ["load", "error"]) document.addEventListener(t, (e) => e.target.parentNode?.classList?.contains("pic") && e.target.setAttribute("data-loaded", ""), true);
+      // images never drag, nor do links wrapping one (Chrome and Safari hand an undraggable image's drag to its link; Firefox ignores -webkit-user-drag)
+      document.addEventListener("dragstart", (e) => e.target.matches?.("img, a:has(img)") && e.preventDefault());
     </script>
     <script is:inline define:vars={{ ph }}>
       // PostHog, live site only. A stub queues every call from the first moment; the library itself (about 137 KB)
