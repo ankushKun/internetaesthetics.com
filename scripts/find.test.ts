@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import { index, marks, rank, type Item } from "../src/scripts/find.ts";
 
 // a few real entries, in the collection's popularity order
-const look = (name: string, aliases: string[] = [], words = ""): Item => ({ kind: "look", id: name, name, href: "", sub: "", aliases, words });
+const look = (name: string, aliases: string[] = [], words = "", more?: string): Item => ({ kind: "look", id: name, name, href: "", sub: "", aliases, words, more });
 const items = index([
-  look("Frutiger Aero", ["Aero", "Aqua", "Web 2.0"], "glossy glass bubbles 2004 mid 2000s"),
+  look("Frutiger Aero", ["Aero", "Aqua", "Web 2.0"], "glossy glass bubbles 2004 mid 2000s", "water droplets green grass aurora skies windows vista mac os x wii"),
   look("Cottagecore", ["Farmcore"], "linen gingham 2017 late 2010s"),
   look("Liminal Space", ["Backrooms"], "empty hallways 2017"),
   look("Kawaii", [], "pastel cute 1970s"),
@@ -64,6 +64,15 @@ test("motifs and eras match at the start of a word", () => {
   assert.deepEqual(top("gingham"), ["Cottagecore"]);
   assert.deepEqual(top("hearts"), ["Metalheart"]);
   assert.deepEqual(top("ink"), []);
+});
+
+test("words from the summary and the design references find a look", () => {
+  assert.deepEqual(top("vista"), ["Frutiger Aero"]);
+  assert.deepEqual(top("glossy vista"), ["Frutiger Aero"]);
+});
+
+test("a look's own words rank above a mention in another look's summary", () => {
+  assert.deepEqual(top("green", 2), ["Frutiger Eco", "Frutiger Aero"]);
 });
 
 test("a decade like 90s finds the 1990s", () => {

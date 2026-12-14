@@ -1,7 +1,8 @@
 // The identifier's scoring: what a probability means to a reader, the ranking, and the weights file format.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bandOf, rank, fromHalf, toHalf } from "../src/lib/identify.ts";
+import { readFileSync } from "node:fs";
+import { bandOf, rank, fromHalf, toHalf, SAMPLES } from "../src/lib/identify.ts";
 
 test("a top probability reads as likely, could be, or no clear match", () => {
   assert.equal(bandOf(0.62), "likely");
@@ -30,4 +31,11 @@ test("the answer says how sure it is in words", async () => {
   assert.equal(verdict("Frutiger Aero", 0.7), "likely frutiger aero");
   assert.equal(verdict("Frutiger Aero", 0.3), "could be frutiger aero");
   assert.equal(verdict("Frutiger Aero", 0.1), "no clear match");
+});
+
+test("every sample on the page comes back as one of its own styles, by a classifier that never saw it", () => {
+  const read = (f: string) => JSON.parse(readFileSync(new URL(`../src/data/${f}`, import.meta.url), "utf8"));
+  const ident = read("identify.json"), refs: { id: string; aesthetics: string[] }[] = read("refs.json");
+  const misses = SAMPLES.filter((id) => !refs.find((r) => r.id === id)?.aesthetics.includes(ident.samples[id]?.[0]?.[0]));
+  assert.deepEqual(misses, []);
 });

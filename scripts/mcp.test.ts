@@ -235,6 +235,13 @@ test("compare carries the editors' notes for a curated pair", async () => {
   assert.equal(r.structuredContent.a.id, "miami-vice");
 });
 
+test("compare links the page for two related styles, and none for two that are not", async () => {
+  const r = await call("compare_aesthetics", { a: "vaporwave", b: "mallsoft" });
+  assert.equal(r.structuredContent.compare_page, "https://internetaesthetics.com/compare/mallsoft-vs-vaporwave/");
+  assert.deepEqual(r.structuredContent.notes, []);
+  assert.equal((await call("compare_aesthetics", { a: "vaporwave", b: "cottagecore" })).structuredContent.compare_page, undefined);
+});
+
 test("transport: notifications get 202, a stream GET gets 405, bad JSON and unknown methods are errors", async () => {
   assert.equal((await post({ jsonrpc: "2.0", method: "notifications/initialized" })).status, 202);
   assert.equal((await handle(new Request("https://internetaesthetics.com/mcp", { headers: { accept: "text/event-stream" } }), assets)).status, 405);

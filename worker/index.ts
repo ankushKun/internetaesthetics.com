@@ -14,6 +14,14 @@ type Env = SubmitEnv & AeoEnv & FeedbackEnv;
 const MOVED: Record<string, string> = { "/pricing": "/about/#support", "/docs": "/agents/" };
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 
+// a compare page lives at one order of its pair; asked for the other order, lead there
+const swapped = async (url: URL, assets: Env["ASSETS"]) => {
+  const m = url.pathname.match(/^\/compare\/([a-z0-9-]+)-vs-([a-z0-9-]+?)\/?$/);
+  if (!m) return;
+  const to = new URL(`/compare/${m[2]}-vs-${m[1]}/`, url);
+  if ((await assets.fetch(to)).ok) return Response.redirect(to, 301);
+};
+
 export default {
   async fetch(req: Request, env: Env, ctx: Ctx) {
     const t0 = Date.now();
@@ -26,7 +34,8 @@ export default {
     const moved = MOVED[url.pathname.replace(/\/$/, "")];
     if (moved) return Response.redirect(new URL(moved, url), 301);
     const mcp = url.pathname === "/mcp" || url.pathname === "/mcp/";
-    const res = mcp ? await handle(req, env.ASSETS, out.track, feedback(env, req.headers.get("cf-connecting-ip") ?? "unknown")) : url.pathname.replace(/\/$/, "") === "/api/submit" ? await submit(req, env) : url.pathname === "/api/stars" ? await stars(env, (p) => ctx.waitUntil(p)) : await site(req, url, env, (p) => ctx.waitUntil(p));
+    let res = mcp ? await handle(req, env.ASSETS, out.track, feedback(env, req.headers.get("cf-connecting-ip") ?? "unknown")) : url.pathname.replace(/\/$/, "") === "/api/submit" ? await submit(req, env) : url.pathname === "/api/stars" ? await stars(env, (p) => ctx.waitUntil(p)) : await site(req, url, env, (p) => ctx.waitUntil(p));
+    if (res.status === 404) res = (await swapped(url, env.ASSETS)) ?? res;
     const type = res.headers.get("content-type");
     const kind = kindOf(url.pathname, type);
     if (reported(kind, agent.kind))

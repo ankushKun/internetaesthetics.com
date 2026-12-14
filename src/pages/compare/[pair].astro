@@ -3,10 +3,10 @@ import Base from "../../layouts/Base.astro";
 import Win from "../../components/Win.astro";
 import Thumb from "../../components/Thumb.astro";
 import PairNav from "../../components/PairNav.astro";
-import { allPairs, familyById, get, pairId, url, type Pair } from "../../lib/data";
+import { comparePairs, familyById, get, pairId, url, type Pair } from "../../lib/data";
 import { crumbs, graph, page, term } from "../../lib/seo";
 
-export const getStaticPaths = () => allPairs.map((p) => ({ params: { pair: pairId(p) }, props: { p } }));
+export const getStaticPaths = () => comparePairs.map((p) => ({ params: { pair: pairId(p) }, props: { p } }));
 interface Props { p: Pair }
 const { p } = Astro.props;
 const A = get(p.a), B = get(p.b);
@@ -19,8 +19,10 @@ const shared = A.motifs.filter((m) => sB.has(m.toLowerCase()));
 const onlyA = A.motifs.filter((m) => !sB.has(m.toLowerCase()));
 const onlyB = B.motifs.filter((m) => !sA.has(m.toLowerCase()));
 const title = `${A.name} vs ${B.name}: how to tell them apart`;
-// as many of the editors' notes as fit a results page
-const description = p.notes.reduce((d, n) => (`${d} ${n}`.length <= 160 ? `${d} ${n}` : d), `How to tell ${A.name} from ${B.name}.`);
+// as many of the editors' notes as fit a results page; a pair without notes stays out of search until it has some
+const description = p.notes.length
+  ? p.notes.reduce((d, n) => (`${d} ${n}`.length <= 160 ? `${d} ${n}` : d), `How to tell ${A.name} from ${B.name}.`)
+  : `${A.name} and ${B.name} side by side: era, family, palette, type, markers and motifs.`;
 const jsonld = graph(
   page("WebPage", path, title, description, { about: [{ "@id": `https://internetaesthetics.com${url(A)}#term` }, { "@id": `https://internetaesthetics.com${url(B)}#term` }] }),
   term(A),
@@ -28,7 +30,7 @@ const jsonld = graph(
   crumbs([["Compare", "/compare/"], [`${A.name} vs ${B.name}`, path]]),
 );
 ---
-<Base title={title} description={description} path={path} nav="/compare/" jsonld={jsonld} fonts={[A, B]}>
+<Base title={title} description={description} path={path} nav="/compare/" jsonld={jsonld} fonts={[A, B]} noindex={!p.notes.length}>
   <div class="wrap">
     <div class="head"><h1 class="lc">{A.name} vs {B.name}</h1><PairNav current={pairId(p)} /></div>
     <div class="cols">
@@ -44,6 +46,7 @@ const jsonld = graph(
               <div class="kv"><dt>family</dt><dd class="lc">{familyById.get(a.family)?.name}</dd></div>
               <div class="kv"><dt>palette</dt><dd class="mono">{a.palette.join(" ")}</dd></div>
               <div class="kv"><dt>type</dt><dd>{a.type.join(", ")}</dd></div>
+              <div class="kv"><dt>markers</dt><dd>{a.markers.join(", ")}</dd></div>
               {a.lighting && <div class="kv"><dt>light</dt><dd>{a.lighting}</dd></div>}
             </dl>
           </div>
@@ -59,10 +62,12 @@ const jsonld = graph(
       <div><h3>shared</h3><ul>{shared.length ? shared.map((m) => <li>{m}</li>) : <li class="faint">none</li>}</ul></div>
       <div><h3 class="lc">only {B.name}</h3><ul>{onlyB.length ? onlyB.map((m) => <li>{m}</li>) : <li class="faint">none</li>}</ul></div>
     </div>
-    <Win as="section" notes class="tell">
-      <h2>how to tell {A.name.toLowerCase()} and {B.name.toLowerCase()} apart</h2>
-      <ol>{p.notes.map((n) => <li>{n}</li>)}</ol>
-    </Win>
+    {p.notes.length > 0 && (
+      <Win as="section" notes class="tell">
+        <h2>how to tell {A.name.toLowerCase()} and {B.name.toLowerCase()} apart</h2>
+        <ol>{p.notes.map((n) => <li>{n}</li>)}</ol>
+      </Win>
+    )}
   </div>
 </Base>
 

@@ -2,10 +2,10 @@
 // The collection as a Finder window. Families are links to real pages; decade, colour and text filters run in the browser.
 import Win from "./Win.astro";
 import FileTile from "./FileTile.astro";
-import { all, allFamilies, decadeLabel, decadeOf, DECADES, familyUrl, HUES, huesOf, inFamily, type Aesthetic } from "../lib/data";
+import { all, allFamilies, decadeLabel, decadeOf, DECADES, familyUrl, HUES, huesOf, inFamily, inspirationOf, type Aesthetic } from "../lib/data";
 interface Props { list: Aesthetic[]; family?: string; view?: "icons" | "timeline" }
 const { list, family, view = "icons" } = Astro.props;
-const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").toLowerCase();
+const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.markers, ...a.motifs, a.summary, ...inspirationOf(a).map((r) => r.title)].join(" ").toLowerCase();
 ---
 <Win as="section" title="aesthetics" label="Aesthetics browser" class="browser">
   <div class="fb">
@@ -24,7 +24,7 @@ const terms = (a: Aesthetic) => [a.name, ...a.aliases, ...a.motifs].join(" ").to
     </aside>
     <div class="main">
       <div class="toolbar">
-        {view === "icons" ? <input type="search" id="bq" placeholder="filter" aria-label="Filter by name or motif" autocomplete="off" /> : <span>{list.length} by start year</span>}
+        {view === "icons" ? <input type="search" id="bq" placeholder="filter" aria-label="Filter by name, description or reference" autocomplete="off" /> : <span>{list.length} by start year</span>}
         <span class="seg"><a href="/aesthetics/" aria-current={view === "icons" ? "page" : undefined}>icons</a><a href="/aesthetics/timeline/" aria-current={view === "timeline" ? "page" : undefined}>timeline</a></span>
       </div>
       <div class="pane">

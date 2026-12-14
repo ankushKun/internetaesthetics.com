@@ -1,9 +1,10 @@
 // Ranking for the spotlight search. Pure, so it runs in the page and in node's test runner.
-export type Item = { kind: "look" | "family" | "page"; id: string; name: string; href: string; sub: string; aliases: string[]; words: string; m?: string };
+/** more: words from the summary and the design references, which count less than the look's own */
+export type Item = { kind: "look" | "family" | "page"; id: string; name: string; href: string; sub: string; aliases: string[]; words: string; more?: string; m?: string };
 /** alias: the alias that matched, when the name itself did not */
 export type Hit = { item: Item; score: number; alias?: string };
 type Name = { name: string; c: string; w: string[] };
-type Indexed = Item & Name & { a: Name[]; all: string[] };
+type Indexed = Item & Name & { a: Name[]; all: string[]; also: string[] };
 
 /** lowercase, accents and punctuation gone, single spaces: "CRT / VHS" is "crt vhs" */
 export const norm = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
@@ -17,7 +18,7 @@ export const index = (items: Item[]): Indexed[] =>
   items.map((it) => {
     const own = named(it.name);
     const a = it.aliases.map(named);
-    return { ...it, ...own, name: it.name, a, all: [...new Set([...own.w, ...a.flatMap((x) => x.w), ...norm(it.words).split(" ")])] };
+    return { ...it, ...own, name: it.name, a, all: [...new Set([...own.w, ...a.flatMap((x) => x.w), ...norm(it.words).split(" ")])], also: norm(it.more ?? "").split(" ") };
   });
 
 // "90s" is also "1990s", "00s" is also "2000s"
@@ -54,6 +55,7 @@ const score = (it: Indexed, qc: string, qw: string[]): [number, string?] => {
   for (const a of it.a) if (a.c.startsWith(qc) || qw.every((q) => starts(a.w, q))) return [600, a.name];
   if (qc.length >= 3 && it.c.includes(qc)) return [400];
   if (qw.every((q) => q.length >= 2 && forms(q).some((f) => starts(it.all, f)))) return [100 + qw.filter((q) => starts(it.w, q)).length * 10];
+  if (qw.every((q) => q.length >= 2 && forms(q).some((f) => starts(it.all, f) || starts(it.also, f)))) return [95];
   // a guessed typo comes last, so it never pushes out a real match
   const slips = qw.reduce((t, q) => t + Math.min(...it.w.map((x) => near(q, x))), 0);
   return [slips < Infinity ? 90 - slips * 10 : 0];

@@ -65,7 +65,7 @@ const file = (assets: Assets, path: string, as: "json" | "text" | "base64" = "js
 const looks = (assets: Assets) => file(assets, "/api/v1/aesthetics.json").then((d) => d.aesthetics as Json[]);
 let searchIndex: Promise<ReturnType<typeof index>> | null = null;
 const searchable = (assets: Assets) =>
-  (searchIndex ??= file(assets, "/search.json").then((d: Json[]) => index(d.map((x) => ({ kind: "look", id: x.i, name: x.n, href: `${ORIGIN}/aesthetics/${x.i}/`, sub: x.e, aliases: x.a ?? [], words: x.t, p: x.p })))).catch((e) => {
+  (searchIndex ??= file(assets, "/search.json").then((d: Json[]) => index(d.map((x) => ({ kind: "look", id: x.i, name: x.n, href: `${ORIGIN}/aesthetics/${x.i}/`, sub: x.e, aliases: x.a ?? [], words: x.t, more: x.s, p: x.p })))).catch((e) => {
     searchIndex = null;
     throw e;
   }));
@@ -87,7 +87,7 @@ export const loose = <T>(items: T[], text: (x: T) => [strong: string, weak: stri
     .filter((h) => h.score > 0)
     .sort((a, b) => b.score - a.score);
 };
-const lookText = (x: Json): [string, string] => [`${x.n} ${(x.a ?? []).join(" ")}`, x.t];
+const lookText = (x: Json): [string, string] => [`${x.n} ${(x.a ?? []).join(" ")}`, `${x.t} ${x.s ?? ""}`];
 /** Ids for a query: the strict, typo-tolerant search when it finds anything, else the loose one. */
 const findLooks = async (assets: Assets, q: string) => {
   const strict = rank(await searchable(assets), q);
@@ -361,6 +361,7 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
     const ma = low(A.motifs), mb = low(B.motifs);
     const pairs: Json[] = (await file(assets, "/api/v1/pairs.json")).pairs;
     const pair = pairs.find((p) => (p.a.id === A.id && p.b.id === B.id) || (p.a.id === B.id && p.b.id === A.id));
+    const page = ((A.compare ?? []) as string[]).find((u) => u.endsWith(`/${A.id}-vs-${B.id}/`) || u.endsWith(`/${B.id}-vs-${A.id}/`));
     const side = (e: Json, own: string[]) => ({ id: e.id, name: e.name, family: e.family, era: e.era, palette: e.palette, type: e.type, lighting: e.lighting, motifs_only_here: own, url: e.url });
     return {
       data: {
@@ -368,7 +369,7 @@ const run: Record<string, (a: Json, assets: Assets, ctx: Ctx) => Promise<Out>> =
         b: side(B, B.motifs.filter((m: string) => !ma.has(m.toLowerCase()))),
         shared_motifs: A.motifs.filter((m: string) => mb.has(m.toLowerCase())),
         notes: pair?.notes ?? [],
-        ...(pair ? { compare_page: pair.url } : {}),
+        ...(page ? { compare_page: page } : {}),
       },
     };
   },

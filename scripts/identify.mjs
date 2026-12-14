@@ -79,6 +79,17 @@ const bands = Object.fromEntries(["likely", "maybe", "unclear"].map((b) => { con
 const metrics = { images: items.length, first: share(rows, (r) => r.pos === 1), top3: share(rows, (r) => r.pos <= 3), top5: share(rows, (r) => r.pos <= 5), family: share(rows, (r) => r.fam), bands };
 console.log(JSON.stringify(metrics));
 
+// what the page could show as samples: credited images the held-out classifier names right and is sure of, best three per family
+const fits = new Map();
+items.forEach((it, i) => {
+  if (i >= refs.length || rows[i].pos !== 1 || rows[i].band !== "likely") return;
+  const s = S[held[i][0][0]], f = family.get(s);
+  fits.set(f, [...(fits.get(f) ?? []), { p: rows[i].p, text: `${it.id} (${s} ${Math.round(rows[i].p * 100)}%)` }]);
+});
+for (const [f, c] of fits) console.log(`could be samples, ${f}: ${c.sort((a, b) => b.p - a.p).slice(0, 3).map((x) => x.text).join(", ")}`);
+const missed = SAMPLES.filter((id) => { const i = items.findIndex((it) => it.id === id); return i < 0 || rows[i].pos !== 1; });
+if (missed.length) console.warn(`samples the page would show wrong: ${missed.join(", ")}`);
+
 // the shipped classifier learns from every image; the samples keep their held-out results
 const W = train(items.map((it) => it.e), Y(items));
 const bytes = Buffer.from(toHalf(W).buffer), name = `weights-${createHash("sha256").update(bytes).digest("hex").slice(0, 10)}.bin`;

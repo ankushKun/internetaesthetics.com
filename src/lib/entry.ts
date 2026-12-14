@@ -1,6 +1,6 @@
 // One entry as the API and the Markdown twins serve it. Pages, JSON and Markdown all read from here.
 import { getImage } from "astro:assets";
-import { SITE, UPDATED, coinedBy, familyById, fontName, get, image, inspirationOf, pairId, pairsOf, refsOf, shotImage, type Aesthetic, type Inspiration, type Ref } from "./data";
+import { SITE, UPDATED, coinedBy, familyById, fontName, get, image, inspirationOf, comparePairs, pairId, refsOf, shotImage, type Aesthetic, type Inspiration, type Ref } from "./data";
 import { DEFAULT_SUBJECT, SUBJECT, TARGETS, filled, prompts } from "./prompts";
 import { licenceUrl } from "./seo";
 
@@ -58,7 +58,7 @@ export const entry = async (a: Aesthetic) => {
     lighting: a.lighting || null,
     avoid: a.avoid,
     related: a.related,
-    compare: pairsOf(a).map((p) => `${SITE}/compare/${pairId(p)}/`),
+    compare: comparePairs.filter((p) => p.a === a.id || p.b === a.id).map((p) => `${SITE}/compare/${pairId(p)}/`),
     design_references: await Promise.all(inspirationOf(a).map(async (r) => ({ title: r.title, kind: r.kind, maker: r.maker, year: r.year || null, url: r.url, archived: r.archived, look_for: r.look_for, ...(await shotUrls(r)) }))),
     references: refs,
     prompts: Object.fromEntries(TARGETS.map(([k]) => [k, prompts(a)[k]])),

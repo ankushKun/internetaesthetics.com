@@ -10,6 +10,7 @@ const files: Record<string, [string, string]> = {
   "/aesthetics/dark-and-gothic/": ["<h1>dark and gothic</h1>", "text/html"],
   "/": ["<h1>internet aesthetics</h1>", "text/html"],
   "/index.md": ["# Internet Aesthetics", "text/markdown"],
+  "/compare/synthwave-vs-vaporwave/": ["<h1>synthwave vs vaporwave</h1>", "text/html"],
 };
 const ASSETS = {
   fetch: async (r: Request | URL | string) => {
@@ -146,4 +147,13 @@ test("/pricing and /docs, where agents look first, lead to the cost and the agen
     assert.equal(res.status, 301);
     assert.equal(res.headers.get("location"), `https://internetaesthetics.com${to}`);
   }
+});
+
+test("a compare page asked for in the other order leads to the one that exists", async () => {
+  for (const path of ["/compare/vaporwave-vs-synthwave/", "/compare/vaporwave-vs-synthwave"]) {
+    const res = await get(path);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), "https://internetaesthetics.com/compare/synthwave-vs-vaporwave/");
+  }
+  assert.equal((await get("/compare/vaporwave-vs-cottagecore/")).status, 404);
 });

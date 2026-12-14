@@ -160,6 +160,13 @@ export const trendingList = trending.filter((t) => byId.has(t.slug)).map((t) => 
 
 export const pairId = (p: Pair) => `${p.a}-vs-${p.b}`;
 export const pairsOf = (a: Aesthetic) => allPairs.filter((p) => p.a === a.id || p.b === a.id);
+// every two related styles get a compare page too, in alphabetical order (the Worker sends the other order there);
+// only the editors' pairs above carry notes
+const pairKey = (a: string, b: string) => [a, b].sort().join(" ");
+const edited = new Set(allPairs.map((p) => pairKey(p.a, p.b)));
+const relatedKeys = new Set(all.flatMap((a) => a.related.filter((r) => byId.has(r) && r !== a.id).map((r) => pairKey(a.id, r))));
+export const comparePairs: Pair[] = [...allPairs, ...[...relatedKeys].filter((k) => !edited.has(k)).map((k) => { const [a, b] = k.split(" "); return { a, b, notes: [] }; })];
+export const pairWith = (a: string, b: string) => comparePairs.find((p) => pairKey(p.a, p.b) === pairKey(a, b));
 
 const fontIds = displayFonts as Record<string, string>;
 /** CSS family name for the entry's display face, when a subset was downloaded. */

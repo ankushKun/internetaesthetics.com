@@ -6,7 +6,7 @@ export const MODEL = { id: "Xenova/mobileclip_s0", revision: "757d59c9c6870a76a4
 /** Where the browser finds the model: one path per revision, so it can be cached for good (scripts/models.mjs). */
 export const MODEL_ROOT = `/models/${MODEL.revision.slice(0, 7)}/`;
 /** The sample images on /identify/ (reference ids); their results are made offline by models that never saw them. */
-export const SAMPLES = ["hw-dreamcast-vmu-blue", "aurora-australis-from-orbit", "composition-8", "the-bookworm", "the-carlyle-miami-beach", "great-hall-shepard-hall"];
+export const SAMPLES = ["hw-dreamcast-vmu-blue", "aurora-australis-from-orbit", "tanguy-fraude-au-jardin", "the-bookworm", "pink-quilted-satin-slipper-with-bow", "great-hall-shepard-hall"];
 /** The classifier's temperature: scores times this go through softmax. */
 export const SCALE = 40;
 

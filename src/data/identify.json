@@ -177,7 +177,7 @@
   "coastal-grandmother",
   "soft-grunge"
  ],
- "trained": "2026-12-12",
+ "trained": "2026-12-14",
  "metrics": {
   "images": 1267,
   "first": 29.5,
@@ -247,26 +247,26 @@
     0.032
    ]
   ],
-  "composition-8": [
-   [
-    "factory-pomo",
-    0.467
-   ],
-   [
-    "retrofuturism",
-    0.106
-   ],
-   [
-    "whimsicraft",
-    0.039
-   ],
-   [
-    "global-village-coffeehouse",
-    0.037
-   ],
+  "tanguy-fraude-au-jardin": [
    [
     "surrealism",
-    0.029
+    0.852
+   ],
+   [
+    "zen-x",
+    0.047
+   ],
+   [
+    "pulp-fantasy",
+    0.009
+   ],
+   [
+    "airbrush-surrealism",
+    0.008
+   ],
+   [
+    "deco-luxe",
+    0.005
    ]
   ],
   "the-bookworm": [
@@ -291,26 +291,26 @@
     0.044
    ]
   ],
-  "the-carlyle-miami-beach": [
+  "pink-quilted-satin-slipper-with-bow": [
    [
-    "deco-luxe",
-    0.838
+    "coquette",
+    0.974
    ],
    [
-    "decoplex",
-    0.056
+    "pastel-southwestern",
+    0.004
    ],
    [
-    "miami-vice",
-    0.023
+    "clean-girl",
+    0.004
    ],
    [
-    "festival-marketplace",
-    0.011
+    "barbiecore",
+    0.004
    ],
    [
-    "neoclassical-pomo",
-    0.006
+    "bubblegum-bling",
+    0.003
    ]
   ],
   "great-hall-shepard-hall": [

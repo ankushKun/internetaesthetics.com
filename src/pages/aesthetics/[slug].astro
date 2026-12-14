@@ -5,7 +5,7 @@ import Pic from "../../components/Pic.astro";
 import Poster from "../../components/Poster.astro";
 import FileTile from "../../components/FileTile.astro";
 import DesignRefs from "../../components/DesignRefs.astro";
-import { all, coinedBy, familyById, familyUrl, fontName, fontStack, get, hostOf, image, inspirationOf, isFree, licenceLabel, shotImage, sourceLabel, pairId, pairsOf, refsOf, UPDATED_LABEL, type Aesthetic } from "../../lib/data";
+import { all, coinedBy, familyById, familyUrl, fontName, fontStack, get, hostOf, image, inspirationOf, isFree, licenceLabel, shotImage, sourceLabel, pairId, pairsOf, pairWith, refsOf, UPDATED_LABEL, type Aesthetic } from "../../lib/data";
 import { DEFAULT_SUBJECT, SUBJECT, TARGETS, prompts } from "../../lib/prompts";
 import { citation, crumbs, graph, imageNode, page, term } from "../../lib/seo";
 import { refImage, shareCard, shortSummary } from "../../lib/entry";
@@ -20,8 +20,8 @@ const refs = refsOf(a);
 const design = inspirationOf(a);
 const [lead, second] = refs;
 const related = a.related.map(get).slice(0, 4);
-const pair = pairsOf(a)[0];
-const pairOther = pair ? get(pair.a === a.id ? pair.b : pair.a) : null;
+// compare pages: the editors' pair first, then the related styles shown
+const versus = [...new Set([...pairsOf(a).map((p) => (p.a === a.id ? p.b : p.a)), ...related.map((r) => r.id)])].map((id) => ({ name: get(id).name.toLowerCase(), href: `/compare/${pairId(pairWith(a.id, id)!)}/` }));
 // websites and apps first, since that is what most readers design; everything else is "design references"
 const isSite = (r: { kind: string }) => r.kind === "website" || r.kind === "app";
 const sites = design.filter(isSite);
@@ -168,7 +168,7 @@ curl https://internetaesthetics.com/aesthetics/{a.id}/DESIGN.md</pre>
 
   {related.length > 0 && (
     <section class="sec" id="related"><div class="wrap">
-      <div><h2>related</h2>{pair && pairOther && <p class="note"><a href={`/compare/${pairId(pair)}/`}>{a.name.toLowerCase()} vs {pairOther.name.toLowerCase()}</a></p>}</div>
+      <div><h2>related</h2><p class="note">{a.name.toLowerCase()} vs {versus.map((v, i) => <>{i === 0 ? "" : i === versus.length - 1 ? " or " : ", "}<a href={v.href}>{v.name}</a></>)}</p></div>
       <div class="files four">{related.map((r) => <FileTile a={r} />)}</div>
     </div></section>
   )}
@@ -209,9 +209,22 @@ curl https://internetaesthetics.com/aesthetics/{a.id}/DESIGN.md</pre>
   tabs.forEach((b, i) => (b.tabIndex = i === 0 ? 0 : -1));
   const input = document.getElementById("subject") as HTMLInputElement;
   const pause = settle(900);
-  input.addEventListener("input", () => {
+  // the subject follows the reader from style to style, kept in this browser only
+  const SAVED = "ia:subject";
+  const fill = () => {
     const v = input.value.trim() || input.defaultValue;
     document.querySelectorAll("[data-subject]").forEach((s) => (s.textContent = v));
+  };
+  try {
+    input.value = localStorage.getItem(SAVED) ?? input.value;
+    fill();
+  } catch {}
+  input.addEventListener("input", () => {
+    fill();
+    try {
+      if (input.value.trim()) localStorage.setItem(SAVED, input.value);
+      else localStorage.removeItem(SAVED);
+    } catch {}
     pause(() => track("prompt_subject_edited", { aesthetic_id: entryId(), subject: input.value.trim(), is_default: !input.value.trim() || input.value.trim() === input.defaultValue, format: tabs.find((b) => b.getAttribute("aria-selected") === "true")?.dataset.t }));
   });
 </script>
