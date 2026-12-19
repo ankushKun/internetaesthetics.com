@@ -65,7 +65,7 @@ Done when:
 - [x] Founder chose: top 74 entries (popularity 3+) next, period originals first, then review before the other 81.
 - [ ] Top 74: 8 research batches (scratchpad research/brief-b0..b7), run 4 at a time to spare the Wayback Machine; screenshot, review, integrate, `pnpm check`.
 
-Contact: aesthetics@ankush.one, on the about page, in the footer and in the Organization structured data.
+Contact: aesthetics@ankushkun.com, on the about page, in the footer and in the Organization structured data.
 
 ## Phase 3: polish pass (started 2026-12-11)
 Locked: stay inside the approved Aqua desktop design, tokens and copy rules. No new dependencies, no redesign.

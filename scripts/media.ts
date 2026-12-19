@@ -79,7 +79,7 @@ put("README.md", [
   "",
   `The pictures behind [internetaesthetics.com](${SITE}), kept here so the main repository stays small. This is a submodule of [ankushKun/internetaesthetics.com](${MAIN}), mounted at \`src/assets/media\`. Star, report and contribute there.`,
   "",
-  "Screenshots show other people's work and images keep their own licences, so nothing here is licensed by us. Every style's folder shows its pictures with their credits. To change a credit or take something down, email aesthetics@ankush.one.",
+  "Screenshots show other people's work and images keep their own licences, so nothing here is licensed by us. Every style's folder shows its pictures with their credits. To change a credit or take something down, email aesthetics@ankushkun.com.",
   "",
   "## Layout",
   "",

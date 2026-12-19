@@ -9,7 +9,7 @@ Anyone can send a website, design work, image, new style or correction. Anything
 
 Every style page also has a "suggest one" link with the style filled in. Each form ends with a short checklist; the bot won't review a submission until every box is ticked.
 
-Problems and ideas have their own forms: [site problem](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=bug.yml), [agent, MCP or API problem](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=agents.yml), [idea](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=idea.yml). Credit changes, takedowns and security problems go to aesthetics@ankush.one, not to a public issue (see [SECURITY.md](SECURITY.md)).
+Problems and ideas have their own forms: [site problem](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=bug.yml), [agent, MCP or API problem](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=agents.yml), [idea](https://github.com/ankushKun/internetaesthetics.com/issues/new?template=idea.yml). Credit changes, takedowns and security problems go to aesthetics@ankushkun.com, not to a public issue (see [SECURITY.md](SECURITY.md)).
 
 ## What gets in
 

@@ -101,6 +101,6 @@ The code is [MIT](LICENSE). The written entries are [CC BY 4.0](src/data/LICENSE
 
 ## Credits
 
-Screenshots of sites and design work are ours, credited and linked to their makers. Images are credited with their licence and source. To change a credit or take something down, email aesthetics@ankush.one.
+Screenshots of sites and design work are ours, credited and linked to their makers. Images are credited with their licence and source. To change a credit or take something down, email aesthetics@ankushkun.com.
 
 <sub>Banner images: [Marble bust of Herodotos](https://commons.wikimedia.org/wiki/File:Marble_bust_of_Herodotos_MET_DT11742_(cropped).jpg), Roman, 2nd century, The Met, CC0. [Shinjuku neon signs](https://commons.wikimedia.org/wiki/File:Shinjuku_-_Shinjuku255.jpg), lumoplank, CC0. [The Carlyle, Miami Beach](https://commons.wikimedia.org/wiki/File:The_Carlyle_(neon_sign),_Miami_Beach,_east_view_up,_2018-08-21.jpg), Radomianin, 2018, public domain. [The Bookworm](https://commons.wikimedia.org/wiki/File:Carl_Spitzweg_-_%22The_Bookworm%22.jpg), Carl Spitzweg, c. 1850, public domain.</sub>
