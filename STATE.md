@@ -112,7 +112,7 @@ Open:
 - MCP: no rate limit or analytics beyond Workers observability; identify by image embeddings not started.
 
 ## Phase 7: PostHog analytics (2026-12-11)
-- Project token phc_nBvIM... (EU cloud, shared with ankush.one, so every event has `site`), proxy https://p1.ankush.one.
+- Project token phc_nBvIM... (EU cloud, shared with ankush.one, so every event has `site`), proxy https://api.ankushkun.com/spot.
 - Browser: stub plus deferred library (loads after page load and idle, about 137 KB compressed). person_profiles always, autocapture with copied text, rage and dead clicks, heatmaps, web vitals and network timing, exceptions, console logs and replay with inputs unmasked. Product events for search, copy, prompts, browse, identify, outbound links and 404s.
 - Worker: every non-build request passes through it (run_worker_first all but /_astro and /fonts). server_request for agent files, API, MCP and non-browser clients; MCP events per message with a stateless session id naming the client.
 - Checked: 32 tests (5 analytics, 14 MCP, 13 ranking); end-to-end browser run with every event intercepted (none sent); proxy /batch accepts the Worker format (one labeled analytics_setup_check event sent); phone TBT 0 to about 60 ms, LCP unchanged.

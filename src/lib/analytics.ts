@@ -1,9 +1,9 @@
 import families from "../data/families.json" with { type: "json" };
 
-// One PostHog project for the browser and the Worker, through the p1.ankush.one proxy to PostHog's EU cloud.
+// One PostHog project for the browser and the Worker, through the api.ankushkun.com proxy to PostHog's EU cloud.
 // The project token is public by design: it can only send events, never read them.
 export const POSTHOG_KEY = "phc_nBvIMuMmaqQkAXL36Bi6eyTRga0A04klevYFyZf4cfc";
-export const POSTHOG_HOST = "https://p1.ankush.one";
+export const POSTHOG_HOST = "https://api.ankushkun.com/spot";
 export const POSTHOG_UI = "https://eu.posthog.com";
 /** Only the live site reports; dev servers, previews and tests stay quiet. The project is shared, so every event says which site. */
 export const SITE_HOST = "internetaesthetics.com";
