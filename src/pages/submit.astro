@@ -4,7 +4,7 @@
 // up, sending opens the GitHub form with the answers filled in.
 import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
-import { all } from "../lib/data";
+import { all, EMAIL } from "../lib/data";
 import { graph, page } from "../lib/seo";
 import { FORMS, TURNSTILE_SITE_KEY, githubUrl, type Field } from "../lib/submit";
 
@@ -66,7 +66,7 @@ const hintId = (f: string, x: Field) => `${f}-${x.id}-hint`;
       <section class="ds" id="after">
         <h2>what happens next</h2>
         <p class="lede">a bot checks the link, i review it, and if it holds up it goes live. no account needed.</p>
-        <p class="center sub small">want a credit fixed or your work taken down? email <a href="mailto:aesthetics@ankushkun.com">aesthetics@ankushkun.com</a> directly instead of filing a public issue.</p>
+        <p class="center sub small">want a credit fixed or your work taken down? email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> directly instead of filing a public issue.</p>
       </section>
     </div>
   </div>

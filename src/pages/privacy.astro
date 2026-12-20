@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { DISCORD } from "../lib/data";
+import { DISCORD, EMAIL } from "../lib/data";
 import { graph, page } from "../lib/seo";
 
 const title = "Privacy at Internet Aesthetics: what is collected and why";
@@ -32,7 +32,7 @@ const jsonld = graph(page("WebPage", "/privacy/", title, description));
     </section>
     <section class="blk" id="contact">
       <h2>questions and deletion</h2>
-      <p>email <a href="mailto:aesthetics@ankushkun.com">aesthetics@ankushkun.com</a> to ask what i hold about you or to have it deleted. for help with the site or the mcp server, use the same address, <a href={DISCORD.href}>discord</a> or <a href="https://github.com/ankushKun/internetaesthetics.com/issues">github issues</a>.</p>
+      <p>email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to ask what i hold about you or to have it deleted. for help with the site or the mcp server, use the same address, <a href={DISCORD.href}>discord</a> or <a href="https://github.com/ankushKun/internetaesthetics.com/issues">github issues</a>.</p>
     </section>
   </div>
 </Base>

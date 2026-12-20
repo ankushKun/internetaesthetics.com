@@ -1,5 +1,5 @@
 // Structured data. One @graph per page; ids are absolute URLs so entities link up across pages.
-import { DISCORD, NAME, REPO, SITE, UPDATED, familyById, type Aesthetic, type Inspiration, type Ref } from "./data";
+import { DISCORD, EMAIL, NAME, REPO, SITE, UPDATED, familyById, type Aesthetic, type Inspiration, type Ref } from "./data";
 
 export const abs = (path: string) => new URL(path, SITE).href;
 const site = { "@id": `${SITE}/#site` };
@@ -47,8 +47,8 @@ export const websiteNodes = () => [
     url: `${SITE}/`,
     logo: abs("/favicon.svg"),
     description: "Internet Aesthetics is a free reference of every named visual style from the internet and print, with palettes, type, real references and an MCP server, API and skill so AI agents can design in them.",
-    email: "aesthetics@ankushkun.com",
-    contactPoint: { "@type": "ContactPoint", email: "aesthetics@ankushkun.com", contactType: "editorial and takedown requests" },
+    email: EMAIL,
+    contactPoint: { "@type": "ContactPoint", email: EMAIL, contactType: "editorial and takedown requests" },
     founder: { "@type": "Person", "@id": "https://ankushkun.com/#person", name: "Ankush", url: "https://ankushkun.com/" },
     sameAs: [REPO, DISCORD.href],
   },

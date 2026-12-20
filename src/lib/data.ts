@@ -38,6 +38,8 @@ export type Inspiration = {
 export const SITE = "https://internetaesthetics.com";
 export const NAME = "Internet Aesthetics";
 export const REPO = "https://github.com/ankushKun/internetaesthetics.com";
+/** The one address for credits, takedowns, privacy and security, shown on every page that asks for it. */
+export const EMAIL = "aesthetics@ankushkun.com";
 /** Ways to support the guide, in the order shown. The same accounts are in .github/FUNDING.yml.
  *  Icons: Simple Icons 16.36.0 (CC0), 24 by 24, drawn on each platform's brand colour. */
 /** The community server, linked from the footer and the about page. */

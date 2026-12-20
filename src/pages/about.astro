@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Win from "../components/Win.astro";
-import { all, allInspiration, allRefs, DISCORD, SUPPORT, UPDATED_LABEL } from "../lib/data";
+import { all, allInspiration, allRefs, DISCORD, EMAIL, SUPPORT, UPDATED_LABEL } from "../lib/data";
 import { graph, page } from "../lib/seo";
 
 const title = "About Internet Aesthetics, and where its images come from";
@@ -20,7 +20,7 @@ const jsonld = graph(page("AboutPage", "/about/", title, description));
     <section class="blk" id="rights">
       <Win notes title="image rights">
         <p>nothing on this site is ai generated, not one picture. every <mark>screenshot</mark> of a site or product was taken by hand, credited to whoever made it and linked back to their own page. every <mark>image</mark> carries its maker, its licence and a link to its source.</p>
-        <p>if i got a credit wrong or you made something here and want it gone, email <a href="mailto:aesthetics@ankushkun.com">aesthetics@ankushkun.com</a>. i will fix it or pull it down within two working days, no argument.</p>
+        <p>if i got a credit wrong or you made something here and want it gone, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. i will fix it or pull it down within two working days, no argument.</p>
       </Win>
     </section>
     <section class="blk" id="contact">
